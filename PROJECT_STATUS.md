@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-20 · Phase 1 (Foundation) complete · Working name: OpenFloor Academy
+Last updated: 2026-12-20 · Phase 1 (Foundation) complete · Name: OpenFloor Academy (decided 2026-12-20)
 
 ## Milestone report: Phase 1, Foundation
 
@@ -66,7 +66,7 @@ build, link check). The site is in the repository on the `develop` branch; it is
 
 | # | Decision | Options | Recommendation |
 | --- | --- | --- | --- |
-| 1 | Site name | OpenFloor Academy, NexWave Academy, OpenBell Academy, Market Commons | **OpenFloor Academy**: no conflicts found, fits "free and open"; NexWave Academy is close to the "NxtWave" ed-tech brand. Renaming later is a one-line change. |
+| 1 | Site name | **Decided 2026-12-20: OpenFloor Academy.** | A trademark search before the public launch is still advised (Phase 8). |
 | 2 | Lesson content license | Keep "All rights reserved"; CC BY-NC-SA 4.0; CC BY-SA 4.0 | **CC BY-NC-SA 4.0**: teachers and non-profits can reuse and adapt with credit, but nobody can resell the lessons as a paid course. An open license cannot be withdrawn later, so it needs your yes. |
 | 3 | Code license | None (all rights reserved); MIT | **MIT** (the repository is public already). |
 | 4 | Hosting and DNS | Cloudflare Pages with DNS moved to Cloudflare; Hostinger upload | **Cloudflare Pages**: free, global, separate Development and Production. Needs the domain's nameservers moved to Cloudflare, after copying any existing records (email especially). |
@@ -84,3 +84,4 @@ tracks.
 | Date | Change |
 | --- | --- |
 | 2026-12-20 | Phase 1 foundation built and pushed to `develop`. |
+| 2026-12-20 | Name decided: OpenFloor Academy. |

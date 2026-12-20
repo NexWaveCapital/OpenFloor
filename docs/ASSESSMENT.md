@@ -111,7 +111,7 @@ These are the points I would want a securities or media lawyer to confirm before
 Names were checked on 2026-12-20 with web searches for existing trading or education brands. None of the
 three showed a direct conflict; that is not a legal clearance.
 
-### Option A: OpenFloor Academy (recommended, used as the working name)
+### Option A: OpenFloor Academy (recommended; chosen by the product owner on 2026-12-20)
 
 - **Idea:** the trading floor, opened to everyone. "Open" signals free and open; "Floor" is unmistakably
   markets without sounding like a broker.

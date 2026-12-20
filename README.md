@@ -6,7 +6,6 @@ principles to advanced market structure, interactive tools, and honest risk educ
 No sign-up, no paywalls, no subscriptions, no trade signals, no affiliate links, no advertising, no
 cookies, no tracking. Everything works without an account or an API key.
 
-> "OpenFloor Academy" is the working name; see `PROJECT_STATUS.md` for the naming decision.
 > The site is published by NexWave Capital LLC.
 
 ## Run it locally
