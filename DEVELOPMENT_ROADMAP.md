@@ -1,0 +1,86 @@
+# Development roadmap
+
+The academy is built in phases. Each phase ends with a milestone report in `PROJECT_STATUS.md`, lands on
+Development (`develop`) first, and reaches Production (`main`) only with the product owner's approval.
+
+Topic counts come from `src/data/curriculum.ts` (259 topics in total). "Lesson" means a full, original,
+sourced page; the rest of the syllabus is visible on the site as "In development".
+
+## Phase 1: Foundation (done, 2026-12-20)
+
+- Stack, architecture and assessment (`docs/ASSESSMENT.md`, `docs/ARCHITECTURE.md`).
+- Design system, light and dark themes, original icons and charts.
+- Header with mega menus, mobile drawer, search (Pagefind), breadcrumbs, footer.
+- Homepage; Stock, Options and Futures academies; five core-skill hubs; Learning Center; Tools; Videos &
+  Podcasts; Glossary; About; disclaimer, privacy and licensing pages.
+- Full syllabus as data; 7 starter lessons; 3 calculators; 10 learning paths; 88 glossary terms.
+- Quality gates: type check, unit tests, link checker, CI; Development builds hidden from search engines.
+
+## Phase 2: Go live on Development, beginner core (next)
+
+Goal: a beginner can finish a complete first pass through markets, stocks, options and futures.
+
+- Hosting: Cloudflare Pages project, `dev.nexwavecapital.net` on `develop` (after the DNS decision).
+- Market Foundations: all 19 topics.
+- Stock Trading, Beginner: all 10 topics.
+- Options Trading, Beginner: all 12 topics.
+- Futures Trading, Beginner: all 17 topics (with exchange-sourced contract examples).
+- Risk Management, "Risk on every trade": all 5 topics.
+- Lesson quality checklist (sources, hypothetical-number labels, accessibility of diagrams) and a
+  `npm run new-lesson` scaffold.
+- External link check (monthly) so cited regulator and exchange pages stay valid.
+
+## Phase 3: Options strategies and Greeks
+
+- A strategy page template that enforces the 12 required points (outlook, construction, max profit,
+  max loss, breakeven, risk profile, Greeks, volatility, time decay, expiration scenarios, early
+  assignment, worked numbers), each with its own payoff chart and "open in calculator" link.
+- All 19 strategies; Options Intermediate (15 topics: Greeks, volatility, pricing).
+- New free tools, all in the browser: option pricing and Greeks (Black-Scholes), expected move,
+  time-decay explorer, payoff curve before expiration.
+
+## Phase 4: Technical analysis and futures market structure
+
+- Original chart components drawn from simulated data: candlesticks, trendlines, volume profile,
+  market profile (TPO), DOM ladder, time and sales, footprint illustrations.
+- Technical Analysis: all 23 topics, price action and volume before indicators.
+- Stocks Intermediate (17) and Futures Intermediate (20).
+
+## Phase 5: Strategies, psychology and practice
+
+- Trading Strategies (17), Trading Psychology (16), Risk Management account-level and beyond-the-stop (11).
+- Self-check quizzes at the end of lessons, scored in the browser, no accounts.
+- Trading journal template and pre-trade checklist (downloadable, printable).
+- Drawdown and risk-of-ruin simulator.
+- Progress export and import as a file, so learners can move devices without an account.
+
+## Phase 6: Advanced tracks
+
+- Stocks Advanced (13), Options Advanced (12), Futures Instruments (13) and Advanced (20).
+- Backtesting and statistical validation lessons with downloadable, synthetic practice data.
+
+## Phase 7: Videos and podcasts library
+
+- Curated, licence-checked list of free official resources (regulators, exchanges, the OCC, central banks).
+- Embeds through official players only, loaded on click; original summaries and notes beside each item.
+- Optional: original short explainer videos made from the site's own diagrams.
+
+## Phase 8: Public launch on Production
+
+- Legal review of disclaimers and positioning; trademark search on the chosen name.
+- Full accessibility audit (keyboard, screen reader, contrast) and performance budget.
+- Decision on privacy-respecting, cookieless analytics (or none).
+- Production on `nexwavecapital.net` after the owner's approval.
+
+## Phase 9: Global reach
+
+- Translation-ready content structure and right-to-left support.
+- First translated tracks, chosen by audience; regional market notes (for example non-US exchanges and
+  contract specifications).
+
+## Ongoing
+
+- Contract specifications re-checked against exchange pages every quarter (`contractsChecked` date in
+  `src/data/futures-contracts.ts`).
+- Every lesson shows its published and updated dates; factual changes update the date.
+- Dependency updates monthly; CI must stay green.

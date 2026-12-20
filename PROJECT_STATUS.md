@@ -1,0 +1,86 @@
+# Project status
+
+Last updated: 2026-12-20 · Phase 1 (Foundation) complete · Working name: OpenFloor Academy
+
+## Milestone report: Phase 1, Foundation
+
+### 1. What was completed
+
+- **Assessment (Step 1):** requirements review, stack choice, free-tier limits, technical, legal and
+  licensing concerns, three name and branding options. See `docs/ASSESSMENT.md`.
+- **Architecture (Step 2):** sitemap, desktop and mobile navigation, homepage layout, design system,
+  folder structure, content architecture (no database needed), environments and deployment.
+  See `docs/ARCHITECTURE.md` and `DEVELOPMENT_ROADMAP.md`.
+- **Working site (Step 3):** a static Astro site with 29 pages:
+  - Homepage with every block from section 3.1 of the instructions.
+  - Stock, Options and Futures academies with their full syllabus by level, plus five core-skill hubs
+    (Market Foundations, Technical Analysis, Trading Strategies, Risk Management, Trading Psychology).
+  - Seven original, sourced lessons: What is a financial market?; Bid, ask, spread and liquidity;
+    Market, limit and stop orders; What is a stock?; What are options?; What are futures?; Position sizing.
+  - Three calculators: position size (stocks and futures), option payoff (10 presets, up to 6 legs, chart,
+    max profit and loss, breakevens), futures contract (20 CME Group contracts, tick and point values).
+  - Learning Center (10 learning paths, progress saved on the device), Glossary (88 terms with filter and
+    categories), Videos & Podcasts (standards and official resources), About, Disclaimer, Privacy,
+    Sources and licensing, 404.
+  - Mega menus, mobile drawer, site search (`/` or Ctrl/Cmd+K), breadcrumbs, related lessons, footer.
+  - Light and dark themes (follows the device, with a toggle).
+- **Standards (Step 4):** mobile-first, no paid dependencies, no sign-up, no cookies, no tracking, no
+  external requests, no placeholder links (unwritten topics are labelled "In development", not linked),
+  all content original with cited public sources.
+- **Quality:** Lighthouse (mobile) performance 96 to 98, accessibility 100, best practices 100, SEO 100 on
+  the homepage, a lesson and a calculator; axe-core finds no WCAG A/AA issues on 16 key pages in light and
+  dark; 15 unit tests; 3,370 internal links verified.
+- **Environments:** `DEPLOY_ENV` switch. Development builds carry a preview banner, a `noindex` tag on
+  every page and a `robots.txt` that blocks crawlers; only Production is indexable.
+
+### 2. Files created or modified
+
+Everything in the repository is new in this milestone:
+
+- Config: `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`,
+  `.nvmrc`, `.gitignore`, `.env.example`, `.github/workflows/ci.yml`, `public/_headers`, `public/favicon.svg`
+- Docs: `README.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_ROADMAP.md`, `docs/ASSESSMENT.md`,
+  `docs/ARCHITECTURE.md`
+- Data: `src/config/site.ts`, `src/data/` (sections, curriculum, paths, glossary, tools,
+  futures-contracts, navigation), `src/content.config.ts`
+- Lessons: `src/content/lessons/` (7 MDX files)
+- Code: `src/lib/` (content, options, sizing), `src/scripts/` (search, progress), `src/styles/` (4 files),
+  `src/components/` (20 components and an original icon set), `src/layouts/` (3 layouts), `src/pages/` (20 route files)
+- Tests and tooling: `tests/options.test.ts`, `tests/sizing.test.ts`, `scripts/check-links.mjs`
+
+### 3. What is functional
+
+All 29 pages, navigation on desktop and mobile, search, theme switching, lesson progress tracking, the
+three calculators, glossary filtering, and every internal link. `npm run qa` passes (type check, tests,
+build, link check). The site is in the repository on the `develop` branch; it is not hosted yet.
+
+### 4. What remains
+
+- Hosting: Cloudflare account and project, DNS, `dev.nexwavecapital.net` (needs decisions below).
+- Content: 252 of 259 syllabus topics still to write, starting with the beginner core (Phase 2).
+- Options strategy template with the 12 required points, and the 19 strategy pages (Phase 3).
+- Videos & Podcasts library (Phase 7); quizzes and practice tools (Phase 5).
+- See `DEVELOPMENT_ROADMAP.md` for the full order.
+
+### 5. Issues requiring your decision
+
+| # | Decision | Options | Recommendation |
+| --- | --- | --- | --- |
+| 1 | Site name | OpenFloor Academy, NexWave Academy, OpenBell Academy, Market Commons | **OpenFloor Academy**: no conflicts found, fits "free and open"; NexWave Academy is close to the "NxtWave" ed-tech brand. Renaming later is a one-line change. |
+| 2 | Lesson content license | Keep "All rights reserved"; CC BY-NC-SA 4.0; CC BY-SA 4.0 | **CC BY-NC-SA 4.0**: teachers and non-profits can reuse and adapt with credit, but nobody can resell the lessons as a paid course. An open license cannot be withdrawn later, so it needs your yes. |
+| 3 | Code license | None (all rights reserved); MIT | **MIT** (the repository is public already). |
+| 4 | Hosting and DNS | Cloudflare Pages with DNS moved to Cloudflare; Hostinger upload | **Cloudflare Pages**: free, global, separate Development and Production. Needs the domain's nameservers moved to Cloudflare, after copying any existing records (email especially). |
+| 5 | What lives at `nexwavecapital.net` today | Academy replaces it; academy on a subdomain such as `academy.nexwavecapital.net` | Depends on what is there now; if anything, the subdomain avoids replacing it. |
+| 6 | Development access | Public but hidden from search; behind Cloudflare Access sign-in | Cloudflare Access (free up to 50 users) if you want reviewers only. |
+
+### 6. Next task
+
+Phase 2: as soon as the Cloudflare account exists, connect the repository and bring up the Development site;
+in parallel, write the Market Foundations track (19 topics) and the Stock, Options and Futures beginner
+tracks.
+
+## Change log
+
+| Date | Change |
+| --- | --- |
+| 2026-12-20 | Phase 1 foundation built and pushed to `develop`. |

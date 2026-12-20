@@ -1,6 +1,71 @@
-# NexWave Capital: free trading academy website
+# OpenFloor Academy
 
-This is the **Production** branch. It changes only when the product owner approves a release.
+A free, independent trading university for stocks, options and futures. Structured lessons from first
+principles to advanced market structure, interactive tools, and honest risk education.
 
-Development happens on the [`develop`](../../tree/develop) branch. See `README.md`, `PROJECT_STATUS.md`
-and `DEVELOPMENT_ROADMAP.md` there.
+No sign-up, no paywalls, no subscriptions, no trade signals, no affiliate links, no advertising, no
+cookies, no tracking. Everything works without an account or an API key.
+
+> "OpenFloor Academy" is the working name; see `PROJECT_STATUS.md` for the naming decision.
+> The site is published by NexWave Capital LLC.
+
+## Run it locally
+
+Requires Node.js 22.23.4 or newer (`.nvmrc` pins the version).
+
+```sh
+npm install
+npm run dev        # http://localhost:4321
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Static build into `dist/`, then the Pagefind search index |
+| `npm run preview` | Serves `dist/` locally (search works here, not in `dev`) |
+| `npm run check` | Type and template check |
+| `npm test` | Unit tests for the calculator maths |
+| `npm run check:links` | Verifies every internal link and anchor in `dist/` |
+| `npm run qa` | All of the above, in order. Run before every pull request. |
+
+## Environments
+
+| | Development | Production |
+| --- | --- | --- |
+| Branch | `develop` | `main` |
+| Address (planned) | `dev.nexwavecapital.net` | `nexwavecapital.net` |
+| `DEPLOY_ENV` | `development` | `production` |
+
+Features go to `develop` through pull requests. `main` changes only by a pull request from `develop` that the
+product owner approves. Only `DEPLOY_ENV=production` builds are indexable by search engines; every other
+build is marked `noindex`, blocks crawlers in `robots.txt` and shows a preview banner. Copy `.env.example`
+to `.env` to set `SITE_URL` and `DEPLOY_ENV` locally.
+
+## Adding a lesson
+
+1. Find the topic in `src/data/curriculum.ts`.
+2. Create `src/content/lessons/<section>/<topic-slug>.mdx`, copying the front matter of an existing lesson.
+3. Write original text and list every source you relied on.
+4. Run `npm run qa`.
+
+The topic then links from its hub, learning paths, search and the homepage's "Recently added". Details in
+`docs/ARCHITECTURE.md`.
+
+## Content rules
+
+- Original writing, diagrams and illustrations only. Facts are cited to primary sources (regulators,
+  exchanges, the OCC); text is never copied.
+- Examples use hypothetical numbers and say so. No profit claims, no recommendations.
+- Unwritten topics appear as "In development", never as links.
+
+## Documentation
+
+- `PROJECT_STATUS.md`: milestone reports and open decisions
+- `DEVELOPMENT_ROADMAP.md`: phases and what comes next
+- `docs/ASSESSMENT.md`: stack, free-tier limits, legal and licensing notes, name options
+- `docs/ARCHITECTURE.md`: sitemap, navigation, design system, folders, content model, deployment
+
+## Licensing
+
+Lesson content: all rights reserved, pending a decision on an open content license.
+Code: no license has been chosen yet. Fonts: Inter and Source Serif 4 under the SIL Open Font License.

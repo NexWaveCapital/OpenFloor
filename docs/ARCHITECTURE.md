@@ -1,0 +1,199 @@
+# Step 2: Architecture
+
+How the academy is organised, for readers and for contributors. Decisions here are reflected in the code;
+where the two differ, the code wins and this file should be fixed.
+
+## 1. Sitemap
+
+```
+/                                  Home
+├── /stocks/                       Stock Trading Academy (Beginner · Intermediate · Advanced)
+│   └── /stocks/<topic>/           Lessons
+├── /options/                      Options Trading Academy (Beginner · Intermediate · Strategies · Advanced)
+│   └── /options/<topic>/
+├── /futures/                      Futures Trading Academy (Beginner · Instruments · Intermediate · Advanced)
+│   └── /futures/<topic>/
+├── /foundations/                  Market Foundations
+├── /technical-analysis/           Technical Analysis
+├── /strategies/                   Trading Strategies
+├── /risk-management/              Risk Management
+├── /psychology/                   Trading Psychology
+│   └── /<section>/<topic>/        Lessons in each of the five core-skill sections
+├── /tools/                        Trading Tools
+│   ├── /tools/position-size-calculator/
+│   ├── /tools/option-payoff-calculator/
+│   └── /tools/futures-contract-calculator/
+├── /learn/                        Learning Center (paths by level, progress on this device)
+├── /media/                        Videos & Podcasts (standards and official resources; library in preparation)
+├── /glossary/                     Glossary (filter, categories, A–Z)
+├── /search/                       Full search page (?q=)
+├── /about/                        About
+├── /disclaimer/  /privacy/  /licensing/
+└── /404.html
+```
+
+All 14 primary destinations from the project instructions exist. A lesson URL is always
+`/<section>/<topic-slug>/`, where the slug comes from the topic title in `src/data/curriculum.ts`, so links
+to a topic can be written before the lesson exists and start working the day it is published.
+
+## 2. Navigation
+
+**Desktop (≥ 1080 px):** a sticky header with six mega menus, a search button (`/` or Ctrl/Cmd+K) and the
+theme toggle.
+
+| Menu | Contents |
+| --- | --- |
+| Stocks | Overview card, levels (Beginner, Intermediate, Advanced), start-here lessons and tool |
+| Options | Overview, levels plus Strategies, start-here lesson and payoff calculator |
+| Futures | Overview, levels plus Instruments, start-here lesson, contract math, calculator |
+| Core skills | Market Foundations, Technical Analysis, Trading Strategies, Risk Management, Trading Psychology |
+| Tools | All calculators |
+| Resources | Learning Center, Videos & Podcasts, Glossary, About |
+
+Menus open on click (not hover), close on Escape, outside click or focus leaving, and expose
+`aria-expanded`. Home is the logo.
+
+**Mobile (< 1080 px):** logo, search and theme buttons, and a menu button that opens a full-height drawer.
+The drawer repeats the same groups as expandable `<details>` sections, so every major category is two taps
+away: open the menu, tap the category.
+
+**Inside pages:** breadcrumbs on every page below Home (with BreadcrumbList structured data), a "Jump to"
+bar on hubs, previous/next and related lessons at the end of each lesson, and a footer with four link
+columns plus the education notice and licensing line.
+
+## 3. Homepage layout
+
+In order, mapping to section 3.1 of the instructions:
+
+1. **Hero:** "Learn trading. Completely free.", primary call to action (start as a beginner), secondary
+   (browse the curriculum), a search field, four promises (no sign-up, no paywalls, no signals, no
+   affiliate links) and an original annotated chart drawn from simulated prices.
+2. **Where are you starting?** Beginner, Intermediate and Advanced entry points.
+3. **Three markets, one method:** Stocks, Options, Futures cards with live topic and lesson counts.
+4. **Featured learning paths.**
+5. **Start-here lessons** (the popular-lessons slot until there is real traffic data; there is no analytics).
+6. **Interactive tools.**
+7. **Videos and podcasts:** standards and official resources; honest "in preparation" status.
+8. **Recently added:** newest lessons by publish or update date.
+9. **Search everything.**
+10. **Core skills** links and the **education-only disclaimer**.
+11. **Footer** with licensing and sources.
+
+## 4. Design system
+
+Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
+
+- **Colour:** cobalt brand (`--brand`) with marigold (`--accent`) as the one call-to-action accent. Each
+  market has an identity colour (stocks blue, options violet, futures amber) used for icons and borders.
+  Green and red (`--gain`, `--loss`) are reserved for profit and loss and never used for decoration.
+  Every pair is defined for light and dark with `light-dark()`; text meets WCAG AA in both (checked with
+  axe-core).
+- **Themes:** follows the operating system by default; the toggle stores an explicit choice in
+  `localStorage` and an inline script applies it before first paint, so there is no flash.
+- **Type:** Source Serif 4 for display headings, Inter for everything else, both self-hosted variable
+  fonts. Body text is 17 px with 1.65 line height; the smallest size anywhere is 13 px. Numbers use
+  tabular figures.
+- **Spacing and shape:** 4 px spacing scale, radii 6/10/16/22 px, three shadow depths.
+- **Components:** buttons (primary, accent, ghost, small), cards with whole-card links, level badges,
+  callouts (note, tip, warning, example), tables with horizontal scroll on small screens, form fields,
+  result tiles, icons (original SVG set in `src/components/ui/icons.ts`).
+- **Charts:** original SVG only. Payoff diagrams are generated from the same maths the calculator uses
+  (`src/lib/options.ts`), so a lesson diagram and the tool can never disagree.
+- **Motion:** short transitions only, all disabled under `prefers-reduced-motion`.
+
+## 5. Folder structure
+
+```
+.
+├── astro.config.mjs        Site URL, integrations, DEPLOY_ENV schema
+├── public/                 Copied as-is: favicon, _headers (security and cache headers)
+├── scripts/check-links.mjs Fails the build check if any internal link or #anchor is broken
+├── tests/                  Vitest unit tests for calculator maths
+├── docs/                   ASSESSMENT.md, ARCHITECTURE.md
+└── src/
+    ├── config/site.ts      Brand name, operator, content license (one place to rename the site)
+    ├── content.config.ts   Lesson schema (validated at build)
+    ├── content/lessons/<section>/<topic-slug>.mdx
+    ├── data/
+    │   ├── sections.ts     The 13 sections: titles, summaries, icons, colours
+    │   ├── curriculum.ts   Every track and topic from the project instructions (259 topics)
+    │   ├── paths.ts        Learning paths (ordered topic lists per level)
+    │   ├── glossary.ts     Glossary terms
+    │   ├── tools.ts        Tool registry
+    │   ├── futures-contracts.ts  Contract specs with the date they were checked
+    │   └── navigation.ts   Header menus and footer columns
+    ├── lib/                Pure logic: content queries, option payoff maths, position sizing
+    ├── scripts/            Browser code: search, lesson progress
+    ├── styles/             tokens, global, prose, charts
+    ├── components/
+    │   ├── layout/         Header, Footer, Breadcrumbs, SearchDialog, ThemeToggle, Logo
+    │   ├── learning/       Hero, track lists, lesson/tool/path cards, level jump bar
+    │   ├── diagrams/       PayoffChart, HeroChart
+    │   └── ui/             Icon, LevelBadge, Callout, Example
+    ├── layouts/            BaseLayout, DocLayout (lessons and text pages), ToolLayout
+    └── pages/              Routes (file-based); [section]/[lesson].astro renders every lesson
+```
+
+## 6. Content architecture (no database)
+
+There is no database and none is needed for Phase 1–3. Content is files in Git:
+
+- **Curriculum** (`src/data/curriculum.ts`): the syllabus as data. Each topic has a title and a slug.
+  Hubs render every topic; a topic with a published lesson becomes a link, the rest show
+  "In development". This is how the site shows the whole plan without placeholder links.
+- **Lessons** (`src/content/lessons/`): one MDX file per topic. Front matter is validated by
+  `src/content.config.ts`; the build also fails if a file's folder or name does not match a curriculum
+  topic, or if a lesson's `related`, `keyTerms` or `tools` point to something that does not exist.
+- **Glossary, paths, tools, contracts:** typed data files, referenced by id.
+- **Reader state:** only in the reader's browser (`localStorage` keys `theme`, `ofa:completed`,
+  `ofa:tool:*`). Nothing is sent anywhere.
+
+### Adding a lesson
+
+1. Pick the topic in `src/data/curriculum.ts` and note its slug (the title in lower-case with hyphens).
+2. Create `src/content/lessons/<section>/<slug>.mdx` with the front matter fields in `content.config.ts`
+   (copy an existing lesson). Cite every source you relied on in `sources`.
+3. Write original text. Use `<Callout>`, `<Example>` and, for options, `<PayoffChart>`.
+4. Run `npm run qa`. The topic now links from its hub, paths, search and "Recently added".
+
+Every options strategy lesson must cover the 12 points in section 3.4 of the instructions; the Options hub
+states that standard publicly.
+
+### When a database might be needed
+
+Only if a future feature needs shared server state, for example optional cross-device progress sync or
+community Q&A. Both would be optional and would never gate lessons. A free option at that point would be
+Cloudflare D1 (SQLite), which keeps everything on one provider.
+
+## 7. Environments and deployment
+
+| | Development | Production |
+| --- | --- | --- |
+| Branch | `develop` | `main` |
+| Address (planned) | `dev.nexwavecapital.net` | `nexwavecapital.net` |
+| `SITE_URL` | `https://dev.nexwavecapital.net` | `https://nexwavecapital.net` |
+| `DEPLOY_ENV` | `development` (noindex, robots blocks all, preview banner) | `production` |
+| Gets changes | Every merged feature pull request | Only a pull request from `develop` that you approve |
+
+**Flow:** feature branch → pull request into `develop` (CI must pass) → review on the Development site →
+pull request `develop` → `main` when you approve → Production.
+
+**Host setup (Cloudflare Pages, once the account exists):**
+
+1. Create a Pages project from the GitHub repository. Production branch: `main`. Build command:
+   `npm run build`. Output directory: `dist`. Node version comes from `.nvmrc`.
+2. Environment variables: Production `SITE_URL=https://nexwavecapital.net`, `DEPLOY_ENV=production`;
+   Preview `SITE_URL=https://dev.nexwavecapital.net`, `DEPLOY_ENV=development`.
+3. Limit preview builds to the `develop` branch (and pull requests if wanted).
+4. Move the domain's DNS to Cloudflare (copy existing records first), add `nexwavecapital.net` as the
+   project's custom domain and point `dev` at the `develop` branch alias.
+5. Optional: protect `dev.nexwavecapital.net` with Cloudflare Access (free for up to 50 users).
+
+**Fallback on Hostinger:** run `npm run build` with the Production variables and upload `dist/` to the site
+root. `_headers` is ignored there; the equivalent headers would go in an `.htaccess` file.
+
+## 8. Quality gates
+
+`npm run qa` runs, in order: `astro check` (types and templates), Vitest, the production build with
+Pagefind indexing, and the internal link checker. CI (`.github/workflows/ci.yml`) runs the same on every
+push to `develop` or `main` and on every pull request.
