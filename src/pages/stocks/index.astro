@@ -1,0 +1,268 @@
+---
+import LessonCard from '../../components/learning/LessonCard.astro';
+import LevelJump from '../../components/learning/LevelJump.astro';
+import PageHero from '../../components/learning/PageHero.astro';
+import PathCard from '../../components/learning/PathCard.astro';
+import SkillLinks from '../../components/learning/SkillLinks.astro';
+import ToolCallout from '../../components/learning/ToolCallout.astro';
+import TrackList from '../../components/learning/TrackList.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { curricula } from '../../data/curriculum';
+import { learningPaths } from '../../data/paths';
+import { sections } from '../../data/sections';
+import { tools } from '../../data/tools';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLessons, getTopic, getTrackStatus, topicCount } from '../../lib/content';
+
+const section = sections.stocks;
+const tracks = await getTrackStatus('stocks');
+const lessons = (await getLessons()).filter((l) => l.data.section === 'stocks');
+const live = lessons.length;
+const tool = tools.find((t) => t.href === '/tools/position-size-calculator/')!;
+const path = learningPaths.find((p) => p.id === 'first-stock-trade')!;
+
+const startHere = await Promise.all(
+  ['stocks/what-is-a-stock', 'foundations/bid-ask-spread-and-liquidity', 'foundations/market-limit-and-stop-orders'].map(getTopic),
+);
+
+const workflow = [
+  { title: 'Read the quote', text: 'Know what you would pay and receive, and what the spread costs.', ref: 'foundations/bid-ask-spread-and-liquidity' },
+  { title: 'Decide where you are wrong', text: 'Set the stop first, then size the position from it.', ref: 'risk-management/position-sizing' },
+  { title: 'Choose the order type', text: 'Trade off certainty of fill against certainty of price.', ref: 'foundations/market-limit-and-stop-orders' },
+  { title: 'Review the result', text: 'Record the trade and what you would repeat or change.', ref: 'psychology/keeping-a-trading-journal' },
+];
+const steps = await Promise.all(workflow.map(async (w) => ({ ...w, topic: await getTopic(w.ref) })));
+---
+
+<BaseLayout
+  title={section.title}
+  description="A free stock trading course from first principles: shares, exchanges and orders, then fundamental and technical analysis, then portfolios and trading systems."
+  current="stocks"
+  searchSection={section.title}
+  crumbs={[{ label: section.title }]}
+>
+  <PageHero
+    title="Stock Trading Academy"
+    lead={curricula.stocks.intro}
+    icon="stocks"
+    tone="stocks"
+    stats={[
+      { value: topicCount('stocks'), label: 'topics in the syllabus' },
+      { value: live, label: live === 1 ? 'lesson live' : 'lessons live' },
+      { value: 3, label: 'levels' },
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/stocks/what-is-a-stock/">Start with “What is a stock?” <Icon name="arrowRight" size={16} /></a>
+      <a class="btn" href="#beginner">See the syllabus</a>
+    </Fragment>
+    <div slot="aside" class="start card">
+      <p class="start-title">Start here</p>
+      <ol role="list">
+        {
+          startHere.map((t, i) => (
+            <li>
+              <span class="n num">{i + 1}</span>
+              <a href={t.href} data-progress-id={t.lesson?.id}>
+                <span class="t">{t.title}</span>
+                <span class="m">{t.lesson?.data.minutes} min · {sections[t.section].short}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <span class="n num">4</span>
+          <a href={tool.href}><span class="t">Practice: {tool.title}</span><span class="m">Interactive tool</span></a>
+        </li>
+      </ol>
+    </div>
+  </PageHero>
+
+  <LevelJump tracks={tracks} label="Stock trading levels" />
+
+  <section class="section section--tight" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="flow-title">How a stock trade works, step by step</h2>
+          <p>Every trade, at any level, goes through the same four decisions. Each links to the lesson that covers it.</p>
+        </div>
+      </div>
+      <ol class="flow" role="list">
+        {
+          steps.map((s, i) => (
+            <li class="flow-step">
+              <span class="flow-n num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              {s.topic.href ? (
+                <a href={s.topic.href}>
+                  {s.topic.title} <Icon name="arrowRight" size={14} />
+                </a>
+              ) : (
+                <span class="badge badge--soon">Lesson in development</span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    lessons.length > 0 && (
+      <section class="section section--tight" aria-labelledby="live-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="live-title">Read now</h2>
+            </div>
+          </div>
+          <div class="grid grid--3">
+            {lessons.map((l) => (
+              <LessonCard lesson={l} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--tight" aria-labelledby="syllabus-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="syllabus-title">The syllabus</h2>
+          <p>Beginner to advanced. Live lessons are links; the rest are in development.</p>
+        </div>
+      </div>
+      <div class="tracks">
+        {tracks.map((t) => <TrackList track={t} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <ToolCallout tool={tool} text="Enter your account size, risk per trade, entry and stop. See how many shares keep a stop-out to a planned loss." />
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="path-title">
+    <div class="container narrow">
+      <div class="section-head">
+        <div>
+          <h2 id="path-title">Guided path</h2>
+          <p>Prefer a set order? Follow this path from your first lesson to a sized, planned trade.</p>
+        </div>
+      </div>
+      <PathCard path={path} detailed />
+    </div>
+  </section>
+
+  <SkillLinks />
+</BaseLayout>
+
+<style>
+  .tracks {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .narrow {
+    max-width: calc(820px + 2 * var(--gutter));
+  }
+  .start {
+    gap: var(--s-4);
+    box-shadow: var(--shadow);
+  }
+  .start-title {
+    font-weight: 650;
+    color: var(--ink) !important;
+  }
+  .start ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .start li {
+    display: flex;
+    gap: var(--s-3);
+    align-items: center;
+  }
+  .n {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tone-soft);
+    color: var(--tone);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+  .start a {
+    display: grid;
+    flex: 1;
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .start a:hover {
+    background: var(--bg-subtle);
+  }
+  .t {
+    font-weight: 600;
+  }
+  .m {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  .flow {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    counter-reset: flow;
+  }
+  .flow-step {
+    position: relative;
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+    padding: var(--s-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .flow-n {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--stocks);
+    color: var(--bg);
+    font-weight: 700;
+  }
+  .flow-step h3 {
+    font-size: var(--text-lg);
+  }
+  .flow-step p {
+    color: var(--ink-muted);
+    font-size: 1rem;
+  }
+  .flow-step a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .flow-step .badge {
+    justify-self: start;
+  }
+</style>

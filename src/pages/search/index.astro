@@ -1,0 +1,101 @@
+---
+import Icon from '../../components/ui/Icon.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Search"
+  description="Search every lesson, syllabus topic, tool and glossary term in the academy."
+  noSearch
+  crumbs={[{ label: 'Search' }]}
+>
+  <section class="container section--tight search-page">
+    <h1 class="display h2">Search the academy</h1>
+    <form role="search" class="search-form" data-page-search>
+      <label for="page-search-input" class="visually-hidden">Search lessons, tools and glossary</label>
+      <Icon name="search" size={20} />
+      <input id="page-search-input" name="q" type="search" class="input" placeholder="Search lessons, tools and terms" autocomplete="off" />
+      <button class="btn btn--primary" type="submit">Search</button>
+    </form>
+    <p class="status muted" role="status" aria-live="polite" data-page-status>Type a word or phrase, then press Search.</p>
+    <ul class="results" role="list" data-page-results></ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .search-page {
+    max-width: calc(820px + 2 * var(--gutter));
+    padding-bottom: var(--s-16);
+  }
+  .search-form {
+    display: flex;
+    gap: var(--s-3);
+    align-items: center;
+    margin-top: var(--s-6);
+    padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink-subtle);
+  }
+  .search-form:focus-within {
+    outline: 2.5px solid var(--focus);
+  }
+  .search-form .input {
+    border: 0;
+    flex: 1;
+    padding-inline: 0;
+    background: transparent;
+  }
+  .search-form .input:focus-visible {
+    outline: none;
+  }
+  .status {
+    margin-block: var(--s-5) var(--s-3);
+    font-size: var(--text-sm);
+  }
+  .results {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-1);
+  }
+</style>
+
+<script>
+  import { renderHits, search, SEARCH_UNAVAILABLE } from '../../scripts/search';
+
+  const form = document.querySelector<HTMLFormElement>('[data-page-search]')!;
+  const input = form.querySelector<HTMLInputElement>('input')!;
+  const status = document.querySelector<HTMLElement>('[data-page-status]')!;
+  const list = document.querySelector<HTMLElement>('[data-page-results]')!;
+
+  async function run(query: string) {
+    if (!query) return;
+    status.textContent = 'Searching…';
+    try {
+      const { total, hits } = await search(query, 50);
+      renderHits(list, hits);
+      status.textContent =
+        total === 0 ? `No results for “${query}”. Try a shorter or more general word.` : `${total} result${total === 1 ? '' : 's'} for “${query}”`;
+    } catch {
+      list.replaceChildren();
+      status.textContent = SEARCH_UNAVAILABLE;
+    }
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const query = input.value.trim();
+    const url = new URL(location.href);
+    url.searchParams.set('q', query);
+    history.replaceState(null, '', url);
+    run(query);
+  });
+
+  const initial = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+  if (initial) {
+    input.value = initial;
+    run(initial);
+  }
+</script>

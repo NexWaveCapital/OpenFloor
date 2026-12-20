@@ -1,0 +1,487 @@
+---
+import Icon from '../../components/ui/Icon.astro';
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { describe, payoffSvg, priceRange, type Leg } from '../../lib/options';
+
+const tool = tools.find((t) => t.href === '/tools/option-payoff-calculator/')!;
+const presets = [
+  ['long-call', 'Long call'],
+  ['long-put', 'Long put'],
+  ['covered-call', 'Covered call'],
+  ['cash-secured-put', 'Cash-secured put'],
+  ['protective-put', 'Protective put'],
+  ['bull-call-spread', 'Bull call spread'],
+  ['bear-put-spread', 'Bear put spread'],
+  ['iron-condor', 'Iron condor'],
+  ['long-straddle', 'Long straddle'],
+  ['long-strangle', 'Long strangle'],
+];
+
+// The script rebuilds everything on load. Rendering the default long call (105 strike, $2.50) in the
+// HTML as well keeps the page from jumping when it does, and gives a complete example without JavaScript.
+const legLabels = ['Side', 'Type', 'Strike or entry ($)', 'Premium per share ($)', 'Quantity'];
+const defaultLegs: Leg[] = [{ side: 'long', kind: 'call', strike: 105, premium: 2.5, quantity: 1 }];
+const [defMin, defMax] = priceRange(defaultLegs);
+const defaultChart = payoffSvg(defaultLegs, { min: defMin, max: defMax, id: 'calc', width: 640, height: 380 });
+const initial = describe(defaultLegs);
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Start from a common strategy or build your own with up to six legs of calls, puts and stock. The chart shows profit and loss at expiration, with maximum profit, maximum loss and breakevens."
+>
+  <div class="calc">
+    <section class="calc-panel" aria-labelledby="op-build-title">
+      <h2 id="op-build-title">Build the position</h2>
+      <div class="top-row">
+        <div class="field">
+          <label for="op-preset">Start from a strategy</label>
+          <select id="op-preset" class="select" data-preset>
+            {presets.map(([id, label]) => <option value={id}>{label}</option>)}
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <p class="small muted preset-note">Presets use a $100 stock and hypothetical premiums. Change any number.</p>
+      </div>
+
+      <div class="legs-wrap" data-pagefind-ignore>
+        <table class="legs" aria-describedby="op-legs-help">
+          <thead>
+            <tr>
+              <th scope="col">Side</th>
+              <th scope="col">Type</th>
+              <th scope="col">Strike or entry ($)</th>
+              <th scope="col">Premium per share ($)</th>
+              <th scope="col">Quantity</th>
+              <th scope="col"><span class="visually-hidden">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody data-legs>
+            <tr data-leg="1">
+              <td>
+                <span class="leg-label" aria-hidden="true">{legLabels[0]}</span>
+                <select class="select" name="side" aria-label="Leg 1 side">
+                  <option value="long" selected>Long (buy)</option>
+                  <option value="short">Short (sell)</option>
+                </select>
+              </td>
+              <td>
+                <span class="leg-label" aria-hidden="true">{legLabels[1]}</span>
+                <select class="select" name="kind" aria-label="Leg 1 type">
+                  <option value="call" selected>Call</option>
+                  <option value="put">Put</option>
+                  <option value="stock">Stock</option>
+                </select>
+              </td>
+              <td>
+                <span class="leg-label" aria-hidden="true">{legLabels[2]}</span>
+                <input class="input" type="number" name="strike" inputmode="decimal" step="any" min="0" value="105" aria-label="Leg 1 strike or entry price" />
+              </td>
+              <td>
+                <span class="leg-label" aria-hidden="true">{legLabels[3]}</span>
+                <input class="input" type="number" name="premium" inputmode="decimal" step="any" min="0" value="2.5" aria-label="Leg 1 premium per share" />
+              </td>
+              <td>
+                <span class="leg-label" aria-hidden="true">{legLabels[4]}</span>
+                <input class="input" type="number" name="quantity" inputmode="decimal" step="1" min="0" value="1" aria-label="Leg 1 quantity" />
+              </td>
+              <td><button type="button" class="remove" aria-label="Remove leg 1">×</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="op-legs-help" class="small muted">
+        Options quantity is in contracts of 100 shares; stock quantity is in shares, with the entry price in the strike
+        column.
+      </p>
+      <div class="cluster">
+        <button type="button" class="btn btn--sm" data-add-leg><Icon name="layers" size={16} /> Add a leg</button>
+        <p class="calc-error" role="alert" data-error hidden></p>
+      </div>
+    </section>
+
+    <div class="calc calc--split" data-pagefind-ignore>
+      <section class="calc-panel" aria-labelledby="op-chart-title">
+        <h2 id="op-chart-title">Profit and loss at expiration</h2>
+        <div class="chart" data-chart set:html={defaultChart} />
+        <p class="small muted">Green shading is profit, red is loss, dashed lines mark strikes, and BE marks a breakeven.</p>
+      </section>
+      <section class="calc-panel" aria-labelledby="op-sum-title">
+        <h2 id="op-sum-title">Summary</h2>
+        <dl class="calc-results" aria-live="polite">
+          <div class="result"><dt>Maximum profit</dt><dd class="gain-text" data-out="maxProfit">{initial.maxProfit}</dd></div>
+          <div class="result"><dt>Maximum loss</dt><dd class="loss-text" data-out="maxLoss">{initial.maxLoss}</dd></div>
+          <div class="result"><dt>Breakeven</dt><dd data-out="be">{initial.breakevens}</dd></div>
+          <div class="result"><dt data-out="netLabel">{initial.netLabel}</dt><dd data-out="net">{initial.net}</dd></div>
+        </dl>
+        <h3 class="table-title">At selected prices</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Price at expiration</th><th scope="col" class="r">Profit or loss</th></tr></thead>
+            <tbody data-scenarios>
+              {
+                initial.scenarios.map((row) => (
+                  <tr>
+                    <td>{row.label}</td>
+                    <td class:list={['r', { 'gain-text': row.tone === 'gain', 'loss-text': row.tone === 'loss' }]}>
+                      {row.value}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section slot="after" class="section section--subtle" aria-labelledby="how-title">
+    <div class="container prose">
+      <h2 id="how-title">How to read this</h2>
+      <p>
+        At expiration an option is worth only its intrinsic value: for a call, how far the stock is above the strike; for a
+        put, how far it is below. The calculator adds up each leg’s intrinsic value minus the premium paid (or plus the
+        premium received), times 100 shares per contract.
+      </p>
+      <p>
+        Before expiration, options also carry time value, so a position’s profit or loss on any earlier day will differ
+        from this chart. The Greeks lessons in the <a href="/options/#intermediate">options intermediate track</a> explain
+        how. Start with <a href="/options/what-are-options/">What are options?</a> if calls and puts are new to you.
+      </p>
+    </div>
+  </section>
+</ToolLayout>
+
+<style>
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-6);
+    align-items: end;
+    margin-bottom: var(--s-5);
+  }
+  .top-row .field {
+    min-width: 240px;
+  }
+  .preset-note {
+    padding-bottom: 0.6rem;
+  }
+  .legs-wrap {
+    position: relative;
+  }
+  .legs {
+    width: 100%;
+  }
+  .legs th {
+    text-align: left;
+    font-size: var(--text-xs);
+    font-weight: 650;
+    color: var(--ink-subtle);
+    padding: 0 var(--s-2) var(--s-2) 0;
+  }
+  .legs :global(td) {
+    padding: 0 var(--s-2) var(--s-2) 0;
+  }
+  .legs :global(.remove) {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+  }
+  .legs :global(.remove:hover) {
+    color: var(--loss);
+    border-color: var(--loss);
+  }
+  .legs :global(.leg-label) {
+    display: none;
+  }
+  /* Small screens: each leg becomes a labelled card instead of a wide table row. */
+  @media (max-width: 47.99em) {
+    .legs,
+    .legs tbody {
+      display: block;
+    }
+    .legs thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .legs :global(tr) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-3);
+      padding: var(--s-4);
+      margin-bottom: var(--s-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+    .legs :global(td) {
+      display: grid;
+      align-content: end;
+      padding: 0;
+      min-width: 0;
+    }
+    .legs :global(td:last-child) {
+      grid-column: 1 / -1;
+    }
+    .legs :global(.leg-label) {
+      display: block;
+      font-size: var(--text-xs);
+      font-weight: 650;
+      color: var(--ink-subtle);
+      margin-bottom: var(--s-1);
+    }
+    .legs :global(.remove) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-2);
+      width: 100%;
+      height: 40px;
+      font-size: var(--text-sm);
+    }
+    .legs :global(.remove)::after {
+      content: 'Remove this leg';
+    }
+  }
+  /* Reserve the chart's final size (width × 0.6, capped at 380px) so it does not shift the page when drawn. */
+  .chart {
+    aspect-ratio: 5 / 3;
+    max-height: 380px;
+  }
+  .table-title {
+    font-size: 1rem;
+    margin: var(--s-5) 0 var(--s-3);
+  }
+</style>
+
+<script>
+  import { describe, payoffSvg, priceRange, type Leg, type LegKind, type Side } from '../../lib/options';
+
+  const L = (side: Side, kind: LegKind, strike: number, premium: number, quantity = 1): Leg => ({ side, kind, strike, premium, quantity });
+  const PRESETS: Record<string, Leg[]> = {
+    'long-call': [L('long', 'call', 105, 2.5)],
+    'long-put': [L('long', 'put', 95, 2)],
+    'covered-call': [L('long', 'stock', 100, 0, 100), L('short', 'call', 105, 2.5)],
+    'cash-secured-put': [L('short', 'put', 95, 2)],
+    'protective-put': [L('long', 'stock', 100, 0, 100), L('long', 'put', 95, 2)],
+    'bull-call-spread': [L('long', 'call', 100, 4.5), L('short', 'call', 110, 1.5)],
+    'bear-put-spread': [L('long', 'put', 100, 4.25), L('short', 'put', 90, 1.25)],
+    'iron-condor': [L('long', 'put', 85, 0.6), L('short', 'put', 90, 1.4), L('short', 'call', 110, 1.4), L('long', 'call', 115, 0.6)],
+    'long-straddle': [L('long', 'call', 100, 4.5), L('long', 'put', 100, 4)],
+    'long-strangle': [L('long', 'call', 105, 2.5), L('long', 'put', 95, 2)],
+  };
+  const MAX_LEGS = 6;
+  const KEY = 'ofa:tool:payoff';
+
+  const tbody = document.querySelector<HTMLElement>('[data-legs]')!;
+  const presetSelect = document.querySelector<HTMLSelectElement>('[data-preset]')!;
+  const addButton = document.querySelector<HTMLButtonElement>('[data-add-leg]')!;
+  const chart = document.querySelector<HTMLElement>('[data-chart]')!;
+  const scenarios = document.querySelector<HTMLElement>('[data-scenarios]')!;
+  const error = document.querySelector<HTMLElement>('[data-error]')!;
+  const out = (k: string) => document.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+  let rowId = 0;
+
+  function select(name: string, options: [string, string][], value: string, label: string) {
+    const s = document.createElement('select');
+    s.className = 'select';
+    s.name = name;
+    s.setAttribute('aria-label', label);
+    for (const [v, t] of options) {
+      const o = document.createElement('option');
+      o.value = v;
+      o.textContent = t;
+      s.append(o);
+    }
+    s.value = value;
+    return s;
+  }
+
+  function numberInput(name: string, value: number, label: string, step = 'any') {
+    const i = document.createElement('input');
+    i.className = 'input';
+    i.type = 'number';
+    i.name = name;
+    i.inputMode = 'decimal';
+    i.step = step;
+    i.min = '0';
+    i.value = String(value);
+    i.setAttribute('aria-label', label);
+    return i;
+  }
+
+  function addRow(leg: Leg) {
+    const n = ++rowId;
+    const tr = document.createElement('tr');
+    tr.dataset.leg = String(n);
+    const cells = [
+      select('side', [['long', 'Long (buy)'], ['short', 'Short (sell)']], leg.side, `Leg ${n} side`),
+      select('kind', [['call', 'Call'], ['put', 'Put'], ['stock', 'Stock']], leg.kind, `Leg ${n} type`),
+      numberInput('strike', leg.strike, `Leg ${n} strike or entry price`),
+      numberInput('premium', leg.premium, `Leg ${n} premium per share`),
+      numberInput('quantity', leg.quantity, `Leg ${n} quantity`, '1'),
+    ];
+    const labels = ['Side', 'Type', 'Strike or entry ($)', 'Premium per share ($)', 'Quantity'];
+    cells.forEach((c, i) => {
+      const td = document.createElement('td');
+      // Visible only on small screens, where the table header is hidden; aria-label already names the field.
+      const tag = document.createElement('span');
+      tag.className = 'leg-label';
+      tag.setAttribute('aria-hidden', 'true');
+      tag.textContent = labels[i];
+      td.append(tag, c);
+      tr.append(td);
+    });
+    const td = document.createElement('td');
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove';
+    remove.setAttribute('aria-label', `Remove leg ${n}`);
+    remove.textContent = '×';
+    remove.addEventListener('click', () => {
+      tr.remove();
+      presetSelect.value = 'custom';
+      update();
+    });
+    td.append(remove);
+    tr.append(td);
+    tbody.append(tr);
+    syncRow(tr);
+  }
+
+  /** Stock legs have no premium; disable that field so the table stays honest. */
+  function syncRow(tr: HTMLElement) {
+    const kind = (tr.querySelector('[name="kind"]') as HTMLSelectElement).value;
+    const premium = tr.querySelector<HTMLInputElement>('[name="premium"]')!;
+    premium.disabled = kind === 'stock';
+    if (kind === 'stock') premium.value = '0';
+  }
+
+  function readLegs(): Leg[] | null {
+    const legs: Leg[] = [];
+    let ok = true;
+    for (const tr of tbody.querySelectorAll<HTMLElement>('tr')) {
+      const get = (n: string) => tr.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${n}"]`)!;
+      const strike = Number(get('strike').value);
+      const premium = Number(get('premium').value);
+      const quantity = Number(get('quantity').value);
+      const bad = {
+        strike: !(get('strike').value.trim() !== '' && strike > 0),
+        premium: !(get('premium').value.trim() !== '' && premium >= 0),
+        quantity: !(Number.isInteger(quantity) && quantity > 0),
+      };
+      for (const [k, v] of Object.entries(bad)) get(k).setAttribute('aria-invalid', String(v));
+      if (bad.strike || bad.premium || bad.quantity) ok = false;
+      legs.push({ side: get('side').value as Side, kind: get('kind').value as LegKind, strike, premium, quantity });
+    }
+    return ok ? legs : null;
+  }
+
+  function update() {
+    addButton.disabled = tbody.children.length >= MAX_LEGS;
+    const legs = readLegs();
+    if (!legs || legs.length === 0) {
+      error.hidden = false;
+      error.textContent = legs ? 'Add at least one leg.' : 'Check the highlighted fields: prices must be above zero and quantities whole numbers.';
+      return;
+    }
+    error.hidden = true;
+    const [min, max] = priceRange(legs);
+    const width = Math.max(320, Math.round(chart.clientWidth || 640));
+    chart.innerHTML = payoffSvg(legs, { min, max, id: 'calc', width, height: Math.round(Math.min(380, width * 0.6)) });
+
+    const d = describe(legs);
+    out('maxProfit').textContent = d.maxProfit;
+    out('maxLoss').textContent = d.maxLoss;
+    out('be').textContent = d.breakevens;
+    out('netLabel').textContent = d.netLabel;
+    out('net').textContent = d.net;
+    scenarios.replaceChildren(
+      ...d.scenarios.map((row) => {
+        const tr = document.createElement('tr');
+        const a = document.createElement('td');
+        a.textContent = row.label;
+        const b = document.createElement('td');
+        b.className = 'r';
+        b.textContent = row.value;
+        if (row.tone !== 'flat') b.classList.add(row.tone === 'gain' ? 'gain-text' : 'loss-text');
+        tr.append(a, b);
+        return tr;
+      }),
+    );
+
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ preset: presetSelect.value, legs }));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function load(legs: Leg[]) {
+    tbody.replaceChildren();
+    rowId = 0;
+    for (const leg of legs.slice(0, MAX_LEGS)) addRow(leg);
+    update();
+  }
+
+  presetSelect.addEventListener('change', () => {
+    const preset = PRESETS[presetSelect.value];
+    if (preset) load(preset);
+  });
+
+  tbody.addEventListener('input', (event) => {
+    const tr = (event.target as Element).closest<HTMLElement>('tr');
+    if (tr && (event.target as HTMLElement).getAttribute('name') === 'kind') syncRow(tr);
+    presetSelect.value = 'custom';
+    update();
+  });
+
+  addButton.addEventListener('click', () => {
+    if (tbody.children.length >= MAX_LEGS) return;
+    addRow({ side: 'long', kind: 'call', strike: 100, premium: 1, quantity: 1 });
+    presetSelect.value = 'custom';
+    update();
+    tbody.querySelector<HTMLElement>('tr:last-child select')?.focus();
+  });
+
+  let resizeTimer: number | undefined;
+  const resize = new ResizeObserver(() => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(update, 120);
+  });
+  resize.observe(chart);
+
+  function isLeg(x: unknown): x is Leg {
+    const l = x as Leg;
+    return (
+      !!l &&
+      ['long', 'short'].includes(l.side) &&
+      ['call', 'put', 'stock'].includes(l.kind) &&
+      [l.strike, l.premium, l.quantity].every((n) => typeof n === 'number' && Number.isFinite(n))
+    );
+  }
+
+  let restored = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved && Array.isArray(saved.legs) && saved.legs.length && saved.legs.every(isLeg)) {
+      presetSelect.value = typeof saved.preset === 'string' && (PRESETS[saved.preset] || saved.preset === 'custom') ? saved.preset : 'custom';
+      load(saved.legs);
+      restored = true;
+    }
+  } catch {
+    /* ignore */
+  }
+  if (!restored) load(PRESETS['long-call']!);
+</script>

@@ -1,0 +1,169 @@
+---
+import type { LearningPath } from '../../data/paths';
+import { getTopic } from '../../lib/content';
+import Icon from '../ui/Icon.astro';
+import LevelBadge from '../ui/LevelBadge.astro';
+
+interface Props {
+  path: LearningPath;
+  /** Show every step. Off for compact cards. */
+  detailed?: boolean;
+}
+const { path, detailed = false } = Astro.props;
+const steps = await Promise.all(path.steps.map((s) => getTopic(s)));
+const live = steps.filter((s) => s.href);
+const first = live[0];
+---
+
+<article class={`path tone-${path.tone}`} id={`path-${path.id}`}>
+  <div class="head">
+    <span class="icon-tile"><Icon name={path.icon} size={22} /></span>
+    <div>
+      <LevelBadge level={path.level} />
+      <h3 class="title">{path.title}</h3>
+    </div>
+  </div>
+  <p class="summary">{path.summary}</p>
+  {
+    detailed && (
+      <ol class="steps" role="list">
+        {steps.map((s, i) => (
+          <li class:list={['step', { 'step--live': s.href }]}>
+            <span class="n num" aria-hidden="true">
+              {i + 1}
+            </span>
+            {s.href ? (
+              <a href={s.href} data-progress-id={s.lesson!.id}>
+                {s.title}
+                <span class="done-tag">Completed</span>
+              </a>
+            ) : (
+              <span class="soon">
+                {s.title} <span class="badge badge--soon">In development</span>
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  <div class="foot">
+    <span class="num progress">
+      {live.length} of {steps.length} lessons live<span data-path-progress={live.map((s) => s.lesson!.id).join(' ')}
+      ></span>
+    </span>
+    {
+      first ? (
+        <a class="btn btn--sm btn--primary" href={first.href}>
+          Start path <Icon name="arrowRight" size={16} />
+        </a>
+      ) : (
+        <span class="small muted">Lessons in development</span>
+      )
+    }
+  </div>
+  {
+    path.tool && (
+      <p class="tool small">
+        <Icon name="tools" size={16} />
+        <span>Practice with the <a href={path.tool}>companion calculator</a></span>
+      </p>
+    )
+  }
+</article>
+
+<style>
+  .path {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    padding: var(--s-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--tone);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .head {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+  }
+  .title {
+    margin-top: var(--s-2);
+    font-size: var(--text-xl);
+  }
+  .summary {
+    color: var(--ink-muted);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .step {
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+    font-size: 0.975rem;
+  }
+  .n {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 50%;
+    font-size: var(--text-xs);
+    font-weight: 650;
+    background: var(--bg-subtle);
+    color: var(--ink-subtle);
+    transform: translateY(-1px);
+  }
+  .step--live .n {
+    background: var(--tone-soft);
+    color: var(--tone);
+  }
+  .step a {
+    font-weight: 600;
+  }
+  .done-tag {
+    display: none;
+    margin-left: var(--s-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--gain);
+  }
+  .step a[data-done] .done-tag {
+    display: inline;
+  }
+  .soon {
+    color: var(--ink-subtle);
+  }
+  .soon .badge {
+    margin-left: var(--s-1);
+    vertical-align: 1px;
+  }
+  .foot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border);
+  }
+  .progress {
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  .tool {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--ink-muted);
+  }
+</style>

@@ -1,0 +1,120 @@
+/**
+ * Glossary of terms used across the academy. Definitions are original and written for
+ * beginners. `lesson` points to the lesson that explains a term in depth, when one exists.
+ */
+export type GlossaryCategory = 'Markets' | 'Stocks' | 'Options' | 'Futures' | 'Technical analysis' | 'Risk';
+
+export interface GlossaryTerm {
+  id: string;
+  term: string;
+  category: GlossaryCategory;
+  definition: string;
+  lesson?: string;
+  also?: string[];
+}
+
+export const glossary: GlossaryTerm[] = [
+  // Markets
+  { id: 'financial-market', term: 'Financial market', category: 'Markets', definition: 'Any venue, physical or electronic, where buyers and sellers agree prices for financial assets such as stocks, bonds, currencies, commodities and derivatives.', lesson: 'foundations/what-is-a-financial-market' },
+  { id: 'asset-class', term: 'Asset class', category: 'Markets', definition: 'A group of assets that behave in similar ways and follow similar rules, such as stocks, bonds, currencies, commodities or derivatives.', lesson: 'foundations/what-is-a-financial-market' },
+  { id: 'primary-market', term: 'Primary market', category: 'Markets', definition: 'Where new securities are sold for the first time, so the issuing company or government receives the money. An IPO is a primary-market sale.' },
+  { id: 'secondary-market', term: 'Secondary market', category: 'Markets', definition: 'Where existing securities trade between investors. Nearly all day-to-day trading happens here; the issuer receives nothing from these trades.' },
+  { id: 'exchange', term: 'Exchange', category: 'Markets', definition: 'An organized marketplace with published rules where orders are matched and trades are reported, such as a stock or futures exchange.' },
+  { id: 'otc', term: 'Over-the-counter (OTC)', category: 'Markets', definition: 'Trading done directly between two parties or through dealers, rather than on an exchange. Most currency and many bond trades are OTC.' },
+  { id: 'broker', term: 'Broker', category: 'Markets', definition: 'A firm that holds your account and sends your orders to a market on your behalf.' },
+  { id: 'clearing-house', term: 'Clearing house', category: 'Markets', definition: 'An organization that stands between buyer and seller after a trade, guaranteeing that each side is paid. It collects margin to cover the risk.', lesson: 'futures/what-are-futures' },
+  { id: 'market-maker', term: 'Market maker', category: 'Markets', definition: 'A firm that continuously quotes both a bid and an ask, ready to buy or sell, and earns the spread in return for providing liquidity.', lesson: 'foundations/bid-ask-spread-and-liquidity' },
+  { id: 'bid', term: 'Bid', category: 'Markets', definition: 'The highest price a buyer is currently willing to pay. It is the price you receive if you sell immediately.', lesson: 'foundations/bid-ask-spread-and-liquidity' },
+  { id: 'ask', term: 'Ask (offer)', category: 'Markets', definition: 'The lowest price a seller is currently willing to accept. It is the price you pay if you buy immediately.', lesson: 'foundations/bid-ask-spread-and-liquidity' },
+  { id: 'spread', term: 'Spread (bid-ask)', category: 'Markets', definition: 'The difference between the ask and the bid. Crossing it is a cost paid on every trade that executes immediately.', lesson: 'foundations/bid-ask-spread-and-liquidity' },
+  { id: 'liquidity', term: 'Liquidity', category: 'Markets', definition: 'How easily you can buy or sell a meaningful amount without moving the price much. Liquid markets have narrow spreads and plenty of size near the best prices.', lesson: 'foundations/bid-ask-spread-and-liquidity' },
+  { id: 'market-depth', term: 'Market depth', category: 'Markets', definition: 'The quantity of orders waiting at each price behind the best bid and ask. More depth means larger orders move the price less.', lesson: 'foundations/bid-ask-spread-and-liquidity', also: ['Order book'] },
+  { id: 'slippage', term: 'Slippage', category: 'Markets', definition: 'The difference between the price you expected and the price you were filled at, usually caused by thin liquidity or fast markets.', lesson: 'foundations/bid-ask-spread-and-liquidity' },
+  { id: 'price-discovery', term: 'Price discovery', category: 'Markets', definition: 'The process by which buying and selling turns new information into a market price.', lesson: 'foundations/what-is-a-financial-market' },
+  { id: 'market-order', term: 'Market order', category: 'Markets', definition: 'An order to buy or sell immediately at the best available price. It almost always fills, but the price is not guaranteed.', lesson: 'foundations/market-limit-and-stop-orders' },
+  { id: 'limit-order', term: 'Limit order', category: 'Markets', definition: 'An order to buy at or below, or sell at or above, a set price. The price is guaranteed but a fill is not.', lesson: 'foundations/market-limit-and-stop-orders' },
+  { id: 'stop-order', term: 'Stop order', category: 'Markets', definition: 'An order that becomes a market order once the price reaches a chosen stop level. Often used to limit losses; it can fill beyond the stop.', lesson: 'foundations/market-limit-and-stop-orders', also: ['Stop-loss order'] },
+  { id: 'stop-limit-order', term: 'Stop-limit order', category: 'Markets', definition: 'An order that becomes a limit order once the stop price is reached. It caps the fill price but may not fill at all.', lesson: 'foundations/market-limit-and-stop-orders' },
+  { id: 'gap', term: 'Gap', category: 'Markets', definition: 'A jump in price from one level to another with no trading in between, often between one session’s close and the next session’s open.', lesson: 'foundations/market-limit-and-stop-orders' },
+  { id: 'volume', term: 'Volume', category: 'Markets', definition: 'The number of shares or contracts traded over a period. It shows how much participation stands behind a price move.' },
+  { id: 'volatility', term: 'Volatility', category: 'Markets', definition: 'How much and how quickly a price moves. Higher volatility means larger swings in both directions.' },
+  { id: 'bull-market', term: 'Bull market', category: 'Markets', definition: 'A market in a sustained rising trend.' },
+  { id: 'bear-market', term: 'Bear market', category: 'Markets', definition: 'A market in a sustained falling trend. In stocks it is often described as a fall of 20% or more from a recent high.' },
+  { id: 'underlying', term: 'Underlying', category: 'Markets', definition: 'The asset whose price a derivative, such as an option or futures contract, is based on.' },
+  { id: 'settlement', term: 'Settlement', category: 'Markets', definition: 'Completing a trade by exchanging cash and the asset, or, for derivatives at expiration, by delivering the underlying or paying a cash amount.' },
+
+  // Stocks
+  { id: 'stock', term: 'Stock', category: 'Stocks', definition: 'A security representing part ownership of a company. Also called equity or shares.', lesson: 'stocks/what-is-a-stock' },
+  { id: 'share', term: 'Share', category: 'Stocks', definition: 'One unit of a company’s stock.', lesson: 'stocks/what-is-a-stock' },
+  { id: 'ipo', term: 'Initial public offering (IPO)', category: 'Stocks', definition: 'The first sale of a company’s shares to the public, after which they can trade on an exchange.' },
+  { id: 'market-capitalization', term: 'Market capitalization', category: 'Stocks', definition: 'Share price multiplied by shares outstanding: the market’s total value for a company’s equity.', lesson: 'stocks/what-is-a-stock', also: ['Market cap'] },
+  { id: 'dividend', term: 'Dividend', category: 'Stocks', definition: 'A payment a company makes to shareholders, usually from profits. Dividends are decided by the board and are never guaranteed.', lesson: 'stocks/what-is-a-stock' },
+  { id: 'long-position', term: 'Long position', category: 'Stocks', definition: 'Owning an asset, or a contract that gains when its price rises.', lesson: 'stocks/what-is-a-stock' },
+  { id: 'short-position', term: 'Short position', category: 'Stocks', definition: 'A position that gains when price falls, for example selling borrowed shares to buy them back later. Losses on a short can exceed the amount received.' },
+  { id: 'etf', term: 'Exchange-traded fund (ETF)', category: 'Stocks', definition: 'A fund that holds a basket of assets and trades on an exchange like a single stock.' },
+  { id: 'index-fund', term: 'Index fund', category: 'Stocks', definition: 'A fund designed to track a market index by holding the securities in it.' },
+  { id: 'eps', term: 'Earnings per share (EPS)', category: 'Stocks', definition: 'A company’s net profit divided by its number of shares outstanding.' },
+  { id: 'pe-ratio', term: 'Price-to-earnings ratio (P/E)', category: 'Stocks', definition: 'Share price divided by earnings per share. It shows how many dollars investors pay for each dollar of annual earnings.' },
+
+  // Options
+  { id: 'option', term: 'Option', category: 'Options', definition: 'A contract giving its buyer the right, but not the obligation, to buy or sell an underlying asset at a set price until a set date.', lesson: 'options/what-are-options' },
+  { id: 'call-option', term: 'Call option', category: 'Options', definition: 'An option giving the right to buy the underlying at the strike price. Its value rises as the underlying rises.', lesson: 'options/what-are-options' },
+  { id: 'put-option', term: 'Put option', category: 'Options', definition: 'An option giving the right to sell the underlying at the strike price. Its value rises as the underlying falls.', lesson: 'options/what-are-options' },
+  { id: 'strike-price', term: 'Strike price', category: 'Options', definition: 'The fixed price at which an option holder can buy (call) or sell (put) the underlying.', lesson: 'options/what-are-options' },
+  { id: 'expiration', term: 'Expiration', category: 'Options', definition: 'The last date an option can be exercised, or the date a futures contract stops trading and settles.', lesson: 'options/what-are-options' },
+  { id: 'premium', term: 'Premium', category: 'Options', definition: 'The price of an option, paid by the buyer to the seller. Quoted per share for equity options.', lesson: 'options/what-are-options' },
+  { id: 'contract-multiplier', term: 'Contract multiplier', category: 'Options', definition: 'The number that converts a quoted price into the contract’s dollar value. Standard U.S. equity options use 100.', lesson: 'options/what-are-options' },
+  { id: 'exercise', term: 'Exercise', category: 'Options', definition: 'Using the right an option grants: buying the underlying with a call, or selling it with a put, at the strike price.', lesson: 'options/what-are-options' },
+  { id: 'assignment', term: 'Assignment', category: 'Options', definition: 'The notice an option seller receives when a buyer exercises, obliging the seller to fulfil the contract.', lesson: 'options/what-are-options' },
+  { id: 'intrinsic-value', term: 'Intrinsic value', category: 'Options', definition: 'The amount an option would be worth if exercised now: underlying minus strike for a call, strike minus underlying for a put, and never less than zero.' },
+  { id: 'extrinsic-value', term: 'Extrinsic value', category: 'Options', definition: 'The part of an option’s price above its intrinsic value, reflecting time left and expected volatility. Also called time value.' },
+  { id: 'in-the-money', term: 'In the money (ITM)', category: 'Options', definition: 'An option with intrinsic value: a call with a strike below the underlying price, or a put with a strike above it.' },
+  { id: 'at-the-money', term: 'At the money (ATM)', category: 'Options', definition: 'An option whose strike is at or very near the current price of the underlying.' },
+  { id: 'out-of-the-money', term: 'Out of the money (OTM)', category: 'Options', definition: 'An option with no intrinsic value: a call with a strike above the underlying, or a put with a strike below it.' },
+  { id: 'open-interest', term: 'Open interest', category: 'Options', definition: 'The number of option or futures contracts that are open and not yet closed, exercised or expired.' },
+  { id: 'delta', term: 'Delta', category: 'Options', definition: 'How much an option’s price is expected to change for a $1 move in the underlying, with everything else unchanged.' },
+  { id: 'gamma', term: 'Gamma', category: 'Options', definition: 'How much an option’s delta changes for a $1 move in the underlying.' },
+  { id: 'theta', term: 'Theta', category: 'Options', definition: 'How much an option’s price is expected to change from the passage of one day, with everything else unchanged. Usually negative for buyers.' },
+  { id: 'vega', term: 'Vega', category: 'Options', definition: 'How much an option’s price is expected to change for a one-point change in implied volatility.' },
+  { id: 'implied-volatility', term: 'Implied volatility (IV)', category: 'Options', definition: 'The volatility the market is pricing into an option, worked out backwards from the option’s price.' },
+
+  // Futures
+  { id: 'futures-contract', term: 'Futures contract', category: 'Futures', definition: 'A standardized exchange-traded agreement to buy or sell a set quantity of an asset at an agreed price on a future date. Both sides are obligated.', lesson: 'futures/what-are-futures' },
+  { id: 'tick-size', term: 'Tick size', category: 'Futures', definition: 'The smallest price increment a contract can trade in.', lesson: 'futures/what-are-futures' },
+  { id: 'tick-value', term: 'Tick value', category: 'Futures', definition: 'The dollar gain or loss per contract for a one-tick move: point value times tick size.', lesson: 'futures/what-are-futures' },
+  { id: 'point-value', term: 'Point value', category: 'Futures', definition: 'The dollar gain or loss per contract for a one-point move in price. Also called the multiplier.', lesson: 'futures/what-are-futures' },
+  { id: 'notional-value', term: 'Notional value', category: 'Futures', definition: 'The full market value a derivative position controls, such as price times point value for one futures contract.', lesson: 'futures/what-are-futures' },
+  { id: 'initial-margin', term: 'Initial margin', category: 'Futures', definition: 'The deposit required to open a futures position, set by the exchange and often raised by brokers. It is collateral, not a down payment.', lesson: 'futures/what-are-futures' },
+  { id: 'maintenance-margin', term: 'Maintenance margin', category: 'Futures', definition: 'The minimum account equity that must be kept while a position is open. Falling below it triggers a margin call.', lesson: 'futures/what-are-futures' },
+  { id: 'margin-call', term: 'Margin call', category: 'Futures', definition: 'A demand from a broker to add funds or reduce positions because account equity has fallen below the required margin.' },
+  { id: 'mark-to-market', term: 'Mark-to-market', category: 'Futures', definition: 'The daily settlement of gains and losses on open futures positions, moving cash between accounts at each settlement price.', lesson: 'futures/what-are-futures' },
+  { id: 'rollover', term: 'Rollover', category: 'Futures', definition: 'Closing a position in an expiring futures contract and opening the same position in a later month.' },
+  { id: 'contango', term: 'Contango', category: 'Futures', definition: 'When futures for later delivery trade at higher prices than nearer contracts or the spot price.' },
+  { id: 'backwardation', term: 'Backwardation', category: 'Futures', definition: 'When futures for later delivery trade at lower prices than nearer contracts or the spot price.' },
+  { id: 'dom', term: 'Depth of market (DOM)', category: 'Futures', definition: 'A ladder display of resting buy and sell orders at each price level, used to see liquidity and place orders.' },
+  { id: 'volume-profile', term: 'Volume profile', category: 'Futures', definition: 'A chart of how much volume traded at each price over a period, rather than at each point in time.' },
+  { id: 'point-of-control', term: 'Point of control (POC)', category: 'Futures', definition: 'The price with the most traded volume in a volume or market profile.' },
+  { id: 'value-area', term: 'Value area', category: 'Futures', definition: 'The price range where a set share of volume, commonly about 70%, traded during a period.' },
+
+  // Technical analysis
+  { id: 'candlestick', term: 'Candlestick', category: 'Technical analysis', definition: 'A chart bar showing the open, high, low and close for a period. The body spans open to close; the wicks show the high and low.' },
+  { id: 'support', term: 'Support', category: 'Technical analysis', definition: 'A price area where buying has repeatedly stopped a decline.' },
+  { id: 'resistance', term: 'Resistance', category: 'Technical analysis', definition: 'A price area where selling has repeatedly stopped an advance.' },
+  { id: 'trend', term: 'Trend', category: 'Technical analysis', definition: 'The general direction of price over a period. An uptrend makes higher highs and higher lows; a downtrend makes lower highs and lower lows.' },
+  { id: 'moving-average', term: 'Moving average', category: 'Technical analysis', definition: 'The average price over a rolling number of periods, used to smooth price and show its direction.' },
+  { id: 'vwap', term: 'VWAP', category: 'Technical analysis', definition: 'Volume-weighted average price: the average price of all trades in a period, weighted by how much traded at each price.' },
+  { id: 'rsi', term: 'Relative Strength Index (RSI)', category: 'Technical analysis', definition: 'A momentum indicator from 0 to 100 that compares the size of recent gains with recent losses.' },
+  { id: 'macd', term: 'MACD', category: 'Technical analysis', definition: 'Moving average convergence divergence: an indicator built from the difference between two exponential moving averages.' },
+
+  // Risk
+  { id: 'position-sizing', term: 'Position sizing', category: 'Risk', definition: 'Choosing how many shares or contracts to trade so that hitting the stop loses a planned amount.', lesson: 'risk-management/position-sizing' },
+  { id: 'risk-per-trade', term: 'Risk per trade', category: 'Risk', definition: 'The amount, often a percentage of the account, that a trader accepts losing if a trade reaches its stop.', lesson: 'risk-management/position-sizing' },
+  { id: 'leverage', term: 'Leverage', category: 'Risk', definition: 'Controlling a position larger than the money committed to it. It magnifies gains and losses alike.', lesson: 'futures/what-are-futures' },
+  { id: 'drawdown', term: 'Drawdown', category: 'Risk', definition: 'A fall in account value from a peak to a later low, usually stated as a percentage of the peak.', lesson: 'risk-management/position-sizing' },
+  { id: 'risk-reward-ratio', term: 'Risk-reward ratio', category: 'Risk', definition: 'The planned loss on a trade compared with its planned gain, such as risking $100 to make $200.' },
+  { id: 'expectancy', term: 'Expectancy', category: 'Risk', definition: 'The average amount a strategy makes or loses per trade over many trades: win rate times average win, minus loss rate times average loss.' },
+];
+
+export const glossaryById = new Map(glossary.map((t) => [t.id, t]));
+
+export const glossaryCategories: GlossaryCategory[] = ['Markets', 'Stocks', 'Options', 'Futures', 'Technical analysis', 'Risk'];

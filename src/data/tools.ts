@@ -1,0 +1,38 @@
+import type { IconName } from '../components/ui/icons';
+
+export interface Tool {
+  title: string;
+  href: string;
+  summary: string;
+  icon: IconName;
+  tone: 'stocks' | 'options' | 'futures' | 'brand';
+  /** Which markets the tool serves. */
+  markets: string[];
+}
+
+export const tools: Tool[] = [
+  {
+    title: 'Position size calculator',
+    href: '/tools/position-size-calculator/',
+    summary: 'Turn an account size, a risk percentage and a stop into a share or contract count.',
+    icon: 'shield',
+    tone: 'stocks',
+    markets: ['Stocks', 'Futures'],
+  },
+  {
+    title: 'Option payoff calculator',
+    href: '/tools/option-payoff-calculator/',
+    summary: 'Build a position of up to six legs and see its profit and loss at expiration.',
+    icon: 'options',
+    tone: 'options',
+    markets: ['Options'],
+  },
+  {
+    title: 'Futures contract calculator',
+    href: '/tools/futures-contract-calculator/',
+    summary: 'Ticks, points, dollar P&L and notional value for common futures contracts.',
+    icon: 'futures',
+    tone: 'futures',
+    markets: ['Futures'],
+  },
+];

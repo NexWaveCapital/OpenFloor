@@ -1,0 +1,29 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+const { title, description, updated } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} current="about" searchSection="About" crumbs={[{ label: 'About', href: '/about/' }, { label: title }]}>
+  <article class="container doc">
+    <h1 class="display h1">{title}</h1>
+    <p class="small muted updated">Last updated {updated}</p>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .doc {
+    padding-block: var(--s-8) var(--s-20);
+  }
+  .updated {
+    margin: var(--s-3) 0 var(--s-8);
+  }
+</style>

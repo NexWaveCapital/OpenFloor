@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  type?: 'note' | 'warn' | 'tip';
+  title?: string;
+}
+const { type = 'note', title } = Astro.props;
+const icon = type === 'warn' ? 'info' : type === 'tip' ? 'check' : 'info';
+---
+
+<aside class:list={['callout', { 'callout--warn': type === 'warn' }]}>
+  <Icon name={icon} size={20} />
+  <div>
+    {title && <p class="callout-title">{title}</p>}
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout-title {
+    font-weight: 650;
+    margin-bottom: var(--s-1);
+  }
+  .callout div > :global(* + *) {
+    margin-top: var(--s-2);
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+title: Bid, ask, spread and liquidity
+description: How to read a quote, why the spread is a real trading cost, and how liquidity decides what you actually pay when you trade.
+section: foundations
+level: beginner
+minutes: 8
+published: 2026-12-20
+objectives:
+  - Read a two-sided quote and say which price a buyer and a seller each receive.
+  - Calculate the spread in dollars and as a percentage of price.
+  - Explain how depth and liquidity affect the price of a larger order.
+keyTerms: [bid, ask, spread, liquidity, market-depth, slippage, market-maker]
+related: [foundations/market-limit-and-stop-orders, foundations/what-is-a-financial-market]
+featured: true
+sources:
+  - title: Types of Orders
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+---
+
+Every tradable price you see on a screen is really two prices. Understanding the gap between them is one of the cheapest lessons in trading, and ignoring it is one of the most expensive habits.
+
+## Two prices, not one
+
+A **quote** shows the best price someone is willing to pay and the best price someone is willing to accept:
+
+- The **bid** is the highest price a buyer is currently offering. If you want to sell *right now*, this is what you get.
+- The **ask** (also called the *offer*) is the lowest price a seller is currently accepting. If you want to buy *right now*, this is what you pay.
+
+The **spread** is the difference between them: ask minus bid.
+
+<Example title="Reading a quote">
+  A stock shows **Bid 49.98 × 300** and **Ask 50.00 × 500**.
+
+  - Buyers are bidding $49.98 for up to 300 shares in total at that price.
+  - Sellers are offering 500 shares at $50.00.
+  - The spread is $50.00 − $49.98 = **$0.02**, which is 0.04% of the price.
+
+  If you buy 100 shares at the ask and immediately sell them at the bid, you lose $0.02 × 100 = **$2**, before any commissions, even though "the price" did not move.
+</Example>
+
+That instant round-trip loss is why the spread is a genuine cost of trading. Someone, often a market maker, earns it in exchange for being ready to trade with you at any moment.
+
+## Spread as a percentage
+
+A two-cent spread means very different things on different assets. Compare spreads as a percentage of price:
+
+| Instrument | Bid | Ask | Spread | Spread as % of price |
+| --- | --- | --- | --- | --- |
+| Large, heavily traded stock | 50.00 | 50.01 | $0.01 | 0.02% |
+| Small, thinly traded stock | 4.80 | 4.95 | $0.15 | 3.1% |
+| Option on a large stock | 2.10 | 2.20 | $0.10 | 4.7% |
+
+*Illustrative quotes.* The thinly traded stock costs more than one hundred times as much to cross, in percentage terms, as the large one. Options spreads are often wide in percentage terms because the option price is small, which is why liquidity gets its own lesson in the options academy.
+
+## Liquidity and depth
+
+The best bid and ask are only the top of the **order book**. Behind them sit more orders at worse prices. How much size is available near the best prices is called **market depth**.
+
+| Bids (buyers) | Price | Asks (sellers) |
+| --- | --- | --- |
+|  | 50.03 | 1,200 |
+|  | 50.02 | 800 |
+|  | 50.01 | 400 |
+| 600 | 50.00 |  |
+| 900 | 49.99 |  |
+| 1,500 | 49.98 |  |
+
+*A simplified order book.* If you send an order to buy 1,000 shares immediately, the first 400 fill at $50.01 and the next 600 fill at $50.02. Your average price is $50.016, not the $50.01 you saw quoted. The difference between the price you expected and the price you received is called **slippage**.
+
+A **liquid** market is one where:
+
+- the spread is narrow,
+- there is plenty of size at and near the best prices, and
+- the book refills quickly after trades.
+
+Liquidity is not fixed. It usually dries up around market opens and closes, before major news, outside regular trading hours and during fast sell-offs, which is exactly when many traders most want to get out.
+
+<Callout type="warn" title="The spread widens when you need it most">
+  Around big announcements, market makers often pull or widen their quotes. A stop order that triggers in those moments can fill well away from the price you planned on.
+</Callout>
+
+## Who sets the bid and ask?
+
+Anyone who places a **limit order** that does not fill immediately adds to the order book, and so helps set the bid or ask. Firms called **market makers** do this continuously and in size, quoting both sides and earning the spread when both sides trade. Exchanges often give them incentives to keep quotes tight.
+
+When you place a **market order**, you take liquidity: you trade against orders already resting in the book, and you pay the spread. When you place a limit order that rests, you provide liquidity and may avoid paying the spread, at the cost of possibly not being filled at all. The next lesson covers these order types in detail.
+
+## A practical checklist
+
+Before trading any instrument, look at:
+
+1. **The spread**, in cents and as a percentage of price.
+2. **The size** at the bid and ask compared with the size you plan to trade.
+3. **Typical volume**: how much trades in a normal day, and at the time of day you plan to trade.
+4. **The calendar**: scheduled news that could widen spreads.
+
+## Key takeaways
+
+- The bid is what you can sell at now; the ask is what you can buy at now.
+- The spread is a real cost you pay every time you cross it.
+- Compare spreads as a percentage of price, not in cents.
+- Depth decides how much you can trade near the quoted price; slippage is what you pay beyond it.
+- Liquidity changes through the day and often vanishes around news.

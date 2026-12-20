@@ -1,0 +1,132 @@
+---
+import { site } from '../../config/site';
+import { footerNav } from '../../data/navigation';
+import Logo from './Logo.astro';
+
+const year = new Date().getUTCFullYear();
+const years = year > site.startYear ? `${site.startYear}–${year}` : `${site.startYear}`;
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="container">
+    <div class="top">
+      <div class="about">
+        <a href="/" class="brand" aria-label={`${site.name} home`}><Logo /></a>
+        <p>
+          A free, independent trading university. No sign-up, no paywalls, no signals, no affiliate links and no
+          advertising.
+        </p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        {
+          footerNav.map((col) => (
+            <div>
+              <p class="col-title">{col.title}</p>
+              <ul role="list">
+                {col.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Education only.</strong> Nothing on this site is investment, legal or tax advice, or a recommendation to
+      buy or sell any security, option or futures contract. Trading involves substantial risk of loss. Options and futures
+      are leveraged and can lose more than the amount invested in some cases. Examples use hypothetical numbers.{' '}
+      <a href="/disclaimer/">Read the full disclaimer</a>.
+    </p>
+
+    <div class="bottom">
+      <p>
+        © {years} {site.operator}. Lesson content: {site.contentLicense.label.toLowerCase()}.{' '}
+        <a href="/licensing/">Sources and licensing</a>
+      </p>
+      <p>Built with open-source software. No cookies, no tracking.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+    padding-block: var(--s-16) var(--s-8);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .top {
+    display: grid;
+    gap: var(--s-10);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about p {
+    margin-top: var(--s-4);
+    max-width: 38ch;
+  }
+  .brand {
+    display: inline-flex;
+    text-decoration: none;
+  }
+  .cols {
+    display: grid;
+    gap: var(--s-8) var(--s-6);
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .col-title {
+    font-weight: 650;
+    color: var(--ink);
+    margin-bottom: var(--s-3);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-1);
+  }
+  a {
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .cols a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+  a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .disclaimer {
+    margin-top: var(--s-12);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--border);
+    max-width: 110ch;
+  }
+  .disclaimer strong {
+    color: var(--ink);
+  }
+  .disclaimer a,
+  .bottom a {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-6);
+    margin-top: var(--s-6);
+    color: var(--ink-subtle);
+  }
+  @media (min-width: 900px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    }
+  }
+</style>

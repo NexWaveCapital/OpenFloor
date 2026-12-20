@@ -1,0 +1,120 @@
+---
+title: What are options?
+description: Calls and puts from first principles. What an option contract gives its buyer, what it obliges its seller to do, and how to read a payoff diagram.
+section: options
+level: beginner
+minutes: 11
+published: 2026-12-20
+objectives:
+  - Explain the difference between a call and a put, and between buying and selling one.
+  - Calculate the cost, breakeven and profit at expiration of a long call and a long put.
+  - Read an expiration payoff diagram.
+keyTerms: [option, call-option, put-option, strike-price, expiration, premium, contract-multiplier, exercise, assignment]
+related: [foundations/bid-ask-spread-and-liquidity, stocks/what-is-a-stock]
+tools: [/tools/option-payoff-calculator/]
+featured: true
+sources:
+  - title: "Investor Bulletin: An Introduction to Options"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/additional-resources/news-alerts/alerts-bulletins/investor-bulletin-introduction-options
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+---
+
+An option is a contract that gives its buyer a **right, but not an obligation**, to buy or sell something at a fixed price before or on a fixed date. The buyer pays for that right up front. The seller collects the payment and takes on the obligation.
+
+That asymmetry, rights for the buyer and obligations for the seller, is the key to everything else about options.
+
+## The four parts of every option
+
+| Part | Meaning | Example |
+| --- | --- | --- |
+| **Underlying** | What the option is on | 100 shares of stock XYZ |
+| **Type** | A call (right to buy) or a put (right to sell) | Call |
+| **Strike price** | The fixed price at which the right can be used | $105 |
+| **Expiration** | The last date the option can be used | 30 days from today |
+
+The price of the option itself is the **premium**. Premiums are quoted per share. A standard U.S. equity option covers 100 shares, so a premium quoted at $2.50 costs **$250** per contract. That 100 is the **contract multiplier**.
+
+## Calls: the right to buy
+
+A **call** gives its buyer the right to buy the underlying at the strike price. A call buyer wants the price to rise above the strike, by more than the premium paid.
+
+<Example title="Buying a call">
+  Stock XYZ trades at **$100**. You buy one 105-strike call expiring in 30 days for **$2.50**, paying $250.
+
+  At expiration:
+
+  - **XYZ at $100 or anything up to $105:** the right to buy at $105 is worthless. You lose the **$250** premium.
+  - **XYZ at $107.50:** the call is worth $2.50, exactly what you paid. This is your **breakeven**: strike plus premium.
+  - **XYZ at $115:** the call is worth $10 per share ($115 − $105). Profit: ($10 − $2.50) × 100 = **$750**.
+</Example>
+
+<PayoffChart
+  id="long-call"
+  legs={[{ kind: 'call', side: 'long', strike: 105, premium: 2.5, quantity: 1 }]}
+  min={90}
+  max={125}
+  title="Long 105 call bought for $2.50: profit and loss at expiration"
+  caption="Long call: the loss is capped at the premium paid; the gain grows as the stock rises above the breakeven."
+/>
+
+## Puts: the right to sell
+
+A **put** gives its buyer the right to sell the underlying at the strike price. A put buyer wants the price to fall below the strike, by more than the premium. Puts are also used as insurance on shares already owned.
+
+<Example title="Buying a put">
+  XYZ trades at **$100**. You buy one 95-strike put for **$2.00**, paying $200.
+
+  - **XYZ at $95 or higher at expiration:** the put expires worthless. You lose **$200**.
+  - **XYZ at $93:** breakeven, strike minus premium.
+  - **XYZ at $85:** the put is worth $10. Profit: ($10 − $2) × 100 = **$800**.
+</Example>
+
+<PayoffChart
+  id="long-put"
+  legs={[{ kind: 'put', side: 'long', strike: 95, premium: 2, quantity: 1 }]}
+  min={75}
+  max={110}
+  title="Long 95 put bought for $2.00: profit and loss at expiration"
+  caption="Long put: the loss is capped at the premium; the gain grows as the stock falls, up to the strike minus premium if it went to zero."
+/>
+
+## Reading a payoff diagram
+
+The diagrams above are **expiration payoff diagrams**. The horizontal axis is the price of the underlying on the expiration date. The vertical axis is profit or loss for the whole position. Shaded green is profit, shaded red is loss, and the point where the line crosses zero is the breakeven (marked BE).
+
+They show only what happens *at* expiration. Before then, an option is usually worth more than its expiration value because it still has time left. That extra value, and how it decays, is the subject of the intermediate track.
+
+## Sellers take the other side
+
+Every option bought was sold by someone. The **seller** (or *writer*) receives the premium and accepts the obligation:
+
+- A call seller must **sell** the underlying at the strike if the buyer exercises.
+- A put seller must **buy** the underlying at the strike if the buyer exercises.
+
+The seller's best case is keeping the premium. Their worst case is much larger: a seller of a call that is not covered by owned shares has, in theory, unlimited risk, because there is no ceiling on how high a price can go. Selling options can be part of careful strategies, which the strategy lessons cover one by one, but it is not a beginner's starting point.
+
+<Callout type="warn" title="Buying versus selling">
+  Option buyers can lose 100% of the premium, and often do. Option sellers can lose many times the premium they received. Both outcomes are normal parts of options trading.
+</Callout>
+
+## Exercise and assignment
+
+Using the right is called **exercising**. When a buyer exercises, a seller is chosen to fulfil the contract; this is **assignment**. Most options on U.S. stocks are **American-style**, meaning they can be exercised any time before expiration. Many index options are **European-style**, exercisable only at expiration. Most traders close options by selling them back before expiration rather than exercising them.
+
+## Before you trade options
+
+In the United States, brokers must give customers the options disclosure document, *Characteristics and Risks of Standardized Options*, before approving them to trade options, and they assign approval levels based on experience and finances. The document is free to read from The Options Clearing Corporation, linked in the sources below.
+
+## Key takeaways
+
+- A call is the right to buy; a put is the right to sell; both at the strike, until expiration.
+- Buyers pay a premium and risk only that premium; sellers collect it and take on obligations.
+- One standard U.S. equity contract covers 100 shares, so multiply quoted premiums by 100.
+- Long call breakeven = strike + premium. Long put breakeven = strike − premium.
+- Payoff diagrams show the result at expiration; values before expiration differ.

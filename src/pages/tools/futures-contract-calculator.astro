@@ -1,0 +1,217 @@
+---
+import { contractsChecked, futuresContracts, tickValue } from '../../data/futures-contracts';
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { formatDate } from '../../lib/content';
+
+const tool = tools.find((t) => t.href === '/tools/futures-contract-calculator/')!;
+const groups = [...new Set(futuresContracts.map((c) => c.group))];
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Pick a contract and enter a trade. The calculator shows the move in ticks and points, the dollar result per contract and in total, and the notional value you would control."
+>
+  <div class="calc calc--split">
+    <form class="calc-panel" data-futures-form novalidate>
+      <h2>Your trade</h2>
+      <div class="calc-fields">
+        <div class="field wide">
+          <label for="fc-contract">Contract</label>
+          <select id="fc-contract" class="select" name="contract">
+            {
+              groups.map((g) => (
+                <optgroup label={g}>
+                  {futuresContracts
+                    .filter((c) => c.group === g)
+                    .map((c) => (
+                      <option value={c.symbol} selected={c.symbol === 'MES'}>
+                        {c.symbol} · {c.name}
+                      </option>
+                    ))}
+                </optgroup>
+              ))
+            }
+          </select>
+          <span class="hint" data-spec>Point value $5 · tick 0.25 = $1.25</span>
+        </div>
+        <div class="field">
+          <label for="fc-side">Direction</label>
+          <select id="fc-side" class="select" name="side">
+            <option value="long">Long (buy first)</option>
+            <option value="short">Short (sell first)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fc-qty">Contracts</label>
+          <input id="fc-qty" class="input" name="qty" type="number" inputmode="numeric" min="1" step="1" value="1" />
+        </div>
+        <div class="field">
+          <label for="fc-entry">Entry price</label>
+          <input id="fc-entry" class="input" name="entry" type="number" inputmode="decimal" step="any" value="6000" />
+        </div>
+        <div class="field">
+          <label for="fc-exit">Exit price</label>
+          <input id="fc-exit" class="input" name="exit" type="number" inputmode="decimal" step="any" value="6012.5" />
+        </div>
+      </div>
+      <p class="calc-error" role="alert" data-error hidden></p>
+    </form>
+
+    <section class="calc-panel" aria-labelledby="fc-results-title" data-pagefind-ignore>
+      <h2 id="fc-results-title">Result</h2>
+      <dl class="calc-results" aria-live="polite">
+        <div class="result result--main">
+          <dt>Total profit or loss</dt>
+          <dd data-out="total">+$62.50</dd>
+        </div>
+        <div class="result">
+          <dt>Per contract</dt>
+          <dd data-out="per">+$62.50</dd>
+        </div>
+        <div class="result">
+          <dt>Move</dt>
+          <dd data-out="points">12.5 points</dd>
+          <dd class="sub" data-out="ticks">50 ticks</dd>
+        </div>
+        <div class="result">
+          <dt>Tick value</dt>
+          <dd data-out="tick">$1.25</dd>
+          <dd class="sub" data-out="point">$5 per point</dd>
+        </div>
+        <div class="result">
+          <dt>Notional value at entry</dt>
+          <dd data-out="notional">$30,000</dd>
+          <dd class="sub" data-out="notionalNote">1 contract</dd>
+        </div>
+      </dl>
+      <p class="explain" data-out="explain"></p>
+      <p class="calc-error" data-out="warn" hidden></p>
+    </section>
+  </div>
+
+  <section slot="after" class="section section--subtle" aria-labelledby="ref-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="ref-title">Contract reference</h2>
+          <p>
+            CME Group contract terms, last reviewed {formatDate(new Date(contractsChecked))}. Confirm current specifications
+            on the exchange’s contract page before trading. Treasury futures are quoted in 32nds; enter prices here as
+            decimals (for example 110-16 is 110.5).
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap" data-pagefind-ignore>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Symbol</th><th scope="col">Contract</th><th scope="col">Quoted in</th><th scope="col" class="r">Point value</th><th scope="col" class="r">Tick size</th><th scope="col" class="r">Tick value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              futuresContracts.map((c) => (
+                <tr>
+                  <th scope="row">{c.symbol}</th>
+                  <td>{c.name}</td>
+                  <td>{c.unit}</td>
+                  <td class="r">${c.pointValue.toLocaleString('en-US')}</td>
+                  <td class="r">{+c.tickSize.toFixed(6)}</td>
+                  <td class="r">${tickValue(c).toLocaleString('en-US', { maximumFractionDigits: 3 })}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</ToolLayout>
+
+<style>
+  .wide {
+    grid-column: 1 / -1;
+  }
+</style>
+
+<script>
+  import { futuresContracts, tickValue } from '../../data/futures-contracts';
+  import { money } from '../../lib/options';
+
+  const form = document.querySelector<HTMLFormElement>('[data-futures-form]')!;
+  const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+  const out = (key: string) => document.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
+  const spec = form.querySelector<HTMLElement>('[data-spec]')!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const KEY = 'ofa:tool:futures';
+  const names = ['contract', 'side', 'qty', 'entry', 'exit'];
+  const fmt = (n: number, d = 4) => n.toLocaleString('en-US', { maximumFractionDigits: d });
+  const signed = (n: number) => money(Math.round(n * 100) / 100, { sign: true });
+
+  function update() {
+    const c = futuresContracts.find((x) => x.symbol === el('contract').value) ?? futuresContracts[0]!;
+    const tv = tickValue(c);
+    spec.textContent = `Point value $${fmt(c.pointValue)} · tick ${fmt(c.tickSize, 6)} = $${fmt(tv, 3)} · quoted in ${c.unit}`;
+    const qty = Number(el('qty').value);
+    const entry = Number(el('entry').value);
+    const exit = Number(el('exit').value);
+    const okQty = Number.isInteger(qty) && qty > 0;
+    const okEntry = el('entry').value.trim() !== '' && Number.isFinite(entry) && entry > 0;
+    const okExit = el('exit').value.trim() !== '' && Number.isFinite(exit) && exit > 0;
+    el('qty').setAttribute('aria-invalid', String(!okQty));
+    el('entry').setAttribute('aria-invalid', String(!okEntry));
+    el('exit').setAttribute('aria-invalid', String(!okExit));
+    if (!okQty || !okEntry || !okExit) {
+      error.hidden = false;
+      error.textContent = 'Enter a whole number of contracts and positive entry and exit prices.';
+      return;
+    }
+    error.hidden = true;
+
+    const dir = el('side').value === 'short' ? -1 : 1;
+    const points = (exit - entry) * dir;
+    const ticks = points / c.tickSize;
+    const per = points * c.pointValue;
+    const total = per * qty;
+    const notional = entry * c.pointValue;
+
+    const setSigned = (key: string, v: string, n: number) => {
+      const node = out(key);
+      node.textContent = v;
+      node.classList.toggle('gain-text', n > 0);
+      node.classList.toggle('loss-text', n < 0);
+    };
+    setSigned('total', signed(total), total);
+    setSigned('per', signed(per), per);
+    out('points').textContent = `${fmt(points)} point${Math.abs(points) === 1 ? '' : 's'}`;
+    out('ticks').textContent = `${fmt(ticks, 2)} ticks`;
+    out('tick').textContent = `$${fmt(tv, 3)}`;
+    out('point').textContent = `$${fmt(c.pointValue)} per point`;
+    out('notional').textContent = money(Math.round(notional * qty));
+    out('notionalNote').textContent = `${qty} contract${qty === 1 ? '' : 's'} at ${fmt(entry)} (${money(Math.round(notional))} each)`;
+    out('explain').textContent = `(${fmt(exit)} − ${fmt(entry)})${dir < 0 ? ' × −1 for a short' : ''} = ${fmt(points)} points. ${fmt(points)} × $${fmt(c.pointValue)} = ${signed(per)} per contract, × ${qty} = ${signed(total)}.`;
+
+    const warn = out('warn');
+    const offGrid = Math.abs(ticks - Math.round(ticks)) > 1e-6;
+    warn.hidden = !offGrid;
+    warn.textContent = offGrid ? `Note: ${c.symbol} trades in steps of ${fmt(c.tickSize, 6)}, so this move is not a whole number of ticks.` : '';
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved && typeof saved === 'object') for (const n of names) if (typeof saved[n] === 'string') el(n).value = saved[n];
+  } catch {
+    /* ignore */
+  }
+  form.addEventListener('input', () => {
+    update();
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, el(n).value]))));
+    } catch {
+      /* ignore */
+    }
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>

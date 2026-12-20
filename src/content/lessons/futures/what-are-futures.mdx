@@ -1,0 +1,105 @@
+---
+title: What are futures?
+description: What a futures contract is, why the markets exist, and how tick size, point value, notional value and margin decide what every move costs you.
+section: futures
+level: beginner
+minutes: 11
+published: 2026-12-20
+objectives:
+  - Explain what a futures contract obliges each side to do.
+  - Calculate tick value, point value and notional value for a contract.
+  - Describe how margin and daily mark-to-market create leverage.
+keyTerms: [futures-contract, tick-size, tick-value, point-value, notional-value, initial-margin, maintenance-margin, mark-to-market, leverage, clearing-house]
+related: [foundations/what-is-a-financial-market, risk-management/position-sizing]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+featured: true
+sources:
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: Micro E-mini S&P 500 contract specifications
+    publisher: CME Group
+    url: https://www.cmegroup.com/markets/equities/sp/micro-e-mini-sandp-500.contractSpecs.html
+---
+
+A futures contract is an agreement to buy or sell a set quantity of something at a price agreed today, for settlement on a future date. Unlike an option, **both sides are obligated**. The buyer (who is *long*) gains if the price rises; the seller (who is *short*) gains if it falls. Each tick one side makes, the other side loses.
+
+## Why futures markets exist
+
+Futures began as a way for producers and users of commodities to lock in prices. A grain farmer can sell corn futures months before harvest; a cereal maker can buy them to fix its costs. Both reduce uncertainty. Speculators, who have no need for the corn, take the other side of many of those trades in the hope of profit, and in doing so add liquidity.
+
+Today, the largest futures markets are financial: stock indexes, interest rates and currencies. Most traders never intend to make or take delivery; they close their positions before expiration.
+
+## Standardized contracts
+
+Every futures contract on an exchange is identical apart from its price. The exchange fixes:
+
+- **The underlying and size**, such as 1,000 barrels of crude oil, or $5 times a stock index.
+- **The tick size**, the smallest price change allowed.
+- **Expiration months** and the last trading day.
+- **Settlement**: physical delivery of the commodity, or a cash payment based on a final price.
+- **Trading hours**, often nearly 24 hours a day on weekdays.
+
+Standardization is what lets a contract bought from one trader be sold to another, and it lets a **clearing house** guarantee every trade.
+
+## Ticks, points and what they are worth
+
+This is the most important arithmetic in futures trading.
+
+- **Point value:** the dollar change in one contract when the price moves one full point.
+- **Tick size:** the minimum price increment.
+- **Tick value:** point value × tick size; the dollars gained or lost per tick, per contract.
+
+| Contract | Point value | Tick size | Tick value |
+| --- | --- | --- | --- |
+| Micro E-mini S&P 500 (MES) | $5 | 0.25 | $1.25 |
+| E-mini S&P 500 (ES) | $50 | 0.25 | $12.50 |
+| Micro E-mini Nasdaq-100 (MNQ) | $2 | 0.25 | $0.50 |
+| WTI crude oil (CL) | $1,000 | 0.01 | $10.00 |
+| Gold (GC) | $100 | 0.10 | $10.00 |
+
+*CME Group contract terms; always confirm current specifications on the exchange's own page.*
+
+<Example title="One trade in a Micro E-mini S&P 500 contract">
+  You buy 1 MES contract at **6,000.00** and sell it at **6,012.50**.
+
+  - Move: 12.50 points = 50 ticks (12.50 ÷ 0.25).
+  - Profit: 12.50 points × $5 = **$62.50** per contract, the same as 50 ticks × $1.25.
+  - With 4 contracts, the same move is worth $250; a move of the same size against you costs $250.
+</Example>
+
+## Notional value
+
+**Notional value** is the full market value a contract controls: price × point value. One MES at 6,000.00 controls 6,000 × $5 = **$30,000** of exposure to the S&P 500 index. One ES at the same price controls **$300,000**. Your gains and losses track this full amount, whatever you deposited to open the trade.
+
+## Margin is a deposit, not a price
+
+To open a futures position you do not pay the notional value. You post **initial margin**, a good-faith deposit set by the exchange and often raised by your broker. You must then keep at least the **maintenance margin** in the account while the position is open. If losses take you below it, you receive a **margin call** and must add funds or reduce the position, and brokers can close positions for you.
+
+Margin levels change with market volatility, so this academy does not list them; check the exchange and your broker for current figures.
+
+## Mark-to-market: settled every day
+
+Futures accounts are **marked to market** at least daily. At each settlement, the clearing house moves cash from the losing side's account to the winning side's account. Losses are not "on paper" until you close; they are taken from your account each day.
+
+## Leverage cuts both ways
+
+Because margin is a small fraction of notional value, futures are **leveraged**.
+
+<Example title="How leverage magnifies a move">
+  Suppose margin on one MES contract were $2,500 (a hypothetical figure) while it controls $30,000 of notional value at 6,000.
+
+  - A 1% move in the index is 60 points, or $300 per contract.
+  - $300 is **12%** of the $2,500 margin deposit.
+  - A 5% move against you, which equity indexes have made in a single day, would cost $1,500, more than half the deposit.
+</Example>
+
+It is possible to lose more than the margin deposited, and more than the account balance in an extreme gap. This is why the futures track teaches contract math, margin and risk sizing before any strategy.
+
+## Key takeaways
+
+- A futures contract obliges both sides; the long gains when price rises, the short when it falls.
+- Contracts are standardized and guaranteed by a clearing house.
+- Tick value = point value × tick size. Learn it for every contract you trade.
+- Notional value, not margin, is the size of your exposure.
+- Daily mark-to-market and leverage mean losses arrive quickly and can exceed the deposit.

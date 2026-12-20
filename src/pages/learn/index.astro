@@ -1,0 +1,149 @@
+---
+import PathCard from '../../components/learning/PathCard.astro';
+import PageHero from '../../components/learning/PageHero.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { levelLabels, type Level } from '../../config/site';
+import { learningPaths } from '../../data/paths';
+import { sections } from '../../data/sections';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLessons } from '../../lib/content';
+
+const section = sections.learn;
+const lessons = await getLessons();
+const levels: { level: Level; intro: string }[] = [
+  { level: 'beginner', intro: 'No experience needed. These paths explain the vocabulary and mechanics that every later lesson assumes.' },
+  { level: 'intermediate', intro: 'For readers who know how orders and contracts work and want to read markets and manage risk properly.' },
+  { level: 'advanced', intro: 'For active traders: order flow, volatility, and turning ideas into rules that can be tested.' },
+];
+
+const howTo = [
+  { icon: 'route', title: 'Follow a path', text: 'Each path is a short, ordered sequence. Live lessons are links; the rest show what is coming.' },
+  { icon: 'checkCircle', title: 'Mark lessons complete', text: 'Use the button at the end of each lesson. Progress appears here and on every syllabus.' },
+  { icon: 'tools', title: 'Practice with the tools', text: 'Calculators turn each lesson’s arithmetic into something you can try with your own numbers.' },
+  { icon: 'noUser', title: 'No account, ever', text: 'Progress lives in this browser only. Clearing site data or switching devices starts afresh.' },
+] as const;
+---
+
+<BaseLayout
+  title={section.title}
+  description="Guided learning paths for beginner, intermediate and advanced traders, with progress saved in your browser and no sign-up."
+  current="learn"
+  searchSection={section.title}
+  crumbs={[{ label: section.title }]}
+>
+  <PageHero
+    title="Learning Center"
+    lead="Not sure where to begin? Pick a level, then a path. Each path strings together lessons and a tool in the order that builds understanding fastest."
+    icon="cap"
+    tone="brand"
+    stats={[
+      { value: learningPaths.length, label: 'learning paths' },
+      { value: lessons.length, label: 'lessons live' },
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="#beginner">Beginner paths <Icon name="arrowRight" size={16} /></a>
+      <a class="btn" href="#intermediate">Intermediate</a>
+      <a class="btn" href="#advanced">Advanced</a>
+    </Fragment>
+    <div slot="aside" class="card progress-card">
+      <p class="pc-title">Your progress on this device</p>
+      <p class="pc-big"><span class="num" data-progress-total>0</span> <span class="small muted">lessons completed</span></p>
+      <p class="small muted">Saved in this browser only. Nothing is sent to a server.</p>
+      <button type="button" class="btn btn--sm" data-reset-progress>Reset progress</button>
+      <p class="small" role="status" aria-live="polite" data-reset-status></p>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight" aria-labelledby="how-title">
+    <div class="container">
+      <h2 id="how-title" class="visually-hidden">How the Learning Center works</h2>
+      <ul class="how" role="list">
+        {
+          howTo.map((h) => (
+            <li>
+              <span class="icon-tile">
+                <Icon name={h.icon} size={22} />
+              </span>
+              <div>
+                <p class="how-title">{h.title}</p>
+                <p class="muted">{h.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    levels.map(({ level, intro }, i) => (
+      <section class:list={['section', { 'section--subtle': i % 2 === 0 }]} id={level} aria-labelledby={`${level}-title`}>
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id={`${level}-title`}>{levelLabels[level]} paths</h2>
+              <p>{intro}</p>
+            </div>
+          </div>
+          <div class="grid grid--3">
+            {learningPaths
+              .filter((p) => p.level === level)
+              .map((p) => (
+                <PathCard path={p} detailed />
+              ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .progress-card {
+    box-shadow: var(--shadow);
+    align-items: flex-start;
+  }
+  .pc-title {
+    font-weight: 650;
+    color: var(--ink) !important;
+  }
+  .pc-big .num {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--brand);
+  }
+  .how {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .how li {
+    display: flex;
+    gap: var(--s-4);
+  }
+  .how-title {
+    font-weight: 650;
+  }
+  .how .muted {
+    font-size: 1rem;
+  }
+  section[id] {
+    scroll-margin-top: var(--header-h);
+  }
+</style>
+
+<script>
+  import { applyProgress, clearProgress } from '../../scripts/progress';
+  const button = document.querySelector<HTMLButtonElement>('[data-reset-progress]');
+  const status = document.querySelector<HTMLElement>('[data-reset-status]');
+  button?.addEventListener('click', () => {
+    clearProgress();
+    applyProgress();
+    if (status) status.textContent = 'Progress cleared.';
+  });
+</script>

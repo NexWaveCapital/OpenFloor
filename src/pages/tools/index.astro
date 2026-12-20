@@ -1,0 +1,76 @@
+---
+import PageHero from '../../components/learning/PageHero.astro';
+import ToolCard from '../../components/learning/ToolCard.astro';
+import { sections } from '../../data/sections';
+import { tools } from '../../data/tools';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const section = sections.tools;
+const planned = [
+  'Risk-reward and expectancy calculator',
+  'Options Greeks and Black-Scholes explorer',
+  'Drawdown and losing-streak simulator',
+  'Margin and leverage calculator',
+  'Compound growth and recovery calculator',
+  'Simulated chart practice with synthetic prices',
+];
+---
+
+<BaseLayout
+  title={section.title}
+  description="Free trading calculators that run in your browser: position sizing, option payoff diagrams and futures contract math."
+  current="tools"
+  searchSection={section.title}
+  crumbs={[{ label: section.title }]}
+>
+  <PageHero
+    title="Trading Tools"
+    lead="Free calculators that turn the arithmetic in our lessons into something you can try with your own numbers. They run entirely in your browser: nothing to install, no account, no data sent anywhere."
+    icon="tools"
+    tone="brand"
+    stats={[{ value: tools.length, label: 'tools available' }]}
+  />
+
+  <section class="section" aria-labelledby="available-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="available-title">Available now</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {tools.map((t) => <ToolCard tool={t} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="planned-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="planned-title">In development</h2>
+          <p>Planned tools, listed so you know what is coming. They are not available yet.</p>
+        </div>
+      </div>
+      <ul class="planned" role="list">
+        {planned.map((p) => <li><span class="badge badge--soon">Soon</span> {p}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .planned {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3) var(--s-8);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+  .planned li {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    color: var(--ink-muted);
+  }
+</style>

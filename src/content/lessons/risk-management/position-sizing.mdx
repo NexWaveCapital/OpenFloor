@@ -1,0 +1,95 @@
+---
+title: Position sizing
+description: How to decide how many shares or contracts to trade so that a losing trade costs a planned, survivable amount, with the formula, worked examples and its limits.
+section: risk-management
+level: beginner
+minutes: 9
+published: 2026-12-20
+objectives:
+  - Calculate position size from account size, risk per trade and stop distance.
+  - Apply the same formula to futures using point value.
+  - Explain why sizing from the stop is a plan, not a guarantee.
+keyTerms: [position-sizing, risk-per-trade, stop-order, drawdown, point-value, slippage]
+related: [foundations/market-limit-and-stop-orders, futures/what-are-futures, stocks/what-is-a-stock]
+tools: [/tools/position-size-calculator/]
+featured: true
+sources:
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+Most traders spend their time deciding *what* to trade and *when*. Position sizing decides *how much*, and it has more influence on whether an account survives than either. The idea is to choose the size **after** choosing where you will admit you are wrong, so that being wrong costs a known amount.
+
+## The formula
+
+Three numbers decide the size:
+
+1. **Risk per trade:** the most you are willing to lose if the stop is hit, in dollars. Usually set as a percentage of the account.
+2. **Entry price.**
+3. **Stop price:** where the trade idea is proven wrong.
+
+> Position size = (account size × risk %) ÷ (distance from entry to stop × point value)
+
+For stocks the point value is 1: a $1 move is $1 per share. For futures it is the contract's point value.
+
+<Example title="Sizing a stock trade">
+  Account: **$25,000**. Risk per trade: **1%**, so $250.
+
+  You plan to buy at **$50.00** with a stop at **$48.00**. Risk per share: $2.00.
+
+  Size: $250 ÷ $2.00 = **125 shares**, a position worth $6,250. If the stop fills exactly, the loss is $250.
+</Example>
+
+Notice what did *not* decide the size: how confident you feel, or how much buying power the broker offers. A tighter stop allows more shares for the same dollar risk; a wider stop requires fewer.
+
+<Example title="Sizing a futures trade">
+  Account: **$50,000**. Risk per trade: **0.5%**, so $250.
+
+  You plan to sell one Micro E-mini S&P 500 (point value $5) at **6,000.00** with a stop at **6,010.00**. Risk per contract: 10 points × $5 = $50.
+
+  Size: $250 ÷ $50 = **5 contracts**, controlling about $150,000 of notional value.
+</Example>
+
+The second example shows why futures traders size from the stop. Five micro contracts look small, but they carry notional exposure three times the account. The stop, not the account balance, is what limits the planned loss.
+
+Always round **down**. If the formula gives 7.8 contracts, trade 7.
+
+## Why small percentages
+
+A common guideline in trading education is to risk a small fraction of the account, often 0.5% to 2%, on any single trade. The reason is arithmetic, not caution for its own sake. Losing streaks happen to every strategy, and losses compound.
+
+| Risk per trade | Account after 10 straight losses | Gain needed to recover |
+| --- | --- | --- |
+| 1% | 90.4% of starting value | 10.6% |
+| 2% | 81.7% | 22.4% |
+| 5% | 59.9% | 67.0% |
+| 10% | 34.9% | 186.8% |
+
+*Each loss is a percentage of the balance at the time.* At 1% risk, ten losses in a row is an unpleasant month. At 10% risk, it is the end of most accounts. This table is about probability and recovery, not a recommendation of any particular figure: the right number depends on the strategy's win rate, its typical streaks, and your own finances.
+
+## The limits of sizing from the stop
+
+The formula assumes the stop fills at the stop price. Several things can break that assumption:
+
+- **Gaps.** If price opens beyond your stop, the stop fills at the open. See the order types lesson for an example.
+- **Slippage.** In fast markets, stop orders, which become market orders, can fill several ticks away.
+- **Correlated positions.** Five positions in similar stocks, each risking 1%, can behave like one position risking 5% when the whole sector moves.
+- **Leverage limits.** Small stops in volatile instruments can produce sizes that need more margin or buying power than you have, or that you could not exit easily.
+
+Many traders add a buffer for slippage, cap total risk across open positions, and check that the resulting position is small enough to exit easily.
+
+## A short checklist
+
+1. Decide where the trade is wrong. That is the stop.
+2. Decide the dollar risk from your rule, such as 1% of the account.
+3. Divide, round down, and check the notional size and margin make sense.
+4. Check correlation with what you already hold.
+5. Place the stop with the entry, not later.
+
+## Key takeaways
+
+- Size comes from the stop distance and a fixed risk budget, not from conviction.
+- Position size = dollar risk ÷ (stop distance × point value). Round down.
+- Small percentage risk keeps losing streaks survivable; large risk makes them fatal.
+- Gaps, slippage and correlation mean real losses can exceed the plan.

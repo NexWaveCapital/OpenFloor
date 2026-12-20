@@ -1,0 +1,41 @@
+---
+import { site } from '../config/site';
+import DocLayout from '../layouts/DocLayout.astro';
+---
+
+<DocLayout title="Privacy" description={`What ${site.name} stores and what it does not.`} updated="December 20, 2026">
+  <p>
+    {site.name} is designed to collect as little as possible. There are no accounts, no sign-up forms, no advertising and
+    no analytics or tracking scripts.
+  </p>
+  <h2>What the site stores in your browser</h2>
+  <p>
+    Two things are saved in your own browser using local storage. They never leave your device and we cannot see them:
+  </p>
+  <ul>
+    <li><strong>Theme</strong>: whether you chose the light or dark theme.</li>
+    <li><strong>Lesson progress</strong>: the lessons you marked as complete.</li>
+  </ul>
+  <p>
+    You can remove them at any time by clearing this site’s data in your browser, or by using “Reset progress” in the
+    Learning Center. The site sets no cookies.
+  </p>
+  <h2>Calculators and search</h2>
+  <p>
+    The trading tools and the search index run entirely in your browser. Numbers you type into a calculator are not sent
+    anywhere.
+  </p>
+  <h2>Hosting</h2>
+  <p>
+    Like any website, the servers that deliver these pages receive standard technical information such as your IP address
+    and browser type in order to send you the page. Our hosting provider may keep this in short-term logs for security and
+    reliability. We do not combine it with any other data or use it to identify you.
+  </p>
+  <h2>Fonts and third parties</h2>
+  <p>
+    Fonts and all other files are served from this site. Pages do not load scripts, fonts or images from advertising or
+    analytics companies. External links, such as to regulators, take you to sites with their own privacy policies.
+  </p>
+  <h2>Changes</h2>
+  <p>If this ever changes, for example if privacy-respecting statistics are added, this page will be updated first.</p>
+</DocLayout>

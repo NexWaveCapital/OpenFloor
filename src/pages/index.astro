@@ -1,0 +1,712 @@
+---
+import HeroChart from '../components/diagrams/HeroChart.astro';
+import LessonCard from '../components/learning/LessonCard.astro';
+import PathCard from '../components/learning/PathCard.astro';
+import SkillLinks from '../components/learning/SkillLinks.astro';
+import ToolCard from '../components/learning/ToolCard.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site, levelLabels, type Level } from '../config/site';
+import { curricula } from '../data/curriculum';
+import { learningPaths } from '../data/paths';
+import { sections } from '../data/sections';
+import { tools } from '../data/tools';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getLessons, getSectionStats, lessonHref } from '../lib/content';
+
+const lessons = await getLessons();
+const featured = lessons.filter((l) => l.data.featured).slice(0, 6);
+const recent = lessons.slice(0, 5);
+const totalTopics = Object.values(curricula).reduce((n, c) => n + c.tracks.reduce((m, t) => m + t.topics.length, 0), 0);
+
+const markets = await Promise.all(
+  (['stocks', 'options', 'futures'] as const).map(async (id) => ({
+    section: sections[id],
+    stats: await getSectionStats(id),
+    tracks: curricula[id].tracks,
+  })),
+);
+
+const levels: { level: Level; text: string; icon: 'flag' | 'route' | 'target' }[] = [
+  { level: 'beginner', text: 'New to markets. Learn how prices, orders and the three markets work before risking money.', icon: 'flag' },
+  { level: 'intermediate', text: 'You know the basics. Read charts and volume, learn the Greeks and manage risk like a system.', icon: 'route' },
+  { level: 'advanced', text: 'You trade already. Go deeper into order flow, volatility, portfolios and tested systems.', icon: 'target' },
+];
+const pathsByLevel = (level: Level) => learningPaths.filter((p) => p.level === level).slice(0, 3);
+const featuredPaths = ['start-here', 'options-from-zero', 'futures-foundations'].map(
+  (id) => learningPaths.find((p) => p.id === id)!,
+);
+
+const principles = ['No sign-up', 'No paywalls', 'No trade signals', 'No affiliate links'];
+const suggestions = ['spread', 'stop order', 'tick value', 'call option', 'position sizing'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  description: site.description,
+  url: Astro.site?.href,
+  isAccessibleForFree: true,
+  inLanguage: 'en',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: new URL('/search/?q={search_term_string}', Astro.site ?? Astro.url).href,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<BaseLayout title="Home" isHome jsonLd={jsonLd} searchSection="Home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="pill"><Icon name="unlock" size={16} /> A free, independent trading university</p>
+        <h1 class="display hero-title">Learn trading. Completely free.</h1>
+        <p class="hero-lead">
+          Structured lessons in stock, options and futures trading, from your first order to order flow and volatility.
+          Original material, interactive tools and honest risk education, with nothing to buy.
+        </p>
+        <div class="cluster hero-actions">
+          <a class="btn btn--accent btn--lg" href="/learn/#beginner">Start as a beginner <Icon name="arrowRight" size={18} /></a>
+          <a class="btn btn--onband btn--lg" href="#markets">Browse the curriculum</a>
+        </div>
+        <button type="button" class="hero-search" data-search-open>
+          <Icon name="search" size={18} />
+          <span>Search lessons, tools and the glossary</span>
+          <kbd aria-hidden="true">/</kbd>
+        </button>
+        <ul class="principles" role="list">
+          {
+            principles.map((p) => (
+              <li>
+                <Icon name="check" size={16} /> {p}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="hero-art">
+        <HeroChart />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="levels-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="levels-title">Where are you starting?</h2>
+          <p>Pick your level and follow a guided path, or jump straight into any subject.</p>
+        </div>
+        <a class="btn" href="/learn/">Open the Learning Center <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <div class="levels">
+        {
+          levels.map(({ level, text, icon }) => (
+            <article class={`level level--${level}`}>
+              <div class="level-top">
+                <span class="level-icon">
+                  <Icon name={icon} size={22} />
+                </span>
+                <h3>{levelLabels[level]}</h3>
+              </div>
+              <p class="level-text">{text}</p>
+              <ul role="list" class="level-paths">
+                {pathsByLevel(level).map((p) => (
+                  <li>
+                    <a href={`/learn/#path-${p.id}`}>
+                      <Icon name={p.icon} size={16} />
+                      {p.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a class="level-cta" href={`/learn/#${level}`}>
+                All {levelLabels[level].toLowerCase()} paths <Icon name="arrowRight" size={16} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="markets" aria-labelledby="markets-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="markets-title">Three markets, one method</h2>
+          <p>
+            Each academy runs from beginner to advanced. {totalTopics} topics are mapped across the whole curriculum, and new
+            lessons go live as they are written and reviewed.
+          </p>
+        </div>
+      </div>
+      <div class="markets">
+        {
+          markets.map(({ section, stats, tracks }) => (
+            <article class={`card card--link market tone-${section.tone}`}>
+              <div class="market-top">
+                <span class="icon-tile market-icon">
+                  <Icon name={section.icon} size={26} />
+                </span>
+                <p class="market-count num">
+                  <strong>{stats.topics}</strong> topics · <strong>{stats.published}</strong> live
+                </p>
+              </div>
+              <h3 class="display">
+                <a class="card-link" href={section.href}>
+                  {section.title}
+                </a>
+              </h3>
+              <p>{section.summary}</p>
+              <ul role="list" class="market-tracks">
+                {tracks.map((t) => (
+                  <li>
+                    {t.title}
+                    <span class="num">{t.topics.length}</span>
+                  </li>
+                ))}
+              </ul>
+              <span class="market-cta" aria-hidden="true">
+                Explore {section.short.toLowerCase()} <Icon name="arrowRight" size={16} />
+              </span>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="paths-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="paths-title">Featured learning paths</h2>
+          <p>Short, ordered sequences of lessons with a companion tool. Progress is saved in your browser, never on a server.</p>
+        </div>
+        <a class="btn" href="/learn/">All paths <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <div class="grid grid--3">
+        {featuredPaths.map((p) => <PathCard path={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="start-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="start-title">Start-here lessons</h2>
+          <p>The lessons we recommend reading first. Each takes under fifteen minutes.</p>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {featured.map((l) => <LessonCard lesson={l} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="tools-title">Interactive tools</h2>
+          <p>Calculators that run entirely in your browser. Nothing to install, no account, no data sent anywhere.</p>
+        </div>
+        <a class="btn" href="/tools/">All tools <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <div class="grid grid--3">
+        {tools.map((t) => <ToolCard tool={t} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="media-title">
+    <div class="container media-band">
+      <div class="media-copy">
+        <h2 id="media-title" class="display h2">Videos and podcasts</h2>
+        <p class="lead">
+          We are building a curated library of free video and audio lessons. Every item will be free to watch, credited to
+          its creator and played through its official player, held to the same accuracy standard as our lessons.
+        </p>
+        <a class="btn btn--primary" href="/media/">See how we choose media <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <ul class="media-points" role="list">
+        <li><Icon name="play" size={22} /><span><strong>Video lessons.</strong> Concept walkthroughs paired with the written lesson.</span></li>
+        <li><Icon name="headphones" size={22} /><span><strong>Audio.</strong> Interviews and explainers you can learn from away from a screen.</span></li>
+        <li><Icon name="shield" size={22} /><span><strong>No promotions.</strong> Nothing that sells courses, signals or brokers.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="recent-title">
+    <div class="container recent-grid">
+      <div>
+        <h2 id="recent-title" class="display h2">Recently added</h2>
+        <p class="muted recent-intro">New lessons are published as they pass review. Every one is free, forever.</p>
+      </div>
+      <ol class="recent" role="list">
+        {
+          recent.map((l) => (
+            <li>
+              <a href={lessonHref(l)} data-progress-id={l.id}>
+                <span class="recent-title">{l.data.title}</span>
+                <span class="recent-meta">
+                  {sections[l.data.section].title} · {levelLabels[l.data.level]} · {formatDate(l.data.published)}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="search-band" aria-labelledby="search-title">
+    <div class="container search-inner">
+      <h2 id="search-title" class="display h2">Search everything</h2>
+      <p>Lessons, syllabus topics, tools and glossary terms, all in one index that runs in your browser.</p>
+      <button type="button" class="hero-search big" data-search-open>
+        <Icon name="search" size={20} />
+        <span>What do you want to learn?</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+      <ul class="suggest" role="list" aria-label="Popular searches">
+        {
+          suggestions.map((q) => (
+            <li>
+              <a href={`/search/?q=${encodeURIComponent(q)}`}>{q}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <SkillLinks />
+
+  <section class="section section--tight" aria-labelledby="disclaimer-title">
+    <div class="container">
+      <div class="notice">
+        <Icon name="scale" size={28} />
+        <div>
+          <h2 id="disclaimer-title">Education, not advice</h2>
+          <p>
+            {site.name} teaches how markets work. It does not tell anyone what to buy or sell, does not offer trade signals,
+            and is not a broker or adviser. Trading carries a substantial risk of loss, and leveraged products such as
+            options and futures can lose more than the amount invested. Every example uses hypothetical numbers.
+          </p>
+          <a href="/disclaimer/">Read the full educational disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    color: #fff;
+    background:
+      radial-gradient(900px 480px at 92% 8%, rgb(255 255 255 / 0.13), transparent 65%),
+      radial-gradient(700px 400px at -10% 110%, rgb(242 178 26 / 0.16), transparent 60%),
+      var(--brand-band);
+    padding-block: clamp(2.5rem, 2rem + 4vw, 5rem) clamp(3rem, 2rem + 5vw, 6rem);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    gap: var(--s-12);
+    align-items: center;
+  }
+  .hero-copy {
+    display: grid;
+    gap: var(--s-6);
+    justify-items: start;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: 0.35rem 0.85rem;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    font-size: var(--text-sm);
+    font-weight: 550;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    max-width: 14ch;
+  }
+  .hero-lead {
+    font-size: var(--text-lg);
+    color: rgb(255 255 255 / 0.86);
+    max-width: 56ch;
+  }
+  .btn--lg {
+    min-height: 52px;
+    padding-inline: 1.4rem;
+    font-size: 1.0625rem;
+  }
+  .btn--onband {
+    --btn-bg: transparent;
+    --btn-ink: #fff;
+    --btn-border: rgb(255 255 255 / 0.45);
+  }
+  .btn--onband:hover {
+    --btn-bg: rgb(255 255 255 / 0.1);
+    color: #fff;
+    border-color: #fff;
+  }
+  .hero :global(:focus-visible) {
+    outline-color: #fff;
+  }
+  .hero-search {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    width: min(100%, 460px);
+    min-height: 52px;
+    padding: 0 var(--s-3) 0 var(--s-4);
+    border-radius: var(--radius);
+    border: 1px solid rgb(255 255 255 / 0.3);
+    background: rgb(255 255 255 / 0.1);
+    color: rgb(255 255 255 / 0.85);
+    text-align: left;
+    font-size: 1rem;
+  }
+  .hero-search span {
+    flex: 1;
+  }
+  .hero-search:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+  @media (hover: none) {
+    .hero-search kbd {
+      display: none;
+    }
+  }
+  .hero-search kbd {
+    background: transparent;
+    color: inherit;
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .principles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    list-style: none;
+    padding: 0;
+    font-size: var(--text-sm);
+    color: rgb(255 255 255 / 0.9);
+  }
+  .principles li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .principles :global(.icon) {
+    color: var(--accent);
+  }
+  .hero-art {
+    min-width: 0;
+  }
+  @media (min-width: 1000px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+  }
+
+  /* Levels */
+  .levels {
+    display: grid;
+    gap: var(--s-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  }
+  .level {
+    --lv: var(--gain);
+    --lv-soft: var(--gain-soft);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    padding: var(--s-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .level--intermediate {
+    --lv: var(--brand);
+    --lv-soft: var(--brand-soft);
+  }
+  .level--advanced {
+    --lv: var(--options);
+    --lv-soft: var(--options-soft);
+  }
+  .level-top {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .level-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--lv-soft);
+    color: var(--lv);
+  }
+  .level h3 {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+  }
+  .level-text {
+    color: var(--ink-muted);
+  }
+  .level-paths {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: var(--s-3);
+  }
+  .level-paths a {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 40px;
+    color: var(--ink);
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .level-paths a :global(.icon) {
+    color: var(--lv);
+  }
+  .level-paths a:hover {
+    color: var(--lv);
+    text-decoration: underline;
+  }
+  .level-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 650;
+    color: var(--lv);
+    text-decoration: none;
+  }
+  .level-cta:hover {
+    text-decoration: underline;
+  }
+
+  /* Markets */
+  .markets {
+    display: grid;
+    gap: var(--s-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  .market {
+    padding: var(--s-8) var(--s-6) var(--s-6);
+    border-top: 5px solid var(--tone);
+    gap: var(--s-4);
+  }
+  .market-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .market-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+  }
+  .market-count {
+    font-size: var(--text-sm) !important;
+  }
+  .market-count strong {
+    color: var(--ink);
+  }
+  .market h3 {
+    font-size: var(--text-3xl);
+    font-weight: 600;
+  }
+  .market-tracks {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  .market-tracks li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.975rem;
+    font-weight: 550;
+  }
+  .market-tracks .num {
+    color: var(--ink-subtle);
+    font-weight: 500;
+  }
+  .market-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 650;
+    color: var(--tone);
+  }
+
+  /* Media */
+  .media-band {
+    display: grid;
+    gap: var(--s-10);
+    align-items: center;
+  }
+  .media-copy {
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+  .media-points {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .media-points li {
+    display: flex;
+    gap: var(--s-4);
+    align-items: flex-start;
+    padding: var(--s-5);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .media-points :global(.icon) {
+    color: var(--brand);
+    margin-top: 2px;
+  }
+  @media (min-width: 900px) {
+    .media-band {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  /* Recent */
+  .recent-grid {
+    display: grid;
+    gap: var(--s-8);
+  }
+  .recent-intro {
+    margin-top: var(--s-3);
+    max-width: 40ch;
+  }
+  .recent {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .recent a {
+    display: grid;
+    gap: 2px;
+    padding: var(--s-4) var(--s-2);
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .recent a:hover .recent-title {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .recent-title {
+    font-weight: 650;
+    font-size: var(--text-lg);
+  }
+  .recent-meta {
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  @media (min-width: 900px) {
+    .recent-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+
+  /* Search band */
+  .search-band {
+    background: var(--brand-band);
+    color: #fff;
+    padding-block: var(--section-y);
+  }
+  .search-inner {
+    display: grid;
+    gap: var(--s-5);
+    justify-items: center;
+    text-align: center;
+  }
+  .search-inner p {
+    color: rgb(255 255 255 / 0.85);
+    max-width: 56ch;
+  }
+  .hero-search.big {
+    width: min(100%, 620px);
+    min-height: 60px;
+    font-size: 1.0625rem;
+  }
+  .search-band :global(:focus-visible) {
+    outline-color: #fff;
+  }
+  .suggest {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-2);
+    list-style: none;
+    padding: 0;
+  }
+  .suggest a {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    text-decoration: none;
+    font-size: var(--text-sm);
+  }
+  .suggest a:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  /* Disclaimer */
+  .notice {
+    display: flex;
+    gap: var(--s-5);
+    align-items: flex-start;
+    padding: var(--s-6) var(--s-8);
+    border-radius: var(--radius-lg);
+    background: var(--warn-soft);
+    border: 1px solid color-mix(in srgb, var(--warn-ink) 20%, transparent);
+  }
+  .notice > :global(.icon) {
+    color: var(--warn-ink);
+    margin-top: 4px;
+  }
+  .notice h2 {
+    font-size: var(--text-xl);
+  }
+  .notice p {
+    margin-block: var(--s-2) var(--s-3);
+    max-width: 90ch;
+  }
+  .notice a {
+    font-weight: 600;
+  }
+</style>

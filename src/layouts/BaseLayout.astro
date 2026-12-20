@@ -1,0 +1,121 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '../styles/global.css';
+import '../styles/prose.css';
+import '../styles/charts.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Breadcrumbs, { type Crumb } from '../components/layout/Breadcrumbs.astro';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import SearchDialog from '../components/layout/SearchDialog.astro';
+import { site } from '../config/site';
+import { DEPLOY_ENV } from 'astro:env/server';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Section id, to highlight the matching menu. */
+  current?: string;
+  crumbs?: Crumb[];
+  /** Label stored with the page in the search index. */
+  searchSection?: string;
+  /** Leave the page out of the search index. */
+  noSearch?: boolean;
+  noIndex?: boolean;
+  /** Use the bare site title, for the home page. */
+  isHome?: boolean;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = site.description,
+  current,
+  crumbs,
+  searchSection,
+  noSearch = false,
+  noIndex = false,
+  isHome = false,
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = isHome ? `${site.name}: ${site.tagline}` : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+// Only the Production build may be indexed by search engines.
+const isProduction = DEPLOY_ENV === 'production';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noIndex || !isProduction) && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0e18" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={isHome ? fullTitle : title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {
+      DEPLOY_ENV === 'development' && (
+        <p class="env-banner" data-pagefind-ignore>
+          Development preview: work in progress for review, hidden from search engines.
+        </p>
+      )
+    }
+    <Header current={current} />
+    <main
+      id="main"
+      tabindex="-1"
+      data-pagefind-body={noSearch ? undefined : ''}
+      data-pagefind-meta={searchSection ? `section:${searchSection}` : undefined}
+    >
+      {
+        crumbs && (
+          <div class="container crumb-bar">
+            <Breadcrumbs items={crumbs} />
+          </div>
+        )
+      }
+      <slot />
+    </main>
+    <Footer />
+    <SearchDialog />
+    <script>
+      import { applyProgress } from '../scripts/progress';
+      applyProgress();
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+  .crumb-bar {
+    padding-top: var(--s-5);
+  }
+</style>

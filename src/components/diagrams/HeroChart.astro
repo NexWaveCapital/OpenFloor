@@ -1,0 +1,246 @@
+---
+/**
+ * Original illustration for the home page: a candlestick chart with simulated prices
+ * that ranges, breaks out on rising volume and retests the old ceiling. Generated at
+ * build time from a fixed seed, so it is identical on every build.
+ */
+function rng(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const rand = rng(7);
+const noise = (a: number) => (rand() - 0.5) * 2 * a;
+
+const closes: number[] = [];
+for (let i = 0; i < 30; i++) closes.push(100 + 2.6 * Math.sin(i / 2.3 + 0.6) + noise(0.45));
+closes.push(103.9, 105.4, 106.6, 107.1, 106.2, 105.1, 104.3, 104.6, 105.8, 107.0, 108.1, 107.6, 108.9, 110.0, 109.6, 110.8, 111.6);
+
+interface Candle {
+  o: number;
+  h: number;
+  l: number;
+  c: number;
+  v: number;
+}
+const candles: Candle[] = closes.map((c, i) => {
+  const o = i === 0 ? 99.4 : closes[i - 1]! + noise(0.25);
+  const h = Math.max(o, c) + 0.25 + rand() * 0.7;
+  const l = Math.min(o, c) - 0.25 - rand() * 0.7;
+  const breakout = i >= 30 && i <= 33;
+  const pullback = i >= 34 && i <= 37;
+  const v = breakout ? 115 + rand() * 40 : pullback ? 32 + rand() * 14 : 42 + rand() * 30;
+  return { o, h, l, c, v };
+});
+
+const W = 640;
+const H = 400;
+const pad = { l: 14, r: 52, t: 18 };
+const priceH = 262;
+const volTop = 300;
+const volH = 70;
+const lo = 95;
+const hi = 113;
+const n = candles.length;
+const step = (W - pad.l - pad.r) / n;
+const bw = step * 0.62;
+const x = (i: number) => pad.l + step * i + step / 2;
+const y = (p: number) => pad.t + (1 - (p - lo) / (hi - lo)) * priceH;
+const vMax = Math.max(...candles.map((c) => c.v));
+const vy = (v: number) => volTop + volH - (v / vMax) * volH;
+const f = (v: number) => v.toFixed(1);
+
+const resistance = 103.4;
+const support = 96.9;
+const breakoutX = x(30);
+const retestX = x(36);
+
+const ticks = [96, 100, 104, 108, 112];
+---
+
+<figure class="hero-chart" aria-labelledby="hero-chart-caption">
+  <div class="chrome" aria-hidden="true">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="chrome-title">Lesson figure: support, resistance and a breakout</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="hero-chart-title hero-chart-desc">
+    <title id="hero-chart-title">Annotated candlestick chart</title>
+    <desc id="hero-chart-desc">
+      Simulated prices move sideways between support near 97 and resistance near 103, break out above resistance on
+      heavy volume, pull back on light volume to retest the old resistance as support, then trend higher.
+    </desc>
+
+    <g class="grid">
+      {ticks.map((t) => <line x1={pad.l} x2={W - pad.r} y1={f(y(t))} y2={f(y(t))} />)}
+    </g>
+    <g class="axis">
+      {
+        ticks.map((t) => (
+          <text x={W - pad.r + 8} y={f(y(t))} dy="0.32em">
+            {t}
+          </text>
+        ))
+      }
+    </g>
+
+    <rect class="range" x={pad.l} y={f(y(resistance))} width={f(breakoutX - pad.l)} height={f(y(support) - y(resistance))}
+    ></rect>
+    <line class="level" x1={pad.l} x2={W - pad.r} y1={f(y(resistance))} y2={f(y(resistance))}></line>
+    <line class="level level--support" x1={pad.l} x2={f(breakoutX)} y1={f(y(support))} y2={f(y(support))}></line>
+
+    <g class="candles">
+      {
+        candles.map((c, i) => {
+          const up = c.c >= c.o;
+          const top = y(Math.max(c.o, c.c));
+          const bodyH = Math.max(1.5, Math.abs(y(c.o) - y(c.c)));
+          return (
+            <g class={up ? 'up' : 'down'}>
+              <line x1={f(x(i))} x2={f(x(i))} y1={f(y(c.h))} y2={f(y(c.l))} />
+              <rect x={f(x(i) - bw / 2)} y={f(top)} width={f(bw)} height={f(bodyH)} rx="1" />
+            </g>
+          );
+        })
+      }
+    </g>
+
+    <g class="volume">
+      {
+        candles.map((c, i) => (
+          <rect
+            class={i >= 30 && i <= 33 ? 'hot' : ''}
+            x={f(x(i) - bw / 2)}
+            y={f(vy(c.v))}
+            width={f(bw)}
+            height={f(volTop + volH - vy(c.v))}
+            rx="1"
+          />
+        ))
+      }
+    </g>
+    <text class="vol-label" x={pad.l} y={volTop - 8}>Volume</text>
+
+    <g class="notes">
+      <text x={pad.l + 6} y={f(y(resistance) - 8)}>Resistance</text>
+      <text x={pad.l + 6} y={f(y(support) + 18)}>Support</text>
+      <path d={`M${f(breakoutX - 70)} ${f(y(108.6))} L${f(breakoutX - 6)} ${f(y(106.4))}`} class="arrow"></path>
+      <text x={f(breakoutX - 74)} y={f(y(108.6) - 6)} text-anchor="end">Breakout on</text>
+      <text x={f(breakoutX - 74)} y={f(y(108.6) + 10)} text-anchor="end">rising volume</text>
+      <path d={`M${f(retestX + 6)} ${f(y(101.4))} L${f(retestX)} ${f(y(103.6))}`} class="arrow"></path>
+      <text x={f(W - pad.r - 4)} y={f(y(101.4) + 14)} text-anchor="end">Retest: old resistance</text>
+      <text x={f(W - pad.r - 4)} y={f(y(101.4) + 30)} text-anchor="end">acts as support</text>
+    </g>
+  </svg>
+  <figcaption id="hero-chart-caption">Illustration with simulated prices. Not a real market.</figcaption>
+</figure>
+
+<style>
+  .hero-chart {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 30px 60px -20px rgb(5 10 40 / 0.45), 0 2px 6px rgb(5 10 40 / 0.12);
+    overflow: hidden;
+    color: var(--ink);
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  .dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+  .dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .chrome-title {
+    font-weight: 550;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    padding: 6px 6px 0;
+    font-family: var(--font-sans);
+  }
+  .grid line {
+    stroke: var(--border);
+  }
+  .axis text {
+    fill: var(--ink-subtle);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .range {
+    fill: color-mix(in srgb, var(--brand) 7%, transparent);
+  }
+  .level {
+    stroke: var(--brand);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+  }
+  .up line,
+  .up rect {
+    stroke: var(--gain);
+    fill: var(--gain);
+  }
+  .down line {
+    stroke: var(--loss);
+  }
+  .down rect {
+    stroke: var(--loss);
+    fill: var(--surface);
+    stroke-width: 1.4;
+  }
+  .volume rect {
+    fill: color-mix(in srgb, var(--ink-subtle) 28%, transparent);
+  }
+  .volume rect.hot {
+    fill: var(--accent);
+  }
+  .vol-label {
+    fill: var(--ink-subtle);
+    font-size: 11px;
+  }
+  .notes text {
+    fill: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .arrow {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    fill: none;
+  }
+  @media (max-width: 600px) {
+    .notes text {
+      font-size: 19px;
+    }
+    .axis text {
+      font-size: 17px;
+    }
+  }
+  figcaption {
+    padding: 0.2rem 1rem 0.8rem;
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+</style>

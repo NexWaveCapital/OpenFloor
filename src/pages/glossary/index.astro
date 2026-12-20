@@ -1,0 +1,243 @@
+---
+import PageHero from '../../components/learning/PageHero.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { glossary, glossaryCategories } from '../../data/glossary';
+import { sections } from '../../data/sections';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLessons } from '../../lib/content';
+
+const section = sections.glossary;
+const lessons = await getLessons();
+const lessonTitle = new Map(lessons.map((l) => [l.id, l.data.title]));
+const sorted = [...glossary].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
+const groups = new Map<string, typeof sorted>();
+for (const t of sorted) {
+  const letter = t.term[0]!.toUpperCase();
+  groups.set(letter, [...(groups.get(letter) ?? []), t]);
+}
+const letters = [...groups.keys()];
+---
+
+<BaseLayout
+  title={section.title}
+  description={`Plain-English definitions of ${glossary.length} trading terms across stocks, options, futures, technical analysis and risk.`}
+  current="glossary"
+  searchSection={section.title}
+  crumbs={[{ label: section.title }]}
+>
+  <PageHero
+    title="Glossary"
+    lead="Plain-English definitions of the terms used across the academy. Where a lesson explains a term in depth, the definition links to it."
+    icon="book"
+    tone="brand"
+    stats={[{ value: glossary.length, label: 'terms defined' }]}
+  />
+
+  <section class="container section--tight glossary">
+    <div class="filters" data-pagefind-ignore>
+      <div class="field filter-input">
+        <label for="glossary-filter">Filter terms</label>
+        <input id="glossary-filter" class="input" type="search" placeholder="Type to filter, for example “margin”" autocomplete="off" />
+      </div>
+      <div class="field">
+        <span class="label" id="cat-label">Category</span>
+        <div class="chips" role="group" aria-labelledby="cat-label">
+          <button type="button" class="chip" aria-pressed="true" data-cat="">All</button>
+          {glossaryCategories.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{c}</button>)}
+        </div>
+      </div>
+      <nav class="letters" aria-label="Jump to letter">
+        {letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}
+      </nav>
+      <p class="small muted" role="status" aria-live="polite" data-glossary-count>{glossary.length} terms</p>
+    </div>
+
+    <div class="groups">
+      {
+        letters.map((letter) => (
+          <section class="group" id={`letter-${letter}`} aria-labelledby={`h-${letter}`} data-group>
+            <h2 id={`h-${letter}`} class="letter">{letter}</h2>
+            <dl>
+              {groups.get(letter)!.map((t) => (
+                <div class="term" id={t.id} data-term={`${t.term} ${(t.also ?? []).join(' ')} ${t.definition}`.toLowerCase()} data-cat={t.category}>
+                  <dt>
+                    <a class="anchor" href={`#${t.id}`}>{t.term}</a>
+                    <span class="badge">{t.category}</span>
+                  </dt>
+                  <dd>
+                    <p>{t.definition}</p>
+                    {t.also && <p class="small muted">Also called: {t.also.join(', ')}</p>}
+                    {t.lesson && lessonTitle.has(t.lesson) && (
+                      <p class="small">
+                        <Icon name="book" size={15} /> Learn more: <a href={`/${t.lesson}/`}>{lessonTitle.get(t.lesson)}</a>
+                      </p>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))
+      }
+    </div>
+    <p class="empty muted" hidden data-glossary-empty>No terms match. Try a shorter word, or <a href="/search/">search the whole academy</a>.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .glossary {
+    padding-bottom: var(--s-16);
+  }
+  .filters {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 5;
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-5);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-input {
+    max-width: 480px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .chip {
+    min-height: 40px;
+    padding: 0.3rem 0.9rem;
+    border-radius: 99px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: var(--text-sm);
+    font-weight: 550;
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
+  }
+  :root .chip[aria-pressed='true'] {
+    --on-brand: light-dark(#fff, #0a0e18);
+  }
+  .letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .letters a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-weight: 650;
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+  .letters a:hover {
+    background: var(--brand-soft);
+  }
+  .group {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-8);
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: calc(var(--header-h) + 220px);
+  }
+  .letter {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    color: var(--brand);
+  }
+  dl {
+    display: grid;
+    gap: var(--s-5) var(--s-10);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  }
+  .term {
+    scroll-margin-top: calc(var(--header-h) + 220px);
+    padding: var(--s-2) var(--s-3);
+    margin-inline: calc(-1 * var(--s-3));
+    border-radius: var(--radius);
+  }
+  .term:target {
+    background: var(--brand-soft);
+  }
+  dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .anchor {
+    font-weight: 700;
+    font-size: var(--text-lg);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .anchor:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  dd {
+    margin: var(--s-1) 0 0;
+    display: grid;
+    gap: var(--s-1);
+  }
+  dd .small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .empty {
+    padding-block: var(--s-10);
+  }
+  @media (max-width: 899px) {
+    .filters {
+      position: static;
+    }
+    .group,
+    .term {
+      scroll-margin-top: calc(var(--header-h) + 16px);
+    }
+  }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#glossary-filter')!;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const terms = Array.from(document.querySelectorAll<HTMLElement>('[data-term]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+  const count = document.querySelector<HTMLElement>('[data-glossary-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-glossary-empty]')!;
+  let category = '';
+
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const t of terms) {
+      const visible = (!q || t.dataset.term!.includes(q)) && (!category || t.dataset.cat === category);
+      t.hidden = !visible;
+      if (visible) shown++;
+    }
+    for (const g of groups) g.hidden = !g.querySelector('[data-term]:not([hidden])');
+    count.textContent = `${shown} term${shown === 1 ? '' : 's'}`;
+    empty.hidden = shown > 0;
+  }
+
+  input.addEventListener('input', apply);
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      category = chip.dataset.cat ?? '';
+      for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+      apply();
+    });
+  }
+</script>
