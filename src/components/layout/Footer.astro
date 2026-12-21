@@ -44,7 +44,9 @@ const years = year > site.startYear ? `${site.startYear}–${year}` : `${site.st
 
     <div class="bottom">
       <p>
-        © {years} {site.operator}. Lesson content: {site.contentLicense.label.toLowerCase()}.{' '}
+        © {years} {site.operator}. Lessons and diagrams:{' '}
+        <a href={site.contentLicense.url} rel="license noopener">{site.contentLicense.label}</a>. Code:{' '}
+        <a href={site.codeLicense.url} rel="noopener">{site.codeLicense.label}</a>.{' '}
         <a href="/licensing/">Sources and licensing</a>
       </p>
       <p>Built with open-source software. No cookies, no tracking.</p>

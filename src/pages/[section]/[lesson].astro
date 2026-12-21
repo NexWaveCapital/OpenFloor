@@ -56,6 +56,8 @@ const jsonLd = {
   datePublished: data.published.toISOString().slice(0, 10),
   ...(data.updated ? { dateModified: data.updated.toISOString().slice(0, 10) } : {}),
   isAccessibleForFree: true,
+  license: site.contentLicense.url,
+  copyrightHolder: { '@type': 'Organization', name: site.operator },
   inLanguage: 'en',
   teaches: data.objectives,
   publisher: { '@type': 'Organization', name: site.name },
@@ -144,6 +146,11 @@ const jsonLd = {
         <p class="lesson-disclaimer small" data-pagefind-ignore>
           Educational content only, not investment advice. Examples use hypothetical numbers. Trading involves substantial
           risk of loss. <a href="/disclaimer/">Full disclaimer</a>
+        </p>
+        <p class="lesson-license small" data-pagefind-ignore>
+          © {data.published.getUTCFullYear()} {site.operator}. You may share and adapt this lesson for non-commercial use under{' '}
+          <a href={site.contentLicense.url} rel="license noopener">{site.contentLicense.label}</a>, with credit.{' '}
+          <a href="/licensing/">How to reuse it</a>
         </p>
 
         <nav class="pager" aria-label="Lessons in this section" data-pagefind-ignore>
@@ -342,6 +349,11 @@ const jsonLd = {
   .sources a :global(.icon) {
     margin-left: 3px;
     vertical-align: -1px;
+  }
+  .lesson-license {
+    max-width: var(--prose);
+    margin-top: var(--s-2);
+    color: var(--ink-subtle);
   }
   .lesson-disclaimer {
     max-width: var(--prose);

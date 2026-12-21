@@ -62,8 +62,9 @@ Last updated: 2026-12-21 · Phase 3 (options strategies, Greeks and tools) compl
 
 ### 5. Issues requiring your decision
 
-Unchanged (see the Phase 1 table below): content license, code license, hosting and DNS, what lives at
-`nexwavecapital.net` today, and whether Development sits behind Cloudflare Access. Nothing new.
+Licenses decided on 2026-12-21 (CC BY-NC-SA 4.0 for content, MIT for code) and applied. Still open (see
+the Phase 1 table below): hosting and DNS, what lives at `nexwavecapital.net` today, and whether
+Development sits behind Cloudflare Access.
 
 ### 6. Next task
 
@@ -244,8 +245,8 @@ build, link check). The site is in the repository on the `develop` branch; it is
 | # | Decision | Options | Recommendation |
 | --- | --- | --- | --- |
 | 1 | Site name | **Decided 2026-12-20: OpenFloor Academy.** | A trademark search before the public launch is still advised (Phase 8). |
-| 2 | Lesson content license | Keep "All rights reserved"; CC BY-NC-SA 4.0; CC BY-SA 4.0 | **CC BY-NC-SA 4.0**: teachers and non-profits can reuse and adapt with credit, but nobody can resell the lessons as a paid course. An open license cannot be withdrawn later, so it needs your yes. |
-| 3 | Code license | None (all rights reserved); MIT | **MIT** (the repository is public already). |
+| 2 | Lesson content license | **Decided 2026-12-21: CC BY-NC-SA 4.0.** | Applied: `LICENSE-CONTENT.md`, footer, licensing page, every lesson. |
+| 3 | Code license | **Decided 2026-12-21: MIT.** | Applied: `LICENSE`, `package.json`. |
 | 4 | Hosting and DNS | Cloudflare Pages with DNS moved to Cloudflare; Hostinger upload | **Cloudflare Pages**: free, global, separate Development and Production. Needs the domain's nameservers moved to Cloudflare, after copying any existing records (email especially). |
 | 5 | What lives at `nexwavecapital.net` today | Academy replaces it; academy on a subdomain such as `academy.nexwavecapital.net` | Depends on what is there now; if anything, the subdomain avoids replacing it. |
 | 6 | Development access | Public but hidden from search; behind Cloudflare Access sign-in | Cloudflare Access (free up to 50 users) if you want reviewers only. |
@@ -274,3 +275,4 @@ tracks.
 | 2026-12-21 | Options Intermediate track complete (15 lessons); glossary at 216 terms. |
 | 2026-12-21 | All 19 options strategy lessons; glossary at 229 terms. |
 | 2026-12-21 | Expected move calculator, time decay explorer, before-expiration chart in the payoff calculator; Phase 3 done. |
+| 2026-12-21 | Licenses decided and applied: CC BY-NC-SA 4.0 for content, MIT for code. |

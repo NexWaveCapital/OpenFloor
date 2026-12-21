@@ -12,14 +12,19 @@ export const site = {
   repoUrl: 'https://github.com/NexWaveCapital/MasterWebsite',
   startYear: 2026,
   /**
-   * License for the original lesson content. Kept as "all rights reserved" until the
-   * owner chooses an open license (see docs/ASSESSMENT.md). Opening it later is easy;
-   * closing an open license later is not.
+   * License for the original educational content (lessons, glossary, page text, diagrams).
+   * Decided by the owner on 2026-12-21. See LICENSE-CONTENT.md.
    */
   contentLicense: {
-    label: 'All rights reserved',
-    note: 'An open content license is under review.',
-    url: null as string | null,
+    label: 'CC BY-NC-SA 4.0',
+    name: 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International',
+    url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  },
+  /** License for the source code. Decided by the owner on 2026-12-21. See LICENSE. */
+  codeLicense: {
+    label: 'MIT',
+    name: 'MIT License',
+    url: 'https://github.com/NexWaveCapital/MasterWebsite/blob/develop/LICENSE',
   },
   locale: 'en-US',
 } as const;

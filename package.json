@@ -2,6 +2,7 @@
   "name": "openfloor-academy",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "A free, independent trading education website for stocks, options and futures.",
   "engines": {

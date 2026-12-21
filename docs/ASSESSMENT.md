@@ -98,11 +98,11 @@ These are the points I would want a securities or media lawyer to confirm before
    on click, so no third-party request happens until the reader asks for it.
 7. **Privacy.** No cookies, no analytics, no accounts, no external requests. The privacy page says so. If
    analytics are ever added, prefer a cookieless, self-hostable tool and update the page first.
-8. **Content license (decision needed).** Original lessons are currently "All rights reserved". An open
-   license such as CC BY-SA 4.0 or CC BY-NC-SA 4.0 would fit the "free university" mission and let teachers
-   reuse material, but it cannot be withdrawn once granted. See the decision list in `PROJECT_STATUS.md`.
-9. **Code license.** The repository is public with no license file, which legally means "all rights
-   reserved" for the code too. Adding MIT would let others reuse the code; keeping it closed is also fine.
+8. **Content license (decided 2026-12-21: CC BY-NC-SA 4.0).** Teachers and non-profits can reuse and adapt
+   lessons with credit; nobody can resell them. The grant cannot be withdrawn for copies already shared.
+   See `LICENSE-CONTENT.md`.
+9. **Code license (decided 2026-12-21: MIT).** See `LICENSE`. The licenses do not cover the brand name and
+   logo, which stay protected as trademarks.
 10. **Brand name.** Name searches below are not a trademark clearance. A USPTO search (and in other markets
     you care about) is worth doing before printing anything.
 

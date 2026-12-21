@@ -69,5 +69,9 @@ The topic then links from its hub, learning paths, search and the homepage's "Re
 
 ## Licensing
 
-Lesson content: all rights reserved, pending a decision on an open content license.
-Code: no license has been chosen yet. Fonts: Inter and Source Serif 4 under the SIL Open Font License.
+- **Code:** MIT License (`LICENSE`).
+- **Educational content** (lessons in `src/content/`, glossary definitions, page text, diagrams):
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (`LICENSE-CONTENT.md`). Free to share
+  and adapt for non-commercial use with credit, under the same license.
+- **Not licensed:** the OpenFloor Academy name and logo, and third-party trademarks.
+- **Fonts:** Inter and Source Serif 4 under the SIL Open Font License 1.1.
