@@ -1,0 +1,120 @@
+---
+title: Delta
+description: How much an option's price moves when the underlying moves, why delta runs from 0 to 1 for calls and 0 to −1 for puts, how it changes with strike and time, and how traders use it to size and hedge positions.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Use delta to estimate an option's price change for a move in the underlying.
+  - Explain why delta differs between calls and puts and across strikes.
+  - Describe how delta changes as expiration approaches.
+  - Use delta to compare an option position with a share position and to build a delta-neutral hedge.
+keyTerms: [delta, gamma, delta-neutral, in-the-money, out-of-the-money, at-the-money, contract-multiplier]
+related: [options/gamma, options/theta, options/itm-atm-and-otm, options/option-pricing-models]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: Technical Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/technical-information
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+Delta is the first Greek most traders learn, and the one they use most. It answers a simple question: **if the underlying moves $1, how much does this option move?** The Options Industry Council describes it as the ratio of the option's theoretical price change to the price change of the underlying.
+
+The numbers in this lesson come from the Black-Scholes model for a $100 stock, 25% volatility, a 4% interest rate and no dividends. You can reproduce any of them with the [option pricing calculator](/tools/option-pricing-calculator/).
+
+## Reading delta
+
+- A **call** has a delta between **0 and 1**. A call with a delta of 0.53 gains about $0.53 per share when the stock rises $1, and loses about $0.53 when it falls $1.
+- A **put** has a delta between **0 and −1**. A put with a delta of −0.47 gains about $0.47 per share when the stock **falls** $1.
+- One standard contract covers 100 shares, so multiply by 100 for dollars per contract. A delta of 0.53 is about **$53 per contract** for a $1 move.
+
+<Example title="Delta in action">
+  A 30-day call with a $100 strike costs **$3.02** with the stock at $100. Its delta is **0.533**.
+
+  - Delta predicts that a $1 rise lifts the call to about $3.02 + $0.53 = $3.55.
+  - The model's actual price at $101 is **$3.58**. The difference comes from gamma: delta itself rose, to 0.587, during the move.
+</Example>
+
+Delta is an estimate for **small** moves. For larger moves, delta changes along the way, which is what [gamma](/options/gamma/) measures.
+
+## Delta by strike
+
+How far in or out of the money an option is sets its delta.
+
+| Strike | Call price | Call delta | Put price | Put delta |
+| --- | --- | --- | --- | --- |
+| $90 | $10.49 | 0.940 | $0.19 | −0.060 |
+| $95 | $6.21 | 0.787 | $0.90 | −0.213 |
+| $100 | $3.02 | 0.533 | $2.69 | −0.467 |
+| $105 | $1.17 | 0.275 | $5.82 | −0.725 |
+| $110 | $0.35 | 0.106 | $9.99 | −0.894 |
+
+*Black-Scholes values: stock $100, 30 days, 25% volatility, 4% rate, no dividends.*
+
+A few patterns are worth remembering:
+
+- **At the money**, delta is close to 0.50 for calls and −0.50 for puts. A call's delta is usually slightly above 0.50 because of interest rates.
+- **Deep in the money**, options behave almost like the stock: the $90 call moves 94 cents per dollar.
+- **Far out of the money**, options barely react to small moves: the $110 call moves about 11 cents per dollar.
+- For the same strike, **call delta minus put delta is about 1**. With no dividends, 0.533 − (−0.467) = 1.000.
+
+## Delta and time
+
+As expiration approaches, delta moves toward its final value: 1 for options that will finish in the money and 0 for those that will not. The OIC notes that in-the-money options approach a delta of 1.00 near expiration.
+
+| Days to expiration | $95 call (in the money) | $100 call (at the money) | $105 call (out of the money) |
+| --- | --- | --- | --- |
+| 60 | 0.733 | 0.546 | 0.357 |
+| 30 | 0.787 | 0.533 | 0.275 |
+| 14 | 0.865 | 0.522 | 0.173 |
+| 7 | 0.936 | 0.516 | 0.085 |
+| 2 | 0.997 | 0.508 | 0.004 |
+
+*Stock unchanged at $100. Same model inputs as above.*
+
+Near expiration, delta becomes very sensitive to the stock price. An at-the-money option can swing from a delta near 0 to near 1 with a small move. That is the high gamma of short-dated options.
+
+## Delta as share equivalents
+
+Delta lets you compare any option position with a share position.
+
+**Position delta = delta × 100 × number of contracts** (negative for short options)
+
+<Example title="Comparing exposure (model values from the table above)">
+  - Long 5 calls at the $100 strike: 0.533 × 100 × 5 = **+267 share equivalents**. For small moves, the position behaves like owning about 267 shares.
+  - Short 3 puts at the $95 strike: −(−0.213) × 100 × 3 = **+64 share equivalents**. Selling puts is a bullish position.
+  - Together: about **+330 deltas**. A $1 rise in the stock adds roughly $330 to the position.
+</Example>
+
+Traders add up deltas across positions to see their total directional exposure in one number.
+
+## Delta-neutral hedging
+
+A position with a total delta near zero is **delta-neutral**: small moves in the underlying barely change its value. Market makers use this constantly. If they sell calls to a customer, they buy shares to offset the delta.
+
+<Example title="Hedging sold calls">
+  A market maker sells 10 calls with a delta of 0.533. Position delta: −0.533 × 100 × 10 = **−533**.
+
+  Buying **533 shares** brings the total to zero. As the stock moves, delta changes, so the hedge must be adjusted over time.
+</Example>
+
+Delta-neutral does not mean risk-free. The position is still exposed to gamma, time decay and volatility.
+
+## Delta as a rough probability
+
+Many traders read a call's delta as a rough chance that the option finishes in the money: a 0.25-delta call "has about a 25% chance." Under the model it is only an approximation; the closer measure is the model's N(d2) figure, which for the $105 call above is 25.1% against a delta of 0.275. Neither is a forecast. Both depend on the volatility you assume, and real prices do not follow the model exactly.
+
+## Key takeaways
+
+- Delta estimates an option's price change for a $1 move in the underlying: 0 to 1 for calls, 0 to −1 for puts.
+- At-the-money options have deltas near ±0.50; deep in-the-money options approach ±1; far out-of-the-money options approach 0.
+- As expiration nears, delta moves toward 1 or 0, and becomes very sensitive to price.
+- Delta × 100 × contracts gives a share-equivalent exposure you can add across positions.
+- A delta-neutral position is protected from small moves only; gamma, theta and vega still apply.

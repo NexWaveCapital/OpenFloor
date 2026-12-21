@@ -1,0 +1,121 @@
+---
+title: Put-call parity
+description: The pricing link between a call and a put with the same strike and expiration, how to check it with real numbers, how it creates synthetic positions, and where it holds only approximately.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - State put-call parity and check it with example prices.
+  - Build synthetic long and short stock from calls and puts.
+  - Explain how conversions and reversals keep call and put prices in line.
+  - Describe how dividends and early exercise affect the relationship.
+keyTerms: [put-call-parity, synthetic-position, call-option, put-option, risk-free-rate, american-style-option, european-style-option]
+related: [options/rho, options/option-pricing-models, options/american-and-european-options, options/calls-and-puts]
+tools: [/tools/option-payoff-calculator/, /tools/option-pricing-calculator/]
+sources:
+  - title: Put/Call Parity
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/put-call-parity
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A call and a put on the same stock, with the same strike and the same expiration, are not priced independently. The Options Industry Council calls **put/call parity** the pricing relationship that exists between them. If you know the stock price, the interest rate and one option's price, you can work out what the other should cost.
+
+## The relationship
+
+For options that can only be exercised at expiration, on a stock that pays no dividends:
+
+**Call − Put = Stock price − Present value of the strike**
+
+The present value of the strike is the strike discounted at the risk-free rate for the time to expiration: K × e^(−r × T). The OIC writes the same relationship as c = S + p − Xe^(−rT).
+
+<Example title="Checking parity">
+  Stock $100, strike $100, 4% rate, 25% volatility, no dividends. Black-Scholes prices:
+
+  | Expiration | Call | Put | Call − Put | Stock − PV(strike) |
+  | --- | --- | --- | --- | --- |
+  | 30 days | $3.021 | $2.693 | $0.328 | $100 − $99.672 = $0.328 |
+  | 1 year | $11.837 | $7.916 | $3.921 | $100 − $96.079 = $3.921 |
+
+  The two sides match exactly. With a $95 strike and 30 days, the call minus the put is $5.312, again equal to $100 minus the present value of $95.
+</Example>
+
+Notice what this implies: **with interest rates above zero, an at-the-money call costs more than the matching put**, and the gap grows with time to expiration. That is the same effect described in [rho](/options/rho/).
+
+## Why it must hold
+
+Consider two portfolios, held to expiration:
+
+- **Portfolio A:** one call, plus cash equal to the present value of the strike, earning interest.
+- **Portfolio B:** one put, plus one share of stock.
+
+At expiration both are worth the same in every case:
+
+| Stock at expiration | Portfolio A | Portfolio B |
+| --- | --- | --- |
+| Above the strike (say $110) | Call worth $10 + cash grown to $100 = **$110** | Put worth $0 + stock $110 = **$110** |
+| Below the strike (say $90) | Call worth $0 + cash $100 = **$100** | Put worth $10 + stock $90 = **$100** |
+
+Two portfolios with identical payoffs in every outcome must cost the same today. Otherwise a trader could buy the cheaper one, sell the dearer one and lock in the difference with no risk. Rearranging "call + PV(strike) = put + stock" gives the formula above.
+
+## Synthetic positions
+
+Rearranging parity shows how to copy one position with others. With the same strike and expiration:
+
+| Synthetic position | Built from |
+| --- | --- |
+| Long stock | Long call + short put |
+| Short stock | Long put + short call |
+| Long call | Long stock + long put |
+| Long put | Short stock + long call |
+| Short call | Short stock + short put |
+| Short put | Long stock + short call |
+
+The OIC lists synthetic long stock as long call and short put, and synthetic short stock as long put and short call. The last row explains why a covered call (long stock + short call) has the same shape as a short put.
+
+<PayoffChart
+  id="pcp-synthetic-long"
+  title="Synthetic long stock: long $100 call + short $100 put, 30 days"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 100, premium: 2.69, quantity: 1 },
+  ]}
+  min={80}
+  max={120}
+  summary={false}
+  caption="Original diagram. Profit and loss per contract at expiration. The line is straight like owning 100 shares bought at $100.33: the strike plus the $0.33 net cost. That small cost reflects the interest saved by not paying $100 for the shares today."
+/>
+
+Synthetics are not just theory. A synthetic long stock carries the same downside as owning the stock, plus the obligations of a short put, and it requires margin. Its risk is the stock's risk.
+
+## Conversions and reversals
+
+Market makers and arbitrage traders watch parity constantly.
+
+- A **conversion** combines long stock with a long put and a short call at the same strike and expiration. The OIC also calls it conversion arbitrage. It is used when the call is expensive relative to the put.
+- A **reversal** (reverse conversion) combines short stock with a long call and a short put. It is used when the put is expensive relative to the call.
+
+Each locks in a known value at expiration. If the prices today allow a profit after costs, traders do the trade, and their buying and selling pushes prices back toward parity. That is why large, lasting violations are rare in liquid options.
+
+## Where parity is only approximate
+
+- **Dividends.** The stock's holder receives dividends and the call holder does not. With expected dividends: Call − Put = Stock − PV(dividends) − PV(strike). A large dividend makes calls cheaper and puts dearer.
+- **American-style options.** Most U.S. stock options can be exercised early. The right to exercise early adds value, so parity becomes a range instead of an exact equation. Early exercise is covered in [exercise and assignment](/options/exercise-and-assignment/).
+- **Real-world costs.** Bid-ask spreads, commissions, borrowing costs for short stock and the rate a trader actually earns or pays all leave room for small gaps.
+
+## Using parity in practice
+
+- **Sanity check quotes.** If a call and a put at the same strike look far out of line, check for a dividend, an early exercise effect or a stale quote before assuming a bargain.
+- **Pick the cheaper route.** A synthetic position may be cheaper to trade than the real one, after spreads, in some cases.
+- **Understand strategies.** Many strategies that look different have the same payoff. A covered call and a short put at the same strike behave alike; so do a protective put and a long call.
+
+## Key takeaways
+
+- Call − Put = Stock − PV(strike) for European options on a non-dividend stock.
+- With positive interest rates, at-the-money calls cost more than matching puts.
+- Calls, puts and stock can be combined to copy each other: synthetic positions.
+- Conversions and reversals by arbitrage traders keep prices close to parity.
+- Dividends, early exercise and trading costs make parity approximate in practice.

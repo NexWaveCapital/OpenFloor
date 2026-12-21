@@ -1,0 +1,119 @@
+---
+title: Gamma
+description: How fast an option's delta changes as the underlying moves, why gamma peaks at the money and near expiration, and what being long or short gamma means for a position.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain gamma as the rate of change of delta.
+  - Describe where gamma is largest, by strike and by time to expiration.
+  - Use delta and gamma together to estimate an option's price after a larger move.
+  - Compare long-gamma and short-gamma positions and the trade-off with time decay.
+keyTerms: [gamma, delta, delta-neutral, at-the-money, theta]
+related: [options/delta, options/theta, options/time-decay, options/vega]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+[Delta](/options/delta/) tells you how much an option moves for a $1 move in the stock. But delta does not stay put. **Gamma** measures how much delta itself changes for each $1 move. The Options Industry Council describes it as the rate of change of delta.
+
+The numbers below use the Black-Scholes model with a $100 stock, 25% volatility, a 4% rate and no dividends. You can check them in the [option pricing calculator](/tools/option-pricing-calculator/).
+
+## Reading gamma
+
+A 30-day call with a $100 strike has a delta of **0.533** and a gamma of **0.0555**.
+
+- If the stock rises $1, delta rises by about 0.0555, to roughly 0.589.
+- If the stock falls $1, delta falls by about 0.0555, to roughly 0.478.
+
+Long calls and long puts both have **positive gamma**. As the stock rises, a call gains delta and a put loses negative delta. Either way, the position becomes more bullish as the price rises and more bearish as it falls. Short options have **negative gamma**, which works the other way.
+
+## Why gamma matters: curved prices
+
+Because delta changes along the way, an option's price is a curve, not a straight line. Delta alone underestimates gains and overstates losses for an option buyer.
+
+<Example title="Delta alone versus delta plus gamma">
+  The $100 call above costs **$3.02** with the stock at $100.
+
+  | Stock price | Delta-only estimate | Delta + gamma estimate | Model price |
+  | --- | --- | --- | --- |
+  | $96 | $0.89 | $1.34 | $1.34 |
+  | $98 | $1.96 | $2.07 | $2.07 |
+  | $102 | $4.09 | $4.20 | $4.20 |
+  | $104 | $5.15 | $5.60 | $5.57 |
+
+  The delta + gamma estimate adds one half × gamma × (move)². For a $4 rise, that is 0.5 × 0.0555 × 16 = about $0.44 on top of the delta estimate.
+</Example>
+
+The curvature works in the buyer's favor in both directions: gains grow faster than a straight line, and losses grow slower. That is what positive gamma buys.
+
+## Where gamma is largest
+
+Gamma is highest for **at-the-money** options and grows sharply as expiration approaches.
+
+| Strike | Gamma, 30 days | Gamma, 7 days |
+| --- | --- | --- |
+| $90 | 0.0167 | 0.0010 |
+| $95 | 0.0405 | 0.0362 |
+| $100 | 0.0555 | 0.1151 |
+| $105 | 0.0465 | 0.0451 |
+| $110 | 0.0255 | 0.0029 |
+
+*Black-Scholes values for calls; a put with the same strike and expiration has the same gamma.*
+
+With 30 days left, gamma is spread over a wide range of strikes. With 7 days left, it is concentrated near the current price: the at-the-money option's gamma has doubled, while the options $10 away have almost none.
+
+| Days to expiration | At-the-money gamma |
+| --- | --- |
+| 60 | 0.0391 |
+| 30 | 0.0555 |
+| 14 | 0.0814 |
+| 7 | 0.1151 |
+| 2 | 0.2155 |
+
+Two days before expiration, a $1 move changes the at-the-money option's delta by more than 0.21. A few dollars can take it from a coin flip to nearly certain, or nearly worthless.
+
+## Long gamma versus short gamma
+
+**Long gamma** (owning options) means the position gains from large moves in either direction once delta is hedged. **Short gamma** (selling options) means large moves hurt, and the faster they come, the more they hurt.
+
+<Example title="A $4 move against a short straddle">
+  A trader sells one call and one put at the $100 strike. The stock jumps from $100 to $104 immediately.
+
+  - **30 days to expiration:** the pair is worth $5.71 before and $6.82 after, a loss of about **$110** per pair. Position gamma is 11.1 deltas per $1.
+  - **7 days to expiration:** the pair is worth $2.76 before and $4.51 after, a loss of about **$175** per pair. Position gamma is 23.0 deltas per $1.
+
+  The same move costs more with a week left, because gamma is roughly twice as large. The position's delta goes from nearly flat to −76 shares after the move.
+</Example>
+
+Traders sometimes describe short-dated option selling as "picking up nickels in front of a steamroller." The daily income from [time decay](/options/time-decay/) is larger near expiration, and so is the damage a sudden move can do.
+
+## The gamma and theta trade-off
+
+Positive gamma is not free. Under the model, the options with the most gamma also lose the most value each day to [theta](/options/theta/). An at-the-money option two days before expiration has the highest gamma in the table above and also the fastest time decay.
+
+Roughly, an option buyer pays theta every day for the chance that the stock moves enough for gamma to pay off. An option seller collects theta and accepts the gamma risk. Neither side has a built-in edge: the result depends on whether the stock actually moves more or less than the volatility priced into the option.
+
+## Gamma and hedging
+
+A [delta-neutral](/options/delta/) position only stays neutral while the stock is still. With gamma, delta drifts as the stock moves, so the hedge must be adjusted.
+
+- A **long-gamma** hedger sells shares as the stock rises and buys as it falls: selling high and buying low. These adjustments can earn back some of the time decay.
+- A **short-gamma** hedger must buy as the stock rises and sell as it falls: buying high and selling low. These adjustments add to losses in a fast market.
+
+Near expiration, high gamma can make hedging difficult and can make assignment outcomes uncertain for options that are close to the money. The OCC's disclosure document describes the risks of option writing and assignment in detail.
+
+## Key takeaways
+
+- Gamma is the change in delta for a $1 move in the underlying.
+- Long options have positive gamma; short options have negative gamma.
+- Gamma is highest at the money and rises sharply as expiration nears.
+- Delta plus gamma gives a much better estimate of price after larger moves than delta alone.
+- High gamma comes with high time decay: buyers pay for it, sellers are paid to carry its risk.

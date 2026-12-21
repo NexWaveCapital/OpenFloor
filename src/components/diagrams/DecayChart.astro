@@ -1,0 +1,105 @@
+---
+/**
+ * Option value against days to expiration, worked out at build time with
+ * Black-Scholes. Used in lessons on theta and time decay. The stock price and
+ * volatility stay fixed, so the curves show the effect of time alone.
+ */
+import { blackScholes } from '../../lib/pricing';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+
+interface Props {
+  id: string;
+  strikes: number[];
+  type?: 'call' | 'put';
+  spot?: number;
+  vol?: number;
+  rate?: number;
+  maxDays?: number;
+  /** Plot the whole price or only the extrinsic (time) value. */
+  value?: 'price' | 'extrinsic';
+  title?: string;
+  caption?: string;
+}
+
+const {
+  id,
+  strikes,
+  type = 'call',
+  spot = 100,
+  vol = 0.25,
+  rate = 0.04,
+  maxDays = 90,
+  value = 'price',
+  title,
+  caption,
+} = Astro.props;
+
+const at = (strike: number, days: number) => {
+  const r = blackScholes({ type, spot, strike, years: days / 365, vol, rate });
+  return value === 'extrinsic' ? Math.max(0, r.price - r.intrinsic) : r.price;
+};
+
+const label = (k: number) => {
+  const moneyness = k === spot ? 'at the money' : (type === 'call' ? k < spot : k > spot) ? 'in the money' : 'out of the money';
+  return `$${k} ${type} (${moneyness})`;
+};
+
+const series = strikes.map((k) => {
+  const points: [number, number][] = [];
+  for (let d = maxDays; d >= 0; d -= 1) points.push([d, at(k, d)]);
+  return { label: label(k), points };
+});
+
+const what = value === 'extrinsic' ? 'Extrinsic value' : 'Option value';
+const heading = title ?? `${what} as expiration approaches`;
+const marks = [maxDays, 30, 7, 0].filter((d, i, a) => d <= maxDays && a.indexOf(d) === i);
+const desc =
+  `${what} by days to expiration, stock unchanged at $${spot}, ${Math.round(vol * 100)}% volatility. ` +
+  strikes
+    .map((k) => `${label(k)}: ${marks.map((d) => `$${at(k, d).toFixed(2)} at ${d} days`).join(', ')}.`)
+    .join(' ');
+
+const chart = { title: heading, desc, xReverse: true, xLabel: 'Days to expiration' };
+const svg = lineSvg(series, { ...chart, id });
+const svgSm = lineSvg(series, { ...chart, id: `${id}-sm`, width: 400, height: 300 });
+---
+
+<figure class="chart-figure">
+  <div class="chart-lg"><Fragment set:html={svg} /></div>
+  <div class="chart-sm"><Fragment set:html={svgSm} /></div>
+  <ul class="lc-legend" aria-hidden="true">
+    {
+      series.map((s, i) => (
+        <li>
+          <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+            <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i % SERIES_CLASSES.length]}`} />
+          </svg>
+          {s.label}
+        </li>
+      ))
+    }
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .lc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    margin: var(--s-3) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .lc-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .lc-legend svg {
+    width: 28px;
+    flex: none;
+  }
+</style>

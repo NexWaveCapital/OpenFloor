@@ -65,3 +65,49 @@
   font-size: var(--text-sm);
   color: var(--ink-subtle);
 }
+
+/* Line charts (time decay and other curves). Series differ by dash as well as colour. */
+.payoff-svg .lc-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.payoff-svg .lc-s1 {
+  stroke: var(--ink);
+}
+
+.payoff-svg .lc-s2 {
+  stroke: var(--brand);
+  stroke-dasharray: 9 5;
+}
+
+.payoff-svg .lc-s3 {
+  stroke: var(--options);
+  stroke-dasharray: 2 5;
+}
+
+.payoff-svg .lc-s4 {
+  stroke: var(--futures);
+  stroke-dasharray: 12 4 2 4;
+}
+
+.payoff-svg .lc-axis {
+  font-size: 12px;
+}
+
+/* Charts render twice: a wide version and a compact one with fewer ticks, so labels stay
+   legible on phones. Only one is displayed (and exposed to assistive technology) at a time. */
+.chart-sm {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .chart-lg {
+    display: none;
+  }
+  .chart-sm {
+    display: block;
+  }
+}

@@ -14,12 +14,14 @@ interface Props {
 
 const { legs, min, max, title, caption, id, summary = true } = Astro.props;
 const svg = payoffSvg(legs, { min, max, title, id });
+const svgSm = payoffSvg(legs, { min, max, title, id: `${id}-sm`, width: 400, height: 300 });
 const s = analyze(legs);
 const fmt = (v: number | null) => (v === null ? 'Unlimited' : money(v));
 ---
 
 <figure class="chart-figure">
-  <Fragment set:html={svg} />
+  <div class="chart-lg"><Fragment set:html={svg} /></div>
+  <div class="chart-sm"><Fragment set:html={svgSm} /></div>
   {
     summary && (
       <dl class="pf-summary">

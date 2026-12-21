@@ -1,0 +1,93 @@
+---
+title: Probability of profit
+description: How option platforms estimate the chance a trade makes money at expiration, how to calculate it from the breakeven, why a high probability of profit does not mean a good trade, and what the estimate leaves out.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain how probability of profit is estimated from breakeven prices and volatility.
+  - Compare probability of profit for buying and selling options.
+  - Combine probability with payoff size to judge a trade's expectancy.
+  - List the assumptions and limits behind any probability estimate.
+keyTerms: [probability-of-profit, breakeven, implied-volatility, delta, expectancy, risk-neutral-probability]
+related: [options/expected-move, options/delta, risk-management/risk-reward-ratio, options/implied-volatility]
+tools: [/tools/option-pricing-calculator/, /tools/option-payoff-calculator/]
+sources:
+  - title: Technical Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/technical-information
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+---
+
+Many trading platforms show a **probability of profit (POP)** next to an options trade: the estimated chance that the position is worth more than it cost at expiration. It is a useful number, but it answers a narrow question, and it is only as good as the assumptions behind it.
+
+## How it is estimated
+
+Every option position has one or more [breakeven](/options/calls-and-puts/) prices at expiration. Probability of profit is the estimated chance that the stock finishes on the profitable side of them.
+
+To estimate that chance, platforms typically use the same model that prices the options. The OIC notes that most option pricing models assume stock prices are log-normally distributed. Using implied volatility as the width of that distribution gives a probability for any price level.
+
+The examples below use a $100 stock, 25% volatility, a 4% rate and 30 days to expiration. Probabilities are model estimates, not forecasts.
+
+## Buying versus selling
+
+| Position | Cost or credit | Breakeven | Probability of profit | Max profit | Max loss |
+| --- | --- | --- | --- | --- | --- |
+| Buy $100 call | $3.02 debit | $103.02 | about 34% | Unlimited | $302 |
+| Buy $110 call | $0.35 debit | $110.35 | about 9% | Unlimited | $35 |
+| Sell $95 put | $0.90 credit | $94.10 | about 80% | $90 | $9,410 |
+| Sell $95/$90 put spread | $0.70 credit | $94.30 | about 80% | $70 | $430 |
+
+*Per contract, before commissions. Model estimates.*
+
+The pattern is the same everywhere:
+
+- **Buyers** usually have a probability of profit below 50%, with limited losses and the chance of large gains.
+- **Sellers** usually have a probability of profit above 50%, with limited gains and the chance of large losses.
+
+FINRA reminds investors that the premium received is the most an option seller can make, while the seller's potential loss can be much larger.
+
+## Probability is half the picture
+
+A trade that wins often can still lose money over time if its losses are large. What matters is **expectancy**: the average result per trade, combining how often you win with how much you win and lose. The [risk-reward ratio lesson](/risk-management/risk-reward-ratio/) covers this in detail.
+
+<Example title="The put spread, in more detail">
+  The $95/$90 bull put spread collects $70 and risks $430. The model estimates:
+
+  - About **77%**: the stock finishes above $95 and the full $70 is kept.
+  - About **3%**: the stock finishes between $94.30 and $95, a small profit.
+  - About **13%**: the stock finishes between $90 and $94.30, a partial loss up to $430.
+  - About **7%**: the stock finishes below $90, the full $430 loss.
+
+  A high probability of profit, but the losses, when they come, are several times the gains.
+</Example>
+
+Under the pricing model, the expected value of buying or selling an option at its model price is roughly zero before costs: higher probability is always paid for with worse payoffs. A real edge comes only if your view of the stock's distribution is better than the market's, and that is hard to know in advance.
+
+## Delta as a shortcut
+
+The [delta](/options/delta/) of an option is often used as a rough stand-in for the chance it finishes in the money. A 0.30-delta call is read as "about a 30% chance."
+
+That shortcut answers a different question from POP. Finishing in the money is not the same as making money: a long call must finish above the strike **plus the premium** to profit. The $100 call above has about a 50% chance of finishing in the money but only about a 34% chance of finishing above its breakeven.
+
+## What the estimate leaves out
+
+- **Real price behavior.** Actual returns have more extreme moves than the log-normal model assumes, so an outcome the model rates as rare can happen more often in practice.
+- **The volatility input.** A different volatility gives a different probability. The estimate is only as good as the implied volatility behind it.
+- **Market-implied, not real-world.** Pricing models use a "risk-neutral" probability that is consistent with option prices. It is not a forecast of the stock's actual direction.
+- **Closing early.** POP is usually measured at expiration. Most traders close or adjust positions before then, and the path matters. Some platforms show other measures, such as the chance of reaching 50% of the maximum profit; read the definition.
+- **Costs.** Commissions and bid-ask spreads move the real breakeven slightly further away.
+
+## Key takeaways
+
+- Probability of profit is the model's estimate of the chance a position finishes beyond its breakeven at expiration.
+- Buyers typically have low POP with limited losses; sellers have high POP with limited gains and larger losses.
+- Probability without payoff size says nothing about whether a trade is worth taking.
+- Delta approximates the chance of finishing in the money, not the chance of profit.
+- Model probabilities assume a distribution that real markets do not follow exactly.

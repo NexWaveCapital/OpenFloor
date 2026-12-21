@@ -1,0 +1,119 @@
+---
+title: Option pricing models
+description: How the Black-Scholes and binomial models turn six inputs into an option price, the idea of pricing by replication, a one-step binomial example you can check by hand, and where the models fall short.
+section: options
+level: intermediate
+minutes: 11
+published: 2026-12-21
+objectives:
+  - List the inputs to an option pricing model and say which one is not directly observable.
+  - Price an option with a one-step binomial tree and explain replication.
+  - Describe the Black-Scholes model, its assumptions and its history.
+  - Explain how binomial models handle early exercise and where all models fall short.
+keyTerms: [black-scholes-model, binomial-model, risk-neutral-probability, implied-volatility, american-style-option, european-style-option]
+related: [options/implied-volatility, options/put-call-parity, options/delta, options/american-and-european-options]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: "Press release: The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 1997"
+    publisher: The Nobel Prize
+    url: https://www.nobelprize.org/prizes/economic-sciences/1997/press-release/
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: Technical Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/technical-information
+---
+
+An option pricing model takes a handful of facts about an option and returns a theoretical price. Every Greek in this track comes from such a model. This lesson shows what goes in, the key idea that makes the models work, and why their prices are a reference point rather than the truth.
+
+## The inputs
+
+| Input | Known in advance? |
+| --- | --- |
+| Price of the underlying | Yes, from the market |
+| Strike price | Yes, from the contract |
+| Time to expiration | Yes, from the contract |
+| Risk-free interest rate | Yes, approximately |
+| Expected dividends | Usually, from company announcements |
+| Volatility of the underlying until expiration | **No** |
+
+Five inputs can be looked up. Volatility has to be estimated, and that is where traders disagree. Run the other way, the model turns a market price into an [implied volatility](/options/implied-volatility/).
+
+## The key idea: replication
+
+Option pricing models rest on one idea: if you can build a portfolio of stock and cash that pays exactly what the option pays in every outcome, the option must cost the same as that portfolio. Otherwise there is a risk-free profit to be made.
+
+<Example title="A one-step binomial tree">
+  A stock trades at $100. Assume that in 30 days it will be either **$110** or **$90**. The risk-free rate is 4% a year, so $1 grows to $1.00329 in 30 days. What is a 30-day call with a $100 strike worth?
+
+  At expiration the call is worth **$10** if the stock is at $110, and **$0** if it is at $90.
+
+  **Replicate it.** Buy 0.5 shares ($50) and borrow $44.852.
+  - Stock at $110: shares worth $55, repay $45.00. Net **$10**.
+  - Stock at $90: shares worth $45, repay $45.00. Net **$0**.
+
+  The portfolio matches the call in both outcomes, and it costs $50 − $44.852 = **$5.148**. So the call is worth about $5.15.
+</Example>
+
+Two things stand out:
+
+- The number of shares in the replicating portfolio, 0.5, is the option's **delta**: (10 − 0) ÷ (110 − 90). Hedging an option and pricing it are the same calculation.
+- The answer never used the chance that the stock goes up. Whether you think it is 30% or 90%, the price is $5.148, because the replicating portfolio pays the same either way.
+
+## Risk-neutral probability
+
+The same price comes out if you pretend investors do not care about risk, so that the stock grows at the risk-free rate on average. That requires an "up" probability p where 110p + 90(1 − p) = 100 × 1.00329, which gives **p = 0.5165**. Then:
+
+Call = (0.5165 × $10 + 0.4835 × $0) ÷ 1.00329 = **$5.148**
+
+This **risk-neutral probability** is a calculation device, not a forecast. It is the probability that makes the model consistent with today's prices. Model "probabilities" shown on trading platforms are usually of this kind; see [probability of profit](/options/probability-of-profit/).
+
+## From one step to many: the binomial model
+
+A single step with two outcomes is crude. Split the time into many small steps, each with an up or down move sized to match the stock's volatility, and the tree covers a realistic spread of prices. Work backwards from expiration, one step at a time, replicating at each node. This is the binomial model, published by John Cox, Stephen Ross and Mark Rubinstein in 1979.
+
+| Steps in the tree | Price of 30-day $100 call (25% volatility, 4% rate) |
+| --- | --- |
+| 1 | $3.74 |
+| 2 | $2.70 |
+| 5 | $3.17 |
+| 10 | $2.95 |
+| 50 | $3.007 |
+| 100 | $3.014 |
+| 500 | $3.020 |
+| Black-Scholes | $3.021 |
+
+As the steps increase, the binomial price converges on the Black-Scholes price.
+
+**Early exercise.** At each node the binomial model can check whether exercising now is worth more than holding. That makes it suitable for American-style options. A 1-year at-the-money put (same inputs) is worth $7.91 if it can only be exercised at expiration, but **$8.31** if it can be exercised early. For a deep in-the-money put with a $120 strike, the gap is larger: $20.03 versus $21.53.
+
+## The Black-Scholes model
+
+In 1973 Fischer Black and Myron Scholes published a formula for the price of a European option; Robert Merton extended and generalized it. In 1997 Merton and Scholes received the Nobel Memorial Prize in Economic Sciences "for a new method to determine the value of derivatives." Black had died in 1995.
+
+The formula is what the binomial tree becomes with infinitely many steps. It assumes, among other things:
+
+- prices move continuously and are log-normally distributed, with **constant volatility**;
+- the interest rate is known and constant;
+- trading is continuous, with no transaction costs or taxes;
+- options are exercised only at expiration (European style).
+
+The OIC notes that while Black-Scholes does not perfectly describe real-world options markets, it is still often used. Its strength is speed and a closed-form answer: one formula gives the price and all the Greeks. The [option pricing calculator](/tools/option-pricing-calculator/) on this site uses it, with a continuous dividend yield.
+
+## Where models fall short
+
+- **Volatility is not constant.** It changes over time and differs by strike and expiration. Markets correct for this through the volatility skew, which a single-volatility model cannot produce.
+- **Prices jump.** Earnings gaps and market shocks are larger and more frequent than a log-normal distribution allows.
+- **Costs and constraints.** Real hedging has spreads, commissions and discrete trading. A perfect replicating portfolio does not exist in practice.
+- **Inputs are uncertain.** A model price is only as good as the volatility you feed it.
+
+Practitioners use models as a consistent language: they quote options in implied volatility, measure risk with the Greeks and compare options against each other, while knowing the model is a simplification. Other approaches include Monte Carlo simulation, which averages the payoff over many simulated price paths, and models that let volatility itself change randomly.
+
+## Key takeaways
+
+- Five model inputs are known; volatility must be estimated, and the market's estimate is implied volatility.
+- Options are priced by replication: a mix of stock and cash that pays the same as the option.
+- The hedge ratio in that mix is delta; risk-neutral probabilities are a device, not a forecast.
+- The binomial model handles early exercise and converges to Black-Scholes as steps increase.
+- Black-Scholes assumes constant volatility and smooth prices; real markets differ, which is why skew exists.

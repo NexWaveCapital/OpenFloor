@@ -1,0 +1,83 @@
+---
+title: IV Rank and IV Percentile
+description: Two ways to judge whether a stock's implied volatility is high or low compared with its own past, how to calculate each, why they can disagree, and what they cannot tell you.
+section: options
+level: intermediate
+minutes: 7
+published: 2026-12-21
+objectives:
+  - Calculate IV Rank and IV Percentile from a year of implied volatility data.
+  - Explain why the two measures can give very different readings.
+  - Use them to put a stock's current implied volatility in context.
+  - Recognize their limits, including different definitions across platforms.
+keyTerms: [iv-rank, iv-percentile, implied-volatility, historical-volatility, vega]
+related: [options/implied-volatility, options/historical-volatility, options/volatility-crush, options/vega]
+sources:
+  - title: Technical Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/technical-information
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+---
+
+An [implied volatility](/options/implied-volatility/) of 30% means little on its own. For a large, steady utility company it may be unusually high. For a young biotech company it may be unusually low. **IV Rank** and **IV Percentile** compare a stock's current implied volatility with its own range over a look-back period, usually the past year.
+
+There is no official standard for either measure. Platforms differ in the look-back period and in which implied volatility they track, for example an at-the-money figure or a blend aimed at a fixed 30-day horizon. Always check how your source defines them.
+
+## IV Rank
+
+IV Rank says where today's implied volatility sits between the lowest and highest values of the past year.
+
+**IV Rank = (current IV − 52-week low) ÷ (52-week high − 52-week low) × 100**
+
+- 0 means implied volatility is at its 52-week low.
+- 100 means it is at its 52-week high.
+- 50 means it is halfway between the two.
+
+## IV Percentile
+
+IV Percentile says what share of days in the past year had a **lower** implied volatility than today.
+
+**IV Percentile = days with IV below today's ÷ total days in the period × 100**
+
+An IV Percentile of 70 means implied volatility was lower than today's on 70% of the days in the look-back period.
+
+## Why they disagree
+
+IV Rank uses only two numbers from the past year, the high and the low. A single spike can stretch the range and push IV Rank down for months. IV Percentile uses every day, so one spike has little effect.
+
+<Example title="One stock, two readings (hypothetical)">
+  Over the past 252 trading days, a stock's implied volatility spent most of the year between 18% and 26%. For two weeks after a surprise announcement, it spiked to 48%. Today it is **24%**. On 180 of the 252 days it was below 24%.
+
+  - **IV Rank** = (24 − 18) ÷ (48 − 18) × 100 = **20**. It looks low.
+  - **IV Percentile** = 180 ÷ 252 × 100 = **71**. It looks fairly high.
+
+  Both are correct. IV Rank says today's level is near the bottom of the year's full range, because of the spike. IV Percentile says today's level is higher than on most days.
+</Example>
+
+When the two disagree, IV Percentile usually gives a better picture of how normal today's level is, while IV Rank shows how far it is from the extremes.
+
+## How traders use them
+
+Implied volatility tends to drift back toward a typical level for each stock over time, though not on any schedule. Traders use these measures to put the current price of options in context:
+
+- **High readings** mean options are expensive compared with the stock's own recent history. Some traders then prefer strategies that are short [vega](/options/vega/), such as selling premium, while accepting the risks that come with it.
+- **Low readings** mean options are cheap compared with recent history. Some traders then prefer strategies that are long vega, such as buying options or calendar spreads.
+
+Neither reading is a signal on its own. A high reading may be fully justified by an event that is about to happen, such as earnings, and implied volatility can keep rising.
+
+## Limits
+
+- **Backward-looking.** Both compare today with the past year. A company whose business has changed may have a new normal level.
+- **Event timing.** An earnings date inside an option's life raises its implied volatility. Comparing it with periods that had no event can mislead. See [volatility crush](/options/volatility-crush/).
+- **Different definitions.** Two platforms can show different numbers for the same stock on the same day. Compare like with like.
+- **Relative, not absolute.** An IV Rank of 90 on a stock that usually trades at 15% implied volatility can still mean cheaper options in dollars than an IV Rank of 10 on a far more volatile stock.
+
+## Key takeaways
+
+- IV Rank places current implied volatility between the past year's low and high.
+- IV Percentile gives the share of past days with lower implied volatility than today.
+- A single spike can make IV Rank look low while IV Percentile looks high.
+- Both describe whether options are expensive relative to the stock's own history, not where volatility will go next.
+- Definitions vary by platform; check the look-back period and the volatility measure used.
