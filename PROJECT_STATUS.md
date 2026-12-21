@@ -9,8 +9,8 @@ Last updated: 2026-12-21 · Phase 2 (beginner core) in progress · Name: OpenFlo
 | Market Foundations: Markets and participants | 6 of 6 | Done 2026-12-21 |
 | Market Foundations: Orders, prices and liquidity | 7 of 7 | Done 2026-12-21 |
 | Market Foundations: The economy and the markets | 6 of 6 | Done 2026-12-21 |
-| Stock Trading: Beginner | 1 of 10 | Next |
-| Options Trading: Beginner | 1 of 12 | Planned |
+| Stock Trading: Beginner | 10 of 10 | Done 2026-12-21 |
+| Options Trading: Beginner | 1 of 12 | Next |
 | Futures Trading: Beginner | 1 of 17 | Planned |
 | Risk Management: Risk on every trade | 1 of 5 | Planned |
 
@@ -29,6 +29,15 @@ Federal Reserve Board (including an October 2026 FEDS Note on stock-bond correla
 England, Bank of Japan, BIS (2025 Triennial Survey), Japan Exchange Group and the London Stock Exchange.
 Lessons avoid quoting current policy rates, which change; they point readers to the official source.
 Market Foundations is now complete: 19 of 19 topics live.
+
+Also added on 2026-12-21: the 9 remaining Stock Trading beginner lessons (how companies issue shares; stock
+exchanges; common and preferred stock; ETFs and index funds; market capitalization; dividends; trading versus
+investing; long and short positions; stock order types) and 25 glossary terms (149 in total). The trading
+versus investing lesson reflects FINRA's intraday margin rules, which replaced the pattern day trader rule
+and its $25,000 minimum from June 4, 2026 (firms may transition through October 20, 2027). Sources: SEC and
+Investor.gov bulletins (IPOs, SPACs, ETFs, Regulation SHO, order types, ex-dividend dates, extended hours,
+microcap risk, listing standards), FINRA (corporate actions, order types, non-traditional ETFs, intraday
+margin), the IRS (capital gains holding periods) and S&P Dow Jones Indices (index weighting).
 
 ## Milestone report: Phase 1, Foundation
 
@@ -115,3 +124,4 @@ tracks.
 | 2026-12-20 | Name decided: OpenFloor Academy. |
 | 2026-12-21 | 10 Market Foundations lessons, 12 glossary terms; hubs list lessons in syllabus order. |
 | 2026-12-21 | 6 economy lessons complete Market Foundations; glossary at 124 terms with a new Economy category. |
+| 2026-12-21 | Stock Trading beginner track complete (9 lessons); glossary at 149 terms; empty table headers fixed. |
