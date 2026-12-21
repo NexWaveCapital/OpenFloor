@@ -20,8 +20,8 @@ sourced page; the rest of the syllabus is visible on the site as "In development
 
 Goal: a beginner can finish a complete first pass through markets, stocks, options and futures.
 
-- Hosting: Cloudflare Pages project, `dev.nexwavecapital.net` on `develop` (after the DNS decision).
-  **Waiting on the product owner.**
+- Hosting: Cloudflare Pages project `openfloor`, Development on `develop.openfloor.pages.dev`. Decided
+  2026-12-21 (DNS stays at Hostinger); **waiting on the product owner to create the Pages project.**
 - Done: Market Foundations, all 19 topics.
 - Done: Stock Trading, Beginner, all 10 topics.
 - Done: Options Trading, Beginner, all 12 topics.
@@ -74,7 +74,7 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Legal review of disclaimers and positioning; trademark search on the chosen name.
 - Full accessibility audit (keyboard, screen reader, contrast) and performance budget.
 - Decision on privacy-respecting, cookieless analytics (or none).
-- Production on `nexwavecapital.net` after the owner's approval.
+- Production on `openfloor.nexwavecapital.net` after the owner's approval.
 
 ## Phase 9: Global reach
 

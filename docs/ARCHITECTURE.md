@@ -209,30 +209,43 @@ Cloudflare D1 (SQLite), which keeps everything on one provider.
 
 ## 7. Environments and deployment
 
+Decided 2026-12-21: the academy launches at `openfloor.nexwavecapital.net`. The domain's DNS stays at
+Hostinger; the site is hosted on Cloudflare Pages.
+
 | | Development | Production |
 | --- | --- | --- |
 | Branch | `develop` | `main` |
-| Address (planned) | `dev.nexwavecapital.net` | `nexwavecapital.net` |
-| `SITE_URL` | `https://dev.nexwavecapital.net` | `https://nexwavecapital.net` |
+| Address | `https://develop.openfloor.pages.dev` (the Pages branch alias) | `https://openfloor.nexwavecapital.net` |
+| `SITE_URL` | `https://develop.openfloor.pages.dev` | `https://openfloor.nexwavecapital.net` |
 | `DEPLOY_ENV` | `development` (noindex, robots blocks all, preview banner) | `production` |
-| Gets changes | Every merged feature pull request | Only a pull request from `develop` that you approve |
+| Gets changes | Every push to `develop` | Only a pull request from `develop` that the product owner approves |
 
-**Flow:** feature branch → pull request into `develop` (CI must pass) → review on the Development site →
-pull request `develop` → `main` when you approve → Production.
+If the Pages project name `openfloor` is taken, Cloudflare gives the project a different `*.pages.dev`
+address; use that address wherever `openfloor.pages.dev` appears here.
 
-**Host setup (Cloudflare Pages, once the account exists):**
+**Why Pages and a `pages.dev` address for Development:** with DNS outside Cloudflare, a Pages project can
+serve its production branch on a custom subdomain through a CNAME record, but Workers custom domains and
+Pages custom domains for a branch both need the zone on Cloudflare. So Development uses the free branch
+alias. A branded Development address would need a second Pages project whose production branch is
+`develop`.
 
-1. Create a Pages project from the GitHub repository. Production branch: `main`. Build command:
-   `npm run build`. Output directory: `dist`. Node version comes from `.nvmrc`.
-2. Environment variables: Production `SITE_URL=https://nexwavecapital.net`, `DEPLOY_ENV=production`;
-   Preview `SITE_URL=https://dev.nexwavecapital.net`, `DEPLOY_ENV=development`.
-3. Limit preview builds to the `develop` branch (and pull requests if wanted).
-4. Move the domain's DNS to Cloudflare (copy existing records first), add `nexwavecapital.net` as the
-   project's custom domain and point `dev` at the `develop` branch alias.
-5. Optional: protect `dev.nexwavecapital.net` with Cloudflare Access (free for up to 50 users).
+**Host setup (Cloudflare Pages):**
 
-**Fallback on Hostinger:** run `npm run build` with the Production variables and upload `dist/` to the site
-root. `_headers` is ignored there; the equivalent headers would go in an `.htaccess` file.
+1. Workers & Pages → Create application → Pages → Import an existing Git repository → GitHub →
+   `NexWaveCapital/MasterWebsite`. Project name `openfloor`, production branch `main`, build command
+   `npm run build`, output directory `dist`. Node comes from `.nvmrc`.
+2. Settings → Variables and Secrets: Production `SITE_URL=https://openfloor.nexwavecapital.net`,
+   `DEPLOY_ENV=production`; Preview `SITE_URL=https://develop.openfloor.pages.dev`,
+   `DEPLOY_ENV=development`.
+3. Settings → Build → Branch control: preview branches "Custom branches", include `develop`; turn off
+   automatic production deployments until the product owner approves the launch.
+4. Launch: in Pages → Custom domains, add `openfloor.nexwavecapital.net` first, then at Hostinger add a
+   CNAME record `openfloor` → `openfloor.pages.dev` (adding the CNAME first gives a 522 error).
+5. Optional: Settings → General → Enable access policy, to limit Development (preview) deployments to
+   members of the Cloudflare account.
+
+**Fallback on Hostinger:** run `npm run build` with the Production variables and upload `dist/` to a
+subdomain's folder. `_headers` is ignored there; the equivalent headers would go in an `.htaccess` file.
 
 ## 8. Quality gates
 
