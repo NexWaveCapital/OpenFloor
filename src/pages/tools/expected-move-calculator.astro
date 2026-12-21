@@ -1,0 +1,213 @@
+---
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { moveStats } from '../../lib/pricing';
+import { moveSvg } from '../../lib/movechart';
+
+const tool = tools.find((t) => t.href === '/tools/expected-move-calculator/')!;
+
+// First paint uses the default inputs, so the page shows a real result before any script runs.
+const defaults = { spot: 100, vol: 0.25, days: 30 };
+const s = moveStats({ ...defaults, basis: 365 });
+const chart =
+  `<div class="chart-lg">${moveSvg(s, { id: 'mv', spot: defaults.spot, vol: defaults.vol })}</div>` +
+  `<div class="chart-sm">${moveSvg(s, { id: 'mv-sm', spot: defaults.spot, vol: defaults.vol, width: 400, height: 260 })}</div>`;
+const p = (n: number) => n.toFixed(2);
+const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Enter a price, an implied volatility and a number of days to see the one- and two-standard-deviation range that option prices imply. Or enter an at-the-money straddle price to read the move the market is pricing in directly."
+>
+  <div class="calc calc--split">
+    <form class="calc-panel" data-move-form novalidate>
+      <h2>Inputs</h2>
+      <div class="calc-fields">
+        <div class="field">
+          <label for="mv-spot">Underlying price</label>
+          <input id="mv-spot" class="input" name="spot" type="number" inputmode="decimal" min="0" step="any" value="100" />
+        </div>
+        <div class="field">
+          <label for="mv-vol">Implied volatility (% a year)</label>
+          <input id="mv-vol" class="input" name="vol" type="number" inputmode="decimal" min="0" step="any" value="25" />
+          <span class="hint">From an option chain, for the expiration you care about.</span>
+        </div>
+        <div class="field">
+          <label for="mv-days">Days</label>
+          <input id="mv-days" class="input" name="days" type="number" inputmode="decimal" min="0" step="any" value="30" />
+        </div>
+        <div class="field">
+          <label for="mv-basis">Count days as</label>
+          <select id="mv-basis" class="select" name="basis">
+            <option value="365">Calendar days (365)</option>
+            <option value="252">Trading days (252)</option>
+          </select>
+          <span class="hint">For one-day moves, trading days are usually closer to reality.</span>
+        </div>
+        <div class="field">
+          <label for="mv-straddle">At-the-money straddle price (optional)</label>
+          <input id="mv-straddle" class="input" name="straddle" type="number" inputmode="decimal" min="0" step="any" value="" />
+          <span class="hint">Call plus put at the strike nearest the price, same expiration, per share.</span>
+        </div>
+      </div>
+      <p class="calc-error" role="alert" data-error hidden></p>
+    </form>
+
+    <section class="calc-panel" aria-labelledby="mv-results-title" data-pagefind-ignore>
+      <h2 id="mv-results-title">Implied range</h2>
+      <dl class="calc-results" aria-live="polite">
+        <div class="result result--main">
+          <dt>Expected move (one standard deviation)</dt>
+          <dd><span data-out="move">±{p(s.move)}</span> <span class="sub" data-out="movePct">±{pct(s.movePct)} of the price</span></dd>
+        </div>
+        <div class="result">
+          <dt>One standard deviation range</dt>
+          <dd data-out="one">{p(s.oneSd[0])} to {p(s.oneSd[1])}</dd>
+          <dd class="sub" data-out="oneP">About {pct(s.pInsideOne)} of model outcomes</dd>
+        </div>
+        <div class="result">
+          <dt>Two standard deviation range</dt>
+          <dd data-out="two">{p(s.twoSd[0])} to {p(s.twoSd[1])}</dd>
+          <dd class="sub" data-out="twoP">About {pct(s.pInsideTwo)} of model outcomes</dd>
+        </div>
+        <div class="result">
+          <dt>Model chance above +1 SD</dt>
+          <dd data-out="above">{pct(s.pAboveOne)}</dd>
+        </div>
+        <div class="result">
+          <dt>Model chance below −1 SD</dt>
+          <dd data-out="below">{pct(s.pBelowOne)}</dd>
+        </div>
+        <div class="result">
+          <dt>Straddle reading</dt>
+          <dd data-out="straddle">Not set</dd>
+          <dd class="sub" data-out="straddleNote">Enter a straddle price to compare</dd>
+        </div>
+      </dl>
+      <figure class="mv-figure">
+        <div data-chart set:html={chart} />
+        <figcaption>
+          Model distribution of the price at the end of the period. The darker band is one standard deviation, the lighter
+          band two. Real prices have more extreme moves than this curve shows.
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section slot="after" class="section section--subtle" aria-labelledby="how-title">
+    <div class="container prose">
+      <h2 id="how-title">How it works</h2>
+      <p>
+        Implied volatility is an annual standard deviation of returns. The calculator scales it to your period with the
+        square root of time: expected move = price × volatility × √(days ÷ 365), or ÷ 252 when counting trading days.
+        The <a href="/options/expected-move/">expected move lesson</a> explains the formula and its limits.
+      </p>
+      <p>
+        Probabilities come from the log-normal distribution used by the Black-Scholes model, with interest rates set to
+        zero. They describe what the volatility implies, not what will happen. Real markets have more large moves than the
+        model, so moves beyond two standard deviations happen more often than it suggests.
+      </p>
+      <p>
+        An at-the-money straddle prices the <em>average</em> size of the move, which is about 0.8 of one standard
+        deviation. If you enter a straddle price, the calculator shows the volatility it implies on that basis, so you can
+        compare it with the implied volatility you entered.
+      </p>
+      <p>
+        Everything is calculated in your browser. Nothing you enter is sent anywhere; your last inputs are kept only in this
+        browser's storage.
+      </p>
+    </div>
+  </section>
+</ToolLayout>
+
+<style>
+  .mv-figure {
+    margin: var(--s-5) 0 0;
+  }
+  .mv-figure figcaption {
+    margin-top: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+</style>
+
+<script>
+  import { moveStats, volFromStraddle } from '../../lib/pricing';
+  import { moveSvg } from '../../lib/movechart';
+
+  const form = document.querySelector<HTMLFormElement>('[data-move-form]')!;
+  const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+  const out = (key: string) => document.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
+  const chart = document.querySelector<HTMLElement>('[data-chart]')!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const KEY = 'ofa:tool:expected-move';
+  const names = ['spot', 'vol', 'days', 'basis', 'straddle'];
+
+  const num = (v: string) => (v.trim() === '' ? NaN : Number(v));
+  const price = (n: number) => (Math.abs(n) >= 1000 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2));
+  const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+
+  function update() {
+    const spot = num(el('spot').value);
+    const vol = num(el('vol').value);
+    const days = num(el('days').value);
+    const basis = el('basis').value === '252' ? 252 : 365;
+    const straddleText = el('straddle').value.trim();
+    const straddle = num(straddleText);
+    const invalid: Record<string, boolean> = {
+      spot: !(spot > 0),
+      vol: !(vol > 0) || vol > 500,
+      days: !(days > 0) || days > 3650,
+      straddle: straddleText !== '' && !(straddle > 0),
+    };
+    for (const [k, bad] of Object.entries(invalid)) el(k).setAttribute('aria-invalid', String(bad));
+    if (Object.values(invalid).some(Boolean)) {
+      error.hidden = false;
+      error.textContent = 'Check the highlighted fields: price and volatility must be positive, days between 0 and 3,650.';
+      return;
+    }
+    error.hidden = true;
+
+    const s = moveStats({ spot, vol: vol / 100, days, basis });
+    out('move').textContent = `±${price(s.move)}`;
+    out('movePct').textContent = `±${pct(s.movePct)} of the price`;
+    out('one').textContent = `${price(Math.max(0, s.oneSd[0]))} to ${price(s.oneSd[1])}`;
+    out('oneP').textContent = `About ${pct(s.pInsideOne)} of model outcomes`;
+    out('two').textContent = `${price(Math.max(0, s.twoSd[0]))} to ${price(s.twoSd[1])}`;
+    out('twoP').textContent = `About ${pct(s.pInsideTwo)} of model outcomes`;
+    out('above').textContent = pct(s.pAboveOne);
+    out('below').textContent = pct(s.pBelowOne);
+
+    if (straddleText === '') {
+      out('straddle').textContent = 'Not set';
+      out('straddleNote').textContent = 'Enter a straddle price to compare';
+    } else {
+      const implied = volFromStraddle(straddle, spot, s.years);
+      out('straddle').textContent = `±${price(straddle)} (${pct(straddle / spot)})`;
+      out('straddleNote').textContent = `Implies about ${(implied * 100).toFixed(1)}% volatility, against ${vol}% entered`;
+    }
+
+    chart.innerHTML =
+      `<div class="chart-lg">${moveSvg(s, { id: 'mv', spot, vol: vol / 100 })}</div>` +
+      `<div class="chart-sm">${moveSvg(s, { id: 'mv-sm', spot, vol: vol / 100, width: 400, height: 260 })}</div>`;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved && typeof saved === 'object') for (const n of names) if (typeof saved[n] === 'string') el(n).value = saved[n];
+  } catch {
+    /* ignore unreadable storage */
+  }
+
+  form.addEventListener('input', () => {
+    update();
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, el(n).value]))));
+    } catch {
+      /* storage unavailable */
+    }
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>

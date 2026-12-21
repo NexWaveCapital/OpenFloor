@@ -315,3 +315,64 @@ export function horizonPnl(
   }
   return total;
 }
+
+/* ---------- Expected move ---------- */
+
+export interface MoveInput {
+  spot: number;
+  /** Annualized implied volatility as a decimal (0.25 = 25%). */
+  vol: number;
+  /** Days in the period, counted in the units of `basis`. */
+  days: number;
+  /** 365 to count calendar days, 252 to count trading days. */
+  basis?: 365 | 252;
+  rate?: number;
+}
+
+export interface MoveStats {
+  years: number;
+  /** One standard deviation in price terms: spot × vol × √years. */
+  move: number;
+  /** The move as a fraction of the spot price. */
+  movePct: number;
+  oneSd: [number, number];
+  twoSd: [number, number];
+  /** Model (risk-neutral, log-normal) probabilities. */
+  pInsideOne: number;
+  pAboveOne: number;
+  pBelowOne: number;
+  pInsideTwo: number;
+}
+
+/** The one- and two-standard-deviation ranges implied by a volatility, with model probabilities. */
+export function moveStats(input: MoveInput): MoveStats {
+  const years = input.days / (input.basis ?? 365);
+  const move = input.spot * input.vol * Math.sqrt(years);
+  const rate = input.rate ?? 0;
+  const above = (level: number) => (level <= 0 ? 1 : probabilityAbove(input.spot, level, years, input.vol, rate));
+  const oneSd: [number, number] = [input.spot - move, input.spot + move];
+  const twoSd: [number, number] = [input.spot - 2 * move, input.spot + 2 * move];
+  const pAboveOne = above(oneSd[1]);
+  const pBelowOne = 1 - above(oneSd[0]);
+  return {
+    years,
+    move,
+    movePct: input.spot > 0 ? move / input.spot : 0,
+    oneSd,
+    twoSd,
+    pInsideOne: 1 - pAboveOne - pBelowOne,
+    pAboveOne,
+    pBelowOne,
+    pInsideTwo: above(twoSd[0]) - above(twoSd[1]),
+  };
+}
+
+/**
+ * Rough implied volatility from an at-the-money straddle price. The straddle prices the average
+ * absolute move, about √(2/π) ≈ 0.798 of one standard deviation, so σ ≈ straddle ÷ (0.798 × S × √t).
+ * Ignores interest rates and assumes the strike is at the current price.
+ */
+export function volFromStraddle(straddle: number, spot: number, years: number): number {
+  if (!(straddle > 0 && spot > 0 && years > 0)) return NaN;
+  return straddle / (Math.sqrt(2 / Math.PI) * spot * Math.sqrt(years));
+}

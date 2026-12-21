@@ -36,6 +36,22 @@ export const tools: Tool[] = [
     markets: ['Options'],
   },
   {
+    title: 'Expected move calculator',
+    href: '/tools/expected-move-calculator/',
+    summary: 'Turn implied volatility or a straddle price into the price range options are pricing in.',
+    icon: 'target',
+    tone: 'options',
+    markets: ['Options', 'Stocks', 'Futures'],
+  },
+  {
+    title: 'Time decay explorer',
+    href: '/tools/time-decay-explorer/',
+    summary: 'See how an option loses value day by day as expiration approaches, with the stock price held still.',
+    icon: 'clock',
+    tone: 'options',
+    markets: ['Options'],
+  },
+  {
     title: 'Futures contract calculator',
     href: '/tools/futures-contract-calculator/',
     summary: 'Ticks, points, dollar P&L and notional value for common futures contracts.',

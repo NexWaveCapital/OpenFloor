@@ -155,3 +155,31 @@ describe('horizonPnl', () => {
     expect(horizonPnl(legs, 104, { elapsed: 30, days: 30, vol: 0.25, rate: 0.04 })).toBeCloseTo(expected, 8);
   });
 });
+
+describe('moveStats and volFromStraddle', () => {
+  it('matches the expected move lesson figures', async () => {
+    const { moveStats } = await import('../src/lib/pricing');
+    const m = moveStats({ spot: 100, vol: 0.25, days: 30, rate: 0.04 });
+    expect(m.move).toBeCloseTo(7.17, 2);
+    expect(m.oneSd[0]).toBeCloseTo(92.83, 2);
+    expect(m.pInsideOne).toBeCloseTo(0.683, 3);
+    expect(m.pAboveOne).toBeCloseTo(0.17, 2);
+    expect(m.pInsideTwo).toBeCloseTo(0.953, 3);
+  });
+
+  it('counts trading days on a 252-day basis', async () => {
+    const { moveStats } = await import('../src/lib/pricing');
+    expect(moveStats({ spot: 6000, vol: 0.16, days: 1, basis: 252 }).move).toBeCloseTo(60.5, 1);
+    expect(moveStats({ spot: 6000, vol: 0.16, days: 1 }).move).toBeCloseTo(50.2, 1);
+  });
+
+  it('recovers volatility from the at-the-money straddle approximately', async () => {
+    const { volFromStraddle } = await import('../src/lib/pricing');
+    const t = 30 / 365;
+    const straddle =
+      blackScholes({ type: 'call', spot: 100, strike: 100, years: t, vol: 0.25 }).price +
+      blackScholes({ type: 'put', spot: 100, strike: 100, years: t, vol: 0.25 }).price;
+    expect(volFromStraddle(straddle, 100, t)).toBeCloseTo(0.25, 2);
+    expect(Number.isNaN(volFromStraddle(0, 100, t))).toBe(true);
+  });
+});
