@@ -1,0 +1,108 @@
+---
+title: Volume in futures
+description: How futures volume is counted, why it changes so much between the overnight and regular sessions, how volume moves to the next contract month at a roll, and how to compare E-mini and Micro volume.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain what one contract of volume means and why the exchange's daily total can differ from a chart's.
+  - Judge a bar's volume against the same time of day instead of the whole day's average.
+  - Follow volume as it moves from the expiring contract month to the next one around a roll.
+  - Compare volume in contracts of different sizes by converting it to notional value.
+keyTerms: [volume, globex, regular-trading-hours, relative-volume, front-month, rollover, notional-value, contract-month]
+related: [futures/open-interest, futures/globex-and-regular-trading-hours, futures/contract-rollover, technical-analysis/reading-volume]
+sources:
+  - title: Volume and Open Interest Columns Explained
+    publisher: CME Group
+    url: https://www.cmegroup.com/market-data/volume-open-interest/about.html
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+  - title: Micro E-mini S&P 500 contract specifications
+    publisher: CME Group
+    url: https://www.cmegroup.com/markets/equities/sp/micro-e-mini-sandp-500.contractSpecs.html
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+---
+
+**Volume** is the number of contracts traded in a period. When one trader buys 5 contracts from another, volume rises by 5: each contract has a buyer and a seller, and it is counted once. Futures volume works the same way as stock volume, which [Reading volume](/technical-analysis/reading-volume/) covers. Three things are particular to futures: the market trades nearly around the clock, every contract month has its own volume, and the same index can trade in contracts of different sizes.
+
+## Where the number comes from
+
+The volume bars on a trading platform's chart are built from the trades it receives from the exchange's electronic market. The daily volume an exchange publishes can be larger. CME Group's daily report counts trades on all its venues, including its electronic platform, its trading floors where they still operate, and transactions arranged away from them, such as privately negotiated block trades. For day-to-day chart reading the platform's numbers are the right ones to use, but do not expect them to match the exchange's daily total exactly.
+
+## Volume across the sessions
+
+The E-mini S&P 500 trades from 6:00 p.m. to 5:00 p.m. Eastern Time, Sunday to Friday, with a one-hour break each afternoon. Volume is far from even across those 23 hours. The chart below shows one simulated session in 30-minute bars, from the 6:00 p.m. open to the 5:00 p.m. close.
+
+<CandleChart
+  id="globex-volume"
+  scenario="futures-globex-30m"
+  volume
+  spans={[{ from: 0, to: 30, label: 'Overnight' }, { from: 31, to: 43, label: 'Regular hours' }]}
+  digits={2}
+  xTitle="Eastern Time, 30-minute bars"
+  title="One full futures session, overnight and regular hours"
+  desc="Thirty-minute bars of a stock index future from 6:00 p.m. to 5:00 p.m. Eastern Time. From 6:00 p.m. to 3:00 a.m. bars trade about 2,500 to 5,200 contracts. From 3:00 a.m. they trade about 6,600 to 10,300. The 8:30 a.m. bar trades 32,972 contracts and runs from 5,998.75 up to 6,011.25. The 9:30 a.m. bar trades 51,882, the most of the session. Regular-hours bars average about 27,000. After 4:00 p.m. bars trade about 5,600 to 6,700."
+  caption="Regular hours (9:30 a.m. to 4:00 p.m.) are 13 of the 46 bars but carry 61.5% of the volume."
+/>
+
+What the session shows:
+
+- **Evening and Asian hours (6:00 p.m. to 3:00 a.m.):** the 18 bars average 3,694 contracts each. Price stays within a 9.5-point range, between 5,998.50 and 6,008.00.
+- **From about 3:00 a.m., when European stock markets open:** the next 11 bars average 8,874 contracts, more than twice the evening pace.
+- **8:30 a.m.:** the bar trades 32,972 contracts, about 3.6 times the 8:00 bar's 9,151, and price runs from 5,998.75 up to 6,011.25. Many U.S. economic reports, including the monthly jobs and inflation figures, are released at 8:30 a.m. Eastern.
+- **9:30 a.m., when the U.S. stock market opens:** 51,882 contracts, the busiest bar of the session.
+- **Regular hours (9:30 a.m. to 4:00 p.m.):** 351,367 contracts, or 61.5% of the session's 570,941. The overnight hours from 6:00 p.m. to 9:30 a.m. traded 207,269, or 36.3%, and the last hour after 4:00 p.m. the remaining 2.2%.
+
+## Compare volume with the same time of day
+
+Because the pattern repeats almost every day, the useful question is whether a bar is busy **for its time of day**. A 9,000-contract bar at 2:00 a.m. is unusual, because evening bars here average under 4,000. The same 9,000 contracts at 10:30 a.m. would be well below the regular-hours average of about 27,000.
+
+Some platforms show this directly as **relative volume**: the bar's volume divided by the average volume at the same time on recent days. A reading of 2.0 means twice the usual volume for that half hour. Comparing with the whole day's average instead would make every overnight bar look quiet and every opening bar look heavy, which tells you nothing new.
+
+## Volume by contract month
+
+Each contract month trades separately and has its own volume. Most of the time nearly all trading in a stock index future is in the nearest quarterly contract, the **front month**. In the days before expiration, traders [roll](/futures/contract-rollover/) to the next month, and volume moves with them.
+
+| Day (hypothetical) | Expiring March contract | Next June contract | June's share of the two |
+| --- | --- | --- | --- |
+| Wednesday | 1,400,000 | 200,000 | 12.5% |
+| Thursday | 1,100,000 | 600,000 | 35.3% |
+| Friday | 700,000 | 1,000,000 | 58.8% |
+| Monday, the published roll date | 300,000 | 1,400,000 | 82.4% |
+| Tuesday | 100,000 | 1,500,000 | 93.8% |
+
+In this example June overtakes March on Friday. From then on, the March contract's quotes are thinner and its spreads can widen, so its volume bars say little about the market as a whole. Platforms that show a continuous chart decide when to switch from one month to the next; if the switch is late, the chart's volume can drop sharply for a few days before the roll for no reason other than traders having already moved.
+
+## E-mini and Micro volume
+
+The E-mini S&P 500 has a multiplier of $50 per index point. The Micro E-mini is one tenth of that, $5 per point. So 10 Micro contracts carry the same exposure as 1 E-mini, and contract counts from the two cannot be compared directly.
+
+<Example title="Converting volume to notional value (index at 6,000)">
+  - **E-mini:** 6,000 × $50 = **$300,000** per contract. 100,000 contracts is $30 billion of exposure.
+  - **Micro E-mini:** 6,000 × $5 = **$30,000** per contract. 100,000 contracts is $3 billion of exposure.
+
+  The same contract count in the Micro represents a tenth of the money. To compare activity across the two, multiply each volume by its contract's [notional value](/futures/notional-value/).
+</Example>
+
+## Reading futures volume
+
+The principles from [Reading volume](/technical-analysis/reading-volume/) apply: rising volume behind a move shows participation, and a move on thin volume is easier to reverse. Two cautions are specific to futures:
+
+- **Overnight moves on light volume** can be undone at the regular-hours open, when volume several times larger arrives.
+- **Scheduled releases** such as the 8:30 a.m. reports produce volume spikes every time. A spike at 8:30 is expected; what matters is whether price holds the move once regular hours begin. In this session it did: the regular-hours open at 6,009.25 was above everything the overnight session traded before 8:30.
+
+<Callout type="warn" title="Thin sessions, bigger moves">
+  With a few thousand contracts an hour, a large order or a surprise headline can move price several points at once. Stops placed overnight can fill well past their trigger price. The [market depth](/futures/market-depth/) lesson shows how quickly a thin book is used up.
+</Callout>
+
+## Key points
+
+- One contract traded adds one to volume. Exchange daily totals include trades that charts built from the electronic feed do not show.
+- Futures volume follows a daily pattern: quiet in the evening, busier from the European open, spiking at 8:30 a.m. reports and heaviest in regular hours.
+- Judge a bar against the usual volume for its time of day.
+- Volume moves from the expiring contract to the next one in the days around the roll.
+- Compare E-mini and Micro activity in notional value, since a Micro is one tenth of an E-mini.

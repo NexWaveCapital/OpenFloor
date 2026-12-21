@@ -1,0 +1,91 @@
+---
+title: Opening range
+description: The opening range is the high and low of the first minutes of regular trading. How futures traders choose its length, place it against the overnight range, and judge breakouts and failed breakouts from it.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Mark 15-minute and 30-minute opening ranges and explain how they relate to the initial balance.
+  - Place the opening range in context with the overnight high and low.
+  - Distinguish a breakout that is accepted from one that fails, using closes and follow-through.
+  - Describe the risks of trading opening range breakouts.
+keyTerms: [opening-range, initial-balance, breakout, false-breakout, globex, regular-trading-hours]
+related: [futures/initial-balance, futures/globex-and-regular-trading-hours, technical-analysis/trading-session-analysis, technical-analysis/breakouts-and-retests]
+sources:
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+---
+
+The **opening range** is the high and low of the first part of the regular session. Common lengths are the first 5, 15 or 30 minutes after the 9:30 a.m. Eastern open. The 60-minute opening range is the [initial balance](/futures/initial-balance/).
+
+At the open, orders that built up overnight and before the stock market opened meet in a short, busy window. The opening range records where that first round of trading set the boundaries, and traders use its edges as reference levels for the rest of the morning.
+
+## Marking the range
+
+The chart shows the first two and a half hours of the same simulated session used in the profile lessons.
+
+<CandleChart
+  id="or-session"
+  scenario="futures-ib-5m"
+  to={29}
+  volume
+  digits={2}
+  spans={[{ from: 0, to: 5, label: 'First 30 minutes' }]}
+  levels={[
+    { price: 6016.75, label: '30-minute high 6,016.75', kind: 'resistance', labelAt: 'end' },
+    { price: 6015.25, label: '15-minute high 6,015.25', kind: 'neutral', from: 0, to: 8, labelAt: 'end' },
+    { price: 6012.75, label: 'Opening range low 6,012.75', kind: 'support', labelAt: 'end' },
+  ]}
+  markers={[{ i: 8, label: 'Low 6,008.75', at: 'low' }, { i: 14, label: 'Break 10:40', at: 'high' }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="Opening ranges and what happened next"
+  desc="Five-minute candles of a stock index future from 9:30 to 11:55 a.m. The first 15 minutes trade between 6,012.75 and 6,015.25 and the first 30 minutes between 6,012.75 and 6,016.75. At 10:05 price closes below the opening range low, falls to 6,008.75 at 10:10, and closes back inside the range at 10:25. At 10:40 it trades and closes above the 30-minute high, and it reaches 6,026.75 at 11:50."
+  caption="The 15-minute and 30-minute ranges share the same low."
+/>
+
+- **15-minute range (9:30 to 9:45):** 6,012.75 to 6,015.25, 2.5 points.
+- **30-minute range (9:30 to 10:00):** 6,012.75 to 6,016.75, 4 points. It holds 14.8% of the day's volume.
+
+The 15-minute high broke at 9:45, but price stopped at 6,016.75 and came back. A shorter range gives earlier signals and more false ones; a longer range gives fewer, later signals. Choose one length and use it consistently.
+
+## A failed breakdown and a breakout
+
+The 30-minute range was tested on both sides:
+
+1. **10:05, below the low.** Price closed at 6,012.25, below the 6,012.75 low, and at 10:10 fell to **6,008.75**, the low of the day. Four bars in a row closed below the range.
+2. **10:25, back inside.** The bar closed at 6,014.00, back inside the range. Sellers had broken the low but could not hold price below it. This is a **failed breakdown**: traders who sold the break were now losing, and their buying to cover added to the move back up.
+3. **10:40, above the high.** Price traded at 6,017.50 and closed at 6,017.00, above the 6,016.75 high. From 10:45 on it came back to 6,016.50 at the lowest, and it reached 6,026.75 at 11:50.
+
+The two breaks looked alike at first. What separated them was what came after: the break below drew no follow-through and closed back inside within 20 minutes, while the break above kept going and held above the range.
+
+## Overnight context
+
+In futures the opening range is not the first trading of the day. The market has already traded overnight, and the **overnight high and low** are levels in their own right.
+
+In the full-session example from [Volume in futures](/futures/volume-in-futures/), a different simulated day, the overnight range was 5,997 to 6,011.25. Regular hours opened at 6,009.25, inside that range and near its top, and the first 30 minutes traded from 6,008.75 to 6,015. Price went through the overnight high within the first half hour and, from 10:00 on, never traded back below it.
+
+When the opening range sits inside the overnight range, the overnight high and low are the next levels to watch beyond it. When the open is already outside the overnight range, the market has moved to prices that overnight traders did not reach, and the opening range alone sets the first boundaries.
+
+## Opening range breakouts
+
+An **opening range breakout** strategy buys when price moves above the range high or sells when it moves below the low, usually with a stop on the other side of the range or at its middle. It is simple to define and test, which makes it popular. Its risks:
+
+- **Failed breaks are common,** as the 10:05 break shows. Requiring a close beyond the range, or a retest that holds, filters some of them but gets you in later and at worse prices.
+- **The stop distance depends on the range.** A wide opening range means a distant stop and fewer contracts for the same risk. Size positions from the stop, as in [position sizing](/risk-management/position-sizing/).
+- **Slippage at the edges.** Many stop orders sit just beyond the range, and in fast markets they can fill several ticks past their trigger. See [Futures order types](/futures/futures-order-types/).
+- **News.** A 10:00 a.m. data release can break the range in either direction within seconds.
+
+Any results you see for opening range strategies depend on the contract, the range length, the period tested and costs. Test on your own market, including commissions and slippage, before trading it.
+
+## Key points
+
+- The opening range is the high and low of the first 5, 15 or 30 minutes of regular trading; the first 60 minutes is the initial balance.
+- Shorter ranges give earlier but noisier signals.
+- Judge a break by what follows: closes beyond the range and follow-through suggest acceptance; a quick return inside suggests failure.
+- In futures, place the opening range against the overnight high and low.
+- Opening range breakouts need a defined stop, position sizing and testing that includes costs.

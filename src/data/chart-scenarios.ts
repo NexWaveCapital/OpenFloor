@@ -385,6 +385,68 @@ export const SCENARIOS: Record<string, Scenario> = {
       overrides: { 48: { o: 43.6, h: 44.4, l: 41.4, c: 41.55, v: 6_400_000 } },
     },
   },
+
+  /**
+   * One full CME Globex trading day for an equity index future in 30-minute bars, from the 18:00
+   * Eastern open to the 17:00 close: a quiet overnight session, a jump on 8:30 economic data, then
+   * the busy regular session from 9:30 to 16:00.
+   */
+  'futures-globex-30m': {
+    spec: {
+      seed: 107,
+      bars: 46,
+      path: [
+        [0, 6000], [8, 6004.5], [18, 6006], [26, 5997.5], [28, 5999], [29, 6009.5], [30, 6008], [31, 6012], [34, 6024.5], [38, 6017.5], [41, 6021], [43, 6018.25], [45, 6019],
+      ],
+      noise: 1.6,
+      wick: 1.4,
+      tick: 0.25,
+      volume: 3200,
+      volumeBoosts: [[18, 30, 2.2], [29, 29, 2.6], [31, 43, 6], [31, 31, 2.2], [43, 43, 1.5], [44, 45, 1.4]],
+      labels: clockLabels(18 * 60, 30, 4),
+    },
+  },
+  /**
+   * A regular session in 5-minute bars with a narrow first hour (the initial balance), an upside
+   * break of it late in the morning, extensions above it, and value building higher in the afternoon.
+   */
+  'futures-ib-5m': {
+    spec: {
+      seed: 109,
+      bars: 78,
+      path: [
+        [0, 6013], [3, 6015.5], [5, 6013.5], [8, 6010], [11, 6015], [13, 6016.5], [16, 6021], [20, 6019], [26, 6025.5], [32, 6023], [44, 6027.5], [56, 6024.5], [66, 6026.5], [77, 6025],
+      ],
+      noise: 1.1,
+      wick: 1.0,
+      tick: 0.25,
+      volume: 14000,
+      volumeBoosts: [[0, 5, 2.2], [6, 11, 1.4], [14, 17, 1.6], [30, 56, 0.7], [70, 77, 1.5]],
+      labels: clockLabels(9 * 60 + 30, 5, 12),
+      overrides: { 8: { l: 6008.75 } },
+    },
+  },
+  /**
+   * A regular session in 5-minute bars where buyers drive a morning rally, then an afternoon push
+   * to a marginal new high happens while sellers are the more aggressive side, and the day ends
+   * with a decline: for reading delta and cumulative volume delta against price.
+   */
+  'futures-delta-5m': {
+    spec: {
+      seed: 113,
+      bars: 78,
+      path: [
+        [0, 6005], [18, 6022], [24, 6019], [36, 6021], [46, 6016.5], [58, 6024.5], [62, 6023.5], [66, 6018], [77, 6011],
+      ],
+      noise: 1.0,
+      wick: 0.9,
+      tick: 0.25,
+      volume: 14000,
+      volumeBoosts: [[0, 5, 2], [30, 50, 0.7], [66, 77, 1.5]],
+      aggression: [[0, 17, 0.545], [18, 45, 0.5], [46, 61, 0.48], [62, 77, 0.42]],
+      labels: clockLabels(9 * 60 + 30, 5, 12),
+    },
+  },
 };
 
 const cache = new Map<string, Bar[]>();

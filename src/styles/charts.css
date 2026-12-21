@@ -254,6 +254,10 @@
   fill: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
+.payoff-svg .cc-span--alt {
+  fill: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
 .payoff-svg .cc-band {
   fill: color-mix(in srgb, var(--brand) 10%, transparent);
   stroke: color-mix(in srgb, var(--brand) 45%, transparent);

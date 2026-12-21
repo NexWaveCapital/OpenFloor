@@ -179,10 +179,11 @@ export function candleSvg(bars: Bar[], o: CandleChartOptions): string {
   );
 
   // Background annotations first, so candles sit on top.
-  for (const s of o.spans ?? []) {
+  (o.spans ?? []).forEach((s, k) => {
     const x0 = x(s.from) - step / 2;
     const x1 = x(s.to) + step / 2;
-    parts.push(`<rect class="cc-span" x="${f(x0)}" y="${top}" width="${f(x1 - x0)}" height="${priceH}"/>`);
+    // Alternate the shade so that neighbouring spans stay distinguishable.
+    parts.push(`<rect class="cc-span${k % 2 ? ' cc-span--alt' : ''}" x="${f(x0)}" y="${top}" width="${f(x1 - x0)}" height="${priceH}"/>`);
     if (s.label) {
       // Keep the label inside the plot: centre it on the span unless that would run past an edge.
       const half = s.label.length * 3.4;
@@ -191,7 +192,7 @@ export function candleSvg(bars: Bar[], o: CandleChartOptions): string {
       const lx = anchor === 'start' ? Math.max(x0, left) + 3 : anchor === 'end' ? Math.min(x1, plotR) - 3 : mid;
       parts.push(`<text class="cc-label cc-span-label" x="${f(lx)}" y="${top + 12}" text-anchor="${anchor}">${esc(s.label)}</text>`);
     }
-  }
+  });
   for (const z of o.zones ?? []) {
     const x0 = x(z.from) - step / 2;
     const x1 = z.to != null ? x(z.to) + step / 2 : plotR;

@@ -1,0 +1,98 @@
+---
+title: Globex and regular trading hours
+description: How a nearly 24-hour futures session divides into overnight and regular hours, what typically happens in each, which trade date a trade belongs to, and how the choice of session changes charts, gaps and indicators.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Describe the electronic trading hours of an equity index future and the parts of the session within them.
+  - Explain which trade date an evening trade belongs to.
+  - Compare full-session and regular-hours charts, including gaps and indicator values.
+  - Mark the overnight high and low and explain why traders watch them.
+keyTerms: [globex, regular-trading-hours, extended-hours-trading, gap, volume, market-depth]
+related: [futures/volume-in-futures, futures/opening-range, futures/vwap-for-futures-traders, foundations/trading-sessions-and-market-hours]
+sources:
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+  - title: E-mini S&P 500 futures (education lesson)
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/lessons/product-e-mini-s-and-p.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+**CME Globex** is CME Group's electronic trading platform, where nearly all of its futures trade. CME gives the E-mini S&P 500's hours as Sunday through Friday, 5:00 p.m. to 4:00 p.m. Central Time, which is 6:00 p.m. to 5:00 p.m. Eastern, with a one-hour break each afternoon. That is 23 hours of trading a day.
+
+**Regular trading hours** (RTH) are a convention, not an exchange session. For U.S. equity index futures, traders use the hours of the U.S. stock market, 9:30 a.m. to 4:00 p.m. Eastern. Everything else is often called the overnight session, extended hours or ETH.
+
+## The parts of a futures day
+
+The chart shows one simulated session of an index future from the 6:00 p.m. reopen to the 5:00 p.m. halt.
+
+<CandleChart
+  id="globex-sessions"
+  scenario="futures-globex-30m"
+  volume
+  digits={2}
+  spans={[{ from: 0, to: 17, label: 'Evening and Asia' }, { from: 18, to: 30, label: 'Europe and pre-open' }, { from: 31, to: 43, label: 'Regular hours' }]}
+  levels={[
+    { price: 6011.25, label: 'Overnight high 6,011.25', kind: 'resistance', labelAt: 'end' },
+    { price: 5997, label: 'Overnight low 5,997.00', kind: 'support', labelAt: 'end' },
+  ]}
+  markers={[{ i: 29, label: '8:30 reports', at: 'high' }]}
+  xTitle="Eastern Time, 30-minute bars"
+  title="One futures session, divided into its parts"
+  desc="Thirty-minute candles of a stock index future from 6:00 p.m. to 5:00 p.m. Eastern. From 6:00 p.m. to 3:00 a.m. price drifts between 5,998.50 and 6,008 on light volume. From 3:00 a.m. volume rises and price eases to the overnight low of 5,997 at 7:30. At 8:30 a.m. a high-volume bar jumps to the overnight high of 6,011.25. Regular hours open at 6,009.25, trade up to 6,027.75 in the 11:00 bar and close at 6,018.75 at 4:00 p.m. Trading continues on lower volume until 5:00 p.m."
+  caption="The last two bars, 4:00 to 5:00 p.m., trade after the stock market has closed."
+/>
+
+| Part of the session (Eastern Time) | What usually happens |
+| --- | --- |
+| 6:00 p.m. to about 3:00 a.m.: evening and Asian hours | The quietest stretch. Here the 18 bars averaged 3,694 contracts and price stayed within 9.5 points |
+| About 3:00 a.m. to 8:30 a.m.: European hours | Volume rises as European stock markets open. Here bars averaged 8,874 contracts |
+| 8:30 a.m. to 9:30 a.m.: U.S. pre-open | Many U.S. economic reports are released at 8:30. Here that bar traded 32,972 contracts |
+| 9:30 a.m. to 4:00 p.m.: regular trading hours | The stock market is open and most of the day's volume trades. Here 61.5% of it |
+| 4:00 p.m. to 5:00 p.m.: after the stock market close | Volume falls away, then the market halts until 6:00 p.m. |
+
+The overnight range, from 5,997 to 6,011.25, was 14.25 points. Regular hours alone covered 19 points, from 6,008.75 to 6,027.75, on 1.7 times the overnight volume.
+
+## Which day a trade belongs to
+
+Because the session starts in the evening, a trade at 8:00 p.m. on Tuesday belongs to **Wednesday's** trading session, its trade date. Sunday evening's trading is part of Monday. This matters for daily [settlement](/futures/settlement/) and [mark-to-market](/futures/mark-to-market/): gains and losses from Tuesday evening are settled with Wednesday's session, not Tuesday's.
+
+Holidays change the schedule. Around U.S. holidays CME often closes early or skips a session, and the exchange publishes a holiday calendar in advance.
+
+## Full-session and regular-hours charts
+
+Most platforms let you build charts from either the full electronic session or regular hours only. The choice changes what you see.
+
+**Gaps.** On a regular-hours chart, each day starts at 9:30 a.m. Suppose the previous regular session had closed at 6,000.00. A regular-hours chart would show a gap up of 9.25 points to the 6,009.25 open. The full-session chart shows how price got there: mostly in one bar at 8:30 a.m. Regular-hours charts make futures gaps look like stock gaps, which some traders prefer; full-session charts show the path.
+
+**Levels.** The overnight low of 5,997 does not appear on a regular-hours chart at all. If you only watch regular hours, mark the overnight high and low separately.
+
+**Indicators.** Any indicator that counts bars covers different hours on each chart. A 20-bar moving average on 30-minute bars spans 10 hours. On a full-session chart that is mostly overnight trading in the morning; on a regular-hours chart it reaches back into the previous day. The same applies to VWAP, whose start time is covered in [VWAP for futures traders](/futures/vwap-for-futures-traders/).
+
+## The overnight high and low
+
+Many index futures traders mark the overnight high and low before the open:
+
+- They show how far overnight traders were willing to take price, on lighter volume.
+- An open near the overnight high or low puts that level in play early. In this session the open at 6,009.25 was 2 points below the overnight high, and price traded through it in the first half hour.
+- A regular session that never reaches one of them leaves that level as a reference for the next day.
+
+Light overnight volume cuts both ways: overnight moves can be reversed easily once regular-hours volume arrives, and the order book is thinner, as [Market depth](/futures/market-depth/) shows, so orders placed overnight can fill at worse prices.
+
+## Other contracts, other hours
+
+Hours differ by contract. Some products, such as many agricultural futures, trade shorter sessions with a pause during the day, and some newer contracts trade every day of the week. Always check the contract specifications or CME's trading hours page for the product you trade, and remember that CME quotes its times in Central Time.
+
+## Key points
+
+- Equity index futures trade on Globex from 6:00 p.m. to 5:00 p.m. Eastern, Sunday to Friday, with a daily one-hour break.
+- Regular trading hours, 9:30 a.m. to 4:00 p.m. Eastern, are a convention matching the stock market.
+- Trades after the evening reopen belong to the next day's session.
+- Full-session and regular-hours charts show different gaps, levels and indicator values.
+- The overnight high and low are reference levels; overnight volume and depth are thinner.

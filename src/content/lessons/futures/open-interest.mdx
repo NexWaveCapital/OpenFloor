@@ -1,0 +1,109 @@
+---
+title: Open interest
+description: What open interest counts, how each trade changes it, how traders read price and open interest together, and what the weekly Commitments of Traders report adds about who holds the positions.
+section: futures
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Define open interest and work out how a trade changes it from whether each side is opening or closing.
+  - Explain why volume and open interest can move in opposite directions.
+  - Read the four combinations of price change and open interest change, and state their limits.
+  - Describe what the Commitments of Traders report shows and when it is published.
+keyTerms: [open-interest, volume, opening-and-closing-transactions, commitments-of-traders, hedger, speculator, rollover, settlement-price]
+related: [futures/volume-in-futures, futures/contract-rollover, futures/mark-to-market, options/bid-ask-and-open-interest]
+sources:
+  - title: Volume and Open Interest Columns Explained
+    publisher: CME Group
+    url: https://www.cmegroup.com/market-data/volume-open-interest/about.html
+  - title: Commitments of Traders
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+**Open interest** is the number of futures contracts that are still open: entered into and not yet closed out by an offsetting trade, delivery or final settlement. CME Group describes it as the total number of contracts held by market participants at the end of the trading day. Every open contract has one long and one short, so open interest counts contracts, not traders, and each contract once.
+
+Volume tells you how much traded. Open interest tells you how many positions are still being held once the trading is done.
+
+## How a trade changes open interest
+
+Whether open interest rises, falls or stays the same depends on whether each side of a trade is **opening** a new position or **closing** an existing one.
+
+| Buyer | Seller | Open interest |
+| --- | --- | --- |
+| Opens a long | Opens a short | Rises by the trade size |
+| Opens a long | Closes a long | Unchanged: the position passes from one trader to another |
+| Closes a short | Opens a short | Unchanged: the short position passes from one trader to another |
+| Closes a short | Closes a long | Falls by the trade size |
+
+<Example title="Four trades in a newly listed contract">
+  Open interest starts at zero.
+
+  1. Ana buys 10 and Ben sells 10, both opening. Ana is long 10, Ben short 10. **Open interest 10.**
+  2. Cal buys 5, opening, from Ana, who sells 5 to close part of her long. Ana is long 5, Cal long 5, Ben short 10. **Open interest still 10.**
+  3. Ben buys 10 to close his short, from Dee, who sells 10 to open a short. Dee is now short 10. **Open interest still 10.**
+  4. Cal sells 5 to close his long, to Dee, who buys 5 to close half of her short. Ana is long 5, Dee short 5. **Open interest 5.**
+
+  Volume over the four trades was 10 + 5 + 10 + 5 = **30 contracts**, while open interest ended at **5**. Heavy trading can leave open interest almost unchanged, and open interest can fall on a busy day.
+</Example>
+
+## When open interest is published
+
+Volume builds trade by trade during the session. Open interest is counted after the session, once the clearing house has matched every trade and positions have been updated, so you see each day's figure the next morning. It does not change on an intraday chart, and many platforms show it as a separate daily line or number.
+
+Open interest is also tied to each contract month. In the weeks around a [roll](/futures/contract-rollover/), open interest falls in the expiring contract and rises in the next one as traders move positions. For a picture of the whole market, add the months together, or look at a total that the exchange or your platform provides.
+
+## Reading price and open interest together
+
+Many traders compare the day's price change with the change in open interest. The usual reading is:
+
+| Price | Open interest | Usual reading |
+| --- | --- | --- |
+| Up | Up | New positions are being opened as price rises; buyers opening longs are pushing |
+| Up | Down | Shorts are closing (buying back), which can lift price without new buyers |
+| Down | Up | New positions are being opened as price falls; sellers opening shorts are pushing |
+| Down | Down | Longs are closing (selling out), which can push price down without new sellers |
+
+<Example title="One week in a stock index future (hypothetical figures)">
+
+  | Day | Settlement | Change | Open interest | Change | Usual reading |
+  | --- | --- | --- | --- | --- | --- |
+  | Monday | 6,000.00 | | 2,100,000 | | |
+  | Tuesday | 6,032.50 | +32.50 | 2,135,000 | +35,000 | New longs |
+  | Wednesday | 6,051.25 | +18.75 | 2,112,000 | −23,000 | Short covering |
+  | Thursday | 6,018.00 | −33.25 | 2,146,000 | +34,000 | New shorts |
+  | Friday | 5,996.50 | −21.50 | 2,120,000 | −26,000 | Long liquidation |
+
+  Over the week price fell 3.50 points and open interest rose by 20,000 contracts. Wednesday's rise came with falling open interest, so part of it was shorts buying back rather than fresh buying. Thursday's fall came with rising open interest, so traders were willing to open new shorts.
+</Example>
+
+### The limits of these readings
+
+Every new contract has a new long **and** a new short. Rising open interest therefore shows that both sides chose to open positions. It cannot show which side was more eager; price shows that, and only roughly. Keep these limits in mind:
+
+- **Rolls and expirations** move open interest for reasons that have nothing to do with opinion about price.
+- **Hedgers** open and close positions to offset business or portfolio risk. A producer selling futures to lock in a price is opening shorts without a forecast.
+- **Spread trades** open a long in one month and a short in another, which adds open interest in both.
+- **One day is noise.** Changes over several days, alongside price structure and volume, carry more weight.
+
+## The Commitments of Traders report
+
+The U.S. Commodity Futures Trading Commission (CFTC) publishes the **Commitments of Traders** (COT) report, which breaks down open interest by type of trader for markets where enough large traders hold reportable positions.
+
+- **When:** generally each Friday at 3:30 p.m. Eastern Time, with positions as of the close of business on the Tuesday of that week. Holidays can move the release.
+- **Legacy report:** splits large traders into **commercial** (mainly hedgers) and **non-commercial** (mainly speculators), plus the smaller non-reportable positions.
+- **Traders in Financial Futures report:** for financial futures such as stock indexes, interest rates and currencies, it uses dealer/intermediary, asset manager/institutional, leveraged funds, and other reportables.
+- **Disaggregated report:** for physical commodities such as energy, metals and grains, it uses producer/merchant/processor/user, swap dealers, managed money, and other reportables.
+
+Traders use the COT report to see whether a group, such as leveraged funds or managed money, holds an unusually large net long or net short position compared with its own history. Because the data is three days old when it is released and weekly, it describes positioning, not timing.
+
+## Key points
+
+- Open interest counts open contracts, one long and one short each, at the end of the trading day.
+- A trade raises open interest only if both sides open, and lowers it only if both sides close.
+- Price and open interest together suggest whether new positions or closing trades drove a move, but they cannot show which side was more aggressive.
+- Rolls, hedging and spreads change open interest without any view on direction.
+- The CFTC's weekly COT report shows which types of traders hold the open interest, as of each Tuesday.

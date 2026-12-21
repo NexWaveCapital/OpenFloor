@@ -24,6 +24,8 @@ export interface LineChartOptions {
   xFormat?: (n: number) => string;
   /** Dashed vertical reference lines, such as strikes. */
   xMarks?: number[];
+  /** Keep zero on the y axis (the default, for profit and loss). Set false for price levels. */
+  includeZero?: boolean;
 }
 
 export const SERIES_CLASSES = ['lc-s1', 'lc-s2', 'lc-s3', 'lc-s4'] as const;
@@ -53,12 +55,13 @@ export function lineSvg(series: LineSeries[], o: LineChartOptions): string {
   const xMin = Math.min(...all.map((p) => p[0]));
   const xMax = Math.max(...all.map((p) => p[0]));
   // The y axis always includes zero, so profit-and-loss charts show their zero line.
-  let yMin = Math.min(0, ...all.map((p) => p[1]));
-  let yMax = Math.max(0, ...all.map((p) => p[1]));
+  const zero = o.includeZero ?? true;
+  let yMin = Math.min(...(zero ? [0] : []), ...all.map((p) => p[1]));
+  let yMax = Math.max(...(zero ? [0] : []), ...all.map((p) => p[1]));
   if (yMax - yMin < 1e-9) yMax = yMin + 1;
   const yPad = (yMax - yMin) * 0.08;
   yMax += yPad;
-  if (yMin < 0) yMin -= yPad;
+  if (yMin < 0 || !zero) yMin -= yPad;
 
   const sx = (x: number) => {
     const t = (x - xMin) / (xMax - xMin || 1);

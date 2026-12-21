@@ -1,0 +1,125 @@
+---
+title: Volume profile
+description: Using volume profile on futures. How the profile builds through a session, why a full-session profile differs from a regular-hours one, how row size and contract months change the levels, and how traders use them.
+section: futures
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Read a futures session's volume profile, including a profile with two separate high-volume areas.
+  - Follow how the point of control and value area develop during a session.
+  - Explain why full-session and regular-hours profiles give different levels, and choose one deliberately.
+  - Adjust profile levels for row size and for the roll to a new contract month.
+keyTerms: [volume-profile, point-of-control, value-area, high-volume-node, low-volume-node, globex, regular-trading-hours, rollover]
+related: [technical-analysis/volume-profile-basics, futures/value-area, futures/point-of-control, futures/market-profile]
+sources:
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+  - title: Volume and Open Interest Columns Explained
+    publisher: CME Group
+    url: https://www.cmegroup.com/market-data/volume-open-interest/about.html
+---
+
+A **volume profile** adds up the volume traded at each price and draws it as a sideways histogram. [Volume profile basics](/technical-analysis/volume-profile-basics/) introduced the point of control (POC), the value area and high- and low-volume nodes. This lesson applies them to futures, where profiles are especially popular: each contract trades on one exchange, so the volume record is complete, and the market trades almost around the clock, which raises the question of which hours to include.
+
+## One regular-hours session
+
+The chart shows a simulated regular-hours session of an index future, 9:30 a.m. to 4:00 p.m. Eastern, in five-minute bars with the session's volume profile on the right.
+
+<CandleChart
+  id="vp-futures-session"
+  scenario="futures-ib-5m"
+  volume
+  profile={1}
+  digits={2}
+  xTitle="Eastern Time, 5-minute bars"
+  title="A regular-hours session with its volume profile"
+  desc="Five-minute candles of a stock index future from 9:30 a.m. to 4:00 p.m. Price spends the first hour between 6,008.75 and 6,016.75, rises after 10:40, and spends the afternoon between 6,021.50 and 6,029. The volume profile has two bulges: a smaller one from 6,013 to 6,015 built in the first hour, and a larger one from 6,025 to 6,027 built in the afternoon. The rows at 6,018 and 6,019 are thin. The point of control is 6,026 and the value area runs from 6,017 to 6,028."
+  caption="Rows are one index point tall. Each bar's volume is spread evenly across its range, a common approximation."
+/>
+
+The profile has two separate high-volume areas:
+
+- **The morning node, 6,013 to 6,015:** 17.9% of the day's volume, built during the busy first hour while price held between 6,008.75 and 6,016.75.
+- **The afternoon node, 6,025 to 6,027:** 40.1% of the volume in just three rows, with the POC at 6,026 alone holding 16.0%.
+- **Between them, 6,018 and 6,019:** 1.8% each. Price crossed these prices in the late morning and spent little time there.
+
+A profile with two bulges and a thin area between them is often called a **double distribution**. It records a session that accepted one price area, moved, and then accepted a higher one. The thin area between the two is the first place traders look if price returns, because the market found little reason to trade there before.
+
+## How the profile develops
+
+Platforms can show the POC and value area as they stand at each moment, often called the **developing** POC and value area. Recomputing this session's profile at different times shows the shift:
+
+| Profile through | Point of control | Value area |
+| --- | --- | --- |
+| 10:30 (first hour) | 6,013 | 6,012 to 6,015 |
+| 11:30 | 6,013 | 6,012 to 6,020 |
+| 12:30 | 6,013 | 6,012 to 6,021 |
+| 13:30 | 6,013 | 6,012 to 6,023 |
+| 14:30 | 6,025 | 6,015 to 6,028 |
+| 16:00 (close) | 6,026 | 6,017 to 6,028 |
+
+Price left the morning area after 10:40, but the POC stayed at 6,013 until after 13:30, because the first hour's volume was so heavy. Only once enough volume had traded at the higher prices did the POC move up. A developing POC that lags price like this shows that the market has moved but has not yet done most of its business at the new prices.
+
+## Which hours to profile
+
+Equity index futures trade from 6:00 p.m. to 5:00 p.m. Eastern, so a "day" can mean the full electronic session or only regular trading hours (RTH), 9:30 a.m. to 4:00 p.m. Both are in common use. The full session below runs from 6:00 p.m. the evening before.
+
+<CandleChart
+  id="vp-full-session"
+  scenario="futures-globex-30m"
+  volume
+  profile={1}
+  spans={[{ from: 0, to: 30, label: 'Overnight' }, { from: 31, to: 43, label: 'Regular hours' }]}
+  digits={2}
+  xTitle="Eastern Time, 30-minute bars"
+  title="A full electronic session with its volume profile"
+  desc="Thirty-minute candles of a stock index future from 6:00 p.m. to 5:00 p.m. Eastern. Overnight, price trades between 5,997 and 6,008, then jumps to about 6,011 at 8:30 a.m. In regular hours it trades between 6,008.75 and 6,027.75. The volume profile has a lower bulge from about 6,000 to 6,006 built overnight and a larger upper bulge from 6,018 to 6,021 built in regular hours, separated by thin rows at 6,012 and 6,013. The point of control is 6,019 and the value area runs from 6,007 to 6,027."
+  caption="Rows are one index point tall, built from 30-minute bars, so the shape is approximate."
+/>
+
+The same trades give very different levels depending on the hours included:
+
+| Profile | Point of control | Value area | Volume |
+| --- | --- | --- | --- |
+| Overnight only (6:00 p.m. to 9:30 a.m.) | 6,005 | 6,000 to 6,007 | 207,269 |
+| Regular hours only (9:30 a.m. to 4:00 p.m.) | 6,019 | 6,015 to 6,022 | 351,367 |
+| Full session (6:00 p.m. to 5:00 p.m.) | 6,019 | 6,007 to 6,027 | 570,941 |
+
+The full-session value area is 20 points wide because it spans two separate areas of trading. The regular-hours value area is 7 points wide and sits entirely above the overnight one. A trader using the full session would call 6,010 "inside value"; a trader using regular hours would call it well below value.
+
+Neither is wrong. Many stock index traders use regular-hours profiles because that is when most volume trades and when the stock market is open, and they mark the overnight high, low and POC separately. In markets where much of the volume trades outside U.S. stock market hours, such as currencies, a full-session profile captures more of the day's business. Pick one, use it consistently, and know which one the levels you read about were built from.
+
+## Row size and data
+
+- **Row size changes the POC.** Built from every tick, this regular-hours session's POC is 6,025.75 instead of 6,026. With rows of a single tick, neighbouring prices often hold almost the same volume and the POC can jump between them. One-point rows for an index around 6,000 give a steadier picture.
+- **Bars or trades.** The profiles here spread each bar's volume over its range. A profile built from every trade is more exact, especially with 30-minute bars like those in the full-session chart.
+
+## Profiles and the roll
+
+Each contract month has its own prices. When you roll from March to June, the June contract trades at a different level, often by several points or more for an index future. A POC from the March contract does not carry over to June unchanged:
+
+- Shift old levels by the price difference between the two months, the calendar spread, or
+- Rebuild the profile from the new contract's own trading once it has a few sessions of volume.
+
+Continuous charts that join months without adjustment can show profile levels from the old contract at prices the new one never traded.
+
+## How traders use futures profiles
+
+- **Prior-session levels:** the previous session's POC, value area high and value area low are marked before the open as places where price may slow, turn or speed up.
+- **Low-volume areas as fast zones:** like the 6,018 to 6,019 rows above, prices crossed quickly before are often crossed quickly again.
+- **Developing POC as a check:** if price moves to a new area but the POC does not follow, the move has not yet attracted much business.
+
+These are tendencies, and the [Value area](/futures/value-area/) and [Point of control](/futures/point-of-control/) lessons look at them in more detail.
+
+## Key points
+
+- A futures volume profile is built from a complete record of the contract's trades.
+- Two high-volume areas with a thin area between them show a market that accepted one price area and then another.
+- The developing POC can lag price for hours after a move.
+- Full-session and regular-hours profiles give different levels; choose one and be consistent.
+- Row size changes the exact POC, and levels from an old contract month must be shifted or rebuilt after a roll.

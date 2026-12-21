@@ -18,10 +18,10 @@ interface Props {
   caption?: string;
   type?: 'candle' | 'ohlc' | 'line';
   volume?: boolean;
-  /** Overlays such as "sma:20", "ema:9", "vwap", "vwap-bands", "bb:20:2". */
+  /** Overlays such as "sma:20", "ema:9", "vwap", "vwap-bands", "bb:20:2", "avwap:31". Add "@Legend text" to rename the main line. */
   indicators?: string[];
   /** Lower panel. "rs:<scenario>" plots this chart's closes divided by another scenario's, starting at 100. */
-  panel?: 'rsi' | 'macd' | 'cvd' | 'atr' | `rs:${string}`;
+  panel?: 'rsi' | 'macd' | 'cvd' | 'delta' | 'atr' | `rs:${string}`;
   /** Show a volume profile with rows this many price units tall. */
   profile?: number;
   /** Show only bars from..to (inclusive) after computing indicators on the full series. */
@@ -50,9 +50,14 @@ const shift = (i: number) => i - from;
 
 const overlays: Overlay[] = [];
 const bands: Band[] = [];
-for (const spec of p.indicators ?? []) {
+for (const full of p.indicators ?? []) {
+  // "kind:a:b@Legend text": the optional text after @ replaces the default legend label.
+  const at = full.indexOf('@');
+  const spec = at === -1 ? full : full.slice(0, at);
+  const name = at === -1 ? undefined : full.slice(at + 1).trim();
   const [kind, a, b] = spec.split(':');
   const n = Number(a);
+  const before = overlays.length;
   if (kind === 'sma') overlays.push({ label: `${n}-period simple moving average`, values: cut(sma(closes, n)) });
   else if (kind === 'ema') overlays.push({ label: `${n}-period exponential moving average`, values: cut(ema(closes, n)) });
   else if (kind === 'avwap') {
@@ -68,6 +73,7 @@ for (const spec of p.indicators ?? []) {
     bands.push({ label: `Bollinger Bands (${n || 20}, ${Number(b) || 2})`, upper: cut(bb.upper), lower: cut(bb.lower) });
     overlays.push({ label: `${n || 20}-period middle band`, values: cut(bb.mid) });
   } else throw new Error(`${p.id}: unknown indicator "${spec}"`);
+  if (name) overlays[before]!.label = name;
 }
 
 let panel: Panel | undefined;
@@ -75,7 +81,11 @@ if (p.panel === 'rsi') panel = { title: 'RSI (14)', lines: [{ label: 'RSI (14)',
 else if (p.panel === 'macd') {
   const m = macd(closes);
   panel = { title: 'MACD (12, 26, 9)', lines: [{ label: 'MACD line', values: cut(m.macd) }, { label: 'Signal line', values: cut(m.signal) }], hist: cut(m.hist), guides: [0] };
-} else if (p.panel === 'cvd') panel = { title: 'Cumulative volume delta', lines: [{ label: 'Cumulative volume delta', values: cut(cumulativeDelta(all)) }], guides: [0] };
+} else if (p.panel === 'cvd') panel = { title: 'Cumulative volume delta (contracts)', lines: [{ label: 'Cumulative volume delta', values: cut(cumulativeDelta(all)) }] };
+else if (p.panel === 'delta') {
+  const d = all.map((b) => { const ask = b.askVol ?? b.v / 2; return ask - (b.v - ask); });
+  panel = { title: 'Delta per bar (bought at ask − sold at bid)', lines: [], hist: cut(d) };
+}
 else if (p.panel === 'atr') panel = { title: 'ATR (14)', lines: [{ label: 'Average true range (14)', values: cut(atr(all, 14)) }] };
 else if (p.panel?.startsWith('rs:')) {
   const base = scenarioBars(p.panel.slice(3));

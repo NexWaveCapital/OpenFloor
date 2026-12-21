@@ -1,0 +1,70 @@
+---
+title: Bid and ask volume
+description: What "volume at the bid" and "volume at the ask" mean, how platforms classify each trade by its aggressor, and how to read the split at each price without confusing aggressive orders with the winning side.
+section: futures
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Explain which trades count as bid volume and which as ask volume.
+  - Summarize a tape into bid and ask volume at each price.
+  - Distinguish aggressive from passive orders and explain why aggression alone does not decide direction.
+keyTerms: [aggressor, time-and-sales, volume, volume-delta, bid, ask, limit-order, market-order]
+related: [futures/time-and-sales, futures/delta, futures/footprint-charts, technical-analysis/reading-volume]
+sources:
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+Every futures trade has a buyer and a seller, so "buying volume" and "selling volume" are always equal. What differs is who started the trade. Order-flow tools split volume by the **aggressor**: the side that crossed the spread with a market order or a marketable limit order. The other side was a **passive** limit order resting in the book.
+
+## The two labels
+
+| Label | What happened | Who was aggressive |
+| --- | --- | --- |
+| Ask volume (bought at the offer) | A buyer took a resting sell order | The buyer |
+| Bid volume (sold at the bid) | A seller hit a resting buy order | The seller |
+
+The names trip many people up. "Bid volume" does not mean buyers; it means contracts that traded **at the bid**, so sellers were the ones in a hurry.
+
+Most futures platforms label each trade by its aggressor side. When that information is missing, software infers it by comparing the trade price with the bid and offer at that moment, which is less reliable when prices move fast.
+
+## From the tape to volume at each price
+
+The fourteen seconds of trades in [Time and sales](/futures/time-and-sales/) add up like this:
+
+| Price | Sold at the bid | Bought at the offer |
+| --- | --- | --- |
+| 6001.00 | 0 | 104 |
+| 6000.75 | 192 | 276 |
+| 6000.50 | 0 | 249 |
+| 6000.25 | 12 | 0 |
+| **Total** | **204** | **629** |
+
+Read it price by price:
+
+- **6000.50 and 6001.00** traded only at the offer: buyers paid up, mostly during the 600-contract sweep.
+- **6000.75** traded on both sides: 276 bought during the sweep, then 192 sold into the new bids afterwards, including the 180-contract print.
+- **6000.25** traded only at the bid, in small trades before the sweep.
+
+The difference between the two totals, 629 − 204 = +425, is the **delta** for this stretch of trading. [Delta](/futures/delta/) looks at it bar by bar.
+
+## Aggressive is not the same as winning
+
+Aggressive orders show urgency: someone wanted a trade now and paid the spread for it. Passive orders show patience: someone was willing to wait at a price. Neither is automatically right.
+
+- If aggressive buyers lift offers and price keeps rising, buyers are in control.
+- If aggressive buyers lift offers and price stops rising, passive sellers are absorbing them: large resting offers are soaking up the buying. That can come before a turn lower.
+
+So read bid and ask volume together with the price response. The same 629 contracts of buying mean something different if price holds at 6001.00 than if it falls back to 6000.25 within a minute.
+
+## Key points
+
+- Ask volume is buyer-initiated (trades at the offer); bid volume is seller-initiated (trades at the bid).
+- Platforms classify trades by aggressor, or infer it from the bid and offer when the label is missing.
+- Summing a tape by price shows where buyers and sellers were aggressive.
+- Aggression shows urgency, not who wins; check how price responds.

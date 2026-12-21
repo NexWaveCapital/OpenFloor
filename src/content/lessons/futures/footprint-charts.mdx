@@ -1,0 +1,101 @@
+---
+title: Footprint charts
+description: How a footprint chart splits each bar into bid and ask volume at every price. Covers reading cells, a bar's point of control and delta, diagonal imbalances and stacked imbalances, with a four-bar worked example.
+section: futures
+level: intermediate
+minutes: 11
+published: 2026-12-21
+objectives:
+  - Read a bid-by-ask footprint cell and find a bar's volume, delta and point of control.
+  - Identify buy and sell imbalances using the diagonal comparison, and recognize stacked imbalances.
+  - Describe a sequence of bars in terms of who was aggressive, where, and whether price followed.
+  - Explain the data a footprint chart needs and its main limitations.
+keyTerms: [footprint-chart, footprint-imbalance, volume-delta, cumulative-volume-delta, aggressor, point-of-control, bid, ask]
+related: [futures/bid-and-ask-volume, futures/delta, futures/cumulative-volume-delta, futures/point-of-control]
+sources:
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A candlestick shows four prices for each bar: open, high, low and close. A **footprint chart** opens the bar up and shows what traded at every price inside it, split into volume at the bid and volume at the ask. It combines the [bid and ask volume](/futures/bid-and-ask-volume/) table with a price chart, one bar at a time.
+
+## Reading a footprint
+
+The example below shows four one-minute bars of a simulated index future, during a short rally and the first minute of selling after it. Each column is one bar, and each row is one price, in 0.25-point ticks.
+
+<FootprintChart
+  data="rally"
+  cumulativeDelta
+  title="Four one-minute bars: a push higher and the first selling"
+  caption="Prices are in index points."
+/>
+
+Each cell shows two numbers:
+
+- **Left: volume at the bid.** Contracts sold by aggressive sellers who hit resting bids at that price.
+- **Right: volume at the ask.** Contracts bought by aggressive buyers who lifted resting offers at that price.
+
+So the cell "164 × 150" at 6,000.50 in the 10:30 bar means 164 contracts traded at the bid there and 150 at the offer.
+
+Under the bars:
+
+- **Volume** adds every cell in the bar: 909 contracts at 10:30.
+- **Delta** is the bar's ask volume minus its bid volume: 437 − 472 = −35 at 10:30.
+- **Cumulative delta** is the running total from the first bar shown, as in [Cumulative volume delta](/futures/cumulative-volume-delta/).
+
+The outlined cell is the bar's **point of control**, the price where the most contracts traded in that bar. At 10:30 that was 6,000.50, with 314 contracts.
+
+## Imbalances
+
+An **imbalance** is a price where one side traded far more than the other. Most footprint tools compare the cells **diagonally**:
+
+- **Buy imbalance at a price:** ask volume at that price is at least three times the bid volume one tick lower.
+- **Sell imbalance at a price:** bid volume at that price is at least three times the ask volume one tick higher.
+
+The comparison is diagonal because the best bid always sits one tick below the best offer. When the offer is at 6,001.50 and buyers lift it, the sellers they compete with are hitting the bid at 6,001.25. Comparing the same row would compare trades that happened against different quotes.
+
+<Example title="Checking an imbalance in the 10:31 bar">
+  - At 6,001.50 the ask volume is 241. One tick lower, at 6,001.25, the bid volume is 48.
+  - 241 ÷ 48 = **5.0**, above the 3-to-1 threshold, so 6,001.50 is a **buy imbalance**.
+  - At 6,001.00 the ask volume is 198 and the bid one tick lower is 84: 198 ÷ 84 = 2.4. No imbalance.
+</Example>
+
+Three or more imbalances on the same side at consecutive prices are called **stacked imbalances**. They show one side was aggressive across a range of prices, not at a single level. Platforms let you change the ratio and set a minimum volume so that 6 against 1 contract does not count.
+
+## What happened in the four bars
+
+1. **10:30, balanced.** Trading is two-sided at every price, delta is only −35, and price closes one tick above its open at 6,000.75. No imbalances.
+2. **10:31, buyers lift offers.** Price runs from 6,000.75 to 6,001.75 and touches 6,002.00. Of 1,390 contracts, 1,003 traded at the ask, for a delta of +616. There are **stacked buy imbalances** at 6,001.25, 6,001.50 and 6,001.75, with ratios of 3.7, 5.0 and 3.2. At the bar's low, 6,000.50, only 51 contracts traded: sellers did little as price left that level.
+3. **10:32, the push slows.** Price edges up to 6,002.75 and closes at 6,002.50, but delta is just +101 on 955 contracts. The buying is no longer one-sided and there are no imbalances.
+4. **10:33, sellers take over.** At the bar's high of 6,003.00, buyers lifted only 18 contracts against 64 sold at the bid. Sellers then outtraded buyers at every price down to the bar's low of 6,001.75, with **stacked sell imbalances** at 6,002.25, 6,002.50 and 6,002.75 (ratios of 3.2, 4.0 and 8.4). Delta is −482 and the bar closes at 6,002.00, below its open.
+
+Cumulative delta across the four bars went −35, +581, +682 and +200. The 10:33 bar erased about 70% of it, from +682 to +200, while price closed only two ticks below the 10:32 close. Whether that selling continues is something the next bars would show; a footprint describes what happened, not what comes next.
+
+## Other footprint styles
+
+Platforms offer several ways to fill the cells:
+
+- **Bid × ask** (shown above): both sides at each price.
+- **Delta footprint:** one number per price, ask minus bid.
+- **Volume footprint:** one number per price, the total traded, which is a volume profile for each bar.
+
+Most also colour cells by size or by delta, highlight each bar's point of control, and mark imbalances.
+
+## Data and limits
+
+- **Footprints need every trade with its aggressor side.** Platforms that receive summarized data cannot build an accurate footprint. See [Delta](/futures/delta/) for how trades are classified.
+- **Busy markets are easier to read.** In thin overnight trading, a footprint cell may hold a handful of contracts, and ratios between small numbers mean little.
+- **Bar length changes the picture.** A one-minute footprint and a thirty-minute footprint of the same trades can look very different. Choose one that shows a few dozen to a few hundred contracts per price.
+- **Passive orders are invisible.** A footprint shows trades. A large resting order that was never hit, or was pulled before it traded, leaves no mark. Watch the [DOM](/futures/the-dom/) for that.
+
+## Key points
+
+- A footprint chart shows bid volume and ask volume at every price inside each bar.
+- Each bar's volume, delta and point of control can be read directly from the cells.
+- Imbalances compare ask volume with the bid volume one tick lower, and bid volume with the ask volume one tick higher.
+- Stacked imbalances show one side aggressive across several prices.
+- Footprints need complete trade data and enough volume to be meaningful, and they show only what traded.

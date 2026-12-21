@@ -1,0 +1,130 @@
+---
+title: Basis and spreads
+description: How a stock index future's fair value and basis are calculated, how the basis shrinks to zero by expiration, how commodity hedgers use basis, and how calendar and intermarket spreads are built and sized.
+section: futures
+level: intermediate
+minutes: 11
+published: 2026-12-21
+objectives:
+  - Calculate the cost-of-carry fair value and basis of a stock index future, and show how the basis converges by expiration.
+  - Explain what it means for a future to trade rich or cheap to fair value, and why arbitrage keeps the gap small.
+  - Describe commodity basis from a hedger's point of view, including basis risk.
+  - Build calendar and intermarket spreads, including sizing the legs by notional value.
+keyTerms: [basis, fair-value, cost-of-carry, calendar-spread, intermarket-spread, notional-value, hedge, special-opening-quotation]
+related: [futures/contango-and-backwardation, futures/contract-rollover, futures/settlement, futures/notional-value]
+sources:
+  - title: Understanding Equity Index Daily & Final Settlement
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/introduction-to-equity-index-products/understanding-equity-index-daily-and-final-settlement
+  - title: E-mini S&P 500 futures (education lesson)
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/lessons/product-e-mini-s-and-p.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+**Basis** is the difference between a futures price and the price of the thing it is based on. A **spread** is a position in two related futures at once, long one and short the other. Both are about the relationship between prices rather than the direction of a single price.
+
+Two conventions for basis are in common use:
+
+- **Stock index traders** usually quote basis as **futures minus spot**: the futures price minus the cash index.
+- **Commodity hedgers** usually quote it as **cash minus futures**: the local cash price they can buy or sell at, minus the futures price.
+
+Check which one a source uses before comparing numbers.
+
+## Fair value of a stock index future
+
+Owning the stocks in an index costs interest on the money tied up, but pays dividends. Owning the future instead ties up only margin, so cash can earn interest, but the futures holder does not receive dividends. For the two to be equally attractive, the future should trade above the index by the interest minus the dividends until expiration. That price is its **fair value**. A simplified version is:
+
+**Fair value = index × (1 + (interest rate − dividend yield) × days to expiration ÷ 365)**
+
+<Example title="Fair value with 90 days to expiration (hypothetical inputs)">
+  Index at 6,000.00, interest rate 4.0% a year, dividend yield 1.3% a year.
+
+  - Net carry: 4.0% − 1.3% = 2.7% a year.
+  - For 90 days: 2.7% × 90 ÷ 365 = 0.666%.
+  - Fair value: 6,000 × 1.00666 = **6,039.95**.
+  - Basis (futures minus spot): **+39.95 points**.
+
+  With the E-mini's $50 multiplier, that basis is about $1,998 per contract. It is not a profit or a cost: the futures buyer gives up dividends and keeps cash earning interest, and the basis pays for that difference.
+</Example>
+
+Real fair value calculations use the actual dividends expected before expiration and the exact financing rate, so published figures differ slightly from this simple version.
+
+### Convergence
+
+As expiration approaches, there are fewer days of carry left, so the basis shrinks. If the index stayed at 6,000 and rates did not change:
+
+| Days to expiration | Fair value | Basis |
+| --- | --- | --- |
+| 120 | 6,053.26 | 53.26 |
+| 90 | 6,039.95 | 39.95 |
+| 60 | 6,026.63 | 26.63 |
+| 30 | 6,013.32 | 13.32 |
+| 10 | 6,004.44 | 4.44 |
+| 0 | 6,000.00 | 0.00 |
+
+At expiration the basis is zero: the E-mini S&P 500 settles to a special opening quotation of the index itself, so the futures price and the index price meet. [Settlement](/futures/settlement/) covers how.
+
+### Rich, cheap and arbitrage
+
+If the future trades above fair value it is called **rich**; below, **cheap**. Suppose the 90-day future trades at 6,045.00 while fair value is 6,039.95. It is 5.05 points rich. A large trader can sell the future, buy the stocks in the index, and hold both to expiration, earning the gap less costs. This **index arbitrage**, and the reverse when futures are cheap, keeps index futures close to fair value. The gap that remains reflects the arbitrageurs' trading and financing costs.
+
+Fair value is why the pre-market commentary on financial television says "futures are up 10 points **above fair value**." A future trading 40 points above yesterday's index close is not pointing to a higher open if its fair value is 39.95 points above.
+
+The inputs matter. With a 5.0% interest rate instead of 4.0%, 90-day fair value rises to 6,054.74. With a 2.0% dividend yield instead of 1.3%, it falls to 6,029.59.
+
+## Commodity basis and hedging
+
+For a grain merchant or a farmer, basis is the local cash price minus the futures price. If a local elevator pays $4.20 a bushel for corn while the nearby futures contract trades at $4.45, the basis is **−$0.25**, often said as "25 under."
+
+The local basis reflects transport, storage and local supply and demand. A hedger who sells futures to protect a crop's value removes most of the price risk but keeps **basis risk**: the chance that the local cash price and the futures price move by different amounts before the crop is sold.
+
+## Spreads
+
+A spread holds a long and a short position in related futures. Because the legs partly offset each other, exchanges usually require less margin for recognized spreads than for the two legs held separately. The trader is betting on the **difference** between the prices, not their direction.
+
+### Calendar spreads
+
+A **calendar spread** is long one month and short another of the same contract, the order type used to [roll](/futures/contract-rollover/) a position. Exchanges list calendar spreads as single instruments, so both legs fill at once.
+
+For stock index futures, the difference between two months depends mainly on interest rates and dividends. Using the inputs above, the 30-day contract's fair value is 6,013.32 and the 120-day contract's is 6,053.26, a difference of 39.95 points, the carry for the 90 days between them. If the interest rate rose to 5.0%, that difference would widen to 54.74. An index calendar spread is therefore mostly a position on rates and dividends, whichever way the index moves.
+
+In commodities, calendar spreads trade the shape of the curve covered in [Contango and backwardation](/futures/contango-and-backwardation/).
+
+How a calendar spread is quoted, near month minus far month or the reverse, differs between markets. Check the exchange's listing before entering one.
+
+### Intermarket spreads
+
+An **intermarket spread** is long one contract and short a related one. Examples include:
+
+- **Two stock indexes,** such as the Nasdaq-100 against the S&P 500, a position on technology stocks doing better or worse than the broad market.
+- **Crude oil against refined products** such as gasoline and heating oil, known as the **crack spread**, which tracks refining margins.
+- **Soybeans against soybean meal and oil,** known as the **crush spread**, which tracks processing margins.
+
+The legs must be sized so that each side carries similar exposure. Contract counts alone do not do that.
+
+<Example title="Sizing a Nasdaq-100 against S&P 500 spread (hypothetical prices)">
+  - E-mini Nasdaq-100 at 21,000 × $20 per point = **$420,000** per contract.
+  - E-mini S&P 500 at 6,000 × $50 per point = **$300,000** per contract.
+  - The ratio is 420,000 ÷ 300,000 = 1.4, so the S&P side needs 1.4 contracts for every Nasdaq-100 contract.
+  - 5 Nasdaq-100 contracts = **$2,100,000**; 7 S&P 500 contracts = **$2,100,000**.
+
+  Long 5 Nasdaq-100 and short 7 S&P 500 contracts is roughly neutral to a move in which both indexes rise or fall by the same percentage. It gains if the Nasdaq-100 does better than the S&P 500 and loses if it does worse. Recheck the ratio as prices change.
+</Example>
+
+### Spread risks
+
+- **Both legs can lose.** If the long leg falls and the short leg rises, the spread loses on both sides.
+- **Spreads can move sharply,** for example when a commodity's supply changes suddenly or a contract nears delivery.
+- **Legging risk.** Entering the legs as separate orders exposes you to price moves between fills. Exchange-listed spread instruments avoid this.
+- **Lower margin is not lower risk.** The reduced margin reflects how the legs usually offset, not a guarantee that they will.
+
+## Key points
+
+- Index traders quote basis as futures minus spot; commodity hedgers as cash minus futures.
+- An index future's fair value is the index plus interest minus dividends to expiration, and its basis shrinks to zero at expiration.
+- Arbitrage keeps index futures close to fair value; quote moves relative to fair value, not yesterday's close.
+- Hedgers remove price risk but keep basis risk.
+- Calendar and intermarket spreads trade price differences; size intermarket legs by notional value.
