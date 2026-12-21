@@ -8,8 +8,8 @@ Last updated: 2026-12-21 · Phase 2 (beginner core) in progress · Name: OpenFlo
 | --- | --- | --- |
 | Market Foundations: Markets and participants | 6 of 6 | Done 2026-12-21 |
 | Market Foundations: Orders, prices and liquidity | 7 of 7 | Done 2026-12-21 |
-| Market Foundations: The economy and the markets | 0 of 6 | Next |
-| Stock Trading: Beginner | 1 of 10 | Planned |
+| Market Foundations: The economy and the markets | 6 of 6 | Done 2026-12-21 |
+| Stock Trading: Beginner | 1 of 10 | Next |
 | Options Trading: Beginner | 1 of 12 | Planned |
 | Futures Trading: Beginner | 1 of 17 | Planned |
 | Risk Management: Risk on every trade | 1 of 5 | Planned |
@@ -20,6 +20,15 @@ discovery; volume and volatility; bull, bear and sideways markets; market struct
 market hours), 12 new glossary terms (100 in total), and hub pages that list lessons in syllabus order.
 Every lesson cites SEC, Investor.gov, FINRA, DTCC, OCC, SIPC, NYSE or CME Group pages checked on
 2026-12-21.
+
+Also added on 2026-12-21: the 6 intermediate lessons of "The economy and the markets" (economic
+indicators; GDP, inflation and employment; the Federal Reserve and interest rates; central bank policy;
+global financial markets; asset-class correlations) and 24 glossary terms in a new Economy category plus
+correlation and diversification (124 in total). Sources: BEA, BLS, Census Bureau, Department of Labor,
+Federal Reserve Board (including an October 2026 FEDS Note on stock-bond correlation), ECB, Bank of
+England, Bank of Japan, BIS (2025 Triennial Survey), Japan Exchange Group and the London Stock Exchange.
+Lessons avoid quoting current policy rates, which change; they point readers to the official source.
+Market Foundations is now complete: 19 of 19 topics live.
 
 ## Milestone report: Phase 1, Foundation
 
@@ -105,3 +114,4 @@ tracks.
 | 2026-12-20 | Phase 1 foundation built and pushed to `develop`. |
 | 2026-12-20 | Name decided: OpenFloor Academy. |
 | 2026-12-21 | 10 Market Foundations lessons, 12 glossary terms; hubs list lessons in syllabus order. |
+| 2026-12-21 | 6 economy lessons complete Market Foundations; glossary at 124 terms with a new Economy category. |

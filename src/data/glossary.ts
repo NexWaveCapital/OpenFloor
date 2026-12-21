@@ -2,7 +2,7 @@
  * Glossary of terms used across the academy. Definitions are original and written for
  * beginners. `lesson` points to the lesson that explains a term in depth, when one exists.
  */
-export type GlossaryCategory = 'Markets' | 'Stocks' | 'Options' | 'Futures' | 'Technical analysis' | 'Risk';
+export type GlossaryCategory = 'Markets' | 'Economy' | 'Stocks' | 'Options' | 'Futures' | 'Technical analysis' | 'Risk';
 
 export interface GlossaryTerm {
   id: string;
@@ -54,6 +54,30 @@ export const glossary: GlossaryTerm[] = [
   { id: 'beta', term: 'Beta', category: 'Markets', definition: 'How much a stock has tended to move relative to a benchmark index. A beta of 1.2 means about 1.2% for each 1% move in the index.', lesson: 'foundations/volume-and-volatility' },
   { id: 'underlying', term: 'Underlying', category: 'Markets', definition: 'The asset whose price a derivative, such as an option or futures contract, is based on.' },
   { id: 'settlement', term: 'Settlement', category: 'Markets', definition: 'Completing a trade by exchanging cash and the asset, or, for derivatives at expiration, by delivering the underlying or paying a cash amount.', lesson: 'foundations/brokers-and-clearing-houses' },
+
+  // Economy
+  { id: 'economic-indicator', term: 'Economic indicator', category: 'Economy', definition: 'A statistic that describes part of the economy, such as output, prices, jobs or spending, published on a regular schedule.', lesson: 'foundations/economic-indicators' },
+  { id: 'gdp', term: 'Gross domestic product (GDP)', category: 'Economy', definition: 'The value of the final goods and services produced in a country. Growth is usually reported after inflation (real GDP) and, in the U.S., at an annualized rate.', lesson: 'foundations/gdp-inflation-and-employment', also: ['Real GDP'] },
+  { id: 'inflation', term: 'Inflation', category: 'Economy', definition: 'The rate at which the general level of prices rises, reducing what a unit of money can buy.', lesson: 'foundations/gdp-inflation-and-employment' },
+  { id: 'cpi', term: 'Consumer Price Index (CPI)', category: 'Economy', definition: 'A monthly U.S. measure of changes in the prices urban households pay for goods and services, published by the Bureau of Labor Statistics.', lesson: 'foundations/gdp-inflation-and-employment' },
+  { id: 'pce-price-index', term: 'PCE price index', category: 'Economy', definition: 'A measure of the prices of personal consumption expenditures, published by the Bureau of Economic Analysis. The Federal Reserve’s 2% inflation goal is defined using it.', lesson: 'foundations/gdp-inflation-and-employment' },
+  { id: 'core-inflation', term: 'Core inflation', category: 'Economy', definition: 'Inflation excluding food and energy, whose prices swing sharply. Used as a guide to the underlying trend.', lesson: 'foundations/gdp-inflation-and-employment' },
+  { id: 'nonfarm-payrolls', term: 'Nonfarm payrolls', category: 'Economy', definition: 'The monthly change in the number of U.S. payroll jobs outside farming, from the BLS payroll survey. The headline number in the jobs report.', lesson: 'foundations/gdp-inflation-and-employment' },
+  { id: 'unemployment-rate', term: 'Unemployment rate', category: 'Economy', definition: 'The share of the labor force that is out of work, available and looking for a job. In the U.S. it comes from the BLS household survey.', lesson: 'foundations/gdp-inflation-and-employment' },
+  { id: 'initial-jobless-claims', term: 'Initial jobless claims', category: 'Economy', definition: 'Weekly count of new filings for unemployment benefits, published by the U.S. Department of Labor every Thursday. Watched as an early sign of labor-market change.', lesson: 'foundations/gdp-inflation-and-employment', also: ['Weekly claims'] },
+  { id: 'federal-reserve', term: 'Federal Reserve (the Fed)', category: 'Economy', definition: 'The central bank of the United States: a Board of Governors, twelve regional Reserve Banks and the Federal Open Market Committee.', lesson: 'foundations/the-federal-reserve-and-interest-rates' },
+  { id: 'fomc', term: 'Federal Open Market Committee (FOMC)', category: 'Economy', definition: 'The Fed committee that sets U.S. monetary policy: seven governors plus five Reserve Bank presidents, meeting eight times a year on schedule.', lesson: 'foundations/the-federal-reserve-and-interest-rates' },
+  { id: 'federal-funds-rate', term: 'Federal funds rate', category: 'Economy', definition: 'The interest rate banks charge each other for overnight loans of reserves. The FOMC sets a target range for it, which anchors other short-term rates.', lesson: 'foundations/the-federal-reserve-and-interest-rates', also: ['Fed funds rate'] },
+  { id: 'basis-point', term: 'Basis point', category: 'Economy', definition: 'One hundredth of a percentage point (0.01%). A rate cut from 4.50% to 4.25% is a 25 basis point cut.', lesson: 'foundations/the-federal-reserve-and-interest-rates', also: ['bp'] },
+  { id: 'bond-yield', term: 'Bond yield', category: 'Economy', definition: 'The annual return a bond pays if bought at today’s price and held to maturity. Yields rise when bond prices fall, and fall when prices rise.', lesson: 'foundations/the-federal-reserve-and-interest-rates', also: ['Yield'] },
+  { id: 'central-bank', term: 'Central bank', category: 'Economy', definition: 'The institution that manages a country’s or region’s money and banking system and sets monetary policy, such as the Fed, the ECB or the Bank of Japan.', lesson: 'foundations/central-bank-policy' },
+  { id: 'monetary-policy', term: 'Monetary policy', category: 'Economy', definition: 'A central bank’s decisions about interest rates, its balance sheet and its guidance, aimed at goals such as stable prices and employment.', lesson: 'foundations/central-bank-policy' },
+  { id: 'quantitative-easing', term: 'Quantitative easing (QE)', category: 'Economy', definition: 'Large-scale bond buying by a central bank to push down longer-term interest rates. The reverse, shrinking the holdings, is quantitative tightening (QT).', lesson: 'foundations/central-bank-policy', also: ['Quantitative tightening (QT)'] },
+  { id: 'forward-guidance', term: 'Forward guidance', category: 'Economy', definition: 'A central bank’s communication about the likely future path of its policy, used to influence longer-term rates today.', lesson: 'foundations/central-bank-policy' },
+  { id: 'real-interest-rate', term: 'Real interest rate', category: 'Economy', definition: 'An interest rate minus inflation. It shows how restrictive or stimulative a given nominal rate really is.', lesson: 'foundations/central-bank-policy' },
+  { id: 'hawkish-and-dovish', term: 'Hawkish and dovish', category: 'Economy', definition: 'Shorthand for central bank leanings: hawkish favors tighter policy to fight inflation, dovish favors easier policy to support growth and jobs.', lesson: 'foundations/central-bank-policy', also: ['Hawkish', 'Dovish'] },
+  { id: 'carry-trade', term: 'Carry trade', category: 'Economy', definition: 'Borrowing in a low-interest-rate currency to invest in a higher-yielding one. It earns the rate difference but can lose heavily if the exchange rate moves against it.', lesson: 'foundations/central-bank-policy' },
+  { id: 'currency-risk', term: 'Currency risk', category: 'Economy', definition: 'The chance that exchange-rate moves change the value of an investment priced in another currency.', lesson: 'foundations/global-financial-markets', also: ['Exchange-rate risk'] },
 
   // Stocks
   { id: 'stock', term: 'Stock', category: 'Stocks', definition: 'A security representing part ownership of a company. Also called equity or shares.', lesson: 'stocks/what-is-a-stock' },
@@ -125,8 +149,10 @@ export const glossary: GlossaryTerm[] = [
   { id: 'drawdown', term: 'Drawdown', category: 'Risk', definition: 'A fall in account value from a peak to a later low, usually stated as a percentage of the peak.', lesson: 'risk-management/position-sizing' },
   { id: 'risk-reward-ratio', term: 'Risk-reward ratio', category: 'Risk', definition: 'The planned loss on a trade compared with its planned gain, such as risking $100 to make $200.' },
   { id: 'expectancy', term: 'Expectancy', category: 'Risk', definition: 'The average amount a strategy makes or loses per trade over many trades: win rate times average win, minus loss rate times average loss.' },
+  { id: 'correlation', term: 'Correlation', category: 'Risk', definition: 'A number from −1 to +1 that describes how consistently two assets’ returns move together. It changes over time and is not a measure of cause.', lesson: 'foundations/asset-class-correlations' },
+  { id: 'diversification', term: 'Diversification', category: 'Risk', definition: 'Spreading money across investments that do not all move together, so that losses in one may be offset by others. It reduces risk but does not eliminate it.', lesson: 'foundations/asset-class-correlations' },
 ];
 
 export const glossaryById = new Map(glossary.map((t) => [t.id, t]));
 
-export const glossaryCategories: GlossaryCategory[] = ['Markets', 'Stocks', 'Options', 'Futures', 'Technical analysis', 'Risk'];
+export const glossaryCategories: GlossaryCategory[] = ['Markets', 'Economy', 'Stocks', 'Options', 'Futures', 'Technical analysis', 'Risk'];
