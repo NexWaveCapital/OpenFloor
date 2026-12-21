@@ -12,7 +12,7 @@ Last updated: 2026-12-21 · Phase 2 (beginner core) in progress · Name: OpenFlo
 | Stock Trading: Beginner | 10 of 10 | Done 2026-12-21 |
 | Options Trading: Beginner | 12 of 12 | Done 2026-12-21 |
 | Futures Trading: Beginner | 17 of 17 | Done 2026-12-21 |
-| Risk Management: Risk on every trade | 1 of 5 | Next |
+| Risk Management: Risk on every trade | 5 of 5 | Done 2026-12-21 |
 
 Added on 2026-12-21: 10 Market Foundations lessons (primary and secondary markets; exchanges and market
 participants; retail and institutional traders; market makers; brokers and clearing houses; price
@@ -55,6 +55,13 @@ leverage; mark-to-market; expiration; settlement; contract rollover), with two o
 with volatility. Sources: CFTC (futures history, market basics, FCM segregation, the April 2020 WTI report),
 CME Group (rulebook chapter 358, WTI fact card, month codes, equity roll dates, margin education, financial
 safeguards, product anniversaries, history), Japan Exchange Group (Dojima), SIPC and IRS Form 6781.
+
+Also added on 2026-12-21: the 4 remaining Risk Management "Risk on every trade" lessons (risk per trade; stop-loss
+placement; risk-reward ratio; leverage and margin risk) and 4 glossary terms (197 in total). Streak
+probabilities in the risk per trade lesson are calculated exactly, assuming independent trades. Sources: SEC
+(day trading risks), Investor.gov (types of orders, understanding margin accounts), FINRA (order types,
+options, Rule 2264 margin disclosure statement, intraday margin) and CME Group (futures margin). The beginner
+core of Phase 2 is now complete: 63 lessons live.
 
 ## Milestone report: Phase 1, Foundation
 
@@ -144,3 +151,4 @@ tracks.
 | 2026-12-21 | Stock Trading beginner track complete (9 lessons); glossary at 149 terms; empty table headers fixed. |
 | 2026-12-21 | Options Trading beginner track complete (11 lessons); glossary at 164 terms. |
 | 2026-12-21 | Futures Trading beginner track complete (16 lessons); glossary at 193 terms. |
+| 2026-12-21 | Risk Management per-trade track complete (4 lessons); glossary at 197 terms; Phase 2 beginner core done. |

@@ -1,0 +1,120 @@
+---
+title: Leverage and margin risk
+description: How borrowed money and margin deposits magnify losses in stocks, futures and options, when a margin call or forced sale happens, what your broker may do without asking, and rules for using leverage safely.
+section: risk-management
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Explain how leverage changes the return on your own money in both directions.
+  - Calculate the price at which a stock margin account falls to its maintenance requirement.
+  - Compare how leverage works in stock margin accounts, futures and options.
+  - List the rights a broker has over a margin account, and practical rules for using leverage.
+keyTerms: [leverage, margin-account, buying-power, maintenance-margin, margin-call, intraday-margin, leveraged-etf, uncovered-option]
+related: [futures/leverage, futures/initial-and-maintenance-margin, stocks/trading-versus-investing, risk-management/risk-per-trade]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: "Investor Bulletin: Understanding Margin Accounts"
+    publisher: Investor.gov (SEC)
+    url: https://www.investor.gov/additional-resources/news-alerts/alerts-bulletins/investor-bulletin-understanding-margin-accounts
+  - title: Rule 2264, Margin Disclosure Statement
+    publisher: FINRA
+    url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2264
+  - title: Intraday margin requirements
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/intraday-margin-requirements
+  - title: "Margin: Know What's Needed"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+---
+
+Leverage lets you control more than your own money could buy. It does not change how far a market moves; it changes what that move does to **your** money. Used carelessly, it is the fastest way to lose an account, and the only way to lose more than you put in.
+
+## Leverage works in both directions
+
+<Example title="The same stock, bought with and without a loan (hypothetical prices)">
+  A stock costs $50. You have $5,000.
+
+  - **Cash only:** buy 100 shares for $5,000.
+  - **With margin:** borrow $5,000 more and buy 200 shares for $10,000.
+
+  | Stock price | Cash account result | Margin account result (before interest) |
+  | --- | --- | --- |
+  | $60 (+20%) | +$1,000 (+20%) | +$2,000 (+40%) |
+  | $40 (−20%) | −$1,000 (−20%) | −$2,000 (−40%) |
+  | $20 (−60%) | −$3,000 (−60%) | −$6,000 (−120%): you lose all $5,000 and still owe $1,000 |
+</Example>
+
+The SEC's investor bulletin on margin makes the same point with its own example: on margin, you can lose more money than you have invested, and you pay interest on the loan whatever happens.
+
+## Stock margin accounts (United States)
+
+A **margin account** lets you borrow from your broker to buy securities, using them as collateral. The main U.S. rules, as summarized by the SEC:
+
+- **Initial margin:** under the Federal Reserve's Regulation T, you may borrow up to **50%** of the purchase price of marginable securities. Some firms require more.
+- **Minimum deposit:** before trading on margin, FINRA rules require at least **$2,000**, or 100% of the purchase price if that is less.
+- **Maintenance margin:** your equity must stay at **25% or more** of the market value of the securities. Many firms set higher "house" requirements, typically 30% to 40%.
+- **Interest:** margin loans charge interest, which reduces your return.
+
+## When the margin call comes
+
+You can calculate the price at which a margin account falls to its maintenance requirement:
+
+**Maintenance price = loan ÷ (shares × (1 − maintenance requirement))**
+
+<Example title="Finding the margin call price">
+  You buy 400 shares at $50 ($20,000) with $10,000 of your own money and a $10,000 loan.
+
+  - **At a 25% requirement:** $10,000 ÷ (400 × 0.75) = **$33.33**, a 33% fall.
+  - **At a 40% house requirement:** $10,000 ÷ (400 × 0.60) = **$41.67**, only a 17% fall.
+
+  Check at $41.67: the shares are worth $16,668, the loan is $10,000, so equity is $6,668, which is 40% of $16,668.
+</Example>
+
+## What your broker can do
+
+FINRA requires brokers to give customers a margin disclosure statement. Among its warnings:
+
+- You can lose more funds than you deposit in the margin account.
+- The firm can force the sale of securities or other assets in your accounts, and can sell them **without contacting you**.
+- **You are not entitled to choose** which securities are sold to meet a margin call.
+- The firm can **increase its house maintenance requirements at any time**, without advance written notice.
+- **You are not entitled to an extension of time** on a margin call.
+
+The SEC adds that your broker may not be required to make a margin call at all before selling.
+
+## Intraday margin for active stock traders
+
+FINRA's intraday margin rules, which replaced the pattern day trader rule in 2026, require margin accounts to meet maintenance requirements during the day, not just at the close, and set conditions for accounts that use leverage for day trading. Firms can apply stricter rules. The [Trading versus investing](/stocks/trading-versus-investing/) lesson summarizes them.
+
+## Leverage in futures
+
+Futures have leverage built in: a margin deposit, set by the exchange and broker, controls a contract worth many times more. There is no loan and no interest, but losses are settled in cash every day, margin requirements can rise when markets become volatile, and losses can exceed the deposit. See [Leverage](/futures/leverage/) and [Initial and maintenance margin](/futures/initial-and-maintenance-margin/) in the futures track.
+
+## Leverage in options
+
+- **Buying options** gives leveraged exposure with a known maximum loss: the premium. A small move in the stock can mean a large percentage gain or loss on the option, and the whole premium can be lost.
+- **Selling options** requires margin, because losses can be far larger than the premium received. FINRA notes that the maximum loss on an uncovered call is theoretically unlimited, and that sellers may need to deposit significant additional funds.
+- **Assignment** on a short option can leave you holding, or short, 100 shares per contract, a position that may need much more margin than the option did.
+
+**Leveraged ETFs** add another form of leverage, reset every day. Their long-run results can differ sharply from two or three times the index. See [ETFs and index funds](/stocks/etfs-and-index-funds/).
+
+## Rules for using leverage
+
+- **Know your effective leverage.** Add up the full value of every position and divide by your equity.
+- **Never use all of your buying power.** **Buying power** is the most you are allowed to buy, not a guide to what you should buy.
+- **Size from the stop, not the margin.** Your [risk per trade](/risk-management/risk-per-trade/) should decide your size.
+- **Keep a buffer** above maintenance requirements so that a normal swing or a house requirement increase does not force a sale.
+- **Count the cost.** Margin interest on stocks, and the daily cash drain of futures losses, both work against you while you wait.
+- **Avoid leverage you cannot watch.** Leveraged positions held overnight or over weekends are exposed to gaps that no stop can prevent.
+
+## Key takeaways
+
+- Leverage multiplies the percentage gain or loss on your own money; it can make losses exceed what you deposited.
+- U.S. stock margin allows borrowing up to 50% at purchase, with at least 25% equity to maintain, and many firms require more.
+- A margin call price can be calculated in advance; house requirements bring it much closer.
+- Brokers can sell your positions without contacting you, choose what to sell and raise requirements without notice.
+- Futures and options carry leverage too; use buying power sparingly and size every trade from its stop.

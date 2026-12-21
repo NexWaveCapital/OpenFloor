@@ -1,0 +1,123 @@
+---
+title: Risk-reward ratio
+description: How to compare a trade's planned reward with its planned risk, the win rate each ratio needs to break even, how costs shift that line, and how win rate and payoff combine into expectancy.
+section: risk-management
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate the risk-reward ratio of a planned trade.
+  - Calculate the win rate a strategy needs to break even at any ratio.
+  - Show how trading costs change the break-even win rate.
+  - Combine win rate, average win and average loss into expectancy.
+keyTerms: [risk-reward-ratio, expectancy, r-multiple, risk-per-trade, stop-order]
+related: [risk-management/risk-per-trade, risk-management/stop-loss-placement, options/option-buyers-and-sellers, risk-management/position-sizing]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+---
+
+A trade has two planned outcomes: the loss if the stop is hit and the gain if the target is reached. The **risk-reward ratio** compares them. On its own it tells you little, but combined with how often a strategy wins, it tells you whether the strategy can make money at all.
+
+## Calculating the ratio
+
+**Reward-to-risk = (target − entry) ÷ (entry − stop)** for a long trade, and the reverse for a short.
+
+<Example title="A planned long trade">
+  Buy at $50.00, stop at $48.00, target at $54.00.
+
+  - Risk: $2.00 per share. Reward: $4.00 per share.
+  - Reward-to-risk: $4.00 ÷ $2.00 = **2**. Traders write this as **1:2** (risk 1 to make 2) or say the target is **2R**.
+</Example>
+
+Conventions differ: some write risk first (1:2), some reward first (2:1). What matters is that the planned gain is twice the planned loss.
+
+## The win rate you need to break even
+
+The higher the reward compared with the risk, the less often a strategy has to win.
+
+**Break-even win rate = 1 ÷ (1 + reward-to-risk)**
+
+| Risk : reward | Break-even win rate |
+| --- | --- |
+| 1 : 0.5 | 66.7% |
+| 1 : 1 | 50.0% |
+| 1 : 1.5 | 40.0% |
+| 1 : 2 | 33.3% |
+| 1 : 3 | 25.0% |
+| 1 : 4 | 20.0% |
+
+*Before costs. A strategy that wins more often than the break-even rate, at that ratio, makes money over many trades.*
+
+## Costs move the line
+
+The SEC warns day traders to know up front how much they need to make to cover expenses and break even. Costs matter most when targets and stops are small.
+
+<Example title="A small target in Micro E-mini futures (hypothetical costs)">
+  A trader targets 8 ticks ($10.00) and risks 8 ticks ($10.00) on one Micro E-mini S&P 500 contract: 1:1 before costs, needing a 50% win rate.
+
+  Round-trip costs, including commissions, fees and an average tick of slippage, come to **$3.25**.
+
+  - Net win: $10.00 − $3.25 = **$6.75**.
+  - Net loss: $10.00 + $3.25 = **$13.25**.
+  - Break-even win rate: $13.25 ÷ ($6.75 + $13.25) = **66.25%**.
+
+  Costs turned a coin flip into a strategy that must win two trades in three just to break even.
+</Example>
+
+## Expectancy: putting it together
+
+**Expectancy** is the average result per trade over many trades:
+
+**Expectancy = (win rate × average win) − (loss rate × average loss)**
+
+Measured in R, where every loss is 1R, it becomes **win rate × average win in R − loss rate**.
+
+| Win rate | 1 : 1 | 1 : 2 | 1 : 3 |
+| --- | --- | --- | --- |
+| 30% | −0.40R | −0.10R | +0.20R |
+| 40% | −0.20R | +0.20R | +0.60R |
+| 50% | 0.00R | +0.50R | +1.00R |
+| 60% | +0.20R | +0.80R | +1.40R |
+
+*Average result per trade, before costs. With $200 risked per trade, +0.20R is an average of +$40 per trade.*
+
+A positive expectancy is necessary, but not sufficient: a strategy with an edge still needs position sizes small enough to survive its losing streaks.
+
+## Ratio and win rate are linked
+
+It is tempting to improve a strategy by pushing targets further away. But the further away a target is, the less often price reaches it before the stop.
+
+<Example title="Moving the target (hypothetical results)">
+  - With targets at **2R**, a strategy wins **45%** of the time: 0.45 × 2 − 0.55 = **+0.35R** per trade.
+  - With targets at **4R**, the same entries win only **20%** of the time: 0.20 × 4 − 0.80 = **0.00R**.
+
+  The ratio doubled and the strategy got worse. Targets should come from where price can realistically go, such as the next resistance level or a typical move for the timeframe, not from a ratio you would like to have.
+</Example>
+
+## High win rates can hide large losses
+
+Some strategies win most of the time by taking small gains and accepting rare large losses. Selling options is a common example. FINRA points out that the premium received is the seller's maximum profit, while the maximum loss on an uncovered call is theoretically unlimited.
+
+<Example title="Winning nine times out of ten and still losing">
+  A strategy makes $100 on 90% of trades and loses $1,000 on 10%.
+
+  - Expectancy: (0.90 × $100) − (0.10 × $1,000) = $90 − $100 = **−$10 per trade**.
+
+  The win rate looks excellent, but one loss wipes out ten wins.
+</Example>
+
+Always judge a strategy by both numbers, and by the size of its worst loss, not by win rate alone.
+
+## Key takeaways
+
+- Reward-to-risk compares the planned gain with the planned loss; a 1:2 trade risks 1 to make 2.
+- Break-even win rate = 1 ÷ (1 + reward-to-risk), before costs.
+- Costs raise the break-even win rate, sharply so for small targets.
+- Expectancy combines win rate and payoff; it must be positive after costs for a strategy to make money.
+- Pushing targets further away usually lowers the win rate, and high win rates can hide rare, large losses.

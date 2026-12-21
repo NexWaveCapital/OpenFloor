@@ -1,0 +1,122 @@
+---
+title: Risk per trade
+description: What the risk on a trade really is, how to set it as a fixed percentage or fixed dollar amount, how to measure results in R-multiples, and why total open risk needs a cap too.
+section: risk-management
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate the dollar risk of a trade, including costs and slippage.
+  - Compare fixed-percentage and fixed-dollar approaches to risk.
+  - Estimate how likely long losing streaks are, and choose a risk level that survives them.
+  - Record and compare trade results as R-multiples.
+keyTerms: [risk-per-trade, r-multiple, position-sizing, stop-order, slippage, drawdown]
+related: [risk-management/position-sizing, risk-management/stop-loss-placement, risk-management/risk-reward-ratio, risk-management/leverage-and-margin-risk]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+  - title: Types of orders
+    publisher: Investor.gov (SEC)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+Every trade needs an answer to one question before it is placed: **how much will I lose if I am wrong?** That amount is the risk per trade. It is not the value of the position, and it is not the margin you put up. It is the loss you have planned for, and deciding it in advance is what turns trading from guessing into a process you can manage.
+
+The SEC's advice to day traders applies to every kind of trading: only risk money you can afford to lose.
+
+## What counts as risk
+
+The planned risk on a trade is the distance from your entry to your stop, multiplied by your size, plus the costs of getting in and out.
+
+**Risk = (entry − stop) × quantity × point value + costs**
+
+For stocks, the point value is 1. For futures it is the contract's point value.
+
+<Example title="Two trades, two kinds of risk (hypothetical prices and costs)">
+  **Stock:** buy 200 shares at $40.00 with a stop at $38.00.
+
+  - Risk: $2.00 × 200 = **$400**.
+  - The position is worth $8,000, but $8,000 is not your risk; $400 is.
+
+  **Futures:** buy 2 Micro E-mini S&P 500 contracts at 6,000.00 with a stop at 5,992.00.
+
+  - Stop distance: 8 points × $5 × 2 contracts = $80.
+  - Commissions and fees of $1.00 per contract per side: $4.00.
+  - One tick of slippage on the stop for each contract: 2 × $1.25 = $2.50.
+  - Realistic risk: **about $86.50**, not $80.
+</Example>
+
+Stop orders become market orders once triggered, so the price you get is not guaranteed. Adding a small allowance for slippage and costs keeps your plan honest.
+
+## Fixed percentage or fixed dollars
+
+There are two common ways to set the risk budget.
+
+**A fixed percentage of the account.** You risk, for example, 1% of current equity on each trade. After losses, the dollar amount shrinks; after gains, it grows.
+
+**A fixed dollar amount.** You risk, for example, $200 per trade, whatever the account does.
+
+<Example title="After a run of 15 losses from $20,000">
+  - **Fixed 1%:** each loss is 1% of the balance at the time. The account falls to about **$17,201**, and the next trade risks about **$172**.
+  - **Fixed $200:** the account falls to **$17,000**, and the next trade still risks $200, now **1.18%** of the account.
+</Example>
+
+The fixed-percentage method automatically reduces risk during a drawdown, which slows the damage. The fixed-dollar method is simpler but means you are risking a larger share of what is left just when things are going badly. Many traders use a fixed percentage and recalculate the dollar amount daily or weekly.
+
+## Losing streaks are normal
+
+Choosing a risk level means planning for the worst stretch you are likely to meet, not the average one. Even a good strategy produces long losing streaks over enough trades.
+
+| Win rate | Trades | Chance of at least one streak of 8+ losses | Chance of 10+ losses |
+| --- | --- | --- | --- |
+| 50% | 250 | 38% | 11% |
+| 40% | 250 | 83% | 45% |
+| 40% | 500 | 97% | 71% |
+
+*Calculated assuming each trade's outcome is independent of the last. Real results can cluster, which makes long streaks more likely, not less.*
+
+A strategy that wins 40% of the time will very probably hit eight losses in a row somewhere in its next 250 trades. At 1% risk, that is about an 8% drawdown. At 5% risk, it is about 34%. The [Position sizing](/risk-management/position-sizing/) lesson shows how recovery gets harder as drawdowns deepen.
+
+## Measuring results in R
+
+Traders often call the planned risk on a trade **1R**. Results are then measured as multiples of it: an **R-multiple**.
+
+- A trade that hits its stop is **−1R**.
+- A trade that gains twice what was risked is **+2R**.
+- A trade that gaps through its stop and loses 1.4 times the plan is **−1.4R**.
+
+<Example title="Ten trades in R, with $200 risked per trade">
+  | Trade | Result in R | Result in dollars |
+  | --- | --- | --- |
+  | 1 | −1.0 | −$200 |
+  | 2 | +2.1 | +$420 |
+  | 3 | −1.0 | −$200 |
+  | 4 | −1.0 | −$200 |
+  | 5 | +0.5 | +$100 |
+  | 6 | +3.0 | +$600 |
+  | 7 | −1.4 | −$280 |
+  | 8 | −1.0 | −$200 |
+  | 9 | +1.8 | +$360 |
+  | 10 | −1.0 | −$200 |
+
+  Total: **+1.0R**, or +$200, an average of +0.1R per trade. Trade 7 lost more than planned, which is worth investigating: was it a gap, slippage, or a stop moved after entry?
+</Example>
+
+R-multiples let you compare trades in different instruments and account sizes on one scale, and they reveal when losses are bigger than the plan allowed.
+
+## Cap the total, not just each trade
+
+Risking 1% per trade does not mean you can only lose 1% at once. Five open trades at 1% each put 5% of the account at risk, and if they are in related markets, they can all hit their stops on the same bad day. Many traders set a limit on **total open risk**, for example 5% across all positions, and count closely related positions together.
+
+## Key takeaways
+
+- Risk per trade is the planned loss if the stop is hit, including costs and slippage, not the position value or margin.
+- A fixed percentage of equity shrinks risk during drawdowns; a fixed dollar amount does not.
+- Long losing streaks are likely over hundreds of trades, so choose a risk level that survives them.
+- Recording results in R-multiples makes performance comparable and exposes losses larger than planned.
+- Limit total open risk across positions, especially correlated ones.
