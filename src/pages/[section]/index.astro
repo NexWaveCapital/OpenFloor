@@ -10,7 +10,7 @@ import { curricula } from '../../data/curriculum';
 import { learningPaths } from '../../data/paths';
 import { sections, type CurriculumSectionId } from '../../data/sections';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getLessons, getTrackStatus, topicCount } from '../../lib/content';
+import { getLessons, inSyllabusOrder, getTrackStatus, topicCount } from '../../lib/content';
 
 /** Hubs for the cross-market skill sections. Stocks, options and futures have their own pages. */
 export function getStaticPaths() {
@@ -22,7 +22,7 @@ const id = Astro.params.section as CurriculumSectionId;
 const section = sections[id];
 const curriculum = curricula[id];
 const tracks = await getTrackStatus(id);
-const lessons = (await getLessons()).filter((l) => l.data.section === id);
+const lessons = inSyllabusOrder((await getLessons()).filter((l) => l.data.section === id));
 const live = tracks.reduce((n, t) => n + t.published, 0);
 const firstLive = tracks.flatMap((t) => t.topics).find((t) => t.href);
 const paths = learningPaths.filter((p) => p.steps.some((s) => s.startsWith(`${id}/`)));

@@ -1,0 +1,88 @@
+---
+title: Market structure
+description: How U.S. stock trading is spread across exchanges, alternative trading systems and wholesalers, how the national best bid and offer ties them together, and how this compares with futures and currency markets.
+section: foundations
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Describe the main types of trading venue and how they differ.
+  - Explain the national best bid and offer (NBBO) and why it matters for your fills.
+  - Compare the structure of U.S. stock, futures and currency markets.
+keyTerms: [nbbo, exchange, alternative-trading-system, market-maker, payment-for-order-flow, otc, liquidity]
+related: [foundations/exchanges-and-market-participants, foundations/market-makers, foundations/price-discovery, foundations/bid-ask-spread-and-liquidity]
+sources:
+  - title: Executing an Order
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order
+  - title: National Securities Exchanges
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/divisions/marketreg/mrexchanges.shtml
+  - title: Form ATS-N Filings and Information
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/about/divisions-offices/division-trading-markets/alternative-trading-systems/form-ats-n-filings-information
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+"Market structure" means how a market is organized: where orders can go, who can see them, how prices from different places are linked, and who gets to trade first. It sounds like plumbing, and it is, but it decides what price you actually get.
+
+<Callout title="Two meanings of the same phrase">
+  In technical analysis, "market structure" also describes the pattern of swing highs and lows on a chart. This lesson is about the other meaning: how trading venues are organized. The technical meaning is covered in the technical analysis academy.
+</Callout>
+
+## U.S. stocks: one stock, many venues
+
+The U.S. stock market is **fragmented**: the same share can trade in dozens of places at once.
+
+| Venue type | What it is | Orders visible before trading? |
+| --- | --- | --- |
+| **Exchanges** | Registered national securities exchanges with public order books. The SEC lists a few dozen. | Yes ("lit") |
+| **Alternative trading systems (ATSs)** | Electronic venues operated by broker-dealers that match buyers and sellers. Those that trade listed stocks file public disclosures (Form ATS-N) with the SEC. | Usually not ("dark pools") |
+| **Wholesalers and market makers** | Firms that fill orders against their own inventory, including most individual investors' orders routed by brokers. | No |
+| **Broker internalization** | A broker fills a customer order from its own inventory. | No |
+
+Why so many venues? Competition. Venues compete on fees, speed, order types and the kind of counterparties they attract. Large investors use dark venues to avoid showing their hand; market makers compete to fill retail orders.
+
+## The NBBO ties it together
+
+With trading spread out, something has to define "the price". That something is the **national best bid and offer (NBBO)**: the highest displayed bid and the lowest displayed offer across all exchanges, published continuously by consolidated data feeds.
+
+The NBBO matters to you because:
+
+- **It is the benchmark for your fill.** A market order to buy is normally expected to fill at or better than the national best offer at the time it arrives.
+- **It protects displayed quotes.** U.S. rules generally prevent venues from executing trades at prices worse than the best displayed quotes on other exchanges. If one exchange shows a better price, an order must be routed there or matched at that price.
+- **Price improvement is measured against it.** When a market maker fills your buy order a fraction of a cent below the national best offer, that is price improvement.
+
+<Example title="Reading a fill against the NBBO">
+  The national best bid and offer for a stock is 25.10 × 25.12. You send a market order to buy 100 shares and are filled at 25.115. You paid half a cent less than the best displayed offer: $0.50 of price improvement on the order. Had you been filled at 25.13, you would want to ask your broker why.
+</Example>
+
+## Fees and rebates
+
+Many exchanges use **maker-taker** pricing: they pay a small rebate to orders that add liquidity (resting limit orders that get filled) and charge a small fee to orders that take it (orders that trade immediately). Others reverse this. These amounts are fractions of a cent per share, but they shape how professional traders and brokers route orders. For you, the key effect is indirect: routing decisions are not driven by price alone, which is why best-execution duties and broker routing disclosures exist.
+
+## Futures: one central order book
+
+U.S. futures markets are organized very differently. Each futures contract is listed on one exchange, and nearly all of its trading happens in that exchange's central order book, with all orders competing in the same place by price and time. Everyone sees the same bids and offers and the same trades. The exchange's clearing house then stands behind every trade.
+
+That simplicity is one reason futures are popular with short-term traders and with order-flow analysis: the order book and the record of trades show the whole market for that contract, not one venue among many.
+
+## Currencies: no center at all
+
+The spot foreign exchange market is **over-the-counter** and decentralized. Banks, dealers and electronic platforms quote prices to their clients, and there is no single consolidated tape. Two brokers can show slightly different prices for the same currency pair at the same moment. Currency futures, by contrast, trade on an exchange like other futures.
+
+## What this means for a trader
+
+- **Use limit orders when price matters.** Fragmentation and fast markets mean a market order fills at whatever the best available price is when it arrives.
+- **Compare your fills with the quote.** Your trade confirmations and your broker's execution-quality reports tell you how your orders are handled.
+- **Know what your data shows.** A stock chart from one venue's feed may not include all trades; consolidated data does. Futures data from the listing exchange shows the whole market.
+- **Expect thinner markets outside main hours.** Fewer venues and participants are active before the open and after the close.
+
+## Key takeaways
+
+- U.S. stocks trade across exchanges, alternative trading systems, wholesalers and broker inventories.
+- The NBBO, the best displayed bid and offer across exchanges, is the reference price for fills and is protected by rules against trading through it.
+- U.S. futures trade in one central order book per contract; spot currencies trade over the counter with no single price.
+- Market structure decides how your order is handled, so use limit orders when price matters and check fills against the quote.

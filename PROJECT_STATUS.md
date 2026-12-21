@@ -1,6 +1,25 @@
 # Project status
 
-Last updated: 2026-12-20 · Phase 1 (Foundation) complete · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-21 · Phase 2 (beginner core) in progress · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Phase 2 progress (beginner core)
+
+| Track | Lessons live | Status |
+| --- | --- | --- |
+| Market Foundations: Markets and participants | 6 of 6 | Done 2026-12-21 |
+| Market Foundations: Orders, prices and liquidity | 7 of 7 | Done 2026-12-21 |
+| Market Foundations: The economy and the markets | 0 of 6 | Next |
+| Stock Trading: Beginner | 1 of 10 | Planned |
+| Options Trading: Beginner | 1 of 12 | Planned |
+| Futures Trading: Beginner | 1 of 17 | Planned |
+| Risk Management: Risk on every trade | 1 of 5 | Planned |
+
+Added on 2026-12-21: 10 Market Foundations lessons (primary and secondary markets; exchanges and market
+participants; retail and institutional traders; market makers; brokers and clearing houses; price
+discovery; volume and volatility; bull, bear and sideways markets; market structure; trading sessions and
+market hours), 12 new glossary terms (100 in total), and hub pages that list lessons in syllabus order.
+Every lesson cites SEC, Investor.gov, FINRA, DTCC, OCC, SIPC, NYSE or CME Group pages checked on
+2026-12-21.
 
 ## Milestone report: Phase 1, Foundation
 
@@ -85,3 +104,4 @@ tracks.
 | --- | --- |
 | 2026-12-20 | Phase 1 foundation built and pushed to `develop`. |
 | 2026-12-20 | Name decided: OpenFloor Academy. |
+| 2026-12-21 | 10 Market Foundations lessons, 12 glossary terms; hubs list lessons in syllabus order. |

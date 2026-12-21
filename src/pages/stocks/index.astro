@@ -12,11 +12,11 @@ import { learningPaths } from '../../data/paths';
 import { sections } from '../../data/sections';
 import { tools } from '../../data/tools';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getLessons, getTopic, getTrackStatus, topicCount } from '../../lib/content';
+import { getLessons, inSyllabusOrder, getTopic, getTrackStatus, topicCount } from '../../lib/content';
 
 const section = sections.stocks;
 const tracks = await getTrackStatus('stocks');
-const lessons = (await getLessons()).filter((l) => l.data.section === 'stocks');
+const lessons = inSyllabusOrder((await getLessons()).filter((l) => l.data.section === 'stocks'));
 const live = lessons.length;
 const tool = tools.find((t) => t.href === '/tools/position-size-calculator/')!;
 const path = learningPaths.find((p) => p.id === 'first-stock-trade')!;

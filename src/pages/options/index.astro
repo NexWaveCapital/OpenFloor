@@ -14,11 +14,11 @@ import { learningPaths } from '../../data/paths';
 import { sections } from '../../data/sections';
 import { tools } from '../../data/tools';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getLessons, getTrackStatus, topicCount } from '../../lib/content';
+import { getLessons, inSyllabusOrder, getTrackStatus, topicCount } from '../../lib/content';
 
 const section = sections.options;
 const tracks = await getTrackStatus('options');
-const lessons = (await getLessons()).filter((l) => l.data.section === 'options');
+const lessons = inSyllabusOrder((await getLessons()).filter((l) => l.data.section === 'options'));
 const tool = tools.find((t) => t.href === '/tools/option-payoff-calculator/')!;
 const paths = learningPaths.filter((p) => ['options-from-zero', 'options-greeks', 'volatility-trading'].includes(p.id));
 const strategyCount = tracks.find((t) => t.id === 'strategies')!.topics.length;

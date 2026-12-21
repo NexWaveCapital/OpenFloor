@@ -98,3 +98,13 @@ export function sectionOf(lesson: Lesson) {
 export function formatDate(date: Date): string {
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
+
+/** The same lessons in the order their topics appear in the syllabus, for reading in sequence. */
+export function inSyllabusOrder(lessons: Lesson[]): Lesson[] {
+  const rank = new Map<string, number>();
+  let n = 0;
+  for (const curriculum of Object.values(curricula)) {
+    for (const track of curriculum.tracks) for (const topic of track.topics) rank.set(`${curriculum.section}/${topic.slug}`, n++);
+  }
+  return [...lessons].sort((a, b) => (rank.get(a.id) ?? n) - (rank.get(b.id) ?? n));
+}

@@ -14,11 +14,11 @@ import { learningPaths } from '../../data/paths';
 import { sections } from '../../data/sections';
 import { tools } from '../../data/tools';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, getLessons, getTrackStatus, topicCount } from '../../lib/content';
+import { formatDate, getLessons, inSyllabusOrder, getTrackStatus, topicCount } from '../../lib/content';
 
 const section = sections.futures;
 const tracks = await getTrackStatus('futures');
-const lessons = (await getLessons()).filter((l) => l.data.section === 'futures');
+const lessons = inSyllabusOrder((await getLessons()).filter((l) => l.data.section === 'futures'));
 const tool = tools.find((t) => t.href === '/tools/futures-contract-calculator/')!;
 const paths = learningPaths.filter((p) => ['futures-foundations', 'order-flow'].includes(p.id));
 
