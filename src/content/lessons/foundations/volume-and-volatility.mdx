@@ -1,0 +1,107 @@
+---
+title: Volume and volatility
+description: How much is trading and how much prices are moving, the two numbers that tell you how active, how risky and how expensive a market is right now, with simple ways to measure both.
+section: foundations
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Define volume, average volume and relative volume, and read them on a chart.
+  - Define volatility and measure it with average range and with the standard deviation of returns.
+  - Convert between daily and annual volatility.
+  - Explain why volatility should change your position size.
+keyTerms: [volume, volatility, liquidity, beta, position-sizing, implied-volatility]
+related: [foundations/bid-ask-spread-and-liquidity, foundations/price-discovery, foundations/bull-bear-and-sideways-markets, risk-management/position-sizing]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Volatility
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investing-basics/volatility
+  - title: Guardrails for Market Volatility
+    publisher: FINRA
+    url: https://finra.org/investors/insights/guardrails-market-volatility
+---
+
+Two questions come before almost every trading decision: **how much is trading?** and **how much is the price moving?** The first is volume. The second is volatility. Together they tell you how easy a market is to trade, how much a position might swing, and whether something unusual is going on.
+
+## Volume: how much is changing hands
+
+**Volume** is the number of shares, contracts or units traded over a period: a minute, a day, a week. On most charts it appears as bars along the bottom, one per price bar.
+
+Volume on its own is just a count. It becomes useful when you compare it:
+
+- **Average volume:** a typical day's volume, often averaged over the last 20 or 50 sessions.
+- **Relative volume:** today's volume divided by the average. A reading of 1.0 is normal; 3.0 means three times the usual activity.
+
+<Example title="Relative volume">
+  A stock trades about 2 million shares on an average day. By the close today it has traded 6 million. Relative volume is 6 ÷ 2 = 3.0, a sign that something, such as news, earnings or a big fund repositioning, brought far more participants than usual.
+</Example>
+
+### What volume tells you
+
+- **Participation.** A price move on high volume had many participants behind it; a move on very low volume may reflect only a few orders in a thin market.
+- **Liquidity.** Instruments with high average volume usually have tighter spreads and more size near the best prices.
+- **Interest at a level.** Unusually heavy volume around a price often marks a level that matters to many traders. Later lessons on support, resistance and volume profile build on this.
+
+Volume patterns repeat within the day too. In U.S. stocks, volume is typically heaviest near the open and the close and lighter around midday.
+
+<Callout title="Futures and options have a second count">
+  Futures and options also report **open interest**: the number of contracts still open at the end of the day. Volume counts trades; open interest counts positions that remain. You will use both in the options and futures academies.
+</Callout>
+
+## Volatility: how much the price is moving
+
+**Volatility** describes the size of price swings. A stock that typically moves 0.5% a day is low volatility; one that moves 5% a day is high volatility. Higher volatility means larger potential gains and larger potential losses, in both directions.
+
+Volatility is not the same as direction. A market can be very volatile and go nowhere, swinging up and down around the same level.
+
+### Measure 1: average range
+
+The simplest measure is how far price travels in a typical bar. The **average true range (ATR)** is the most common version: it averages each bar's range, counting any gap from the previous close.
+
+<Example title="Average daily range">
+  Over the last five days a stock's high-to-low ranges were $2.10, $1.80, $2.40, $1.70 and $2.00. The average is $10.00 ÷ 5 = $2.00. On a $50 stock, that is a typical daily swing of about 4%. A stop placed $0.50 away would sit well inside normal daily noise.
+</Example>
+
+### Measure 2: standard deviation of returns
+
+The measure used in finance and in option pricing is the **standard deviation** of percentage returns. If a stock's daily returns have a standard deviation of 1.5%, then on roughly two days out of three its move is smaller than 1.5% either way, and larger moves are less common but certainly happen.
+
+Volatility is usually quoted **annualized**. Because volatility grows with the square root of time, and there are about 252 trading days in a year:
+
+- Annual volatility ≈ daily volatility × √252 ≈ daily × 15.9
+- Daily volatility ≈ annual volatility ÷ 15.9
+
+<Example title="Daily to annual and back">
+  A daily standard deviation of 1.5% is about 1.5% × 15.9 ≈ 23.8% a year. In reverse, a stock described as having 32% annual volatility typically moves about 32% ÷ 15.9 ≈ 2.0% a day.
+</Example>
+
+The **historical** (realized) volatility looks backwards at past prices. The **implied** volatility comes from option prices and reflects what the options market expects. The options academy covers implied volatility in depth.
+
+### Measure 3: beta, volatility relative to the market
+
+**Beta** compares a stock's moves with a benchmark index. The index has a beta of 1. A stock with a beta of 1.2 has historically moved about 1.2% for each 1% move in the index; a beta of 0.6 suggests it has moved less. Beta measures sensitivity to the market, not a stock's total volatility: a stock can have a low beta and still swing wildly on its own news.
+
+## Volatility clusters
+
+Calm periods tend to follow calm periods, and turbulent periods tend to follow turbulent ones. After a large shock, volatility often stays high for days or weeks before settling. Practical consequences:
+
+- Yesterday's volatility is a reasonable first guess for today's.
+- Strategies and stop distances that worked in a calm market can be far too tight in a volatile one.
+- Spreads widen and market makers show less size when volatility jumps, so trading costs rise at the same time as risk.
+
+## Why volatility should change your size
+
+If you risk the same number of shares in a stock that moves 1% a day and one that moves 5% a day, the second position carries about five times the risk. Sizing positions from your stop distance, and placing stops outside normal volatility, keeps the risk of each trade roughly constant. The [position sizing lesson](/risk-management/position-sizing/) and the calculator show how.
+
+<Callout type="warn" title="Extreme volatility has guardrails, not guarantees">
+  U.S. stock markets pause trading in a single stock that moves too far too fast, and halt the whole market after very large index declines. These pauses can stop a slide, but they can also leave you unable to exit until trading resumes, often at a very different price.
+</Callout>
+
+## Key takeaways
+
+- Volume counts how much traded; compare it with the average to spot unusual activity.
+- Volatility measures the size of price swings, by average range or by the standard deviation of returns.
+- Annual volatility ≈ daily volatility × 15.9; daily ≈ annual ÷ 15.9.
+- Volatility clusters: turbulent periods tend to persist.
+- Higher volatility means you should trade smaller and give stops more room, so each trade risks a similar amount.

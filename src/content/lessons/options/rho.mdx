@@ -1,0 +1,83 @@
+---
+title: Rho
+description: How option prices respond to interest rates, why calls gain and puts lose when rates rise, and why rho matters most for long-dated options.
+section: options
+level: intermediate
+minutes: 7
+published: 2026-12-21
+objectives:
+  - Read rho as the price change for a one-point change in interest rates.
+  - Explain why rising rates raise call prices and lower put prices.
+  - Show why rho is small for short-dated options and larger for long-dated ones.
+  - Describe how dividends affect option prices alongside interest rates.
+keyTerms: [rho, call-option, put-option, dividend, risk-free-rate, leaps]
+related: [options/delta, options/put-call-parity, options/option-pricing-models, options/vega]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: Put/Call Parity
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/put-call-parity
+---
+
+**Rho** estimates how much an option's price changes when the risk-free interest rate changes by one percentage point, with everything else unchanged. For most short-term trades it is the least important Greek. For options with a year or more to run, it can matter.
+
+The examples use the Black-Scholes model with a $100 stock, a $100 strike, 25% volatility and no dividends, at a 4% rate unless stated.
+
+## Reading rho
+
+| Expiration | Call price | Call rho | Put price | Put rho |
+| --- | --- | --- | --- | --- |
+| 30 days | $3.02 | +0.041 | $2.69 | −0.041 |
+| 1 year | $11.84 | +0.494 | $7.92 | −0.467 |
+| 2 years | $17.68 | +0.960 | $9.99 | −0.887 |
+
+- **Calls** have positive rho: higher rates raise call prices.
+- **Puts** have negative rho: higher rates lower put prices.
+- Rho grows with time. A one-point rate rise adds about **$4 per contract** to the 30-day call, but about **$49** to the 1-year call and **$97** to the 2-year call.
+
+<Example title="A one-point rate rise">
+  If the rate rises from 4% to 5%:
+
+  - The 1-year call goes from **$11.84 to $12.34**, about +$0.50, as rho predicts.
+  - The 1-year put goes from **$7.92 to $7.46**, about −$0.46.
+  - The 30-day call goes from $3.02 to only $3.06.
+</Example>
+
+## Why rates affect option prices
+
+Think about two ways to own the upside of a $100 stock for a year:
+
+1. **Buy the stock** for $100 today.
+2. **Buy a call** for a few dollars and keep the rest of the money in a safe interest-bearing account.
+
+The call buyer earns interest on the money they did not spend. The higher the rate, the more valuable that is, so the call is worth more. A put buyer is in the opposite position: a put pays the strike price at expiration in exchange for the stock, and the value today of money received later is lower when rates are higher. So the put is worth less.
+
+The same idea sits inside [put-call parity](/options/put-call-parity/), which links call and put prices through the present value of the strike. When rates rise, that present value falls, and calls gain relative to puts.
+
+## When rho matters
+
+- **Short-dated options:** rho is tiny. Changes in rates rarely move a monthly option by more than a few cents.
+- **Long-dated options** such as LEAPS (options with more than a year to expiration): rho is meaningful, especially if rate expectations change sharply.
+- **Deep in-the-money options:** rho is larger, because the strike payment (and its discounting) is more likely to matter.
+
+Rates usually change gradually. A one-point change happens over months, not days, so for most traders vega and theta dominate rho.
+
+## Dividends work the other way
+
+Expected dividends also affect option prices. When a stock pays a dividend, its price is expected to drop by about the dividend amount on the ex-dividend date. Holders of calls do not receive the dividend, so:
+
+- **Higher expected dividends lower call prices and raise put prices.**
+- This is roughly the mirror image of higher interest rates.
+
+Dividends also matter for early exercise of American-style calls, covered in [exercise and assignment](/options/exercise-and-assignment/).
+
+## Key takeaways
+
+- Rho is the price change for a one-point change in the risk-free rate.
+- Calls have positive rho; puts have negative rho.
+- Rho is small for short-dated options and grows with time to expiration.
+- Higher rates make calls worth more because buying a call ties up less cash than buying the stock.
+- Expected dividends push call prices down and put prices up.

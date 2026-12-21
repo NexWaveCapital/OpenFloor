@@ -1,0 +1,81 @@
+---
+title: Volume profile basics
+description: How a volume profile shows where trading happened by price rather than by time, and how to read its point of control, value area and high- and low-volume nodes.
+section: technical-analysis
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain how a volume profile differs from the volume bars under a chart.
+  - Find the point of control and the value area on a profile.
+  - Explain why price tends to slow at high-volume nodes and move quickly through low-volume nodes.
+keyTerms: [volume-profile, point-of-control, value-area, high-volume-node, low-volume-node, volume]
+related: [technical-analysis/reading-volume, technical-analysis/market-profile-basics, technical-analysis/vwap-explained]
+sources:
+  - title: "Volume profile indicators: basic concepts"
+    publisher: TradingView
+    url: https://www.tradingview.com/support/solutions/43000502040-volume-profile
+  - title: Market Profile (MP)
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+---
+
+The volume bars under a chart show how much traded in each period of time. A **volume profile** turns that view on its side. It adds up the volume traded at each price over a chosen period and draws the totals as a horizontal histogram beside the price axis. It shows at which prices the market did most of its business, where the volume bars show when.
+
+## One session, read by price
+
+<CandleChart
+  id="vp-session"
+  scenario="session-5m"
+  volume
+  profile={1}
+  title="One session of five-minute candles with its volume profile"
+  desc="A day of five-minute candles in a stock index future, from 9:30 to 16:00. Price opens near 4499, rallies to about 4523 by 11:30, spends the middle of the day between about 4513 and 4529, makes a high of 4533.25 at 15:25 and closes at 4518.25. A volume profile on the right shows volume at each price in one-point rows. The longest row, the point of control, is at 4521. The value area runs from 4509 to 4530. A smaller bulge sits between about 4506 and 4509, and the rows from 4510 to 4516 are thin."
+  caption="Rows are one index point tall. This chart spreads each bar's volume evenly across its high-low range, a common approximation; a profile built from every trade is more exact."
+/>
+
+Three things stand out on the profile:
+
+- **Point of control (POC):** the single price with the most volume, here 4521, with about 6.3% of the day's volume. It is the price the market found most acceptable that day, where the most buyers and sellers were willing to trade.
+- **Value area:** the range around the POC that holds a set share of the volume, by convention 70%. Software builds it by starting at the POC and adding the busier neighbouring row, one row at a time, until 70% of the volume is inside. Here it runs from 4509, the **value area low (VAL)**, to 4530, the **value area high (VAH)**.
+- **Shape:** volume is not spread evenly. Some prices drew heavy trading and others very little.
+
+The 70% figure is a convention, loosely borrowed from the idea that about 68% of a normal distribution lies within one standard deviation of the middle. It is not a law of markets, and most software lets you change it.
+
+## High-volume and low-volume nodes
+
+A **high-volume node** is a bulge in the profile: a price area where a lot of trading took place. This session has two. The larger one, around 4519 to 4523, holds the POC. A smaller one, around 4506 to 4509, comes from the busy first hour.
+
+A **low-volume node** is a thin area. Here the rows from 4510 to 4516 each carry about 2% of the volume or less. Price touched that area at the tops of the morning swings and then crossed it in the half hour after 11:00.
+
+Traders read the two kinds of node in opposite ways:
+
+- When price returns to a **high-volume node**, it often slows and moves sideways, because many traders were happy to do business there before. A high-volume node works much like a [support or resistance](/technical-analysis/support-and-resistance-levels/) zone, except that it can sit in the middle of a range.
+- When price returns to a **low-volume node**, it often moves through it quickly or turns away at its edge, because few traders found value there. The thin area marks prices the market rejected or rushed past.
+
+<Callout type="warn" title="Tendencies, not rules">
+A high-volume node does not hold price, and a point of control is not a magnet. These are tendencies that show up often enough for traders to watch them, and they fail often enough that each one needs a plan for being wrong.
+</Callout>
+
+## Choosing the period
+
+A profile describes whatever period you give it, and the choice changes the answer.
+
+- **Session profile:** one trading day, as above. Day traders use the previous session's POC, VAH and VAL as reference levels for the next day. A session that opens inside the prior value area is often read as balanced; one that opens outside it and keeps trading there suggests that value is moving.
+- **Composite profile:** many days at once, for example a whole [trading range](/technical-analysis/support-and-resistance-levels/). It shows where value sat while the range lasted.
+- **Anchored profile:** starts at a chosen event, such as a breakout or an earnings release, and shows where trading has happened since.
+
+Row height matters too. Rows that are too thin give a noisy, spiky profile; rows that are too thick hide the shape. Match them to the instrument: one index point works here, while a stock near 40 might use rows of 0.25.
+
+## Limits
+
+- A profile describes where trading happened. It does not say who traded, why, or what comes next.
+- Many charting tools build profiles from bars rather than from individual trades, as this chart does. That smooths the shape and can blur the exact POC.
+- Volume profile is especially popular with futures traders because each futures contract trades on a single exchange, so its volume record is complete. U.S. stocks trade on many exchanges and off-exchange venues, and data feeds differ in which trades they include, so a stock's profile can look different from one charting tool to another.
+
+## Key points
+
+- A volume profile shows volume by price, not by time.
+- The point of control is the busiest price; the value area holds about 70% of the volume around it.
+- Price often slows at high-volume nodes and moves quickly through low-volume nodes.
+- Choose the period and row height on purpose, and treat profile levels as zones to plan around, not signals.

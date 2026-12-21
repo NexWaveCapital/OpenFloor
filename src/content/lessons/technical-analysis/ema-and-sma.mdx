@@ -1,0 +1,81 @@
+---
+title: EMA and SMA
+description: The difference between simple and exponential moving averages, how the exponential version weights recent prices, worked through one day's numbers, and when the difference matters.
+section: technical-analysis
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Explain how a simple and an exponential moving average weight past prices.
+  - Update an exponential moving average by hand with its multiplier.
+  - Judge when the choice between the two matters and when it does not.
+keyTerms: [simple-moving-average, exponential-moving-average, moving-average, moving-average-crossover]
+related: [technical-analysis/moving-averages-explained, technical-analysis/rsi-and-macd, technical-analysis/vwap-explained]
+sources:
+  - title: Understanding Moving Averages
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/understanding-moving-averages.html
+  - title: "Oscillators: MACD, RSI, Stochastics"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/oscillators-macd-rsi-stochastics.html
+---
+
+Both averages in this lesson smooth price, and both lag it. They differ in how much each past price counts. That one difference decides how quickly each line reacts when the market turns.
+
+## Equal weights: the SMA
+
+A 20-day **simple moving average** (SMA) gives each of the last 20 closes the same weight, one twentieth or 5%. The close from 20 days ago counts as much as today's, and the close from 21 days ago counts for nothing at all.
+
+That creates a quirk called the drop-off effect. The SMA can jump when a big day leaves the window, even if today's price did nothing special. The line moves because of what happened a month ago.
+
+## Heavier recent weights: the EMA
+
+An **exponential moving average** (EMA) gives the most weight to the latest close and steadily less to each older one. Older prices never drop out completely; their weight shrinks toward zero.
+
+It is updated with a multiplier that depends on the length:
+
+- Multiplier = 2 ÷ (length + 1). For a 20-day EMA: 2 ÷ 21 ≈ 0.0952.
+- New EMA = previous EMA + multiplier × (today's close − previous EMA).
+
+In words: each day, the EMA moves about 9.5% of the way from where it was toward today's close. The very first value is usually the plain SMA of the first 20 closes.
+
+<Example title="One day's update">
+On day 108 of the chart below, the 20-day EMA was 114.116. Day 109 closed at 108.19.
+
+- Gap between the close and the EMA: 108.19 − 114.116 = −5.926.
+- Move: 0.0952 × −5.926 = −0.564.
+- New EMA: 114.116 − 0.564 = 113.552, or 113.55 rounded.
+
+The 20-day SMA on the same day dropped the close of 114.03 from 20 days earlier and added 108.19. It moved by (108.19 − 114.03) ÷ 20 = −0.292, from 114.84 to 114.55. The EMA moved almost twice as far.
+</Example>
+
+## Side by side
+
+<CandleChart
+  id="ema-sma-decline"
+  scenario="trend-then-chop"
+  from={80}
+  to={119}
+  indicators={['sma:20', 'ema:20']}
+  title="20-day SMA and 20-day EMA as a range turns into a decline"
+  desc="Forty days, days 81 to 120. Price moves between about 113 and 120 until about day 100, then falls steadily to about 104. In the range the two averages sit almost on top of each other. In the decline the exponential average, drawn dashed, turns down sooner and stays closer to price, running up to about 1.3 points below the simple average."
+/>
+
+In the range on the left, the two lines are almost the same. In the decline, the EMA bends down sooner and stays closer to price. The gap reached about 1.3 points around days 112 and 113, on a fall of more than ten points. That is the whole difference: the EMA is somewhat faster, not dramatically so.
+
+## Which one to use
+
+- **EMA:** reacts sooner to turns, so it suits shorter-term traders and fast markets. It also whipsaws a little more in ranges. The MACD indicator in the [RSI and MACD](/technical-analysis/rsi-and-macd/) lesson is built from EMAs.
+- **SMA:** steadier and easier to calculate by hand. The widely watched 50-day and 200-day averages are usually simple ones.
+- **Consistency matters more than the choice.** A 20-day EMA and a 22-day SMA can look almost identical. Changing the type will not turn a losing approach into a winning one; it only moves signals a bar or two earlier or later.
+
+<Callout type="note" title="Check what your software shows">
+Charting tools label averages in different ways, and some start the EMA from the first close instead of from an SMA. The first few values then differ, and the difference fades after a few dozen bars. When you compare numbers with someone else, confirm the type, the length and the price used (usually the close).
+</Callout>
+
+## Key points
+
+- An SMA weights every close in its window equally; an EMA weights recent closes more.
+- The EMA multiplier is 2 ÷ (length + 1), about 0.095 for 20 periods.
+- The EMA turns a little sooner and whipsaws a little more; neither removes lag.
+- Pick one, use it consistently, and test it before trusting it.

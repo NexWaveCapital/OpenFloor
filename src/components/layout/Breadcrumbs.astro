@@ -1,0 +1,73 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+const all: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, Astro.site ?? Astro.url).href } : {}),
+  })),
+};
+---
+
+<nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+  <ol role="list">
+    {
+      all.map((c, i) => (
+        <li>
+          {i > 0 && <Icon name="chevronRight" size={14} class="sep" />}
+          {c.href && i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 4px;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding-block: 0.4rem;
+  }
+  a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 550;
+  }
+  .crumbs :global(.sep) {
+    opacity: 0.6;
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+title: Moving averages explained
+description: How a moving average is calculated, why it always lags price, how traders use its slope and crossovers, and why it works in trends and misleads in ranges.
+section: technical-analysis
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate a simple moving average by hand and explain why it lags.
+  - Use a moving average's slope and price's position around it to describe a trend.
+  - Explain why crossovers give late signals in trends and false ones in ranges.
+keyTerms: [moving-average, simple-moving-average, moving-average-crossover, trend, whipsaw, sideways-market]
+related: [technical-analysis/ema-and-sma, technical-analysis/trend-identification, technical-analysis/support-and-resistance-levels]
+sources:
+  - title: Understanding Moving Averages
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/understanding-moving-averages.html
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+---
+
+A **moving average** is the average closing price over the last few periods, recalculated every period. It smooths out the bar-to-bar noise so you can see which way price has been going. It is the most common indicator on any chart, and it is a good place to learn the two facts that apply to every indicator in this track: it is calculated from price, and it can only describe what price has already done.
+
+## How it is calculated
+
+A 5-day **simple moving average** adds the last five closes and divides by five. Suppose the closes are 10, 11, 12, 11 and 13:
+
+- Average: (10 + 11 + 12 + 11 + 13) ÷ 5 = 11.4.
+- The next day closes at 14. The oldest close (10) drops out and the new one comes in: (11 + 12 + 11 + 13 + 14) ÷ 5 = 12.2.
+
+Join each day's value and you get a line that follows price, smoother and a step behind. The longer the average, the smoother the line and the further behind it runs. A 20-day average needs 20 closes before it can start, and a 50-day average needs 50.
+
+## The lag is built in
+
+<CandleChart
+  id="ma-trend-range"
+  scenario="trend-then-chop"
+  indicators={['sma:20', 'sma:50']}
+  title="20-day and 50-day simple moving averages through a trend, a range and a decline"
+  desc="One hundred and twenty days. Price climbs from 100 to about 118 by day 46, with the 20-day average rising steadily below it. Price then moves sideways between about 113 and 120 until about day 100, peaking at 120.40 on day 71, while both averages flatten and tangle together. From day 101 price falls to about 104, with the 20-day average turning down first and the 50-day following."
+  spans={[{ from: 20, to: 45, label: 'Trend' }, { from: 74, to: 100, label: 'Range' }]}
+  markers={[{ i: 70, label: 'High 120.40', at: 'high' }]}
+/>
+
+Each average is made of old prices, so it always turns after price does. In the chart, price made its high of 120.40 on day 71. The 20-day average peaked on day 74. The 50-day average kept rising until day 87, more than two weeks after the high, because it still included the lower prices from the rally.
+
+Lag is the price you pay for smoothness. A short average follows price closely but wiggles with every swing. A long average is calm but late. No length removes the trade-off; the [EMA and SMA](/technical-analysis/ema-and-sma/) lesson shows one way to shorten the lag a little.
+
+## How traders use moving averages
+
+- **Direction:** the slope of the average summarizes the trend. A rising 50-day average says the last 50 days have tilted up. It is a description of the [trend](/technical-analysis/trend-identification/), not a forecast.
+- **Price's position:** in a strong trend, price tends to stay on one side of a short average. During the rally from day 21 to day 46, not one close fell below the 20-day average.
+- **Dynamic support and resistance:** in a trend, pullbacks often pause near a widely watched average, partly because many traders watch it. Treat it as a zone, as with any [support or resistance](/technical-analysis/support-and-resistance-levels/) level.
+- **Crossovers:** when a shorter average crosses above a longer one, the recent average price has risen above the older one, which traders read as bullish; a cross below is read as bearish. On daily charts, the 50-day crossing the 200-day is widely watched; it is often called a golden cross when it is upward and a death cross when it is downward.
+
+## Where moving averages mislead
+
+The same chart shows the weakness. From about day 74 to day 100, price moved sideways, and the closes crossed the 50-day average seven times. The 20-day crossed below the 50-day on day 91, back above on day 97, and below again on day 101. Each cross looked like a signal, and the first two were reversed within a week. That back-and-forth is called a **whipsaw**.
+
+Even the cross that turned out to matter, on day 101, came at a close of 114.76, already more than five points below the high. Crossovers catch the middle of big moves and give back the start and the end. In a range, they mostly generate losing trades.
+
+<Callout type="tip" title="Read price first">
+Before trusting a moving average, ask what the price structure says. If [highs and lows](/technical-analysis/higher-highs-and-higher-lows/) are rising, the average will agree a little later. If price is stuck in a range, the average will flatten and its signals will flip back and forth.
+</Callout>
+
+## Choosing a length
+
+Common lengths are 20 days (about a month of trading), 50 days (about a quarter) and 200 days (about a year), and intraday traders often use 9 or 20 bars. These lengths matter mainly because many traders watch them; nothing else makes them special. Pick a length that matches how long you plan to hold, and test it on past data before you rely on it.
+
+## Key points
+
+- A moving average is the average close over a rolling window; longer windows are smoother and later.
+- Moving averages always lag price, and their turns confirm what price already did.
+- Slope, price's position and crossovers describe trends well.
+- In ranges, moving averages flatten and their crossovers whipsaw.

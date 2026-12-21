@@ -1,0 +1,114 @@
+---
+title: Standardized contracts
+description: How exchanges turn a private forward agreement into identical, tradable futures contracts, what exactly gets standardized, and why that lets you close a position whenever the market is open.
+section: futures
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Compare a forward contract with a futures contract.
+  - List the terms an exchange standardizes in a futures contract.
+  - Explain how an offsetting trade closes a futures position before expiration.
+  - Work through a simple hedge and see why it is rarely perfect.
+keyTerms: [forward-contract, futures-contract, contract-specifications, open-interest, hedger, speculator, basis]
+related: [futures/history-of-futures-markets, futures/contract-specifications, futures/exchanges-and-clearing, futures/settlement]
+sources:
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: "Midwest Grain Trade: History of Futures Exchanges"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/introduction-to-futures/midwest-grain-trade-history-of-futures-exchanges
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+---
+
+Every E-mini S&P 500 contract for a given month is exactly the same as every other one. The only thing traders negotiate is the price. That sameness is the single most important design choice in futures markets, and it is what separates a futures contract from a private deal.
+
+## Start with a forward contract
+
+A **forward contract** is a private agreement to buy or sell something at a set price on a later date.
+
+<Example title="A forward deal between a farmer and a grain elevator">
+  In spring, a farmer agrees with a local grain elevator to deliver 5,000 bushels of corn in November at $4.50 a bushel.
+
+  - The farmer has locked in a price, and the elevator has locked in supply. Both have reduced their risk.
+  - But the terms are theirs alone: this amount, this quality, this place, this date. Nobody else can easily take over the deal.
+  - If corn falls to $3.50, the elevator is paying $1.00 a bushel more than the market. If it rises to $5.50, the farmer is selling for $1.00 less. Whoever is losing has a reason to back out.
+</Example>
+
+Forwards are still widely used, especially in currencies and by large companies, but they leave each side exposed to the other's ability and willingness to pay.
+
+## What the exchange standardizes
+
+A futures exchange takes the forward idea and fixes every term except price:
+
+- **The underlying and quality.** For example, light sweet crude oil that meets a set specification, or the S&P 500 Index.
+- **The contract size.** 1,000 barrels of crude oil per WTI contract; $50 times the index for the E-mini S&P 500; 5,000 bushels for CBOT corn.
+- **The price quote and tick size**, the smallest price step allowed.
+- **The contract months** that are listed, and the last trading day for each.
+- **How the contract settles**: physical delivery (WTI crude is delivered at Cushing, Oklahoma) or a cash payment (the E-mini S&P 500 settles in cash).
+- **Trading hours, price limits and position limits.**
+
+All of these appear on the exchange's contract specifications page, covered in the [Contract specifications](/futures/contract-specifications/) lesson.
+
+| Feature | Forward contract | Futures contract |
+| --- | --- | --- |
+| Where it trades | Privately, between two parties | On a regulated exchange |
+| Terms | Negotiated for each deal | Set by the exchange; only price varies |
+| Counterparty | The other party to the deal | The clearing house |
+| Gains and losses | Usually settled at the end | Settled in cash every day |
+| Exiting early | Renegotiate or find a buyer | Make an offsetting trade |
+| Price | Known only to the two parties | Published to the whole market |
+
+## Offsetting: how most traders exit
+
+Because every contract in a given month is identical and the clearing house is the counterparty to all of them, you can **close a position by making the opposite trade in the same contract**. This is called offsetting.
+
+- Bought 2 March crude oil contracts? Sell 2 March crude oil contracts and your position is zero.
+- Sold 1 June E-mini S&P 500? Buy 1 June E-mini S&P 500 to close.
+
+The offsetting trade must be in the **same contract month**. Selling a different month does not close your position; it creates a second one, a spread.
+
+Most futures traders close their positions this way, long before the contract expires, and never deal with delivery at all.
+
+## Open interest
+
+**Open interest** counts contracts that are open and not yet offset or settled. It rises when two traders both open new positions and falls when two traders both close.
+
+| Buyer | Seller | Effect on open interest |
+| --- | --- | --- |
+| Opens a new long | Opens a new short | Rises by 1 |
+| Opens a new long | Closes an existing long | No change (the position moved to a new owner) |
+| Closes an existing short | Opens a new short | No change |
+| Closes an existing short | Closes an existing long | Falls by 1 |
+
+## A hedge with a standardized contract
+
+Standardization makes hedging easier, but a hedge rarely matches a real business exactly.
+
+<Example title="A farmer hedges with corn futures (hypothetical prices)">
+  A farmer expects to harvest 20,000 bushels. Each CBOT corn contract covers 5,000 bushels, so the farmer **sells 4 December contracts** at 450 cents ($4.50) a bushel.
+
+  By harvest, prices have fallen. The farmer's local elevator pays $4.00 a bushel, and December futures trade at 405 cents ($4.05).
+
+  - **Futures gain:** 45 cents × 5,000 bushels × 4 contracts = **$9,000** (each one-cent move is worth $50 per contract).
+  - **Cash sale:** 20,000 bushels × $4.00 = **$80,000**.
+  - **Total:** $89,000, or **$4.45 a bushel**.
+
+  The hedge protected most of the price, but not all of it. The local cash price ended 5 cents below futures instead of matching them. That difference between a local cash price and the futures price is called the **basis**, and changes in it are a risk that hedgers keep.
+</Example>
+
+Speculators trade the same contracts without any corn to sell. When a hedger sells, a speculator is often the buyer, which is how hedgers get filled quickly.
+
+## Key takeaways
+
+- A forward contract is a private, customized deal; each side depends on the other paying.
+- A futures contract fixes every term except price: underlying, size, quality, tick, months, last trading day, settlement and hours.
+- Identical contracts and a central counterparty let you exit at any time the market is open by making an offsetting trade in the same month.
+- Open interest rises when new positions open and falls when existing ones close.
+- Hedges with standard contracts reduce risk but leave basis risk, because local prices do not move exactly with futures.

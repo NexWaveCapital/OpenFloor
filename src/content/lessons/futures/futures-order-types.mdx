@@ -1,0 +1,85 @@
+---
+title: Futures order types
+description: The orders futures traders use and how an exchange treats them. Covers protected market and stop orders, limit and stop-limit orders, brackets and time in force, with a stop example worked through a thin order book.
+section: futures
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Explain how market and stop orders work on an exchange that adds price protection.
+  - Choose between a stop order and a stop-limit order, knowing what each risks.
+  - Describe bracket orders and time-in-force choices, and check where your orders are held.
+keyTerms: [market-order, limit-order, stop-order, stop-limit-order, protected-market-order, slippage, time-in-force, market-depth]
+related: [foundations/market-limit-and-stop-orders, futures/market-depth, futures/the-dom, risk-management/stop-loss-placement]
+sources:
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Order Types for Futures and Options
+    publisher: CME Group Client Systems Wiki
+    url: https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457087412/Order+Types+for+Futures+and+Options
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+[Market, limit and stop orders](/foundations/market-limit-and-stop-orders/) introduced the basic orders. Futures use the same ideas, with two differences worth knowing. Each contract trades on one exchange in one central order book, so your order meets the whole market directly. And exchanges such as CME Group add protections to orders that would otherwise trade at any price.
+
+The examples use a hypothetical equity index future with a 0.25-point tick, like the E-mini S&P 500, where one tick is worth $12.50.
+
+## Market orders, with protection
+
+A market order says "fill me now at the best prices available". On CME Globex, market orders are handled as **market orders with protection**: the exchange fills them only within a protected range of prices around the best bid or offer. Any quantity that cannot fill inside that range stays in the book as a limit order at the edge of the range.
+
+Protection stops a market order from running through an empty book to an absurd price, but it does not stop slippage inside the range. CME also offers a **market-limit** order, which fills at the best price available and turns any remainder into a limit order at that price.
+
+## Limit orders
+
+A limit order sets the worst price you accept: a maximum to buy or a minimum to sell. It fills at that price or better, or not at all. A resting limit order waits in a queue with other orders at the same price; [The DOM](/futures/the-dom/) explains how that queue works. Limit orders control price but not execution: in a fast market, price can trade through your level and leave you behind.
+
+## Stop orders and stop-limit orders
+
+A stop order waits until a trigger price trades, then acts. Futures traders use two versions.
+
+| Order | After the trigger trades | Risk |
+| --- | --- | --- |
+| Stop with protection | Becomes a market order, filled within a protection range | Slippage, sometimes several ticks |
+| Stop-limit | Becomes a limit order at the price you set | Part or all of it may not fill if price moves on |
+
+The difference matters most when the book is thin. Here is a quiet overnight book:
+
+<DomLadder
+  book="overnight"
+  title="A thin overnight order book"
+  caption="Six prices each side; tens of contracts at each."
+/>
+
+Suppose a trader holds 150 contracts long and has a sell stop at 6000.25.
+
+<Example title="The same stop, two ways">
+- **Stop with protection:** once 6000.25 trades, the order sells into the bids from the top down (assuming these prices are all inside the protection range): 27 at 6000.25, 58 at 6000.00, 35 at 5999.75 and 30 at 5999.50. The average fill is about 5999.89, 0.36 points (1.45 ticks) below the best bid. On E-mini contracts that is about $18 a contract, or $2,725 across all 150.
+- **Stop-limit with a limit of 6000.00:** the order sells 27 at 6000.25 and 58 at 6000.00, then stops. The other 65 contracts rest as a limit order at 6000.00. If price keeps falling, the trader is still long 65 contracts with no protection below.
+</Example>
+
+Neither choice is free. The stop gets you out, at a price you cannot control. The stop-limit controls the price, and may leave you holding the position you wanted to exit. For protective stops, most traders accept slippage over the risk of no fill, and size positions so that the slippage is survivable. See [Stop-loss placement](/risk-management/stop-loss-placement/).
+
+## Brackets and one-cancels-other orders
+
+Trading platforms let you attach a **bracket** to an entry: a profit target (a limit order) and a stop, linked so that when one fills the other is cancelled. This is called one-cancels-other (OCO).
+
+<Callout type="warn" title="Know where your orders live">
+Some order types sit on the exchange; others are held by your broker or by the trading software and sent only when triggered. Brackets, trailing stops and OCO links are often held off the exchange. If your platform, internet connection or the broker's server fails, an order held there may not be sent. Ask your broker which of your orders are held at the exchange.
+</Callout>
+
+## Time in force
+
+- **Day:** the order expires at the end of the trading session if it has not filled. This is the usual choice in futures.
+- **Good till cancelled (GTC):** the order stays until it fills or you cancel it. Review GTC orders regularly, and remember that each contract month expires: an order in the expiring month does nothing for a position you have rolled.
+
+## Key points
+
+- On CME Globex, market and stop orders fill only within a protection range; any remainder rests as a limit order.
+- Limit orders control price but may not fill; stops get you out but can slip, especially in thin books.
+- A stop-limit can leave part of a position open if price moves through the limit.
+- Brackets and trailing stops are often held by the platform or broker, not the exchange.
+- Day orders expire with the session; GTC orders stay until filled or cancelled.

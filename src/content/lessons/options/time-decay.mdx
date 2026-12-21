@@ -1,0 +1,107 @@
+---
+title: Time decay
+description: How options lose extrinsic value as expiration approaches, why the decay accelerates for at-the-money options, how in-the-money and out-of-the-money options decay differently, and what that means for buyers and sellers.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Describe the shape of the time decay curve for at-the-money options.
+  - Explain the square-root-of-time pattern behind accelerating decay.
+  - Compare how in-the-money, at-the-money and out-of-the-money options lose value.
+  - Choose expirations with time decay in mind, as a buyer or a seller.
+keyTerms: [theta, extrinsic-value, intrinsic-value, at-the-money, out-of-the-money, expiration]
+related: [options/theta, options/intrinsic-and-extrinsic-value, options/gamma, options/expiration]
+tools: [/tools/time-decay-explorer/, /tools/option-pricing-calculator/]
+sources:
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: "Investor Bulletin: An Introduction to Options"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/news-alerts/investor-bulletins/investor-bulletin-introduction-options
+---
+
+An option's price has two parts: [intrinsic value](/options/intrinsic-and-extrinsic-value/), what it would be worth if exercised now, and extrinsic value, everything above that. At expiration, extrinsic value is always zero. **Time decay** is the gradual loss of extrinsic value as that date approaches. [Theta](/options/theta/) measures it one day at a time; this lesson looks at the whole path.
+
+All values below come from the Black-Scholes model with the stock held at $100, 25% volatility, a 4% rate and no dividends. Holding the stock still isolates the effect of time.
+
+## The decay curve
+
+<DecayChart
+  id="td-three-strikes"
+  strikes={[90, 100, 110]}
+  maxDays={90}
+  title="Call values as expiration approaches, stock unchanged at $100"
+  caption="Original diagram. Black-Scholes values for 90-, 100- and 110-strike calls with the stock held at $100, 25% volatility and a 4% rate. Time runs left to right."
+/>
+
+| Days to expiration | $100 call (at the money) | Theta per day |
+| --- | --- | --- |
+| 90 | $5.43 | −0.033 |
+| 60 | $4.36 | −0.039 |
+| 45 | $3.74 | −0.044 |
+| 30 | $3.02 | −0.053 |
+| 21 | $2.51 | −0.062 |
+| 14 | $2.03 | −0.075 |
+| 7 | $1.42 | −0.104 |
+| 3 | $0.92 | −0.156 |
+| 1 | $0.53 | −0.266 |
+| 0 | $0.00 | n/a |
+
+From 90 days to 30 days, the at-the-money call loses $2.41 over two months. In the last 30 days it loses the remaining $3.02, and more than a quarter of the 90-day option's starting value disappears in the final week alone.
+
+## Why decay accelerates
+
+For an at-the-money option, extrinsic value grows roughly with the **square root** of the time left, because the range of likely prices widens with the square root of time. A useful rule of thumb:
+
+**At-the-money option ≈ 0.4 × stock price × volatility × √(years to expiration)**
+
+For 30 days: 0.4 × 100 × 0.25 × √(30 ÷ 365) ≈ $2.87, close to the model's $3.02 (the gap is mostly interest). The rule explains the shape of the curve:
+
+- A 120-day at-the-money call is worth about **$6.35**. A 30-day call, with a quarter of the time, is worth **$3.02**: about half, not a quarter.
+- Each day removes a bigger slice of a smaller amount of remaining time. Going from 2 days to 1 day halves the time left; going from 90 to 89 barely changes it.
+
+## Strike changes the pattern
+
+Options in and out of the money decay differently from at-the-money options.
+
+| Days to expiration | $110 call (out of the money) | $100 call (at the money) | $90 call: extrinsic part only |
+| --- | --- | --- | --- |
+| 90 | $1.89 | $5.43 | $2.00 |
+| 60 | $1.11 | $4.36 | $1.24 |
+| 30 | $0.35 | $3.02 | $0.49 |
+| 14 | $0.05 | $2.03 | $0.16 |
+| 7 | under $0.01 | $1.42 | $0.07 |
+
+- **Out of the money:** value melts away **earlier**. The $110 call loses most of its value between 90 and 30 days, then has little left to lose. Its decay does not speed up at the end; there is almost nothing left.
+- **At the money:** decay is steady at first and steepest at the very end.
+- **In the money:** most of the price is intrinsic value, which does not decay. The extrinsic part follows a gentler path, similar to the out-of-the-money option.
+
+The $90 call's total price falls from $12.00 at 90 days to its $10 of intrinsic value at expiration. Only the $2 of extrinsic value decays.
+
+## What it means for buyers
+
+- Time decay is a daily cost of holding long options. The SEC's investor bulletin notes that the length of time until expiration is one of the factors that set an option's premium.
+- Short-dated options are cheaper in dollars, but lose value fastest. A buyer of a 7-day option needs the move to happen almost immediately.
+- Buying more time costs more upfront but slows the daily decay. Many option buyers choose expirations well beyond the move they expect, then close before the final weeks.
+- Out-of-the-money options can lose most of their value well before expiration even if the stock drifts toward the strike, if it gets there too slowly.
+
+## What it means for sellers
+
+- Short options gain from time decay, and the fastest decay is in at-the-money options in the final weeks.
+- That decay comes with high [gamma](/options/gamma/): a sudden move near expiration can cost more than weeks of collected decay.
+- Many sellers close or roll positions before the final days instead of holding to expiration, to reduce gamma and assignment risk.
+
+## Common misconceptions
+
+- **"Decay only happens on trading days."** A model spreads decay across the days it counts. How weekends and holidays show up in real prices depends on how market makers count days, and platforms differ in whether they use calendar or trading days. Check which one yours uses.
+- **"Selling options is free income."** Decay is compensation for risk, not a gift. See [theta](/options/theta/).
+- **"Deep in-the-money options don't decay."** Their extrinsic part does, but it is small, so the effect is small in dollars.
+
+## Key takeaways
+
+- Time decay removes an option's extrinsic value, which is zero at expiration.
+- At-the-money value shrinks roughly with the square root of time left, so decay accelerates near the end.
+- Out-of-the-money options lose most of their value earlier; in-the-money options keep their intrinsic value.
+- Buyers pay decay as a cost of holding; sellers collect it in exchange for gamma risk.

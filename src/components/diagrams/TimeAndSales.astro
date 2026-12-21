@@ -1,0 +1,112 @@
+---
+/**
+ * A time-and-sales (tape) table from a simulated trade list in src/data/orderflow.ts. Each print
+ * shows its time, price, size and which side started it. Prints at or above `large` contracts are
+ * emphasized and noted.
+ */
+import { TAPES } from '../../data/orderflow';
+import { clock } from '../../lib/orderflow';
+
+interface Props {
+  tape: keyof typeof TAPES | string;
+  title: string;
+  caption?: string;
+  /** Emphasize prints of at least this many contracts. */
+  large?: number;
+}
+
+const { tape, title, caption, large = Infinity } = Astro.props;
+const trades = TAPES[tape];
+if (!trades) throw new Error(`Unknown tape "${tape}"`);
+---
+
+<figure class="ts">
+  <figcaption class="ts-title">{title}</figcaption>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={title}>
+    <table class="table ts-table">
+      <thead>
+        <tr>
+          <th scope="col">Time</th>
+          <th scope="col" class="ts-num">Price</th>
+          <th scope="col" class="ts-num">Size</th>
+          <th scope="col">Traded at</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          trades.map((t) => (
+            <tr class:list={[t.side === 'buy' ? 'ts-buy' : 'ts-sell', { 'ts-large': t.size >= large }]}>
+              <td class="ts-time">{clock(t.time)}</td>
+              <td class="ts-num">{t.price.toFixed(2)}</td>
+              <td class="ts-num">
+                {t.size.toLocaleString('en-US')}
+                {t.size >= large && <span class="visually-hidden"> (large print)</span>}
+              </td>
+              <td class="ts-side">{t.side === 'buy' ? 'Ask (buyer)' : 'Bid (seller)'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="ts-foot">{caption ? `${caption} ` : ''}Simulated trades; not a real market.</p>
+</figure>
+
+<style>
+  .ts {
+    margin-block: 1.75em;
+  }
+  .ts-title {
+    font-weight: 650;
+    margin-bottom: var(--s-2);
+  }
+  .ts-table {
+    display: table;
+    border: 0;
+    font-size: var(--text-sm);
+  }
+  .ts-table th,
+  .ts-table td {
+    padding: 0.3rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .ts-table thead th {
+    background: var(--surface-2);
+  }
+  .ts-num,
+  .ts-time {
+    text-align: right !important;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .ts-buy .ts-side {
+    color: var(--gain);
+  }
+  .ts-sell .ts-side {
+    color: var(--loss);
+  }
+  .ts-large td {
+    font-weight: 700;
+  }
+  .ts-large.ts-buy {
+    background: var(--gain-soft);
+  }
+  .ts-large.ts-sell {
+    background: var(--loss-soft);
+  }
+  .ts-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .ts-foot {
+    margin-top: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  @media (max-width: 560px) {
+    .ts-table th,
+    .ts-table td {
+      padding: 0.3rem 0.45rem;
+    }
+  }
+</style>

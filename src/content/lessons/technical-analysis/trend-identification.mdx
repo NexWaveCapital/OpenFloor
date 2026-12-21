@@ -1,0 +1,69 @@
+---
+title: Trend identification
+description: Three practical tests for whether a market is trending, using swing structure, the slope of a moving average and where price sits against it, and why the tests disagree in ranges.
+section: technical-analysis
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Apply three tests to decide whether a market is trending.
+  - Use a moving average's slope and price's position against it as a trend filter.
+  - Recognize when the tests disagree, and treat that as a sign of a range.
+keyTerms: [trend, moving-average, swing-high, swing-low, trading-range, whipsaw]
+related: [technical-analysis/higher-highs-and-higher-lows, technical-analysis/moving-averages-explained, technical-analysis/trendlines-and-channels]
+sources:
+  - title: Understanding Moving Averages
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/understanding-moving-averages.html
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+---
+
+"Is this market trending?" sounds like a simple question, yet traders who look at the same chart often disagree. The way to get consistent answers is to use the same few tests every time and accept the answer they give.
+
+## Three tests
+
+1. **Structure.** Are the swing highs and swing lows both rising (uptrend) or both falling (downtrend)? This is the definition from [higher highs and higher lows](/technical-analysis/higher-highs-and-higher-lows/).
+2. **Slope.** Is a moving average of the closes, such as the 50-day, clearly rising or falling? A [moving average](/technical-analysis/moving-averages-explained/) smooths out the day-to-day noise, so its direction shows the underlying drift.
+3. **Position.** Is price mostly on one side of that average? In a healthy uptrend, pullbacks tend to stop near or above it; in a downtrend, rallies tend to stall near or below it.
+
+When all three agree, you can call the trend with some confidence. When they disagree, you are probably looking at a range or a transition.
+
+## The tests on a real-looking chart
+
+<CandleChart
+  id="ti-tests"
+  scenario="trend-then-chop"
+  indicators={['sma:20', 'sma:50']}
+  title="Trend tests in a trend and in a range"
+  desc="120 days with the 20-day and 50-day simple moving averages. During the first half, price climbs in rising swings and stays above both averages, which slope steadily upward. From about day 60 to day 100 the averages flatten and twist around each other, and price crosses the 50-day average again and again. After day 100 both averages turn down and price stays below them."
+  spans={[{ from: 60, to: 100, label: 'Tests disagree' }]}
+/>
+
+- **Days 1 to about 47:** swing lows rise, the 20-day average slopes steadily up, and price stays above it. (The 50-day line only appears on day 50, once it has 50 closes to average.) Every test that can be applied says uptrend.
+- **About days 60 to 100:** swings are level, the averages flatten, and price crosses the 50-day average seven times. The 20-day average crosses the 50-day three times in ten days. The tests give conflicting or flat answers: this is a range.
+- **After day 100:** price breaks lower, makes lower highs and lower lows, and both averages turn down. All three tests now say downtrend.
+
+<Callout type="warn" title="Whipsaws">
+In a range, signals based on moving averages flip back and forth, a problem known as a **whipsaw**. Each flip can mean a small loss for a trader following it. A trend filter is most useful for telling you when not to use trend-following signals at all.
+</Callout>
+
+## Choosing the moving average
+
+There is no correct length. Shorter averages (10 or 20 periods) react quickly but flip often. Longer ones (50, 100 or 200 periods) are steadier but late. Many traders use one longer average as a background filter and judge entries from price action. What matters most is choosing in advance and staying consistent; changing the average until it agrees with you defeats the purpose.
+
+## A simple trend checklist
+
+| Test | Uptrend | Downtrend | Range |
+| --- | --- | --- | --- |
+| Swings | Higher highs, higher lows | Lower highs, lower lows | Level highs and lows |
+| Average slope | Rising | Falling | Flat |
+| Price versus average | Mostly above | Mostly below | Crosses often |
+
+## Key points
+
+- Use the same tests every time: structure, slope and position.
+- Agreement means a trend; disagreement usually means a range or a turning point.
+- Moving-average signals whipsaw in ranges, so identify the state first.
+- Pick your average length in advance and keep it.

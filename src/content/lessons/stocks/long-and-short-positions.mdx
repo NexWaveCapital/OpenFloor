@@ -1,0 +1,110 @@
+---
+title: Long and short positions
+description: How buying long and selling short work step by step, why their risks are not mirror images, what short sellers pay to borrow shares, and the rules and squeezes that can force a short position closed.
+section: stocks
+level: beginner
+minutes: 11
+published: 2026-12-21
+objectives:
+  - Describe the steps of opening and closing a long and a short stock position.
+  - Calculate profit and loss on both, including borrow fees and dividends owed on a short.
+  - Explain why short positions have theoretically unlimited risk.
+  - Describe the locate requirement and the short-sale price test under Regulation SHO.
+  - Explain what a short squeeze is and how to limit exposure to one.
+keyTerms: [long-position, short-position, short-squeeze, borrow-fee, leverage, stop-order, dividend]
+related: [stocks/stock-order-types, stocks/dividends, stocks/trading-versus-investing, risk-management/position-sizing]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Key Points About Regulation SHO
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/investor/pubs/regsho.htm
+  - title: Order Types
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/stocks/order-types
+  - title: Understanding the New Intraday Margin Requirements
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/intraday-margin-requirements
+---
+
+Most people make money in stocks by buying low and selling high. Traders can also try to profit from a decline by selling high first and buying back lower. The two positions look like mirror images, but their risks, costs and mechanics are quite different, and short selling has caught out many experienced traders.
+
+## Going long
+
+A **long position** means you own the shares. You profit if the price rises and lose if it falls.
+
+- **Opening:** buy the shares.
+- **Closing:** sell them.
+- **Maximum loss:** the amount you paid, if the price falls to zero (without margin).
+- **Maximum gain:** unlimited in principle, because there is no ceiling on how high a price can go.
+- **Income:** you receive any dividends while you hold the shares.
+
+## Going short
+
+A **short position** means you have sold shares you do not own, which you must buy back later. The SEC describes a short sale as selling a stock you do not own, or will borrow for delivery, usually because you expect the price to fall.
+
+1. **Borrow.** Your broker arranges to borrow the shares, typically from other clients' margin accounts or institutional lenders. Short selling requires a margin account.
+2. **Sell.** You sell the borrowed shares at today's price and receive the cash, which stays in your account as collateral.
+3. **Wait.** While the position is open, you owe the shares back, pay a borrow fee and pay any dividends to the lender.
+4. **Cover.** You buy the same number of shares in the market and return them, which closes the position.
+
+<Example title="Profit and loss on a short">
+  You short 100 shares at $50.00, receiving $5,000.
+
+  - The price falls to $40.00 and you cover: you pay $4,000 to buy the shares back. Profit: **$1,000**.
+  - The price rises to $80.00 and you cover: you pay $8,000. Loss: **$3,000**, or 60% of the $5,000 the shares were worth when you shorted them.
+  - The price triples to $150.00: the loss is **$10,000**, twice the original value of the position.
+</Example>
+
+## Why the risks are not symmetrical
+
+| Feature | Long 100 shares at $50 | Short 100 shares at $50 |
+| --- | --- | --- |
+| Best case | Unlimited gain | $5,000 gain, if the price falls to zero |
+| Worst case | $5,000 loss, if the price falls to zero | Unlimited loss |
+| Dividends | You receive them | You pay them |
+| Ongoing costs | None (unless using margin) | Borrow fee, plus margin interest if applicable |
+| When the price moves against you | The position shrinks | The position grows, increasing your exposure |
+
+That last row is subtle but important. When a long position falls, it becomes a smaller part of your account. When a short position rises against you, it becomes a larger part of your account, so the risk compounds as the trade goes wrong.
+
+## The costs of borrowing
+
+- **Borrow fee.** Lenders charge an annual rate on the value of the borrowed shares, charged daily. For widely available stocks it is usually small. For **hard-to-borrow** stocks, where few shares are available and many traders want to short, it can be very high and can change daily.
+- **Dividends.** If the stock goes ex-dividend while you are short, you pay the dividend to the lender, as the [dividends lesson](/stocks/dividends/) explains.
+- **Recall.** The lender can ask for the shares back. If your broker cannot find replacements, it can buy shares to close your position, called a buy-in, possibly at a bad time and price.
+
+<Example title="Borrow fees add up">
+  You hold a $10,000 short position for 30 days. At a 1% annual borrow fee the cost is about 10,000 × 1% × 30 ÷ 365 ≈ **$8**. At a 60% annual fee, which is possible for hard-to-borrow stocks, it is about **$493**: a 4.9% headwind in one month before the price moves at all.
+</Example>
+
+## The rules on short selling
+
+The SEC's Regulation SHO sets the main U.S. rules:
+
+- **Locate.** Before accepting a short sale, a broker must have reasonable grounds to believe the shares can be borrowed and delivered on time, and must document that. This is why your broker may show a stock as unavailable to short.
+- **Close-out.** Brokers must resolve failures to deliver shares within set deadlines.
+- **Short-sale price test (Rule 201).** If a stock falls 10% or more from the previous close in one day, short sales are restricted, for the rest of that day and the next, to prices above the current best bid, unless an exception applies. In practice, you cannot hit the bid to open a short in a stock that is already falling sharply.
+
+Margin rules also apply. Your broker must hold enough of your equity against the short position, and under FINRA's intraday margin rules this is monitored during the trading day, not only at the close. Brokers can and often do set higher requirements for volatile or hard-to-borrow stocks.
+
+## Short squeezes
+
+A **short squeeze** happens when a heavily shorted stock rises sharply and short sellers rush to cover. Their buying pushes the price higher, which forces more shorts to cover, and so on. Squeezes are often set off by unexpected good news, and can be amplified by margin calls and buy-ins.
+
+Signs that a stock is vulnerable include a large share of its float sold short, high borrow fees and low trading volume relative to the short position.
+
+<Callout type="warn" title="Protect every short with a plan">
+  Decide where you will cover before you open the trade, and size the position so that being stopped out costs a planned amount. Remember that a stop order becomes a market order once triggered, and in a squeeze or overnight gap it can fill far above the stop price. Many traders keep short positions smaller than long positions for this reason.
+</Callout>
+
+## Other ways to profit from a decline
+
+Shorting stock is not the only way to express a bearish view. Buying **put options** limits the maximum loss to the premium paid, covered in the options academy. **Inverse ETFs** offer short exposure to an index, but reset daily, as the [ETF lesson](/stocks/etfs-and-index-funds/) explains. Each has its own costs and risks.
+
+## Key takeaways
+
+- Long: buy, then sell. Maximum loss is the amount paid; upside is unlimited.
+- Short: borrow, sell, then buy back. Maximum gain is the sale price; losses are theoretically unlimited.
+- Short sellers pay borrow fees and dividends and can be forced out by recalls or buy-ins.
+- Regulation SHO requires a locate before shorting and restricts shorting after a 10% one-day drop.
+- Squeezes can drive prices far above any stop; plan exits and size shorts conservatively.

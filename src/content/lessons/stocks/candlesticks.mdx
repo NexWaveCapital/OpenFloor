@@ -1,0 +1,92 @@
+---
+title: Candlesticks
+description: How to read candlesticks on stock charts, where the open follows overnight news. Covers candle colour versus the day's change, earnings-day candles, and the key reversal day with a worked example.
+section: stocks
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Explain why a candle's colour can disagree with the stock's change on the day.
+  - Read an earnings-day candle by where it closes within its range.
+  - Identify a key reversal day and describe what would confirm it.
+keyTerms: [candlestick, key-reversal, gap, earnings-release, volume]
+related: [technical-analysis/candlestick-basics, technical-analysis/reversals, stocks/breakouts-and-reversals, stocks/gap-trading]
+sources:
+  - title: "Chart Types: candlestick, line, bar"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/chart-types-candlestick-line-bar.html
+  - title: "Technical Patterns: Reversals"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/technical-patterns-reversals.html
+  - title: How to Read an 8-K
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8
+---
+
+[Candlestick basics](/technical-analysis/candlestick-basics/) explains how a candle is built from the open, high, low and close. On daily stock charts, one detail matters more than in round-the-clock markets: the regular session starts at a price set by everything that happened overnight. That affects how you read a candle's colour, its body and its relation to the previous day.
+
+## Colour is not the day's change
+
+A candle is usually coloured by its close against its own open. A stock's daily change is measured from the previous day's close. After a gap, the two can disagree.
+
+| Day | Previous close | Open | Close | Candle | Change on the day |
+| --- | --- | --- | --- | --- | --- |
+| Gap down, then buying | 50.00 | 47.00 | 48.50 | Up (close above open) | −3.0% |
+| Gap up, then selling | 50.00 | 53.00 | 51.50 | Down (close below open) | +3.0% |
+
+These are invented numbers to show the idea. In the first case the stock lost 3% on the day, yet buyers controlled the regular session after the open. In the second the stock gained 3%, yet sellers controlled the session. Both readings are useful, and the candle shows the second one. Many watchlists colour by the daily change instead, so a stock can be red in your watchlist and show an up candle on your chart.
+
+## Earnings-day candles
+
+Earnings releases usually come out before the open or after the close, so the reaction often starts with a gap. The candle that follows tells you how the regular session judged the news.
+
+<CandleChart
+  id="cs-earnings-day"
+  scenario="earnings-gap"
+  volume
+  from={28}
+  to={52}
+  title="An earnings gap and the candle that followed it"
+  desc="Twenty-five days around an earnings release. On day 40 the stock closes at 49.30. On day 41 it opens at 54.20, trades between 53.55 and 55.60 and closes at 54.90, in the upper two-thirds of its range, on about 11.7 times its average volume. In the following days price pulls back to 52.46 and then recovers to 55.86."
+  markers={[{ i: 40, label: 'Earnings day', at: 'high' }]}
+/>
+
+The day-41 candle opened 9.9% above the previous close and still closed above its open, at 54.90. Measured from the low of 53.55 to the high of 55.60, the close sits about two-thirds of the way up. Buyers kept paying the higher prices all session, on about 11.7 times average volume. A gap that closes near its low tells the opposite story: the news brought sellers in as soon as regular trading began.
+
+One candle is still one day. Here the next five sessions pulled back to 52.46 before the trend resumed, so a strong earnings candle is a starting point for a plan, not a guarantee.
+
+## The key reversal day
+
+A **key reversal day** happens after a long move. In an uptrend, the stock makes a new high, often on a gap, and then closes below the previous day's low, usually on heavy volume. Everyone who bought that day, and many who bought in the days before, finish the session with a loss.
+
+<CandleChart
+  id="cs-key-reversal"
+  scenario="key-reversal"
+  volume
+  from={34}
+  to={69}
+  title="A key reversal day at the end of a fast advance"
+  desc="Thirty-six days at the end of an advance that gained about 41% from day 1 to day 48. On day 48 the stock closes at 42.33 with a low of 41.67. On day 49 it gaps up to open at 43.60, makes a new high of 44.40, then falls to close at 41.55, below the previous day's low, on 6.4 million shares, about three times its recent average. Price then drifts lower to 37.59 by day 70."
+  levels={[{ price: 41.67, label: 'Day 48 low 41.67', kind: 'support', from: 46, to: 66, labelAt: 'end' }]}
+  markers={[{ i: 48, label: 'Key reversal', at: 'high' }]}
+/>
+
+Day 49 has every part of the pattern:
+
+- **Context:** the stock had risen 41.1% from day 1 to day 48, faster in the final weeks.
+- **A new high:** it opened with a gap at 43.60 and traded up to 44.40.
+- **A close beyond the previous range:** it closed at 41.55, below day 48's low of 41.67. The day's range covered all of day 48's, so it is also an outside day.
+- **Heavy volume:** 6.4 million shares, about 3.1 times the average of the previous 20 days.
+
+A key reversal is a warning, and it can fail. What strengthens it is what happens next. Day 50 stayed inside day 49's range and could not get back to the 43.60 open. On day 52 the stock closed at 40.83, below day 49's low of 41.40. A short seller might have used the day-49 high of 44.40 as the level that proves the idea wrong; a holder might have used the day-49 low to decide to exit or tighten a stop.
+
+<Callout type="note" title="Candles need context">
+The same candle shape means little in the middle of a quiet range. Read candles at levels, after extended moves and together with volume, and look for the next few bars to agree. [Reversals](/technical-analysis/reversals/) covers the larger patterns that turn trends.
+</Callout>
+
+## Key points
+
+- Candle colour compares the close with the open; the daily change compares it with the previous close. After a gap they can disagree.
+- An earnings-day candle that closes high in its range on heavy volume shows buyers accepting the new price; one that closes near its low shows the opposite.
+- A key reversal day makes a new high (or low) and closes beyond the previous day's range, usually on heavy volume, after a long move.
+- Treat single candles as warnings and wait for the following bars to confirm them.

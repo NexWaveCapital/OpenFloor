@@ -1,0 +1,81 @@
+---
+title: Mark-to-market
+description: How futures gains and losses are settled in cash every day, what the daily settlement price is, how variation margin moves between accounts, and a five-day worked example that includes a margin call.
+section: futures
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain daily settlement and the role of the settlement price.
+  - Track account equity through several days of mark-to-market, including a margin call.
+  - Show that daily settlement changes the timing of cash flows, not the total result.
+  - Explain why open losses in futures affect your cash immediately.
+keyTerms: [mark-to-market, settlement-price, variation-margin, margin-call, maintenance-margin, clearing-house]
+related: [futures/initial-and-maintenance-margin, futures/exchanges-and-clearing, futures/settlement, futures/leverage]
+sources:
+  - title: Financial safeguards
+    publisher: CME Group
+    url: https://www.cmegroup.com/solutions/risk-management/financial-safeguards.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: "Margin: Know What's Needed"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed
+---
+
+In a stock account, a losing position is a "paper loss" until you sell. In a futures account, there is no such thing. Every open position is **marked to market**: revalued at the latest settlement price, with the gain or loss paid in or taken out in cash. A futures loss is real money out of your account the same day.
+
+## How daily settlement works
+
+1. **The exchange sets a settlement price** for each contract at the end of each trading day. For actively traded contracts, it is usually based on trading in a short window near the end of the day, not simply the last trade.
+2. **Every open position is revalued**, from the previous settlement price (or from your trade price, on the day you opened it) to the new one.
+3. **The clearing house moves cash**: it collects from clearing firms whose customers lost and pays firms whose customers gained. These payments are called **variation margin**.
+4. **Your broker updates your account**, crediting gains and debiting losses.
+
+CME Group's clearing house marks positions to market twice a day, and U.S. rules require futures accounts to be adjusted at least daily.
+
+## Five days of mark-to-market
+
+<Example title="Long 2 Micro E-mini S&P 500 contracts (hypothetical prices and margins)">
+  You deposit **$5,000** and buy 2 MES at **6,000.00**. Each point is worth $5 per contract, or **$10** for the position. Suppose initial margin is $4,400 and maintenance margin is $4,000 for the two contracts.
+
+  | Day | Settlement price | Change (points) | Cash moved | Account equity | Note |
+  | --- | --- | --- | --- | --- | --- |
+  | 0 | Bought at 6,000.00 | none | none | $5,000 | Opening deposit |
+  | 1 | 6,020.00 | +20 | +$200 | $5,200 | Gain credited |
+  | 2 | 5,950.00 | −70 | −$700 | $4,500 | Loss debited |
+  | 3 | 5,890.00 | −60 | −$600 | $3,900 | Below $4,000: margin call for $500 |
+  | 4 | 5,930.00 | +40 | +$400 | $4,800 | After the $500 deposit |
+  | 5 | Sold at 5,945.00 | +15 | +$150 | $4,950 | Position closed |
+
+  **Check the total:** the position fell from 6,000.00 to 5,945.00, a 55-point loss × $10 = **−$550**. The daily amounts add up to the same figure: +200 − 700 − 600 + 400 + 150 = −550. You deposited $5,500 in total and finished with $4,950.
+</Example>
+
+Daily settlement does not change your final result. It changes **when** the money moves: losses leave your account each day, and if they push equity below maintenance margin, you must add money mid-trade or be closed out.
+
+## The settlement price is not the last trade
+
+Your account is valued at the official **settlement price**, which can differ from the last price you saw on the chart. Your platform may show a "daily profit and loss" figure based on the settlement price and an "open profit and loss" figure based on your entry price. Both are correct; they measure from different starting points.
+
+## Why it matters to you
+
+- **Losses use up cash now.** A string of losing days can trigger a margin call before your trade idea has played out, and a broker can close the position at the worst moment.
+- **Gains are cash too.** Profits are credited each day and, above margin requirements, can generally be withdrawn or used for other positions.
+- **There is no hiding a losing position.** Daily settlement makes futures accounts transparent, which is one of the ways the clearing house prevents losses from piling up unpaid.
+
+<Callout type="tip" title="Plan for the path, not just the destination">
+  A trade can end up right and still fail if the account cannot survive the losses along the way. Size positions so that normal swings against you never come close to maintenance margin.
+</Callout>
+
+## Year-end marking for U.S. taxes
+
+The idea of marking to market also appears in U.S. tax law. Regulated futures contracts still open at the end of the tax year are generally treated as if sold at their fair market value on the last business day. See [Futures versus stocks](/futures/futures-versus-stocks/).
+
+## Key takeaways
+
+- Futures positions are revalued at the settlement price at least daily, and gains and losses move in cash.
+- The cash that moves between accounts is variation margin.
+- Daily settlement changes when money moves, not the final profit or loss.
+- A losing position can trigger a margin call long before you close it.
+- Size positions so that normal adverse moves never threaten your maintenance margin.

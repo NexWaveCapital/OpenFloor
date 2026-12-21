@@ -1,0 +1,128 @@
+---
+title: Bear call spreads
+description: Selling a call and buying a higher-strike call to collect a credit with a defined maximum loss. Construction, payoff, breakeven, Greeks, dividend assignment risk and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build a bear call spread and calculate its maximum profit, maximum loss and breakeven.
+  - Compare it with an uncovered short call.
+  - Describe its Greeks and its response to volatility and time.
+  - Recognize early assignment risk around ex-dividend dates.
+keyTerms: [vertical-spread, call-option, premium, breakeven, uncovered-option, ex-dividend-date, assignment]
+related: [options/bull-put-spreads, options/bull-call-spreads, options/iron-condors, options/probability-of-profit]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Bear Call Spread (Credit Call Spread)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/bear-call-spread-credit-call-spread
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+---
+
+A bear call spread sells one call and buys another call with a higher strike and the same expiration. You receive a net credit. If the stock stays below the lower strike, both calls expire worthless and you keep the credit. The call you buy caps the loss if the stock rallies. It is also called a credit call spread.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per contract of 100 shares before commissions.
+
+<StrategySummary
+  id="bear-call-spreads"
+  title="Bear call spread: short $105 call, long $110 call"
+  legs={[
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 110, premium: 0.35, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={92}
+  max={118}
+  caption="Original diagram. The $82 credit is kept below $105. The loss is capped at $418 above $110. The breakeven is $105.82."
+/>
+
+## Market outlook
+
+**Neutral to bearish.** You expect the stock to stay below the short strike through expiration. It does not need to fall.
+
+## Construction
+
+Sell a lower-strike call and buy a higher-strike call, same expiration, same number of contracts. In the example: sell the **$105** call for **$1.17**, buy the **$110** call for **$0.35**. Net credit: **$0.82** ($82).
+
+**Compared with an uncovered call.** Selling the $105 call alone collects $117, but FINRA warns that the potential loss on an uncovered call is theoretically unlimited. Buying the $110 call costs $35 of the premium and caps the loss.
+
+## Maximum profit
+
+**The net credit: $82**, at or below $105 at expiration.
+
+## Maximum loss
+
+**(Width − net credit) × 100 = ($5 − $0.82) × 100 = $418**, at or above $110 at expiration.
+
+## Breakeven
+
+**Lower strike + net credit = $105 + $0.82 = $105.82.**
+
+## Risk profile
+
+A high chance of a small gain against a smaller chance of a loss about five times as large. The model gives about a **78%** chance of finishing below $105.82. As with every credit spread, the win rate alone says little; see [probability of profit](/options/probability-of-profit/).
+
+## Greeks exposure
+
+- **Delta −17:** mildly bearish, like being short about 17 shares.
+- **Gamma −2.10:** a rally makes you more bearish just when it hurts.
+- **Theta +$1.97 a day:** time works for you.
+- **Vega −$4.31 per point:** falling implied volatility helps.
+
+## Volatility sensitivity
+
+**Short volatility.** With the stock at $100, implied volatility rising from 25% to 30% costs about $19; falling to 20% adds about $24. For many stocks, implied volatility tends to fall when prices rise steadily, which can help a bear call spread in a slow rally, but not in a sudden jump.
+
+## Time decay
+
+<HorizonChart
+  id="bear-call-spreads-time"
+  legs={[
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 110, premium: 0.35, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={92}
+  max={118}
+  title="Bear call spread: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. With the stock at $100 halfway through, about $39 of the $82 credit has been earned."
+/>
+
+## Expiration scenarios
+
+| Stock at expiration | $105 call | $110 call | Profit or loss |
+| --- | --- | --- | --- |
+| $95 | $0 | $0 | +$82 |
+| $105 | $0 | $0 | +$82 |
+| $107.50 | −$2.50 | $0 | −$168 |
+| $110 | −$5.00 | $0 | −$418 |
+| $115 | −$10.00 | +$5.00 | −$418 |
+
+If the stock finishes between the strikes, the short call will be assigned and you will be short 100 shares at $105. Close the spread before expiration if you do not want that.
+
+## Early assignment
+
+Short calls carry a specific early assignment risk around dividends. The OIC explains that a call holder is entitled to the dividend if they exercise before the ex-dividend date. If the short call is in the money and its remaining time value is less than the dividend, assignment the day before the ex-dividend date is likely. You would then be short 100 shares on the ex-dividend date and owe the dividend. Check for dividends before opening, and consider closing an in-the-money short call before the ex-dividend date.
+
+## Worked example
+
+A trader expects a $100 stock to stay below $105 after a strong run and sells the $105/$110 bear call spread for $0.82.
+
+- **Halfway through, the stock is at $100.** The spread can be bought back for about $0.43. Closing locks in about **$39**.
+- **At expiration the stock is at $103.** Both calls expire worthless. Profit: **$82**.
+- **The stock jumps to $112 on a takeover rumor.** Loss at expiration: **$418**.
+
+## Key takeaways
+
+- A bear call spread sells a call and buys a higher-strike call for a net credit.
+- Maximum profit is the credit; maximum loss is the width minus the credit.
+- The long call turns an unlimited-risk short call into a defined-risk position.
+- It is short gamma and short vega and earns time decay.
+- Watch ex-dividend dates: in-the-money short calls are often assigned the day before.

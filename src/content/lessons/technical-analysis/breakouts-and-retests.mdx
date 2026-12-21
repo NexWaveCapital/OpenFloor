@@ -1,0 +1,77 @@
+---
+title: Breakouts and retests
+description: What makes a breakout from a range convincing, how a retest of the broken level offers a second chance, and how to recognize a failed breakout that traps traders on the wrong side.
+section: technical-analysis
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - "List the signs of a convincing breakout: closes, follow-through and volume."
+  - Plan an entry on a retest of the broken level, with a stop beyond it.
+  - Recognize a failed breakout and explain why it often leads to a sharp move the other way.
+keyTerms: [breakout, retest, false-breakout, role-reversal, trading-range, volume]
+related: [technical-analysis/support-and-resistance-levels, technical-analysis/reading-volume, technical-analysis/trendlines-and-channels, risk-management/stop-loss-placement]
+sources:
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+---
+
+A **breakout** is a move out of a range or through a well-watched level. It matters because a range is a balance between buyers and sellers; when price leaves it decisively, one side has won and the market often travels some distance to find a new balance. The difficulty is that many breakouts fail.
+
+## What a convincing breakout looks like
+
+<CandleChart
+  id="br-good"
+  scenario="range-breakout"
+  volume
+  title="A breakout on volume, and a retest that holds"
+  desc="Price ranges between about 40.4 and 44.4 for 35 days. On days 37 to 40 it breaks above 44.4 with large up candles on volume nearly three times the range's average, reaching about 47.2. A pullback on light volume dips to about 44.5, just above the old resistance, on day 48, and price then trends up to about 49."
+  levels={[{ price: 44.4, label: 'Old resistance', kind: 'resistance' }]}
+  markers={[
+    { i: 37, label: 'Breakout', at: 'high' },
+    { i: 47, label: 'Retest', at: 'low' },
+  ]}
+/>
+
+- **Closes beyond the level,** not just a wick. A wick through resistance that closes back inside counts only as a test of the level.
+- **Follow-through.** The next bar or two continue in the breakout direction instead of drifting back.
+- **Volume expansion.** In the chart, volume on the breakout days is nearly three times its average inside the range. Heavy volume shows broad participation; a breakout on thin volume is easier to reverse.
+- **Context.** A breakout in the direction of the larger trend, after a long and tight range, has more behind it than one against the trend after a short, messy range.
+
+## The retest
+
+After a breakout, price often comes back to the level it broke. This is the **retest**. In the chart, the pullback on light volume stops at about 44.5, just above the old resistance near 44.4. Old resistance acting as support is the [role reversal](/technical-analysis/support-and-resistance-levels/) from the earlier lesson.
+
+The retest offers a second, often better, entry. The stop can go just beyond the level, so the risk is smaller than buying the breakout bar itself. The trade-off is that strong breakouts sometimes never come back, and a trader who insists on a retest misses them.
+
+## Failed breakouts
+
+<CandleChart
+  id="br-failed"
+  scenario="failed-breakout"
+  volume
+  title="A breakout that fails"
+  desc="Price ranges between about 70.3 and 74.1 for 30 days. Around day 33 it pushes above the top of the range to about 75.1, but on volume below average. By day 37 it closes back inside the range on heavy volume, then falls through the range low near 70.3 around day 45 and keeps falling to about 67.4."
+  zones={[{ from: 0, to: 40, top: 74.1, bottom: 73.6, label: 'Resistance', kind: 'supply' }]}
+  levels={[{ price: 70.35, label: 'Range low', kind: 'support', to: 50 }]}
+  markers={[{ i: 34, label: 'Breakout fails', at: 'high' }]}
+/>
+
+A **false breakout** (or failed breakout) pokes beyond the level and then returns inside the range. In the chart, the move above 74.1 came on below-average volume, a warning sign. When price closes back inside the range around day 37, traders who bought the breakout are trapped: their stops sit below, and selling volume surges as those stops are hit. The fall carries right through the range and out the other side.
+
+That is why a failed breakout can be a useful signal in its own right. A trader who sees a breakout fail has learned that the buyers who should have pushed price higher are not there.
+
+<Example title="Two plans for the same breakout">
+Price breaks above resistance at 44.4 and closes at 46.00. Both plans put the stop at 43.90, below the old resistance, because a return there would mean the breakout failed. Plan A buys the breakout close: risk 2.10 per share. Plan B waits for a retest and buys at 44.80: risk 0.90 per share. With the same [risk per trade](/risk-management/risk-per-trade/), plan B can hold more than twice as many shares, but it gets nothing if the retest never comes.
+</Example>
+
+## Key points
+
+- Convincing breakouts close beyond the level, follow through and come on rising volume.
+- A retest of the broken level offers an entry with a tighter stop, at the cost of sometimes missing the move.
+- Breakouts on light volume that close back inside the range often fail, and failures can move sharply the other way.
+- Always know in advance where a breakout is proven wrong.

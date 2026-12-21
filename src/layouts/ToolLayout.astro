@@ -1,0 +1,148 @@
+---
+import type { Tool } from '../data/tools';
+import Icon from '../components/ui/Icon.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  tool: Tool;
+  intro: string;
+}
+const { tool, intro } = Astro.props;
+---
+
+<BaseLayout
+  title={tool.title}
+  description={tool.summary}
+  current="tools"
+  searchSection="Trading Tools"
+  crumbs={[{ label: 'Trading Tools', href: '/tools/' }, { label: tool.title }]}
+>
+  <div class={`container tool-page tone-${tool.tone}`}>
+    <header class="tool-head">
+      <div>
+        <h1 class="display h2">{tool.title}</h1>
+        <p class="lead">{intro}</p>
+      </div>
+    </header>
+    <slot />
+    <p class="tool-note small" data-pagefind-ignore>
+      <Icon name="info" size={16} /> Runs entirely in your browser; nothing you type is sent anywhere. Results are
+      arithmetic for education, ignore commissions, fees and slippage, and are not trading advice.
+    </p>
+  </div>
+  <slot name="after" />
+</BaseLayout>
+
+<style>
+  .tool-page {
+    padding-block: var(--s-6) var(--s-16);
+  }
+  .tool-head {
+    display: flex;
+    gap: var(--s-4);
+    align-items: flex-start;
+    margin-bottom: var(--s-8);
+  }
+  .tool-head .lead {
+    margin-top: var(--s-2);
+  }
+  .tool-note {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+    margin-top: var(--s-6);
+    color: var(--ink-subtle);
+    max-width: 90ch;
+  }
+  .tool-note :global(.icon) {
+    margin-top: 2px;
+  }
+</style>
+
+<style is:global>
+  /* Shared calculator layout */
+  .calc {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .calc-panel {
+    padding: var(--s-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .calc-panel > h2 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--s-4);
+  }
+  .calc-fields {
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  }
+  .calc-results {
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  }
+  .result {
+    padding: var(--s-4);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .result--main {
+    background: var(--tone-soft);
+    border-color: color-mix(in srgb, var(--tone) 35%, transparent);
+  }
+  .result dt {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+    font-weight: 600;
+  }
+  .result dd {
+    margin: 2px 0 0;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+  .result--main dd {
+    font-size: var(--text-2xl);
+    color: var(--tone);
+  }
+  .result .sub {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--ink-subtle);
+  }
+  .gain-text {
+    color: var(--gain) !important;
+  }
+  .loss-text {
+    color: var(--loss) !important;
+  }
+  .calc-error {
+    color: var(--loss);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .explain {
+    margin-top: var(--s-4);
+    padding: var(--s-4);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 1000px) {
+    .calc--split {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+    }
+  }
+</style>

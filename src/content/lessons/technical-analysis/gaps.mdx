@@ -1,0 +1,74 @@
+---
+title: Gaps
+description: Why prices jump between sessions, the difference between breakaway, continuation and exhaustion gaps, what "filling the gap" means, and the extra risk gaps create for stops.
+section: technical-analysis
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Explain why gaps form, especially between sessions.
+  - Classify gaps as common, breakaway, continuation or exhaustion from their context.
+  - Describe gap fills and the risk gaps pose to stop orders.
+keyTerms: [gap, gap-fill, breakout, volume, extended-hours-trading, stop-order]
+related: [technical-analysis/breakouts-and-retests, technical-analysis/reading-volume, risk-management/stop-loss-placement, foundations/trading-sessions-and-market-hours]
+sources:
+  - title: "Chart Types: candlestick, line, bar"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/chart-types-candlestick-line-bar.html
+  - title: "Extended Hours Trading: Know the Facts"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/extended-hours-trading
+  - title: Types of orders
+    publisher: Investor.gov (SEC)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+---
+
+A **gap** is a space on the chart where no trading took place: one bar's range does not overlap the previous bar's range at all. On daily stock charts, gaps usually appear at the open, because news released after the close (earnings, economic data, events abroad) is digested in extended-hours trading and overnight orders, and the regular session opens at a different price.
+
+## Gaps on a chart
+
+<CandleChart
+  id="gp-two-gaps"
+  scenario="gaps"
+  volume
+  title="A breakaway gap that holds and a gap that fills"
+  desc="Sixty days. Price drifts sideways near 31 for twenty days. On day 21 it opens with a gap up: the day's low of 32.86 is above the previous day's high of 31.18, on volume more than five times the average of the previous 20 days. The gap is never filled as price climbs to about 36.5. On day 41 price gaps down, leaving the area between 35.46 and 36.28 untraded. Nine days later, on day 50, price trades back up through 36.28, filling the gap, and goes on to new highs near 37.4."
+  zones={[
+    { from: 19, to: 32, top: 32.86, bottom: 31.18, label: 'Gap up (unfilled)', kind: 'demand', labelBelow: true },
+    { from: 39, to: 49, top: 36.28, bottom: 35.46, label: 'Gap down (filled day 50)', kind: 'supply', labelBelow: true },
+  ]}
+/>
+
+## Four kinds of gap
+
+Analysts name gaps by where they appear, because the same jump can mean different things in different places.
+
+| Gap | Where it appears | What it often means |
+| --- | --- | --- |
+| Common | Inside a range, on ordinary volume | Little; these usually fill quickly |
+| Breakaway | Out of a range or through a key level, on heavy volume | A new move has started; often not filled for a long time |
+| Continuation | In the middle of a strong trend | The trend still has energy |
+| Exhaustion | After a long, fast move, often on very high volume | A last burst before the move tires; often filled soon |
+
+The gap on day 21 in the chart is a breakaway gap: it leaves a month-long range on more than five times normal volume and is never filled. The gap on day 41 is closer to a common gap inside an uptrend, and it fills within nine days.
+
+You only know which kind a gap was with hindsight. A gap that looks like continuation can turn out to be exhaustion. What helps in real time is volume, the level the gap crosses, and whether the next few bars hold beyond it.
+
+## Filling the gap
+
+A gap is **filled** when price later trades back through the untraded area to the previous bar's extreme. Many short-term gaps fill, which is why "gaps get filled" is a popular saying, but it is not a rule. Strong breakaway gaps can stay open for months or years. An unfilled gap area can act like [support or resistance](/technical-analysis/support-and-resistance-levels/), because traders who missed the move may wait for price to come back to it.
+
+## Gaps and your stop
+
+Gaps matter for risk because a stop order cannot protect you at a price that never trades. If you are long with a stop at 35.80 and the market opens at 34.90, your stop becomes a market order at the open and fills near 34.90 or lower, not at 35.80. A stop-limit order avoids the worse price but may not fill at all, leaving you in the position as it falls further.
+
+<Callout type="warn" title="Know when your market gaps">
+Stocks gap most around earnings reports and other scheduled news. Before holding a position overnight or over a weekend, check the calendar and size the position so that a gap through your stop is survivable. Extended-hours trading has thinner liquidity and wider spreads, so prices there can move sharply on news.
+</Callout>
+
+## Key points
+
+- A gap is a range of prices with no trading, usually created by news between sessions.
+- Breakaway gaps on heavy volume often start new moves; common gaps often fill.
+- Gap fills are common but not guaranteed; unfilled gap areas can act as support or resistance.
+- Stops cannot fill inside a gap, so overnight and event risk must be sized in advance.

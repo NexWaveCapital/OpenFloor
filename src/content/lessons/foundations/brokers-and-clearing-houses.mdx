@@ -1,0 +1,105 @@
+---
+title: Brokers and clearing houses
+description: What your broker does with your order and your money, what happens between a trade and its settlement, how clearing houses remove counterparty risk, and what account protection does and does not cover.
+section: foundations
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Describe the jobs a broker performs before and after a trade.
+  - Explain clearing, netting and settlement, including the T+1 settlement cycle for U.S. stocks.
+  - Explain what a central counterparty does and why it collects margin.
+  - State what SIPC protection covers and what it does not.
+keyTerms: [broker, clearing-house, settlement, sipc, margin-call]
+related: [foundations/exchanges-and-market-participants, foundations/market-makers, futures/what-are-futures]
+sources:
+  - title: Equities Clearing
+    publisher: The Depository Trust & Clearing Corporation (DTCC)
+    url: https://www.dtcc.com/products-and-services/clearing-settlement-services/equities-clearing
+  - title: "New \"T+1\" Settlement Cycle - What Investors Need To Know: Investor Bulletin"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin
+  - title: What Is OCC?
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/About-OCC
+  - title: What SIPC Protects
+    publisher: Securities Investor Protection Corporation
+    url: https://sipc.org/for-investors/what-sipc-protects
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A trade looks instant on screen, but two very different pieces of plumbing make it safe: your **broker**, who handles your account and your orders, and the **clearing house**, which makes sure that once a trade happens, both sides actually get what they were promised.
+
+## What your broker does
+
+A broker sits between you and the market. In the U.S., firms that handle securities for the public are registered **broker-dealers**; futures brokers are registered as **futures commission merchants**. A broker:
+
+1. **Holds your account** and keeps your cash and securities, usually in your name on the firm's books.
+2. **Checks your order** before sending it: do you have the cash or margin, is the order type allowed, is the instrument approved for your account (options and futures need extra approval)?
+3. **Routes the order** to an exchange, an alternative trading system or a market maker, and must seek the best execution reasonably available.
+4. **Reports the fill** to you and records the trade.
+5. **Handles the aftermath**: settlement, dividends, corporate actions, tax documents, and margin calls if you borrow.
+
+Some brokers clear their own trades; others ("introducing brokers") pass that work to a separate **clearing firm**. Your account statement will say which firm carries your account.
+
+## From trade to settlement
+
+A trade is a promise: the buyer will pay, the seller will deliver. Turning that promise into a completed exchange takes three steps.
+
+1. **Trade capture and matching.** Both sides' records of the trade are compared and confirmed.
+2. **Clearing.** The obligations are calculated. Most clearing houses use **netting**: if your broker's customers bought 10,000 shares of a stock and sold 9,000 shares of the same stock through the day, only the net 1,000 shares need to move. Netting cuts the amount of cash and securities that must change hands dramatically.
+3. **Settlement.** Cash and securities actually change owners.
+
+In the U.S., most stock trades now settle **one business day after the trade date**, known as **T+1**. This standard took effect for trades on or after May 28, 2024; before that it was two business days (T+2).
+
+<Example title="What T+1 means for your cash">
+  You sell shares on a Monday. The trade settles on Tuesday, the next business day, and the cash is then fully yours to withdraw. If Monday's sale happened just before a market holiday on Tuesday, settlement moves to Wednesday. Brokers often let you reuse unsettled proceeds to buy other securities, but the rules for cash accounts are strict; check your broker's.
+</Example>
+
+## The clearing house as central counterparty
+
+The most important idea in this lesson is the **central counterparty (CCP)**. Once a trade is matched, the clearing house steps in between the two sides: it becomes the buyer to every seller and the seller to every buyer.
+
+Why that matters: you never have to worry whether the specific firm on the other side of your trade can pay. Your trade is with the clearing house, which is designed to survive the failure of one of its members.
+
+Examples in the U.S.:
+
+- **National Securities Clearing Corporation (NSCC)**, part of DTCC, acts as central counterparty for most U.S. stock trades between brokers, with settlement through the Depository Trust Company.
+- **The Options Clearing Corporation (OCC)** clears U.S. listed options and is the central counterparty for them. It is why an options contract bought on one exchange can be sold on another.
+- **Futures exchanges** have their own clearing houses, such as CME Clearing for CME Group's exchanges.
+
+### How a clearing house protects itself
+
+A central counterparty only works if it cannot be brought down by one member's losses. Its defences include:
+
+- **Membership standards.** Only well-capitalized firms can be clearing members.
+- **Margin.** Members post collateral sized to cover likely losses on their positions. For futures, margin is collected and positions are **marked to market** at least daily, so losses are paid as they happen rather than piling up.
+- **Guarantee funds.** Members contribute to a shared default fund that covers losses beyond a defaulting member's own margin.
+
+This is why futures traders deal with initial and maintenance margin every day, a topic the futures academy covers in depth.
+
+## Account protection: what SIPC does and does not do
+
+In the U.S., broker-dealers must be members of the **Securities Investor Protection Corporation (SIPC)**. If a member firm fails and customer assets are missing, SIPC protection covers up to **$500,000 per customer, including up to $250,000 in cash**, for securities and cash held at the firm.
+
+SIPC does **not** protect against:
+
+- **Losses from falling prices.** If your shares drop in value, that is market risk, not a broker failure.
+- **Bad advice** or unsuitable recommendations.
+- **Commodity futures and cash related to them**, unless held in a special portfolio margining account, and **foreign exchange trades**.
+- **Assets that are not securities**, such as many digital assets.
+
+Futures accounts rely instead on rules requiring futures brokers to keep customer funds segregated from the firm's own money.
+
+<Callout type="warn" title="Protection is not insurance against losses">
+  SIPC exists for the rare case of a broker failing with customer assets missing. It does nothing about trading losses. No account protection scheme anywhere covers losses from your own trades.
+</Callout>
+
+## Key takeaways
+
+- Your broker holds your account, checks and routes your orders, and handles everything after the trade.
+- Clearing turns trades into obligations, netting shrinks them, and settlement completes them; U.S. stocks settle T+1.
+- A central counterparty becomes the buyer to every seller and the seller to every buyer, protected by margin, marking to market and default funds.
+- SIPC covers missing customer assets if a broker fails, up to set limits; it never covers market losses.

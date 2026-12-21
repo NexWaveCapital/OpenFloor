@@ -1,0 +1,89 @@
+---
+title: Value area
+description: How the value area is calculated step by step, why time-based and volume-based value areas differ, and how futures traders read the next session's open against the prior day's value.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate a value area from a profile's row counts using the 70% convention.
+  - Explain why time-based and volume-based value areas of the same session can differ.
+  - Describe the next session's open relative to the prior value area and what each case suggests.
+  - Compare value areas across days to describe whether value is rising, falling or overlapping.
+keyTerms: [value-area, point-of-control, market-profile, tpo, volume-profile]
+related: [futures/market-profile, futures/volume-profile, futures/point-of-control, futures/initial-balance]
+sources:
+  - title: Market Profile (MP)
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+  - title: Market profile
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Market_profile
+---
+
+The **value area** is the range of prices around the point of control (POC) that holds about 70% of a session's activity: its TPO letters in a [market profile](/futures/market-profile/), or its volume in a [volume profile](/futures/volume-profile/). Its top is the **value area high (VAH)** and its bottom the **value area low (VAL)**. Traders treat it as the range of prices the market accepted that day.
+
+## Calculating it
+
+Start with the row counts of the session's market profile, in two-point rows:
+
+| Row | Letters | Count |
+| --- | --- | --- |
+| 6,030 | I | 1 |
+| 6,028 | GHIL | 4 |
+| 6,026 | EFGHIJKLM | 9 |
+| 6,024 | EFGIJKLM | 8 |
+| 6,022 | CDEFG | 5 |
+| 6,020 | CDE | 3 |
+| 6,018 | CD | 2 |
+| 6,016 | AC | 2 |
+| 6,014 | ABC | 3 |
+| 6,012 | AB | 2 |
+| 6,010 | B | 1 |
+| 6,008 | B | 1 |
+
+There are 41 letters in all, so the value area needs 70% × 41 = 28.7, which rounds up to **29 letters**.
+
+1. **Start at the POC,** the row with the most letters: 6,026 with 9. Running total 9.
+2. **Compare the next row above with the next row below and add the larger.** Above is 6,028 with 4; below is 6,024 with 8. Add 6,024. Total 17.
+3. Above is still 6,028 with 4; below is now 6,022 with 5. Add 6,022. Total 22.
+4. Above 6,028 with 4; below 6,020 with 3. Add 6,028. Total 26.
+5. Above 6,030 with 1; below 6,020 with 3. Add 6,020. Total **29**. Stop.
+
+The value area runs from **6,020 to 6,028** and holds 29 of 41 letters, or 70.7%. It rarely comes out at exactly 70%, because rows are added whole.
+
+Some software compares **two rows at a time** above and below instead of one, which can move the edges by a row. Ties also need a rule: the charts on this site add the row above when the two are equal, and other tools may not. These differences are why two platforms can show slightly different value areas for the same session.
+
+## Time or volume
+
+The same session's **volume** profile, in one-point rows, has its value area from **6,017 to 6,028**, holding 71.6% of the volume. The top is the same as the market profile's, but the bottom is 3 points lower.
+
+The difference comes from the first hour. Periods A and B traded the most contracts of the day, 213,837 and 164,443, but they are only 2 of the 13 periods. A volume profile gives those busy prices more weight; a market profile counts each half hour once, however busy it was. When the two disagree, the gap shows prices where trading was heavy but brief.
+
+## The next session's open
+
+Many traders begin the day by comparing where the market opens with the previous session's value area. Using this session's value area of 6,020 to 6,028, and its range of 6,008.75 to 6,029:
+
+- **Open inside value (between 6,020 and 6,028):** the market starts within yesterday's accepted range. Traders expect more two-way trade and often watch the VAH and VAL as the edges of a range.
+- **Open above value but inside the range (above 6,028, up to 6,029):** price is testing the top of yesterday's acceptance. If it holds above 6,028, value may be moving higher; if it falls back inside, the open was rejected.
+- **Open outside the range (above 6,029 or below 6,008.75):** the market has moved beyond every price traded the previous day. Traders watch whether the opening price is accepted, with time and volume building there, or quickly rejected.
+
+A rule of thumb known as the **80% rule** says that if the market opens outside the prior value area and then trades back inside it for two consecutive half-hour periods, it often travels all the way to the other side of the value area. The figure comes from trading literature rather than from a published study of current markets. Test it on the contract and period you trade before relying on it.
+
+## Value from day to day
+
+Comparing each day's value area with the day before describes the market's direction without any indicator:
+
+- **Higher value:** today's value area sits mostly or entirely above yesterday's. Buyers are accepting higher prices.
+- **Lower value:** the reverse, with sellers accepting lower prices.
+- **Overlapping value:** today's value area overlaps most of yesterday's. The market is in balance, and a move out of the shared range is often what traders wait for.
+
+A series of rising value areas is a trend expressed in terms of acceptance rather than highs and lows. It complements the [market structure](/technical-analysis/market-structure-basics/) view of price.
+
+## Key points
+
+- The value area holds about 70% of a session's TPOs or volume, built outward from the POC one row at a time.
+- Methods and tie rules differ slightly between platforms.
+- Time-based and volume-based value areas can differ when trading was heavy for a short time.
+- The open relative to the prior value area frames the day: inside suggests balance, outside raises the question of acceptance.
+- Comparing value areas across days shows whether the market is accepting higher, lower or the same prices.

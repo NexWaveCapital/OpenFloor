@@ -1,0 +1,243 @@
+---
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { decayRows, decaySeries } from '../../lib/decay';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+
+const tool = tools.find((t) => t.href === '/tools/time-decay-explorer/')!;
+
+// First paint uses the default inputs, so the page shows a real result before any script runs.
+const input = { type: 'call' as const, spot: 100, strike: 100, days: 60, vol: 0.25, rate: 0.04 };
+const series = decaySeries(input);
+const rows = decayRows(input);
+const chartOpts = { title: series.title, desc: series.desc, xReverse: true, xLabel: 'Days to expiration' };
+const chart =
+  `<div class="chart-lg">${lineSvg(series.series, { ...chartOpts, id: 'td' })}</div>` +
+  `<div class="chart-sm">${lineSvg(series.series, { ...chartOpts, id: 'td-sm', width: 400, height: 300 })}</div>`;
+const d = (n: number) => `$${n.toFixed(2)}`;
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Choose an option and watch its value shrink as expiration approaches, with the stock price and volatility held still. The chart and table show how much is lost, and how the daily loss speeds up near the end."
+>
+  <div class="calc calc--split">
+    <form class="calc-panel" data-decay-form novalidate>
+      <h2>The option</h2>
+      <div class="calc-fields">
+        <div class="field">
+          <label for="td-type">Type</label>
+          <select id="td-type" class="select" name="type">
+            <option value="call">Call</option>
+            <option value="put">Put</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="td-spot">Underlying price</label>
+          <input id="td-spot" class="input" name="spot" type="number" inputmode="decimal" min="0" step="any" value="100" />
+          <span class="hint">Held constant to isolate time.</span>
+        </div>
+        <div class="field">
+          <label for="td-strike">Strike price</label>
+          <input id="td-strike" class="input" name="strike" type="number" inputmode="decimal" min="0" step="any" value="100" />
+        </div>
+        <div class="field">
+          <label for="td-days">Days to expiration</label>
+          <input id="td-days" class="input" name="days" type="number" inputmode="numeric" min="1" max="730" step="1" value="60" />
+          <span class="hint">Calendar days, 1 to 730.</span>
+        </div>
+        <div class="field">
+          <label for="td-vol">Volatility (% a year)</label>
+          <input id="td-vol" class="input" name="vol" type="number" inputmode="decimal" min="0" step="any" value="25" />
+        </div>
+        <div class="field">
+          <label for="td-rate">Interest rate (%)</label>
+          <input id="td-rate" class="input" name="rate" type="number" inputmode="decimal" step="any" value="4" />
+        </div>
+      </div>
+      <p class="calc-error" role="alert" data-error hidden></p>
+    </form>
+
+    <section class="calc-panel" aria-labelledby="td-results-title" data-pagefind-ignore>
+      <h2 id="td-results-title">Value over time</h2>
+      <figure class="td-figure">
+        <div data-chart set:html={chart} />
+        <ul class="lc-legend" aria-hidden="true" data-legend>
+          {
+            series.series.map((s, i) => (
+              <li>
+                <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+                  <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i]}`} />
+                </svg>
+                {s.label}
+              </li>
+            ))
+          }
+        </ul>
+      </figure>
+      <div class="td-table" tabindex="0" role="region" aria-label="Value at points before expiration">
+        <table class="table">
+          <caption class="visually-hidden">Model value of the option at points before expiration</caption>
+          <thead>
+            <tr>
+              <th scope="col">Days left</th>
+              <th scope="col" class="r">Option value</th>
+              <th scope="col" class="r">Time value</th>
+              <th scope="col" class="r">Theta per day</th>
+              <th scope="col" class="r">Lost since today</th>
+            </tr>
+          </thead>
+          <tbody data-rows>
+            {
+              rows.map((r) => (
+                <tr>
+                  <td>{r.days}</td>
+                  <td class="r">{d(r.price)}</td>
+                  <td class="r">{d(r.extrinsic)}</td>
+                  <td class="r">{r.days === 0 ? 'n/a' : `−${d(Math.abs(r.theta))}`}</td>
+                  <td class="r">{r.lostPct.toFixed(0)}%</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="explain" data-out="explain">{series.explain}</p>
+    </section>
+  </div>
+
+  <section slot="after" class="section section--subtle" aria-labelledby="how-title">
+    <div class="container prose">
+      <h2 id="how-title">How it works</h2>
+      <p>
+        Each point is a Black-Scholes value for the same option with fewer days left, while the underlying price,
+        volatility and interest rate stay as entered. That isolates time decay, the loss of
+        <a href="/options/intrinsic-and-extrinsic-value/">extrinsic value</a> as expiration approaches. "Lost since today"
+        compares each value with today's model value.
+      </p>
+      <p>
+        At-the-money options lose value fastest near the end, because their value grows roughly with the square root of
+        the time left. Out-of-the-money options lose most of their value earlier. The
+        <a href="/options/time-decay/">time decay lesson</a> works through both patterns.
+      </p>
+      <p>
+        In real markets the stock price and implied volatility change every day, so actual option prices will not follow
+        this curve. Everything is calculated in your browser; your last inputs are kept only in this browser's storage.
+      </p>
+    </div>
+  </section>
+</ToolLayout>
+
+<style>
+  .td-figure {
+    margin: 0 0 var(--s-5);
+  }
+  .td-table {
+    overflow-x: auto;
+  }
+  @media (max-width: 600px) {
+    .td-table :global(th),
+    .td-table :global(td) {
+      padding: 0.5rem 0.35rem;
+      white-space: normal;
+    }
+  }
+</style>
+
+<script>
+  import { decayRows, decaySeries } from '../../lib/decay';
+  import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+
+  const form = document.querySelector<HTMLFormElement>('[data-decay-form]')!;
+  const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+  const chart = document.querySelector<HTMLElement>('[data-chart]')!;
+  const legend = document.querySelector<HTMLElement>('[data-legend]')!;
+  const body = document.querySelector<HTMLElement>('[data-rows]')!;
+  const explain = document.querySelector<HTMLElement>('[data-out="explain"]')!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const KEY = 'ofa:tool:decay';
+  const names = ['type', 'spot', 'strike', 'days', 'vol', 'rate'];
+
+  const num = (v: string) => (v.trim() === '' ? NaN : Number(v));
+  const d = (n: number) => `$${n.toFixed(2)}`;
+
+  function cell(text: string, right = true) {
+    const td = document.createElement('td');
+    if (right) td.className = 'r';
+    td.textContent = text;
+    return td;
+  }
+
+  function update() {
+    const v = {
+      type: el('type').value === 'put' ? ('put' as const) : ('call' as const),
+      spot: num(el('spot').value),
+      strike: num(el('strike').value),
+      days: num(el('days').value),
+      vol: num(el('vol').value),
+      rate: num(el('rate').value),
+    };
+    const invalid: Record<string, boolean> = {
+      spot: !(v.spot > 0),
+      strike: !(v.strike > 0),
+      days: !(v.days >= 1) || v.days > 730 || !Number.isInteger(v.days),
+      vol: !(v.vol > 0) || v.vol > 500,
+      rate: !Number.isFinite(v.rate) || Math.abs(v.rate) > 50,
+    };
+    for (const [k, bad] of Object.entries(invalid)) el(k).setAttribute('aria-invalid', String(bad));
+    if (Object.values(invalid).some(Boolean)) {
+      error.hidden = false;
+      error.textContent =
+        'Check the highlighted fields: prices must be positive, days a whole number from 1 to 730, volatility up to 500%.';
+      return;
+    }
+    error.hidden = true;
+
+    const input = { ...v, vol: v.vol / 100, rate: v.rate / 100 };
+    const s = decaySeries(input);
+    const opts = { title: s.title, desc: s.desc, xReverse: true, xLabel: 'Days to expiration' };
+    chart.innerHTML =
+      `<div class="chart-lg">${lineSvg(s.series, { ...opts, id: 'td' })}</div>` +
+      `<div class="chart-sm">${lineSvg(s.series, { ...opts, id: 'td-sm', width: 400, height: 300 })}</div>`;
+    legend.replaceChildren(
+      ...s.series.map((series, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg"><line x1="1" x2="27" y1="4" y2="4" class="lc-line ${SERIES_CLASSES[i]}" /></svg>`;
+        li.append(series.label);
+        return li;
+      }),
+    );
+    body.replaceChildren(
+      ...decayRows(input).map((r) => {
+        const tr = document.createElement('tr');
+        tr.append(
+          cell(String(r.days), false),
+          cell(d(r.price)),
+          cell(d(r.extrinsic)),
+          cell(r.days === 0 ? 'n/a' : `−${d(Math.abs(r.theta))}`),
+          cell(`${r.lostPct.toFixed(0)}%`),
+        );
+        return tr;
+      }),
+    );
+    explain.textContent = s.explain;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved && typeof saved === 'object') for (const n of names) if (typeof saved[n] === 'string') el(n).value = saved[n];
+  } catch {
+    /* ignore unreadable storage */
+  }
+
+  form.addEventListener('input', () => {
+    update();
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, el(n).value]))));
+    } catch {
+      /* storage unavailable */
+    }
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>

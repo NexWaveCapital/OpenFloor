@@ -1,0 +1,109 @@
+/*
+ * Design tokens. Light and dark values sit side by side with light-dark(); the theme
+ * follows the operating system unless the reader picks one (html[data-theme]).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Type */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem;   /* 13px, the smallest size used */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1.0625rem; /* 17px body */
+  --text-lg: 1.1875rem;   /* 19px lead */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.2vw, 3.375rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.65;
+
+  /* Surfaces and ink */
+  --bg: light-dark(#ffffff, #0a111c);
+  --bg-subtle: light-dark(#f3f5f8, #0e1726);
+  --surface: light-dark(#ffffff, #111c2e);
+  --surface-2: light-dark(#f7f9fb, #16233a);
+  --border: light-dark(#dfe4ea, #22314a);
+  --border-strong: light-dark(#c2cbd6, #33476a);
+  --ink: light-dark(#0f1c2d, #e7ecf3);
+  --ink-muted: light-dark(#43505f, #a8b4c4);
+  --ink-subtle: light-dark(#56626f, #8f9bad);
+
+  /* Brand: navy, with sky blue as the single accent (theme chosen by the owner on 2026-12-21) */
+  --brand: light-dark(#16407a, #8fb9f2);
+  --brand-strong: light-dark(#0e2d58, #b7d3fa);
+  --brand-soft: light-dark(#e8eff8, #13284a);
+  --brand-band: light-dark(#0e2748, #0d203d);
+  --on-brand: light-dark(#ffffff, #0a111c);
+  --accent: light-dark(#3d8fd6, #69b5f0);
+  --on-accent: #061526;
+
+  /* Market identity colours: stocks blue, options teal, futures copper */
+  --stocks: light-dark(#1c5fb8, #86b1f5);
+  --stocks-soft: light-dark(#e8f0fb, #14274a);
+  --options: light-dark(#0a7570, #55cdc3);
+  --options-soft: light-dark(#e3f4f2, #0f2f30);
+  --futures: light-dark(#9c4f16, #f0a46b);
+  --futures-soft: light-dark(#fbefe5, #3a2413);
+
+  /* Data colours. Kept for gains, losses and charts only, never for branding. */
+  --gain: light-dark(#13793d, #4fcf86);
+  --gain-soft: light-dark(#e5f5eb, #10301f);
+  --loss: light-dark(#b42318, #ff8a80);
+  --loss-soft: light-dark(#fcebea, #3a1717);
+  --neutral-line: light-dark(#8792a2, #5d6a80);
+
+  /* Feedback */
+  --warn-soft: light-dark(#fff6dc, #2f260c);
+  --warn-ink: light-dark(#734e00, #f3d07a);
+  --info-soft: var(--brand-soft);
+
+  /* Logo mark: navy tile with a sky-blue bar; a lighter tile in dark mode so it stays visible. */
+  --logo-tile: light-dark(#0e2748, #2f6fc2);
+  --logo-bar: light-dark(#3d8fd6, #69b5f0);
+
+  --focus: light-dark(#1c5fb8, #9cc3f7);
+
+  /* Shape and depth */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --shadow-sm: 0 1px 2px light-dark(rgb(13 21 38 / 0.06), rgb(0 0 0 / 0.4));
+  --shadow: 0 1px 2px light-dark(rgb(13 21 38 / 0.05), rgb(0 0 0 / 0.35)), 0 8px 24px -8px light-dark(rgb(13 21 38 / 0.12), rgb(0 0 0 / 0.5));
+  --shadow-lg: 0 2px 4px light-dark(rgb(13 21 38 / 0.04), rgb(0 0 0 / 0.3)), 0 24px 48px -12px light-dark(rgb(13 21 38 / 0.22), rgb(0 0 0 / 0.6));
+
+  /* Spacing (4px scale) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-20: 5rem;
+
+  --container: 1240px;
+  --prose: 70ch;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --header-h: 64px;
+  --section-y: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

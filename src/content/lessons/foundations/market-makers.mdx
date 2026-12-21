@@ -1,0 +1,83 @@
+---
+title: Market makers
+description: How market makers quote prices on both sides, how they earn the spread and manage risk, why some pay brokers for orders, and what that means for your fills.
+section: foundations
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Explain how a market maker earns money from the bid-ask spread.
+  - Describe inventory risk and why market makers widen spreads when volatility rises.
+  - Explain payment for order flow, best execution and price improvement.
+keyTerms: [market-maker, bid, ask, spread, payment-for-order-flow, best-execution, liquidity]
+related: [foundations/bid-ask-spread-and-liquidity, foundations/retail-and-institutional-traders, foundations/market-structure]
+sources:
+  - title: Executing an Order
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order
+  - title: Market Centers - Buying and Selling Stock
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/answers/market.htm
+---
+
+A **market maker** is a firm that stands ready to buy and to sell, continuously, at prices it publishes. If you have ever placed a market order and been filled instantly, a market maker was very likely on the other side.
+
+## Two prices, all the time
+
+A market maker posts a **bid** (the price at which it will buy) and an **ask** (the price at which it will sell), each for a stated quantity. The ask is higher than the bid. If buyers and sellers arrive in roughly equal numbers, the market maker buys at the bid, sells at the ask, and keeps the difference: the **spread**.
+
+<Example title="Earning the spread">
+  A market maker quotes a stock at 50.00 bid, 50.02 ask. Over a minute, it buys 1,000 shares from sellers at 50.00 and sells 1,000 shares to buyers at 50.02. Its inventory is back to zero and it has earned 1,000 × $0.02 = $20, before fees and costs. Repeat that across thousands of stocks all day and the small amounts add up.
+</Example>
+
+The service it provides is **immediacy**. Without market makers, a seller might have to wait for a buyer to show up. With them, there is almost always a price to trade at, which is a large part of what makes a market liquid.
+
+## The risk they carry
+
+The example above is the good case. The real business is managing **inventory risk**.
+
+- If sellers keep arriving and buyers do not, the market maker keeps buying and ends up holding a growing position just as the price is falling.
+- If a big piece of news hits, the price can jump past its quotes before it can change them.
+- The traders most likely to trade against its quotes at the worst moment are the best-informed ones. This is called **adverse selection**.
+
+To manage this, market makers:
+
+- **Shift their quotes.** After buying a lot, they lower both bid and ask to attract buyers and discourage more sellers.
+- **Widen the spread** when prices are moving fast or news is due. Wider spreads pay them for the extra risk.
+- **Show less size** at each price, or step back entirely, in very uncertain moments.
+- **Hedge** with related instruments: a market maker in a stock's options may buy or sell the stock itself to offset the risk.
+
+<Callout title="Why spreads widen when you most want to trade">
+  Spreads are not fixed costs. They are prices for immediacy, and that price rises when risk rises: at the open, around major news, in thinly traded instruments and in volatile markets. The same market order can cost far more at 9:30 a.m. on a news day than at midday on a quiet one.
+</Callout>
+
+## Designated and voluntary market makers
+
+Some exchanges appoint **designated** market makers or specialists for particular securities, with obligations to keep quotes within certain limits and help open and close trading in an orderly way. In exchange they may receive benefits such as lower fees. Many other firms make markets voluntarily, competing on price. In the options market, competing market makers provide quotes on thousands of series, many of which would otherwise rarely trade.
+
+## Payment for order flow
+
+In the U.S., brokers usually decide where to send individual investors' stock and options orders. Some market makers pay brokers to send orders to them, often a fraction of a cent per share or a small amount per options contract. This is called **payment for order flow**. It is one way brokers offer trading without commissions.
+
+Why would a market maker pay for orders? Orders from individual investors are, on average, less likely to be informed about short-term price moves than orders from professionals, so filling them carries less adverse-selection risk.
+
+The safeguards:
+
+- **Best execution.** Your broker has a duty to seek the best execution reasonably available for your order, considering price, speed and the likelihood of a fill. Payment does not remove that duty.
+- **Price improvement.** Market makers often fill retail orders at a slightly better price than the best public quote, for example buying from you at 50.005 when the best bid is 50.00. This is an opportunity, not a guarantee.
+- **Disclosure.** Brokers must publish reports on where they route orders and what payments they receive.
+
+The debate about whether this arrangement helps or harms individual investors is ongoing among regulators and academics. What matters in practice: compare your fills to the quote at the time of the order, and use limit orders when the price matters to you.
+
+## What market makers are not
+
+- They are **not betting against you** in the way a casino is. Their goal is to end each day with little net position and profit from the spread and from rebates, not from predicting direction.
+- They are **not a guarantee of liquidity.** They can and do step back when risk is extreme, which is when prices can move abruptly.
+- They are **not hunting your stop** personally. They do, however, see order flow and respond to it, and clustered stop orders at obvious levels can produce sharp moves when triggered.
+
+## Key takeaways
+
+- Market makers quote a bid and an ask continuously and earn the spread for providing immediate trades.
+- Their main risk is inventory: being left holding a position while the price moves against them.
+- Spreads widen when risk rises, so trading costs are highest in fast, uncertain markets.
+- In the U.S., brokers may be paid for routing orders to market makers but must still seek best execution for customers.

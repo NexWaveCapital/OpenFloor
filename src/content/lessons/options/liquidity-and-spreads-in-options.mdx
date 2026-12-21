@@ -1,0 +1,103 @@
+---
+title: Liquidity and spreads in options
+description: Why option bid-ask spreads are often wide, how to measure what a spread really costs, which signs point to a liquid option, and how to place orders so that trading costs do not eat the edge.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Measure an option's bid-ask spread in dollars and as a percentage of its price.
+  - Identify the signs of a liquid or illiquid option.
+  - Estimate the cost of crossing spreads on single-leg and multi-leg trades.
+  - Use limit orders and spread orders to manage trading costs.
+keyTerms: [liquidity, spread, mid-price, open-interest, volume, limit-order, market-maker, slippage]
+related: [options/bid-ask-and-open-interest, foundations/bid-ask-spread-and-liquidity, options/option-chains, options/exercise-and-assignment]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: "Open Interest: Why It Matters"
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/news/open-interest-why-it-matters
+  - title: General Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/general-information
+  - title: "Investor Bulletin: An Introduction to Options"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/news-alerts/investor-bulletins/investor-bulletin-introduction-options
+---
+
+A stock that trades millions of shares a day may have hundreds of listed options, across many strikes and expirations. Trading interest is spread thinly across all of them, so many option contracts trade only a few times a day, or not at all. The [bid, ask and open interest lesson](/options/bid-ask-and-open-interest/) introduced quotes and open interest. This lesson is about what they cost you and how to keep that cost down.
+
+## Who sets the quotes
+
+Most option quotes come from market makers. The SEC's investor bulletin describes a market maker as a broker-dealer registered with the exchange that provides two-sided quotes for the option. A market maker quoting an option must manage the risk of every contract it trades, usually by hedging with the stock. The harder and riskier that is, the wider the spread it quotes.
+
+Spreads tend to be wider when:
+
+- the underlying stock itself is thinly traded or has a wide spread;
+- the option is far out of the money or deep in the money;
+- the expiration is far away or unusual;
+- volatility is high or news is pending;
+- the market has just opened or is unsettled.
+
+## Measuring the cost
+
+The **mid-price** is halfway between the bid and the ask. Buying at the ask or selling at the bid gives up half the spread compared with the mid, on each side of the trade.
+
+| Option | Bid | Ask | Mid | Spread | Spread as % of mid |
+| --- | --- | --- | --- | --- | --- |
+| A (active strike) | $2.95 | $3.00 | $2.975 | $0.05 | 1.7% |
+| B (thinly traded strike) | $2.70 | $3.30 | $3.00 | $0.60 | 20% |
+
+*Hypothetical quotes.*
+
+<Example title="The instant loss of a round trip">
+  Buy one contract of each at the ask and sell immediately at the bid:
+
+  - **Option A:** pay $300, receive $295. Cost **$5**, under 2% of the price.
+  - **Option B:** pay $330, receive $270. Cost **$60**, about 18% of what you paid.
+
+  With Option B, the stock must move in your favor enough to earn 18% on the option just to get back to even. That is before commissions.
+</Example>
+
+A useful habit is to judge spreads as a percentage of the option's price, not in cents. A 10-cent spread is tight on a $10 option and very wide on a $0.30 option.
+
+## Multi-leg trades multiply the cost
+
+Each leg of a strategy has its own spread. A four-leg position such as an iron condor crosses four of them on the way in and four on the way out.
+
+<Example title="Four legs, four spreads (hypothetical)">
+  An iron condor's four legs each have a $0.10 spread. At mid-prices, the position collects a **$1.20** credit.
+
+  - Selling at every bid and buying at every ask (the "natural" price) collects only 1.20 − 4 × 0.05 = **$1.00**, 17% less.
+  - Closing the same way costs another $0.20. A round trip at natural prices gives up $40 per position compared with trading at the mid, a third of the $120 maximum profit the mid-price credit implied.
+</Example>
+
+## Signs of a liquid option
+
+- **Tight spread** relative to the option's price.
+- **Open interest** of meaningful size at that strike and expiration. Open interest counts the contracts still open in that series; the OIC explains why it matters.
+- **Volume today**, showing active trading now rather than in the past.
+- **Quote size**: how many contracts are offered at the bid and ask.
+- **A liquid underlying.** Options on heavily traded stocks, exchange-traded funds and indexes usually have the tightest spreads, especially at strikes near the current price and in the nearer expirations.
+
+No single number decides it. An option with modest open interest but a tight, steady quote may be easier to trade than one with high open interest and a wide, jumpy quote.
+
+## Placing orders
+
+- **Use limit orders.** A market order in a thin option can fill far from the mid. A limit order sets the worst price you will accept.
+- **Start near the mid.** Many traders place a limit at or near the mid-price and adjust in small steps if it does not fill. You may not get filled at the mid; that is the trade-off.
+- **Trade spreads as one order.** Most platforms accept multi-leg orders with a single net price. Entering legs one at a time exposes you to the market moving between fills.
+- **Plan the exit.** Before entering, check that you would be willing to close at the current bid (for a long position). A wide spread is paid twice.
+- **Size to the market.** A large order in a thin option can move the quote against you as it fills, adding slippage.
+
+## Exercise versus selling
+
+Closing a long in-the-money option is usually better than exercising it, because selling captures any remaining extrinsic value, while exercise captures intrinsic value only. When the bid is below intrinsic value, which can happen in thin, deep in-the-money options, compare the two routes, including fees, before acting. The [exercise and assignment lesson](/options/exercise-and-assignment/) explains the mechanics.
+
+## Key takeaways
+
+- Option spreads are often wide because trading interest is divided across many strikes and expirations.
+- Judge a spread as a percentage of the option's price; a round trip at bid and ask costs the full spread.
+- Multi-leg strategies cross several spreads, which can consume a large share of their profit potential.
+- Tight spreads, real open interest, current volume and a liquid underlying signal a tradable option.
+- Use limit orders near the mid, trade spreads as single orders and plan the exit before you enter.

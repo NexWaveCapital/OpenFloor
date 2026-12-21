@@ -1,0 +1,96 @@
+---
+title: Vega
+description: How much an option's price changes when implied volatility moves one percentage point, why longer-dated and at-the-money options carry the most vega, and how vega shapes long and short positions.
+section: options
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Read vega as the price change for a one-point change in implied volatility.
+  - Explain why vega is larger for at-the-money and longer-dated options.
+  - Compare the vega exposure of long and short option positions.
+  - Recognize when a change in volatility can outweigh a move in the stock.
+keyTerms: [vega, implied-volatility, at-the-money, extrinsic-value, theta]
+related: [options/implied-volatility, options/volatility-crush, options/theta, options/gamma]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: Technical Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/technical-information
+---
+
+An option's price depends on how much the market expects the stock to move. That expectation is [implied volatility](/options/implied-volatility/). **Vega** estimates how much the option's price changes when implied volatility rises or falls by one percentage point, with everything else unchanged. The OIC gives the example of an option with a vega of .090 gaining 9 cents for each 1% rise in volatility.
+
+Vega is not a Greek letter, but it is always listed with the Greeks. The examples below use the Black-Scholes model with a $100 stock, a 4% rate and no dividends.
+
+## Reading vega
+
+A 30-day call with a $100 strike, priced at 25% volatility, has a vega of **0.114**.
+
+| Implied volatility | Call price |
+| --- | --- |
+| 20% | $2.45 |
+| 25% | $3.02 |
+| 30% | $3.59 |
+
+Each 5-point change in volatility moves the price by about $0.57, or 5 × 0.114. Per contract, a one-point change is worth about **$11.40**.
+
+- **Long options** have positive vega: they gain when implied volatility rises.
+- **Short options** have negative vega: they gain when implied volatility falls.
+- A call and a put with the same strike and expiration have the **same vega**.
+
+## Where vega is largest
+
+**By strike.** At-the-money options have the most extrinsic value, so they are most sensitive to volatility in dollars.
+
+| Strike | Price (30 days, 25%) | Vega | Vega as % of price |
+| --- | --- | --- | --- |
+| $90 call | $10.49 | 0.034 | 0.3% |
+| $100 call | $3.02 | 0.114 | 3.8% |
+| $110 call | $0.35 | 0.052 | 14.8% |
+
+The $110 call's vega is small in dollars, but large relative to its price. One point of volatility changes its value by almost 15%. Cheap out-of-the-money options are very sensitive to changes in implied volatility.
+
+**By time.** Longer-dated options have much more vega, because a change in expected volatility applies over more time.
+
+| Expiration | At-the-money call at 20% | at 25% | at 30% | Vega |
+| --- | --- | --- | --- | --- |
+| 30 days | $2.45 | $3.02 | $3.59 | 0.114 |
+| 180 days | $6.58 | $7.95 | $9.32 | 0.275 |
+
+The 180-day option gains or loses about $27.50 per contract for each point of volatility, more than twice the 30-day option. This is the opposite of [theta](/options/theta/) and [gamma](/options/gamma/), which are largest for short-dated options.
+
+## When volatility beats direction
+
+A stock can move in your favor and the option can still lose value, if implied volatility falls enough.
+
+<Example title="Right direction, falling volatility">
+  You buy the 30-day $100 call at **$3.02** with implied volatility at 25%. The next day the stock rises to $101 (delta 0.53 adds about $0.55), but implied volatility drops to 20%.
+
+  - Volatility effect: about −5 × 0.114 = **−$0.57**.
+  - Price effect: about **+$0.55**.
+  - Net: roughly flat, even though the stock rose. The model price the next day is **$2.98**, slightly below what you paid once a day of time decay is included.
+</Example>
+
+This is most common around scheduled events such as earnings, when implied volatility is high beforehand and falls afterward. The [volatility crush lesson](/options/volatility-crush/) works through a full example.
+
+## Vega in positions
+
+Position vega is vega × 100 × contracts, with short options counted as negative. A trader who is net long vega profits if implied volatility rises across the board; one who is net short vega profits if it falls.
+
+- **Long calls, long puts, long straddles:** positive vega.
+- **Covered calls, cash-secured puts, short straddles, iron condors:** negative vega.
+- **Calendar spreads** (short a near-dated option, long a later one at the same strike): usually positive vega, because the longer-dated option has more of it.
+
+Vega assumes that implied volatility changes by the same amount for every strike and expiration. In practice, short-dated volatility usually moves more than long-dated volatility, and different strikes can move by different amounts. Vega is a starting point, not a complete volatility forecast.
+
+## Key takeaways
+
+- Vega is the price change for a one-point change in implied volatility.
+- Long options have positive vega; short options have negative vega. Calls and puts at the same strike share the same vega.
+- Vega is largest in dollars for at-the-money and longer-dated options.
+- Out-of-the-money options have small vega in dollars but large vega relative to their price.
+- A fall in implied volatility can cancel out a favorable move in the stock.

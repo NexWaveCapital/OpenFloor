@@ -1,0 +1,79 @@
+---
+title: Price action
+description: Reading the market from price itself. Impulse and pullback legs, how bars change when a move is strong or tiring, and how to describe a chart in plain words before reaching for any indicator.
+section: technical-analysis
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Tell impulse legs from pullbacks by their size, speed and bar shape.
+  - Describe momentum and exhaustion using bar ranges, closes and wicks.
+  - Write a plain-language description of a chart before using indicators.
+keyTerms: [price-action, swing-high, swing-low, trend, candlestick, wick]
+related: [technical-analysis/candlestick-basics, technical-analysis/market-structure-basics, technical-analysis/higher-highs-and-higher-lows]
+sources:
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+  - title: Fundamental Analysis vs Technical Analysis
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/fundamental-analysis-vs-technical-analysis.html
+---
+
+**Price action** means reading what price is doing, directly from the bars, rather than through an indicator. Every indicator is calculated from price and volume, so it can only repeat, delay or summarize what the chart already shows. This site teaches price first for that reason: if you can describe a chart in plain words, indicators become a cross-check instead of a crutch.
+
+## Markets move in legs
+
+Prices rarely move in a straight line. They move in **legs**: a stretch in one direction, then a stretch back. In a rising market, the legs up are usually longer and faster than the legs down.
+
+<CandleChart
+  id="pa-legs"
+  scenario="uptrend-swings"
+  to={45}
+  volume
+  title="Impulse legs and pullbacks in a rising market"
+  desc="An advance from about 50 to about 61 over 46 days. Three shaded impulse legs climb steeply on large up candles and higher volume; between them, pullbacks drift lower on smaller, mixed candles and lighter volume."
+  spans={[
+    { from: 0, to: 8, label: 'Impulse' },
+    { from: 14, to: 22, label: 'Impulse' },
+    { from: 29, to: 36, label: 'Impulse' },
+  ]}
+/>
+
+- An **impulse leg** moves in the direction of the larger trend. It tends to have large bodies, closes near the high of each bar and rising volume.
+- A **pullback** (or correction) moves against the trend. It tends to be shorter, with smaller, overlapping bars and lighter volume.
+
+The turning points between legs are **swing highs** and **swing lows**: a bar whose high (or low) is beyond the bars on either side of it. They are the building blocks of the next two lessons.
+
+## Reading strength and weakness in bars
+
+You can judge how healthy a move is from a few plain questions.
+
+| Question | Strong move | Tiring move |
+| --- | --- | --- |
+| How big are the bars? | Getting larger or steady | Getting smaller |
+| Where do bars close? | Near the high (in a rise) | Back in the middle or near the low |
+| How do bars overlap? | Little overlap, each bar opens near the last close and pushes on | Heavy overlap, progress stalls |
+| What do the wicks show? | Short wicks against the move | Long wicks against the move: rejection |
+| What does volume do? | Rises with the move | Falls as price keeps going |
+
+No single answer settles it. A move that shows three or four signs of tiring is more likely to pause or reverse than one that shows none.
+
+## Describe before you decide
+
+Before any indicator, try writing two or three sentences about the chart. For the chart above, it might read:
+
+> Price has risen from 50 to about 61 in three impulse legs. Each pullback has been shallow and quiet, and each has stopped above the previous one. The latest leg up was as strong as the first two.
+
+That short description already contains a view of the trend, its strength and the levels that matter. If an indicator disagrees with it, you know to look more closely; if it agrees, it adds confidence without doing your thinking for you.
+
+<Callout type="tip" title="Use the right bar period">
+Price action looks different on every timeframe. A pullback on a daily chart can be a full trend on a five-minute chart. Decide which timeframe your decision is based on, and describe that one first.
+</Callout>
+
+## Key points
+
+- Price action is the study of bars and swings themselves; indicators are derived from them.
+- Trends move in impulse legs and pullbacks, joined by swing highs and lows.
+- Bar size, closing position, overlap, wicks and volume show whether a move is strong or tiring.
+- Describing a chart in words is a habit that makes every later tool more useful.

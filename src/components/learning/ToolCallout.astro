@@ -1,0 +1,39 @@
+---
+import type { Tool } from '../../data/tools';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  tool: Tool;
+  text: string;
+}
+const { tool, text } = Astro.props;
+---
+
+<aside class={`tool-callout tone-${tool.tone}`}>
+  <span class="icon-tile"><Icon name={tool.icon} size={24} /></span>
+  <div class="copy">
+    <p class="name">{tool.title}</p>
+    <p class="muted">{text}</p>
+  </div>
+  <a class="btn btn--primary" href={tool.href}>Open the calculator <Icon name="arrowRight" size={16} /></a>
+</aside>
+
+<style>
+  .tool-callout {
+    display: grid;
+    gap: var(--s-4);
+    align-items: center;
+    padding: var(--s-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--border));
+    background: var(--tone-soft);
+  }
+  .name {
+    font-weight: 650;
+    font-size: var(--text-xl);
+  }
+  @media (min-width: 760px) {
+    .tool-callout {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+</style>

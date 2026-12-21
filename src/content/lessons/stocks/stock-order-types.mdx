@@ -1,0 +1,124 @@
+---
+title: Stock order types
+description: The stock order types and time-in-force instructions you will use, from limit orders to trailing stops and bracket orders, with worked examples of how each behaves in fast markets and overnight gaps.
+section: stocks
+level: beginner
+minutes: 12
+published: 2026-12-21
+objectives:
+  - Choose between market, limit, stop and stop-limit orders for entries and exits.
+  - Set time-in-force instructions such as day, good-'til-canceled and immediate-or-cancel.
+  - Work through how a trailing stop moves and when it triggers.
+  - Explain how stops behave across an overnight gap and in extended hours.
+  - Use bracket and one-cancels-other orders to set a trade's exit plan in advance.
+keyTerms: [market-order, limit-order, stop-order, stop-limit-order, trailing-stop, time-in-force, gap, extended-hours-trading, slippage]
+related: [foundations/market-limit-and-stop-orders, stocks/long-and-short-positions, foundations/trading-sessions-and-market-hours, risk-management/position-sizing]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Order Types
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/stocks/order-types
+  - title: Stop, Stop-Limit, and Trailing Stop Orders
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15
+  - title: Types of Orders
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+  - title: Extended-Hours Trading - Investor Bulletin
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/extended-hours-trading-investor-bulletin
+---
+
+The [order types lesson in Market Foundations](/foundations/market-limit-and-stop-orders/) explains the trade-off at the heart of every order: certainty of getting filled versus certainty of price. This lesson applies that to stock trading in practice, adds the instructions that control how long an order lives, and shows how orders behave when markets move fast.
+
+## The four core orders, in one table
+
+| Order | Becomes active | Fills at | Main risk |
+| --- | --- | --- | --- |
+| Market | Immediately | The best available price | Poor price in fast or thin markets |
+| Limit | Immediately | Your limit price or better | May never fill |
+| Stop | When the stop price is reached | Market price once triggered | Can fill well beyond the stop |
+| Stop-limit | When the stop price is reached | The limit price or better | May not fill at all if price jumps past the limit |
+
+The SEC stresses that the stop price is not a guaranteed execution price: once triggered, a stop order is a market order, and its fill depends on the liquidity available at that moment.
+
+## Time in force: how long an order lives
+
+Every order also carries a **time-in-force** instruction:
+
+- **Day:** expires at the end of the trading day if not filled. This is the usual default.
+- **Good-'til-canceled (GTC):** stays active until filled or canceled. Many brokers cancel GTC orders automatically after a set period, so check your broker's policy and review open orders regularly.
+- **Immediate-or-cancel (IOC):** fills whatever it can immediately and cancels the rest.
+- **Fill-or-kill (FOK):** fills the whole order immediately or not at all.
+- **Market-on-open (MOO) and market-on-close (MOC):** execute as close as possible to the opening or closing price of the regular session, in the listing exchange's auction. Limit-on-open and limit-on-close versions add a price limit.
+
+<Callout title="Forgotten orders are dangerous">
+  A GTC buy limit order placed weeks ago can fill on a day when bad news drives the price down to it, buying a stock you no longer want. Review your open orders whenever your plans change.
+</Callout>
+
+## Trailing stops
+
+A **trailing stop** sets the stop a fixed dollar amount or percentage away from the market price. As the price moves in your favor, the stop moves with it. If the price moves against you, the stop stays where it is.
+
+<Example title="A trailing stop on a long position">
+  You buy at $50.00 and place a sell trailing stop $3.00 below the price. The stop starts at $47.00.
+
+  - The stock rises to $56.00. The stop trails up to $53.00.
+  - The stock dips to $54.50. The stop stays at $53.00.
+  - The stock falls to $53.00. The stop triggers and becomes a market order. In a normal market you might be filled at $52.95; in a fast drop, lower.
+
+  You locked in roughly $3.00 of the $6.00 move. A $1.00 trail would have kept more profit in a smooth trend but been triggered by ordinary noise much earlier.
+</Example>
+
+The SEC notes that short-term fluctuations can activate a trailing stop, and that brokers differ in whether stops are triggered by the last trade price or by quotes. Some brokers do not offer trailing stops at all.
+
+## Stops and overnight gaps
+
+Stop orders are generally triggered only during the session your broker applies them to, usually regular hours. If a stock closes at $48 and opens the next morning at $42 after bad news, a sell stop at $46 is triggered at the open and fills near $42, not $46.
+
+<Example title="Stop versus stop-limit across a gap">
+  You own 200 shares bought at $50, with a stop at $46, planning to risk $800. Overnight the company cuts its forecast and the stock opens at $42.
+
+  - **Stop order:** triggered at the open and fills around $42. Loss: about $8 × 200 = **$1,600**, double the plan.
+  - **Stop-limit at $46 stop, $45.50 limit:** triggered, but the price is already below $45.50, so it does not fill. You still own the shares. If they keep falling to $38, the loss reaches $2,400; if they bounce to $47, you avoided the gap loss.
+
+  Neither order protects you from a gap. Position size is the only defense that works before the gap happens.
+</Example>
+
+## Orders outside regular hours
+
+The SEC notes that many brokers accept only **limit orders** in extended-hours sessions, to protect investors from unexpectedly bad prices. There is generally less trading interest and wider spreads outside regular hours, and prices may not reflect where the stock trades once the regular session opens. Ask your broker whether extended-hours orders carry over to the next session or to regular hours, and whether your stops are active outside regular hours.
+
+## Bracket and one-cancels-other orders
+
+Many brokers let you attach exit orders to an entry:
+
+- **One-cancels-other (OCO):** two orders linked so that when one fills, the other is canceled. Typical use: a limit order to take profit above the market and a stop order below it.
+- **Bracket order:** an entry order with an OCO pair attached, so the stop and the target are placed automatically when the entry fills.
+
+<Example title="A bracket order">
+  You buy 100 shares with a limit order at $25.00. Attached are a sell limit at $28.00 (target) and a sell stop at $24.00 (protective stop). When the entry fills, both exit orders go live. If the price reaches $28.00, the target fills and the stop is canceled. If it falls to $24.00 first, the stop triggers and the target is canceled. Your plan, risk $1.00 per share to make $3.00, is set before emotions get involved.
+</Example>
+
+Features and names differ between brokers, so test them with a small position or in a paper-trading account first.
+
+## Odd lots and fractional shares
+
+A **round lot** is usually 100 shares; anything less is an **odd lot**. Odd-lot orders trade normally on modern markets. Some brokers also offer **fractional shares**, letting you buy part of a share. Fractional orders are often handled differently, for example only as market orders or only during regular hours, so read your broker's terms.
+
+## Choosing orders: a practical summary
+
+- **Entering:** limit orders control your price. Market orders are reasonable in very liquid stocks during regular hours when getting filled matters more than a few cents.
+- **Protecting:** stop orders get you out but can slip; stop-limits control price but may not fill. Decide which risk you prefer before you need it.
+- **Taking profit:** limit orders at your target.
+- **Around releases and the open:** expect wider spreads and faster moves; FINRA notes that orders placed outside normal hours may be affected by news when the market reopens.
+
+FINRA's reminder applies to all of them: order types can help manage how you trade, but they cannot remove market risk.
+
+## Key takeaways
+
+- Market orders guarantee a fill, limit orders a price; stops become market orders and stop-limits become limit orders when triggered.
+- Time-in-force instructions decide how long an order lives; review GTC orders regularly.
+- Trailing stops follow the price in your favor but can be triggered by normal noise.
+- No stop protects you from an overnight gap; size positions as if the gap could happen.
+- Bracket and OCO orders let you set your exit plan before you enter.

@@ -1,0 +1,53 @@
+---
+import { sections } from '../../data/sections';
+import { lessonHref, type Lesson } from '../../lib/content';
+import Icon from '../ui/Icon.astro';
+import LevelBadge from '../ui/LevelBadge.astro';
+
+interface Props {
+  lesson: Lesson;
+  headingLevel?: 'h2' | 'h3';
+}
+const { lesson, headingLevel: H = 'h3' } = Astro.props;
+const section = sections[lesson.data.section];
+---
+
+<article class={`card card--link lesson-card tone-${section.tone}`}>
+  <div class="cluster top">
+    <span class="sec"><Icon name={section.icon} size={16} /> {section.short}</span>
+    <LevelBadge level={lesson.data.level} />
+  </div>
+  <H class="title">
+    <a class="card-link" href={lessonHref(lesson)} data-progress-id={lesson.id}>{lesson.data.title}</a>
+  </H>
+  <p>{lesson.data.description}</p>
+  <p class="meta"><Icon name="clock" size={14} /> {lesson.data.minutes} min read</p>
+</article>
+
+<style>
+  .lesson-card {
+    gap: var(--s-3);
+  }
+  .top {
+    justify-content: space-between;
+  }
+  .sec {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--tone);
+  }
+  .title {
+    font-size: var(--text-xl);
+  }
+  .meta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs) !important;
+    color: var(--ink-subtle) !important;
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+/**
+ * A footprint chart drawn as a table from simulated bars in src/data/orderflow.ts. Each column is
+ * one bar; each cell shows contracts sold at the bid × contracts bought at the ask at that price.
+ * The bar's point of control is outlined and diagonal imbalances (src/lib/orderflow.ts) are
+ * highlighted. Rows under the grid give each bar's volume and delta, and optionally the running
+ * total of delta.
+ */
+import { FOOTPRINTS, TICK } from '../../data/orderflow';
+import { cumulative, imbalances } from '../../lib/orderflow';
+
+interface Props {
+  data: keyof typeof FOOTPRINTS | string;
+  title: string;
+  caption?: string;
+  /** Imbalance ratio; 3 means one side is at least three times the diagonal other side. */
+  ratio?: number;
+  /** Show the running total of delta under the bars. */
+  cumulativeDelta?: boolean;
+  /** Show only these bars (indexes into the data). */
+  bars?: number[];
+}
+
+const { data, title, caption, ratio = 3, cumulativeDelta = false, bars: pick } = Astro.props;
+const all = FOOTPRINTS[data];
+if (!all) throw new Error(`Unknown footprint data "${data}"`);
+const bars = pick ? pick.map((i) => all[i]!) : all;
+const cum = cumulative(all.map((b) => b.delta));
+const cumFor = pick ? pick.map((i) => cum[i]!) : cum;
+const key = (p: number) => Math.round(p / TICK);
+const hi = Math.max(...bars.map((b) => key(b.h)));
+const lo = Math.min(...bars.map((b) => key(b.l)));
+const prices: number[] = [];
+for (let k = hi; k >= lo; k--) prices.push(Number((k * TICK).toFixed(2)));
+const imb = bars.map((b) => imbalances(b, TICK, ratio));
+const flag = (bi: number, price: number, side: 'buy' | 'sell') => imb[bi]!.some((x) => x.side === side && key(x.price) === key(price));
+const n = (x: number) => x.toLocaleString('en-US');
+const signed = (x: number) => (x > 0 ? `+${n(x)}` : x < 0 ? `−${n(-x)}` : '0');
+---
+
+<figure class="fp">
+  <figcaption class="fp-title">{title}</figcaption>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={title}>
+    <table class="table fp-table">
+      <thead>
+        <tr>
+          <th scope="col" class="fp-num">Price</th>
+          {bars.map((b) => <th scope="col" class="fp-cell">{b.label}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          prices.map((p) => (
+            <tr>
+              <th scope="row" class="fp-num fp-price">{p.toFixed(2)}</th>
+              {bars.map((b, bi) => {
+                const c = b.cells.find((x) => key(x.price) === key(p));
+                if (!c) return <td class="fp-cell fp-empty"><span class="visually-hidden">no trades</span></td>;
+                const sell = flag(bi, p, 'sell');
+                const buy = flag(bi, p, 'buy');
+                const poc = key(b.poc) === key(p);
+                const isOpen = key(b.o) === key(p);
+                const isClose = key(b.c) === key(p);
+                return (
+                  <td class:list={['fp-cell', { 'fp-poc': poc }]}>
+                    <span class:list={{ 'fp-sell': sell }}>{n(c.bid)}</span>
+                    <span class="fp-x" aria-hidden="true"> × </span>
+                    <span class="visually-hidden"> at the bid, </span>
+                    <span class:list={{ 'fp-buy': buy }}>{n(c.ask)}</span>
+                    <span class="visually-hidden">
+                      {' '}at the ask{poc ? '; point of control' : ''}{buy ? '; buy imbalance' : ''}{sell ? '; sell imbalance' : ''}{isOpen ? '; open' : ''}{isClose ? '; close' : ''}
+                    </span>
+                    {(isOpen || isClose) && (
+                      <span class="fp-oc" aria-hidden="true">
+                        {isOpen && isClose ? 'O C' : isOpen ? 'O' : 'C'}
+                      </span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" class="fp-num">Volume</th>
+          {bars.map((b) => <td class="fp-cell">{n(b.volume)}</td>)}
+        </tr>
+        <tr>
+          <th scope="row" class="fp-num">Delta</th>
+          {bars.map((b) => <td class:list={['fp-cell', b.delta > 0 ? 'fp-pos' : b.delta < 0 ? 'fp-neg' : '']}>{signed(b.delta)}</td>)}
+        </tr>
+        {
+          cumulativeDelta && (
+            <tr>
+              <th scope="row" class="fp-num">Cumulative delta</th>
+              {cumFor.map((v) => <td class:list={['fp-cell', v > 0 ? 'fp-pos' : v < 0 ? 'fp-neg' : '']}>{signed(v)}</td>)}
+            </tr>
+          )
+        }
+      </tfoot>
+    </table>
+  </div>
+  <p class="fp-foot">
+    Each cell: contracts sold at the bid × contracts bought at the ask. Outlined: the bar's point of control. Bold green: buy imbalance; bold red: sell imbalance ({`${ratio} to 1`} or more on the diagonal). O and C mark the open and close. {caption ? `${caption} ` : ''}Simulated trades; not a real market.
+  </p>
+</figure>
+
+<style>
+  .fp {
+    margin-block: 1.75em;
+  }
+  .fp-title {
+    font-weight: 650;
+    margin-bottom: var(--s-2);
+  }
+  .fp-table {
+    display: table;
+    border: 0;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .fp-table th,
+  .fp-table td {
+    padding: 0.28rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .fp-table thead th {
+    background: var(--surface-2);
+  }
+  .fp-num {
+    text-align: right;
+  }
+  .fp-price {
+    font-weight: 600;
+    background: var(--surface-2);
+  }
+  .fp-cell {
+    text-align: center;
+    position: relative;
+  }
+  .fp-empty {
+    background: var(--bg-subtle);
+  }
+  .fp-x {
+    color: var(--ink-subtle);
+  }
+  .fp-poc {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .fp-buy {
+    font-weight: 750;
+    color: var(--gain);
+  }
+  .fp-sell {
+    font-weight: 750;
+    color: var(--loss);
+  }
+  .fp-oc {
+    position: absolute;
+    right: 0.2rem;
+    top: 0.1rem;
+    font-size: 0.65rem;
+    color: var(--ink-subtle);
+  }
+  .fp-table tfoot th,
+  .fp-table tfoot td {
+    font-weight: 650;
+    background: var(--surface-2);
+  }
+  .fp-pos {
+    color: var(--gain);
+  }
+  .fp-neg {
+    color: var(--loss);
+  }
+  .fp-foot {
+    margin-top: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  @media (max-width: 560px) {
+    .fp-table th,
+    .fp-table td {
+      padding: 0.28rem 0.4rem;
+    }
+  }
+</style>

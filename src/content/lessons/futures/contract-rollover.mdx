@@ -1,0 +1,101 @@
+---
+title: Contract rollover
+description: When and how to move a futures position from an expiring contract to the next one, how calendar spreads price the roll, why continuous charts can mislead, and what contango means for longer holds.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Decide when to roll using volume, published roll dates and expiration rules.
+  - Roll a position with two separate orders or with one calendar spread order.
+  - Explain why the next contract trades at a different price, and why that is not a cost in itself.
+  - Recognize how continuous contract charts are built and adjusted.
+keyTerms: [rollover, roll-date, calendar-spread, front-month, cost-of-carry, contango, backwardation, continuous-contract]
+related: [futures/expiration, futures/settlement, futures/futures-versus-stocks, futures/standardized-contracts]
+sources:
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+  - title: Futures contract month codes
+    publisher: CME Group
+    url: https://www.cmegroup.com/month-codes.html
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+Because every futures contract expires, anyone who wants to keep a position for longer than one contract's life has to **roll** it: close the position in the expiring month and open the same position in a later month. Rolling is routine, but doing it at the right time and the right price matters, and it explains some odd things you will see on futures charts.
+
+## Why traders roll
+
+- **To keep exposure.** A trader who is long the S&P 500 through futures and wants to stay long past March must move into June before March expires.
+- **To stay in the liquid contract.** As expiration approaches, volume and tight spreads move from the expiring contract to the next one. Day traders who never hold overnight still need to switch which month they trade.
+- **To avoid settlement and delivery.** Rolling before the final days avoids final settlement gaps in cash-settled contracts and delivery in physically settled ones.
+
+## When to roll
+
+There is no single right day, but three signals help:
+
+1. **Volume.** When the next contract trades more than the expiring one, most active traders have moved.
+2. **Published roll dates.** For its stock index futures, CME Group publishes a roll date for each expiration, when it expects most trading to have moved to the next quarter.
+3. **Hard deadlines.** The last trading day and, for physically delivered contracts, first notice day and your broker's own cutoff.
+
+CME's published E-mini S&P 500 roll dates for 2027 fall on the Monday of expiration week:
+
+| Expiring contract | Roll date | Last trading day |
+| --- | --- | --- |
+| March 2027 (H7) | Monday, March 15 | Friday, March 19 |
+| June 2027 (M7) | Monday, June 14 | Friday, June 18 |
+| September 2027 (U7) | Monday, September 13 | Friday, September 17 |
+| December 2027 (Z7) | Monday, December 13 | Friday, December 17 |
+
+Crude oil and other monthly contracts roll every month, typically several days before the last trading day, and earlier if your broker sets a deadline.
+
+## How to roll
+
+**Two separate orders.** Close the expiring contract, then open the new one. This is simple, but the market can move between the two fills, which is called legging risk, and you cross the bid-ask spread twice.
+
+**One calendar spread order.** Exchanges list **calendar spreads** as their own instruments: one order that sells one month and buys another (or the reverse) at a single price difference. Both legs fill together at the spread price you choose, which removes legging risk. Many platforms have a "roll" button that sends this order for you.
+
+## Why the next contract has a different price
+
+The later contract usually trades at a different price from the expiring one. For stock index futures, the later contract is typically **higher**, because of the **cost of carry**: interest on the money needed to hold the stocks, minus the dividends they pay. For commodities, storage and insurance costs add to the carry, while tight supply now can make nearer contracts more expensive.
+
+<Example title="Rolling two Micro E-mini contracts (hypothetical prices)">
+  You bought 2 MES December contracts at 6,000.00. On the roll date, you use a calendar spread to sell December at **6,050.00** and buy March at **6,100.00**, a spread of 50 points.
+
+  - **December position closed:** 50 points × $5 × 2 = **+$500**, already credited through daily settlement.
+  - **New position:** long 2 March contracts at 6,100.00. Your exposure to the index is the same as before.
+  - **Costs:** commissions and fees on four contracts (two closed, two opened), plus any spread you crossed.
+
+  The 50-point difference is not a loss or a gain on its own. It reflects the cost of carry, and if the index does not move, the March contract will tend to drift down toward the index as it approaches its own expiration.
+</Example>
+
+## Contango and backwardation
+
+The pattern of prices across contract months has names:
+
+- **Contango:** later months trade **above** nearer months. This is common in stock indexes and in commodities with plentiful supply and storage costs.
+- **Backwardation:** later months trade **below** nearer months, often a sign of tight supply now.
+
+For a trader who holds a long commodity position for many months, the shape matters. In steep contango, each roll sells a cheaper expiring contract and buys a more expensive later one. If prices converge as expected, that repeated pattern is a drag on returns compared with the commodity's spot price. Backwardation works the other way. Day traders and short-term traders are barely affected.
+
+## Continuous charts
+
+Charting platforms often show a **continuous contract**, one long price history stitched together from successive front months. Because each month trades at a different price, the stitching creates jumps on roll days. Platforms handle this in different ways:
+
+- **Unadjusted:** the actual traded prices, with visible jumps at each roll.
+- **Back-adjusted:** older prices are shifted by the roll differences so the line is smooth. The shape of the history is preserved, but older prices no longer match what actually traded, and with enough adjustments they can even turn negative.
+
+Know which type your chart uses. Support and resistance levels from years ago on a back-adjusted chart are not the prices traders saw at the time, and a backtest on unadjusted data can count roll jumps as real profits or losses.
+
+## Key takeaways
+
+- Rolling closes the expiring contract and opens the same position in a later month.
+- Roll when volume moves to the next contract, around the exchange's published roll date and always before hard deadlines.
+- A calendar spread order rolls both legs at once and removes legging risk.
+- The price difference between months reflects the cost of carry; it is not a cost in itself.
+- Continuous charts are stitched from several contracts; check whether yours is adjusted.

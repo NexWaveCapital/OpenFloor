@@ -1,0 +1,96 @@
+---
+title: Market profile
+description: Reading a futures session as a market profile. Covers the letters period by period, single prints and tails, range extension from the initial balance, common day shapes, and how futures traders set up their profiles.
+section: futures
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Follow a futures session period by period from its market profile.
+  - Identify single prints and tails and explain what they suggest about how price moved.
+  - Describe the session's shape and range extension, and name common day types with their limits.
+  - Set up a profile for an equity index future, including the session and row size.
+keyTerms: [market-profile, tpo, single-print, initial-balance, range-extension, value-area, point-of-control, regular-trading-hours]
+related: [technical-analysis/market-profile-basics, futures/volume-profile, futures/value-area, futures/initial-balance]
+sources:
+  - title: Market Profile (MP)
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+  - title: Market profile
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Market_profile
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+---
+
+A **market profile** prints a letter for each 30-minute period at every price the market traded during it. [Market profile basics](/technical-analysis/market-profile-basics/) explained the letters (TPOs), the point of control, the value area and the initial balance. The method was developed in the 1980s at the Chicago Board of Trade, now part of CME Group, and it is still most widely used on futures. This lesson reads one futures session in detail.
+
+## The session
+
+The profile below is built from the same simulated regular-hours session as the [volume profile](/futures/volume-profile/) lesson. Letters A to M cover the thirteen half hours from 9:30 a.m. to 4:00 p.m. Eastern.
+
+<TpoChart
+  id="mp-futures"
+  scenario="futures-ib-5m"
+  step={2}
+  digits={0}
+  title="Market profile of a regular-hours session"
+  desc="Thirteen periods lettered A to M, from 9:30 to 16:00, in rows two index points tall from 6,008 to 6,030. A prints from 6,012 to 6,016 and B from 6,008 to 6,014. C rises from 6,014 to 6,022, D trades from 6,018 to 6,022, and from E on the letters fill the rows from 6,020 to 6,028. The row at 6,026 has nine letters, E to M, and is the point of control. The value area runs from 6,020 to 6,028. The initial balance bracket covers periods A and B, from 6,008.75 to 6,016.75. Only B appears at 6,008 and 6,010, and only I at 6,030."
+  caption="Each row covers two index points; each letter is one 30-minute period."
+/>
+
+Reading it period by period:
+
+- **A (9:30 to 10:00):** 6,012.75 to 6,016.75. The opening half hour was the busiest of the day, with 213,837 contracts.
+- **B (10:00 to 10:30):** sellers pushed down to 6,008.75 but found buyers there. A and B together form the **initial balance**, 6,008.75 to 6,016.75, 8 points wide.
+- **C (10:30 to 11:00):** buyers took price through the initial balance high to 6,021.75. This is **range extension** to the upside.
+- **D to G (11:00 to 13:00):** price worked higher in steps, from D's high of 6,022.75 to G's 6,027, building letters between 6,018 and 6,028.
+- **H to M (13:00 to 16:00):** price rotated between about 6,023.50 and 6,029, stacking letters at 6,024 to 6,028. The day closed at 6,024.75.
+
+## Single prints and tails
+
+A row with only one letter is a **single print**. Inside the profile, single prints show where price moved quickly without the market spending time there.
+
+This session shows how they form and fill. When period C ended, the rows from 6,018 to 6,022 held only C: price had rallied through them in one half hour. Period D then traded back down to 6,018.25, adding D to those rows. Single prints that are later filled in show the market returning to prices it skipped; single prints that stay unfilled mark prices it moved through once and did not want to revisit.
+
+Single prints at the very top or bottom of the profile are **tails**:
+
+- **Buying tail at the low:** only B traded at 6,008 and 6,010. Sellers pushed price there in period B, buyers responded, and no later period went back. A tail at the low is read as a sign that buyers were willing to act quickly at those prices.
+- **Selling tail at the high:** only I reached 6,030. A tail one letter long is weak evidence; many traders only count tails of two letters or more.
+
+## Shape, extension and day types
+
+The profile is thin at the bottom and wide at the top: a short burst of trading low in the range during the first hour, then a long afternoon of acceptance higher up. The day's full range, 6,008.75 to 6,029, was 20.25 points, about 2.5 times the 8-point initial balance, and all the extension was to the upside.
+
+Profile traders use names for common shapes. The names come from trading books, and definitions vary between authors, but the broad types are:
+
+| Day type | What it looks like |
+| --- | --- |
+| Normal | A wide initial balance that holds most of the day's range, with little extension |
+| Normal variation | Extension on one side, then a new area of balance away from the initial balance |
+| Trend | Extension in one direction for most of the day, with a thin, elongated profile and the close near the extreme |
+| Neutral | Extension on both sides of the initial balance, with the close often near the middle |
+
+This session fits a **normal variation** day best: one-sided extension, then the afternoon built value higher. A trend day would have kept extending into the close rather than rotating between 6,023.50 and 6,029 for three hours.
+
+Day types are useful as a vocabulary for describing a session afterwards. Early in the day you cannot know which type it will become, so treat them as possibilities to monitor, not forecasts.
+
+## Setting up a futures profile
+
+- **Session:** most equity index profiles letter the regular hours from 9:30 a.m. Eastern (8:30 a.m. in Chicago, where CME publishes its times). The overnight session can have its own profile, or be ignored apart from its high and low.
+- **Period length:** 30 minutes is standard. Shorter periods give more letters and more detail; longer ones give fewer.
+- **Row size:** two index points here. Larger rows smooth the profile; smaller rows show more detail but can make the point of control jump between neighbouring rows. With one-point rows, this session's point of control is 6,025 instead of 6,026.
+- **Contract month:** like volume profiles, market profiles belong to one contract. After a roll, rebuild them or shift old levels by the price difference between months.
+
+<Callout type="note" title="About the name">
+  Market Profile is a registered trademark of CME Group. This lesson uses the term to describe the general charting method; this site is not affiliated with or endorsed by CME Group.
+</Callout>
+
+## Key points
+
+- Reading a profile period by period shows where each half hour traded and how value moved during the day.
+- Single prints mark fast moves; tails at the extremes suggest one side acted quickly there.
+- Range extension beyond the initial balance shows which side took control after the first hour.
+- Day types describe the shape of a completed session; they are not predictions.
+- Choose the session, period length and row size deliberately, and rebuild profiles after a roll.

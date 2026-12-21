@@ -1,0 +1,84 @@
+---
+title: Support and resistance
+description: The levels that matter most on stock charts, including round numbers, prior highs, 52-week highs and gap edges, shown on one stock that stalls three times at 100 before breaking through.
+section: stocks
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - List the kinds of price levels that stock traders watch and why orders gather there.
+  - Explain why a round number or a 52-week high often acts as resistance.
+  - Treat a level as a zone and describe how old resistance becomes support.
+keyTerms: [support, resistance, round-number, fifty-two-week-high, role-reversal, retest]
+related: [technical-analysis/support-and-resistance-levels, technical-analysis/supply-and-demand, stocks/breakouts-and-reversals, stocks/volume-analysis]
+sources:
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+  - title: "Technical Patterns: Reversals"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/technical-patterns-reversals.html
+---
+
+[Support and resistance levels](/technical-analysis/support-and-resistance-levels/) explains why prices pause where buyers or sellers have acted before. Stocks have a few kinds of levels that draw unusual attention, because so many investors, analysts and news reports refer to them.
+
+## Levels stock traders watch
+
+| Level | Why orders gather there |
+| --- | --- |
+| Round numbers, such as 50 or 100 | People set limit orders, targets and stops at simple prices, and option strikes sit at round numbers |
+| Prior swing highs and lows | Traders who bought at a high and watched it fall may sell when price returns there to get out even |
+| The 52-week high and low | Screens and news reports highlight them, and they mark where the past year's buyers are all in profit or all at a loss |
+| The all-time high | No previous buyer is holding at a loss above it, so there is no overhead supply from trapped holders |
+| Gap edges | The untraded area left by a gap is a natural place to reassess |
+| Heavy-volume prices | Many shares changed hands there, so many traders care about that price |
+| The 50-day and 200-day averages | Widely published, so many traders react near them; see [Moving averages](/stocks/moving-averages/) |
+
+The more of these that line up at one price, the more attention that price is likely to get.
+
+## A round number at work
+
+<CandleChart
+  id="sr-round-number"
+  scenario="round-number"
+  volume
+  title="Three stalls under 100, a breakout and a retest"
+  desc="One hundred and twenty days. Price climbs from about 84 to just under 100 and stalls there three times: on day 28 with a high of 99.94, on day 50 with a high of 100.36 that closes back at 99.63, and on day 71 with a high of 99.88. On day 78 it closes at 101.49 on heavy volume, rises to 106.84 by day 88, then pulls back to a low of 98.85 on day 97 on light volume before climbing to 108.82."
+  levels={[
+    { price: 100, label: '100', kind: 'resistance', from: 18, to: 77 },
+    { price: 100, label: 'Old resistance, now support', kind: 'support', from: 78, to: 119, labelAt: 'end' },
+  ]}
+  markers={[
+    { i: 27, label: 'Test 1', at: 'high' },
+    { i: 49, label: 'Test 2', at: 'high' },
+    { i: 70, label: 'Test 3', at: 'high' },
+    { i: 96, label: 'Retest', at: 'low' },
+  ]}
+/>
+
+The stock reached the 100 area three times before it broke through:
+
+1. **Day 28:** a high of 99.94, six cents short of the round number, followed by a pullback to 92.36 on day 38.
+2. **Day 50:** a high of 100.36 that poked through the level, but the day closed at 99.63. Buyers above 100 were trapped within hours. Another pullback followed, this time only to 94.34 on day 58.
+3. **Day 71:** a high of 99.88, and this time the stock dipped only to 95.92 on day 75.
+
+The pullback lows rose from 92.36 to 94.34 to 95.92 while the highs stayed at 100. Rising lows under a flat ceiling show buyers willing to pay more each time, and that pressure often ends with a breakout. On day 78 the stock closed at 101.49 on 2.75 times its 20-day average volume and went on to 106.84.
+
+## Levels are zones
+
+The retest after the breakout did not stop at exactly 100. On day 96 the stock closed at 99.59, and on day 97 it traded down to 98.85 before closing at 101.76. That was the only close below 100 after the breakout. A trader who required price to stay above 100.00 to the cent would have been shaken out, while one who treated 98.5 to 100.5 as the zone would have seen old resistance acting as support, a pattern called role reversal.
+
+Volume helped here: the pullback days carried far less volume than the breakout. [Volume analysis](/stocks/volume-analysis/) and [Breakouts and reversals](/stocks/breakouts-and-reversals/) look at that more closely.
+
+## The 52-week high
+
+A stock at its **52-week high** has no holder from the past year sitting on a loss, so there is less supply from people waiting to get out even. That is one reason a break to a new 52-week or all-time high on strong volume is often treated as a sign of strength. A stock at its 52-week low is the reverse: every buyer of the past year is at a loss, and rallies can meet steady selling.
+
+These are tendencies. A stock at a 52-week high can still be expensive or about to report bad news, which is why the [fundamental](/stocks/fundamental-analysis/) picture matters too.
+
+## Key points
+
+- Round numbers, prior highs and lows, 52-week and all-time highs, gap edges and heavy-volume prices are the levels stock traders watch most.
+- Repeated stalls at one level with rising lows beneath it show building pressure.
+- Treat levels as zones; exact-price rules get shaken out by normal noise.
+- Broken resistance often becomes support when price returns to it, especially on light volume.

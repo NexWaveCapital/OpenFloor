@@ -1,0 +1,71 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+  <span class="to-dark"><Icon name="moon" /></span>
+  <span class="to-light"><Icon name="sun" /></span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+  }
+  .theme-toggle:hover {
+    background: var(--bg-subtle);
+    color: var(--ink);
+  }
+  .to-light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .to-light {
+    display: inline;
+  }
+  :global(:root[data-theme='dark']) .to-dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .to-light {
+      display: inline;
+    }
+    :global(:root:not([data-theme='light'])) .to-dark {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const effective = () => root.dataset.theme ?? (media.matches ? 'dark' : 'light');
+
+  function sync() {
+    const label = effective() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+      b.setAttribute('aria-label', label);
+      b.setAttribute('title', label);
+    });
+  }
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = effective() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* storage may be unavailable; the choice still applies to this page */
+      }
+      sync();
+    });
+  });
+  media.addEventListener('change', sync);
+  sync();
+</script>

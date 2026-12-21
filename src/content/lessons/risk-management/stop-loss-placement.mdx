@@ -1,0 +1,123 @@
+---
+title: Stop-loss placement
+description: Where to put a stop so that it marks the point your trade idea is wrong, using structure, volatility and time, plus stop versus stop-limit orders and the habits that turn small losses into large ones.
+section: risk-management
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Place a stop where the trade idea is proven wrong, rather than at an arbitrary dollar amount.
+  - Use average true range to keep stops outside normal price noise.
+  - Choose between stop and stop-limit orders, knowing what each risks in a gap.
+  - Recognize common stop mistakes, especially widening a stop after entry.
+keyTerms: [stop-order, stop-limit-order, trailing-stop, average-true-range, support, resistance, gap, slippage, volatility]
+related: [risk-management/risk-per-trade, risk-management/position-sizing, foundations/market-limit-and-stop-orders, stocks/stock-order-types]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Types of orders
+    publisher: Investor.gov (SEC)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+  - title: Order types
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/stocks/order-types
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+A well-placed stop-loss sits at the price at which the reason for your trade no longer holds. Put it in the right place and a losing trade costs a planned, survivable amount. Put it in the wrong place and you are either shaken out by normal noise or left holding a loss far bigger than you meant to take.
+
+## Start with where the idea is wrong
+
+The most common mistake is choosing a stop from the money: "I will risk $100, so my stop goes $1 below entry." That puts the stop wherever the arithmetic lands, which may be in the middle of normal price movement.
+
+Reverse the order:
+
+1. **Find the price that proves the trade idea wrong.**
+2. **Measure the distance from entry to that price.**
+3. **Size the position** so that distance costs your planned risk. See [Position sizing](/risk-management/position-sizing/).
+
+A wide stop then means a small position, and a tight stop a larger one, but the dollar risk stays the same.
+
+## Structure-based stops
+
+Price structure gives natural places for stops:
+
+- **For a long trade**, below a recent swing low or below a support level that the trade depends on.
+- **For a short trade**, above a recent swing high or above resistance.
+
+Leave a small buffer beyond the level, because prices often probe a level briefly before turning.
+
+<Example title="A stop below a swing low (hypothetical prices)">
+  A stock pulls back to support near $48.20, makes a swing low at $47.85 and turns up. You buy at $49.10.
+
+  - The idea is wrong if price breaks below the swing low. With a $0.25 buffer, the stop goes at **$47.60**.
+  - Risk per share: $49.10 − $47.60 = **$1.50**.
+  - With $300 of planned risk, you buy $300 ÷ $1.50 = **200 shares**.
+</Example>
+
+## Volatility-based stops
+
+Some markets swing more than others. A $1 stop may be generous in a quiet stock and hopelessly tight in a volatile one. **Average true range (ATR)** measures typical movement so stops can be set outside normal noise.
+
+- The **true range** of a period is the largest of: the high minus the low, the high minus the previous close, or the previous close minus the low. It captures gaps as well as the range within the bar.
+- **ATR** is the average true range over a set number of periods, often 14.
+
+A volatility stop sits a multiple of ATR away from entry. Multiples between 1.5 and 3 are common choices, depending on the timeframe and how much room the trade needs.
+
+<Example title="A stop at two ATRs (hypothetical figures)">
+  A stock trades at $60.00 and its 14-day ATR is $1.20.
+
+  - Stop distance: 2 × $1.20 = **$2.40**, so the stop is at **$57.60**.
+  - With $300 of planned risk: $300 ÷ $2.40 = **125 shares**.
+
+  If the stock were twice as volatile (ATR $2.40), the stop would be $4.80 away and the position would be about 62 shares. The dollar risk stays at $300.
+</Example>
+
+Structure and volatility work well together: find the level that invalidates the idea, then check that it is at least as far away as normal noise.
+
+## Time stops
+
+Some trades fail by doing nothing. A **time stop** closes the position if it has not moved as expected within a set number of bars or days. It frees money and attention for better opportunities and limits exposure to events you did not plan to hold through.
+
+## Too tight or too loose
+
+| Stop | What tends to happen |
+| --- | --- |
+| Too tight, inside normal noise | Frequent small losses on trades that would have worked; costs add up |
+| Placed at the idea's invalidation point, with a buffer | Losses happen when the idea is wrong, not because of random swings |
+| Too loose, far beyond the idea's invalidation | Large losses on trades that were already proven wrong, or positions that must be tiny |
+
+## Stop orders versus stop-limit orders
+
+Your stop is only as good as the order that carries it.
+
+- A **stop order** becomes a **market order** when the stop price is reached. It will almost always fill, but the price is not guaranteed. In a fast market or a gap, it can fill well beyond the stop.
+- A **stop-limit order** becomes a **limit order** at your chosen limit price. You control the worst price, but if the market moves past your limit, the order may not fill at all, and you stay in a losing trade.
+
+<Example title="When a stock gaps through the stop">
+  You hold the 200 shares bought at $49.10 with a stop at $47.60. Bad news arrives overnight and the stock opens at **$45.00**.
+
+  - **Stop order:** triggers at the open and fills near $45.00. Loss: $4.10 × 200 = **$820**, about 2.7 times the planned $300.
+  - **Stop-limit at $47.40:** the stock never trades at or above $47.40 after the open, so the order does not fill. You are still holding, with an $820 loss and no exit.
+
+  Neither order protects you from a gap. That is why position size and overnight exposure matter as much as stop placement.
+</Example>
+
+## Moving stops
+
+- **Move stops only in the direction of the trade.** Raising a long position's stop as price rises (a **trailing stop**) locks in part of a gain.
+- **Never widen a stop after entry** to avoid being stopped out. It turns a planned loss into an unplanned one and breaks your risk per trade.
+- **Moving to breakeven too early** can turn good trades into scratches when price retests the entry. Move the stop when structure justifies it, not just to feel safe.
+
+## Hard stops and mental stops
+
+A **hard stop** is an order resting with your broker. A **mental stop** is a price you intend to act on yourself. Mental stops fail when you are away from the screen, when the market moves fast, or when hope takes over. Unless you have a specific reason, place the stop order at the same time as the entry.
+
+## Key takeaways
+
+- Put the stop where the trade idea is wrong, then size the position to fit it.
+- Use structure for the level and ATR to check it sits outside normal noise.
+- Stop orders fill but can slip; stop-limit orders control price but may not fill. Neither protects against gaps.
+- Move stops only in the trade's favor, and never widen them after entry.
+- Place hard stops with the entry unless you have a clear reason not to.

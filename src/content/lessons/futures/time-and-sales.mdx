@@ -1,0 +1,74 @@
+---
+title: Time and sales
+description: How to read the time-and-sales tape of a futures contract, print by print. Covers spotting a sweep through several prices and a large print, filtering by size, and what the tape cannot tell you about intent.
+section: futures
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Read each column of a time-and-sales display and tell buyer-initiated from seller-initiated trades.
+  - Recognize a sweep and a large print, and link them to changes in the order book.
+  - Explain the limits of the tape, including what it cannot show about a trader's purpose.
+keyTerms: [time-and-sales, aggressor, market-depth, dom, volume]
+related: [futures/the-dom, futures/bid-and-ask-volume, futures/market-depth, futures/footprint-charts]
+sources:
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+**Time and sales**, often called the tape, lists every trade as it happens: the time, the price, the number of contracts, and usually whether the trade happened at the bid or at the offer. The [DOM](/futures/the-dom/) shows orders waiting to trade; the tape shows the trades that actually happened.
+
+## Reading the tape
+
+The tape below covers fourteen seconds against the regular-hours book from [The DOM](/futures/the-dom/), where the best bid was 6000.25 with 248 contracts and the best offer 6000.50 with 231.
+
+<TimeAndSales
+  tape="sweep"
+  large={100}
+  title="Fourteen seconds of trades"
+  caption="Prints of 100 contracts or more are highlighted."
+/>
+
+Each row is one print:
+
+- **Time:** when the trade happened, here to the second. Real feeds are far more precise, and several prints can share the same second.
+- **Price and size:** the trade price and the number of contracts.
+- **Traded at:** a trade at the offer means a buyer was the aggressor and lifted a resting sell order. A trade at the bid means a seller was the aggressor and hit a resting buy order.
+
+## What happened in these fourteen seconds
+
+1. **10:14:01 to 10:14:06:** small trades on both sides, 1 to 12 contracts, at the inside market of 6000.25 and 6000.50. Nobody is in a hurry.
+2. **10:14:07:** three prints in the same second, at rising prices: 231 at 6000.50, 276 at 6000.75 and 93 at 6001.00. That is one buyer's 600-contract market order **sweeping** the book. It took every contract offered at 6000.50 and 6000.75 and part of 6001.00, for an average of about 6000.69.
+3. **10:14:08 onwards:** the market has moved up. New bids appear at 6000.75, and sellers start hitting them.
+4. **10:14:11:** a seller hits the 6000.75 bid with 180 contracts, the second large print.
+
+Over the fourteen seconds, 629 contracts traded at the offer and 204 at the bid. Buyers were more aggressive, mostly because of the single sweep. [Bid and ask volume](/futures/bid-and-ask-volume/) shows the same trades summed by price.
+
+## Filtering and speed
+
+During busy periods an index future can print hundreds of trades a second, far too fast to read. Traders cope by:
+
+- **Filtering by size,** showing only prints above a threshold, such as 50 or 100 contracts.
+- **Highlighting** large prints or sweeps in colour.
+- **Summarizing** the tape into volume at each price, delta, or footprint charts, which are covered in the following lessons.
+
+## What the tape cannot tell you
+
+A large print shows that someone traded a lot at once. It does not show why:
+
+- The buyer may be **opening** a new position or **closing** a short one.
+- The trade may be one leg of a **spread** or a **hedge** against something else, such as a stock portfolio or an options position.
+- A large order can be split into many small prints, and many small orders can arrive together, so print size is only a rough guide to trader size.
+
+Use the tape to see how the market reacts. A sweep that is followed by more buying and rising prices means something different from a sweep that sellers absorb within seconds.
+
+## Key points
+
+- Time and sales lists every trade with its time, price, size and aggressor side.
+- Several prints in the same instant at rising (or falling) prices are a sweep through the book.
+- Size filters and summaries make a fast tape readable.
+- The tape shows what traded, not why; judge prints by what price does next.

@@ -1,0 +1,97 @@
+---
+title: Expected move
+description: How to turn implied volatility or an at-the-money straddle into the price range the options market is pricing in, what a one-standard-deviation move really means, and the common mistakes in using it.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate an expected move from implied volatility for any time frame.
+  - Estimate an expected move from the price of an at-the-money straddle.
+  - Interpret one- and two-standard-deviation ranges correctly.
+  - Explain the day-count conventions and the limits of the calculation.
+keyTerms: [expected-move, implied-volatility, standard-deviation, vix, at-the-money]
+related: [options/implied-volatility, options/probability-of-profit, options/volatility-crush, options/historical-volatility]
+tools: [/tools/expected-move-calculator/, /tools/option-pricing-calculator/]
+sources:
+  - title: Technical Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/technical-information
+  - title: VIX Index
+    publisher: Cboe Global Markets
+    url: https://www.cboe.com/tradable_products/vix/
+---
+
+Option prices contain a forecast of sorts: how much the market is paying for movement. The **expected move** turns that into a price range. It is the size of a one-standard-deviation move by a given date, based on [implied volatility](/options/implied-volatility/).
+
+## From implied volatility
+
+**Expected move = price × implied volatility × √(days ÷ 365)**
+
+Implied volatility is an annual figure. Multiplying by the square root of the fraction of a year scales it down to the period you care about.
+
+| Underlying | Price | Implied volatility | Period | Expected move | Range |
+| --- | --- | --- | --- | --- | --- |
+| Stock A | $100 | 25% | 30 days | ±$7.17 | $92.83 to $107.17 |
+| Stock B | $200 | 50% | 7 days | ±$13.85 | $186.15 to $213.85 |
+| Index | 6,000 | 16% | 30 days | ±275 points | 5,725 to 6,275 |
+| Index | 6,000 | 16% | 1 day | ±50 points (calendar) or ±60 (trading) | see below |
+
+For Stock A: 100 × 0.25 × √(30 ÷ 365) = 100 × 0.25 × 0.287 = **$7.17**.
+
+## What one standard deviation means
+
+If prices followed the model's log-normal distribution, the stock would finish:
+
+- **inside the one-standard-deviation range about 68% of the time**, and
+- outside it about 32% of the time, roughly split between above and below;
+- inside a two-standard-deviation range (±$14.34 for Stock A) about 95% of the time.
+
+For Stock A, the model gives about a 68% chance of finishing between $92.83 and $107.17 in 30 days, a 17% chance above and a 15% chance below. The split is slightly uneven because prices are modeled as log-normal: a stock can rise without limit but cannot fall below zero.
+
+The expected move is **not** a prediction of where the stock will go, and it is not the most likely move. It describes the width of the range the market is pricing in. Real prices have more extreme moves than the model assumes, so moves beyond two standard deviations happen more often than 5% of the time.
+
+## From the straddle
+
+Many traders estimate the expected move directly from the price of the at-the-money straddle (a call plus a put at the same strike) for the chosen expiration.
+
+<Example title="Straddle versus volatility formula">
+  Stock A at $100, 30 days, 25% implied volatility. The $100 call costs $3.02 and the $100 put $2.69, so the straddle costs **$5.71**.
+
+  - Volatility formula: **$7.17** for one standard deviation.
+  - The straddle is about 0.8 times that: 5.71 ÷ 7.17 = 0.797.
+</Example>
+
+The 0.8 is not a coincidence. For a normal distribution, the **average** size of a move, up or down, is about 0.8 standard deviations (the square root of 2 ÷ π). The straddle's price at expiration is the size of the move, so it prices the average move, not the one-standard-deviation move. Both numbers are useful; just be clear which one you are using.
+
+The straddle method needs no model and no volatility input. It is the common way to read the move priced in before earnings, as in the [volatility crush lesson](/options/volatility-crush/).
+
+## Calendar days or trading days
+
+Implied volatility can be scaled using calendar days (365 a year) or trading days (usually 252). For periods of a few weeks, the two give almost the same answer: 30 calendar days contain about 21 trading days, and √(30 ÷ 365) = 0.287 while √(21 ÷ 252) = 0.289.
+
+For **one day** they differ a lot. One calendar day of a 16% volatility index at 6,000 is 50 points; one trading day is 60 points. Using trading days assumes the market's movement happens on the days it is open, which is usually closer to reality for a single session. Know which convention your platform uses.
+
+The same idea gives a quick reading of the VIX, which Cboe describes as a measure of expected near-term S&P 500 volatility derived from its option prices. A VIX of 16 implies about 16 ÷ √252 ≈ 1% for a typical daily move in the index, as a rough one-standard-deviation figure.
+
+## Using the expected move
+
+- **Strike selection.** Option sellers often look at strikes outside the expected move; buyers ask whether their target lies inside it. Neither guarantees anything.
+- **Event risk.** Comparing the expected move before earnings with the stock's past earnings moves shows whether options look rich or cheap by that measure.
+- **Position sizing.** The expected move gives a rough scale for how much a position could change over the period, which helps size it.
+- **Stop placement and targets.** A target far beyond the expected move needs an unusually large move; a stop well inside it may be hit by ordinary noise.
+
+## Common mistakes
+
+- Treating the range as a ceiling and floor. About a third of the time, the stock finishes outside it.
+- Mixing time frames: using a 30-day implied volatility for a 1-day move without scaling.
+- Forgetting events. An expiration that includes earnings carries extra expected movement concentrated on one day.
+- Assuming symmetry in dollar terms for large moves or long periods, where the log-normal skew becomes noticeable.
+
+## Key takeaways
+
+- Expected move ≈ price × implied volatility × √(days ÷ 365): a one-standard-deviation range.
+- Under the model, about 68% of outcomes fall inside it and about 95% inside two standard deviations; real markets have fatter tails.
+- The at-the-money straddle prices the average move, about 0.8 of one standard deviation.
+- Calendar-day and trading-day conventions differ a lot for one-day moves.
+- The expected move describes what the market is pricing in, not where the price will go.

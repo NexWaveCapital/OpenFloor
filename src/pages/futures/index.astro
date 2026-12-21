@@ -1,0 +1,229 @@
+---
+import LessonCard from '../../components/learning/LessonCard.astro';
+import LevelJump from '../../components/learning/LevelJump.astro';
+import PageHero from '../../components/learning/PageHero.astro';
+import PathCard from '../../components/learning/PathCard.astro';
+import SkillLinks from '../../components/learning/SkillLinks.astro';
+import ToolCallout from '../../components/learning/ToolCallout.astro';
+import TrackList from '../../components/learning/TrackList.astro';
+import Callout from '../../components/ui/Callout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { curricula } from '../../data/curriculum';
+import { contractsChecked, futuresContracts, tickValue } from '../../data/futures-contracts';
+import { learningPaths } from '../../data/paths';
+import { sections } from '../../data/sections';
+import { tools } from '../../data/tools';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getLessons, inSyllabusOrder, getTrackStatus, topicCount } from '../../lib/content';
+
+const section = sections.futures;
+const tracks = await getTrackStatus('futures');
+const lessons = inSyllabusOrder((await getLessons()).filter((l) => l.data.section === 'futures'));
+const tool = tools.find((t) => t.href === '/tools/futures-contract-calculator/')!;
+const paths = learningPaths.filter((p) => ['futures-foundations', 'order-flow'].includes(p.id));
+
+const usd = (n: number) =>
+  '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 3 });
+const tick = (c: (typeof futuresContracts)[number]) =>
+  c.symbol === 'ZN' ? '1/64 (½ of 1/32)' : c.symbol === 'ZB' ? '1/32' : String(c.tickSize);
+const ladder = [1, 4, 10, 20].map((points) => ({ points, ticks: points * 4, dollars: points * 5 }));
+---
+
+<BaseLayout
+  title={section.title}
+  description="A free futures trading course: contract specs, tick value, margin and mark-to-market, then volume profile, order flow and auction market theory."
+  current="futures"
+  searchSection={section.title}
+  crumbs={[{ label: section.title }]}
+>
+  <PageHero
+    title="Futures Trading Academy"
+    lead={curricula.futures.intro}
+    icon="futures"
+    tone="futures"
+    stats={[
+      { value: topicCount('futures'), label: 'topics in the syllabus' },
+      { value: futuresContracts.length, label: 'contracts in the reference table' },
+      { value: lessons.length, label: lessons.length === 1 ? 'lesson live' : 'lessons live' },
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/futures/what-are-futures/">Start with “What are futures?” <Icon name="arrowRight" size={16} /></a>
+      <a class="btn" href="#contract-math">Contract math table</a>
+    </Fragment>
+    <div slot="aside" class="card ladder">
+      <p class="ladder-title">What a move is worth: Micro E-mini S&amp;P 500</p>
+      <p class="small muted">Point value $5 · tick size 0.25 · tick value $1.25 · one contract</p>
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Move</th><th scope="col" class="r">Ticks</th><th scope="col" class="r">P&amp;L per contract</th></tr>
+        </thead>
+        <tbody>
+          {
+            ladder.map((r) => (
+              <tr>
+                <td>{r.points} point{r.points > 1 ? 's' : ''}</td>
+                <td class="r num">{r.ticks}</td>
+                <td class="r num">${r.dollars}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="small muted">The same move costs ten times as much in the full-size E-mini (ES).</p>
+    </div>
+  </PageHero>
+
+  <LevelJump tracks={tracks} label="Futures trading levels" />
+
+  {
+    lessons.length > 0 && (
+      <section class="section section--tight" aria-labelledby="live-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="live-title">Read now</h2>
+            </div>
+          </div>
+          <div class="grid grid--3">
+            {lessons.map((l) => (
+              <LessonCard lesson={l} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--tight" id="contract-math" aria-labelledby="math-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="math-title">Contract math at a glance</h2>
+          <p>
+            Tick value is point value times tick size: the dollars gained or lost per contract for the smallest possible
+            move. Margin is left out on purpose because it changes often and differs by broker.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="visually-hidden">Point value, tick size and tick value of common futures contracts</caption>
+          <thead>
+            <tr>
+              <th scope="col">Symbol</th>
+              <th scope="col">Contract</th>
+              <th scope="col">Group</th>
+              <th scope="col">Exchange</th>
+              <th scope="col" class="r">Point value</th>
+              <th scope="col" class="r">Tick size</th>
+              <th scope="col" class="r">Tick value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              futuresContracts.map((c) => (
+                <tr>
+                  <th scope="row">
+                    <span class="sym">{c.symbol}</span>
+                  </th>
+                  <td>
+                    {c.name}
+                    {c.micro && <span class="badge micro">Micro</span>}
+                  </td>
+                  <td>{c.group}</td>
+                  <td>{c.exchange}</td>
+                  <td class="r">{usd(c.pointValue)}</td>
+                  <td class="r">{tick(c)}</td>
+                  <td class="r strong">{usd(tickValue(c))}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted note">
+        Contract terms from CME Group, last reviewed {formatDate(new Date(contractsChecked))}. Exchanges occasionally change
+        specifications; confirm on the exchange’s contract page before trading. CME, CBOT, NYMEX and COMEX are
+        exchanges of CME Group. Product names are trademarks of their owners and are used here only to identify the
+        contracts.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="syllabus-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="syllabus-title">The syllabus</h2>
+          <p>Contract mechanics first, then instruments, the order book and order flow.</p>
+        </div>
+      </div>
+      <div class="tracks">
+        {tracks.map((t) => <TrackList track={t} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container stack" style="--stack-gap: var(--s-5)">
+      <ToolCallout tool={tool} text="Pick a contract, enter entry, exit and size. See ticks, points, dollar profit or loss and the notional value you control." />
+      <Callout type="warn" title="Leverage works in both directions">
+        <p>
+          A small margin deposit controls a large notional position, so losses can exceed the deposit. The U.S. Commodity
+          Futures Trading Commission publishes free investor education, including <a href="https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm" rel="noopener" target="_blank">Basics of Futures Trading</a>.
+        </p>
+      </Callout>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="paths-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="paths-title">Futures learning paths</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {paths.map((p) => <PathCard path={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <SkillLinks />
+</BaseLayout>
+
+<style>
+  .tracks {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .ladder {
+    box-shadow: var(--shadow);
+  }
+  .ladder-title {
+    font-weight: 650;
+    color: var(--ink) !important;
+  }
+  .ladder .table {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .sym {
+    font-family: var(--font-mono);
+    font-weight: 650;
+  }
+  .micro {
+    margin-left: var(--s-2);
+    background: var(--futures-soft);
+    color: var(--futures);
+    border-color: transparent;
+  }
+  .strong {
+    font-weight: 650;
+  }
+  .note {
+    margin-top: var(--s-3);
+    max-width: 100ch;
+  }
+</style>

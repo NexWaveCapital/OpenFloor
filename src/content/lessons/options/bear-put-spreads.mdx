@@ -1,0 +1,135 @@
+---
+title: Bear put spreads
+description: Buying a put and selling a lower-strike put to lower the cost of a bearish trade, in exchange for capping the profit. Construction, payoff, breakeven, Greeks, assignment and a worked example.
+section: options
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Build a bear put spread and calculate its maximum profit, maximum loss and breakeven.
+  - Compare it with a long put on cost, breakeven and potential.
+  - Describe its Greeks and its response to volatility and time.
+  - Handle early assignment of the short put.
+keyTerms: [vertical-spread, put-option, premium, breakeven, delta, theta, assignment]
+related: [options/long-puts, options/bull-call-spreads, options/bear-call-spreads, options/bull-put-spreads]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Bear Put Spread
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/bear-put-spread
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A bear put spread buys one put and sells another put with a lower strike and the same expiration. The put you sell pays for part of the put you buy. Profits stop below the lower strike, but the trade costs less and breaks even sooner than a long put. It is also called a debit put spread.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per contract of 100 shares before commissions.
+
+<StrategySummary
+  id="bear-put-spreads"
+  title="Bear put spread: long $100 put, short $95 put"
+  legs={[
+    { kind: 'put', side: 'long', strike: 100, premium: 2.69, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={85}
+  max={110}
+  caption="Original diagram. The loss is limited to the $179 net debit above $100, and the profit to $321 below $95. The breakeven is $98.21."
+/>
+
+## Market outlook
+
+**Moderately bearish.** You expect a decline, probably not below the lower strike, and want a cheaper, defined-risk alternative to a long put.
+
+## Construction
+
+Buy a higher-strike put and sell a lower-strike put, same expiration, same number of contracts. In the example: buy the **$100** put for **$2.69**, sell the **$95** put for **$0.90**. Net debit: **$1.79** ($179).
+
+## Maximum profit
+
+**(Width − net debit) × 100 = ($5 − $1.79) × 100 = $321**, at or below $95 at expiration.
+
+## Maximum loss
+
+**The net debit: $179**, at or above $100 at expiration.
+
+## Breakeven
+
+**Higher strike − net debit = $100 − $1.79 = $98.21.** Compare $97.31 for the $100 put on its own.
+
+## Risk profile
+
+Defined risk and reward: $179 at risk to make $321. The model gives about a **40%** chance of finishing below $98.21, against about 35% for the long put alone. Below $95 there is no further gain, however far the stock falls.
+
+| Measure | Long $100 put | Bear put spread |
+| --- | --- | --- |
+| Cost | $269 | $179 |
+| Breakeven | $97.31 | $98.21 |
+| Profit at $95 | $231 | $321 |
+| Profit at $85 | $1,231 | $321 |
+
+## Greeks exposure
+
+- **Delta −26:** roughly half the long put's exposure.
+- **Gamma +1.50:** small and positive at entry.
+- **Theta −$0.98 a day:** far less decay than the long put alone ($4.21).
+- **Vega +$3.08 per point:** a small positive exposure to volatility.
+
+## Volatility sensitivity
+
+**Mildly long volatility** at entry: with the stock at $100, implied volatility rising from 25% to 30% adds about $14; falling to 20% costs about $18. In practice, put implied volatility often rises in a sell-off, and the lower-strike put you sold often carries a higher implied volatility than the one you bought, which this one-volatility model does not show.
+
+## Time decay
+
+<HorizonChart
+  id="bear-put-spreads-time"
+  legs={[
+    { kind: 'put', side: 'long', strike: 100, premium: 2.69, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={85}
+  max={110}
+  title="Bear put spread: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. With the stock at $95 halfway through, the spread shows about $163 of its $321 maximum profit."
+/>
+
+As with any vertical spread, time hurts while the stock is above the middle of the spread and helps once it is below it.
+
+## Expiration scenarios
+
+| Stock at expiration | $100 put | $95 put | Profit or loss |
+| --- | --- | --- | --- |
+| $90 | $10.00 | −$5.00 | +$321 |
+| $95 | $5.00 | $0 | +$321 |
+| $97.50 | $2.50 | $0 | +$71 |
+| $100 | $0 | $0 | −$179 |
+| $105 | $0 | $0 | −$179 |
+
+If the stock finishes between the strikes, the long put is exercised automatically and sells 100 shares you may not own, creating a short position. Close the spread before expiration to avoid that.
+
+## Early assignment
+
+The short $95 put can be assigned early, most likely if it is deep in the money with little time value left. If assigned, you buy 100 shares at $95; you can exercise your $100 put to sell them, keeping the spread's result, or sell the shares in the market. The OIC notes there is no definitive way to know when a holder will exercise.
+
+## Worked example
+
+A trader expects a $100 stock to drift lower and buys the $100/$95 bear put spread for $1.79.
+
+- **Halfway through, the stock is at $95.** The spread is worth about $3.42. Profit if closed: about **$163**.
+- **At expiration the stock is at $93.** The spread is worth $5. Profit: **$321**.
+- **At expiration the stock is at $101.** Both puts expire worthless. Loss: **$179**.
+
+## Key takeaways
+
+- A bear put spread buys a put and sells a lower-strike put with the same expiration.
+- Maximum profit is the width minus the debit; maximum loss is the debit.
+- It is cheaper than a long put and breaks even sooner, but caps the profit.
+- Theta and vega are much smaller than for a single long put.
+- Close before expiration if the stock is between the strikes.

@@ -1,0 +1,42 @@
+# Quality gate for every push to Development (develop) or Production (main) and every pull request.
+# Deployment itself is done by the host's Git integration (see docs/ARCHITECTURE.md), so this workflow
+# needs no secrets. GitHub Actions minutes are free for public repositories.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Type and template check
+        run: npm run check
+      - name: Unit tests
+        run: npm test
+      - name: Build (Production settings)
+        run: npm run build
+        env:
+          SITE_URL: https://openfloor.nexwavecapital.net
+          DEPLOY_ENV: production
+      - name: Internal links
+        run: npm run check:links

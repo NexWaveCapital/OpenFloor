@@ -1,0 +1,128 @@
+---
+title: Asset-class correlations
+description: How to measure whether two markets move together, why the stock-bond relationship has flipped over the decades, why correlations jump in a crisis, and what that means for diversification and risk.
+section: foundations
+level: intermediate
+minutes: 12
+published: 2026-12-21
+objectives:
+  - Calculate a correlation coefficient from a small set of returns and interpret it.
+  - Explain why correlation is measured on returns, not prices, and what it does not tell you.
+  - Describe how the relationship between stocks and government bonds has changed and why inflation matters.
+  - Show with numbers how correlation changes the risk of a two-asset portfolio.
+  - Recognize when several positions are really one bet.
+keyTerms: [correlation, diversification, beta, asset-class, volatility, bond-yield, position-sizing]
+related: [foundations/global-financial-markets, foundations/central-bank-policy, foundations/volume-and-volatility, risk-management/position-sizing]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Government Bonds' Safe-Haven Property and Inflationary Pressures (FEDS Notes, October 16, 2026)
+    publisher: Board of Governors of the Federal Reserve System
+    url: https://www.federalreserve.gov/econres/notes/feds-notes/government-bonds-safe-haven-property-and-inflationary-pressures-20261016.html
+  - title: Correlation breakdowns, spread positions and central counterparty margin models
+    publisher: U.S. Securities and Exchange Commission (Journal of Financial Market Infrastructures)
+    url: https://www.sec.gov/files/jfmi-061224-correlation-breakdown.pdf
+  - title: Asset Allocation and Diversification
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/getting-started/asset-allocation
+---
+
+Two positions that each look reasonable can add up to far more risk than you intended if they tend to move together. Two that move independently can add up to less. **Correlation** is the measure of that tendency, and understanding it is essential for diversification, hedging and position sizing. It is also one of the most misunderstood numbers in finance, because the relationships it describes change over time.
+
+## What correlation measures
+
+The **correlation coefficient** describes how consistently two things move together. It ranges from −1 to +1:
+
+- **+1:** the two always move in the same direction, in perfect proportion.
+- **0:** there is no consistent linear relationship.
+- **−1:** the two always move in opposite directions, in perfect proportion.
+
+In markets, correlations between real assets almost always lie somewhere in between. Two large U.S. stock indexes might have a correlation above 0.9; a stock index and gold might have one near zero over a long period.
+
+### Measure returns, not prices
+
+Correlation should be calculated on **returns** (percentage changes), not on price levels. Any two assets that both rose over a decade will show a high correlation of prices, even if their day-to-day moves were unrelated. Returns show whether they actually move together from one period to the next.
+
+<Example title="Calculating a correlation by hand">
+  Over five days, stock A returns +1.0%, −2.0%, +3.0%, 0.0% and −1.0%. Stock B returns +0.5%, −1.5%, +1.0%, +0.5% and −1.0%.
+
+  1. Averages: A = 0.2%, B = −0.1%.
+  2. Deviations from the average: A = 0.8, −2.2, 2.8, −0.2, −1.2; B = 0.6, −1.4, 1.1, 0.6, −0.9.
+  3. Multiply each pair and add: 0.48 + 3.08 + 3.08 − 0.12 + 1.08 = 7.60.
+  4. Sum of squared deviations: A = 14.8, B = 4.7.
+  5. Correlation = 7.60 ÷ √(14.8 × 4.7) = 7.60 ÷ 8.34 ≈ 0.91.
+
+  A correlation of 0.91 says the two stocks moved together very consistently over these five days. Five observations are far too few to rely on in practice, but the steps are the same with five hundred.
+</Example>
+
+### What correlation does not tell you
+
+- **Size of moves.** A correlation of 0.9 says two assets move in the same direction consistently, not by the same amount. Beta, covered in the [volume and volatility lesson](/foundations/volume-and-volatility/), captures how large one asset's moves have been relative to another's.
+- **Cause.** Two markets can be correlated because both respond to a third factor, such as interest rates, without either affecting the other.
+- **Non-linear links.** Two assets can be strongly related in extreme moves and unrelated the rest of the time, which a single correlation number hides.
+- **The future.** A correlation describes a past window. Change the window, from 60 days to 3 years, and the number can change sign.
+
+## The stock-bond relationship has flipped before
+
+The most important correlation for many investors is the one between stocks and high-quality government bonds. A traditional mixed portfolio of stocks and bonds relies on bonds holding up, or even rising, when stocks fall.
+
+A Federal Reserve research note published in October 2026 studied this relationship in the U.S., the euro area and the UK. The authors measured the correlation between stock returns and changes in 10-year government bond yields. Translated into prices, since bond prices fall when yields rise, their findings were:
+
+- **In the 1990s,** stock and bond prices tended to move in the same direction, so bonds offered little protection when stocks fell.
+- **From 2000 to 2021,** stock and bond prices tended to move in opposite directions. When stocks fell, investors bought government bonds and central banks could cut rates, so bonds were an effective hedge.
+- **Since 2022,** that hedge has weakened markedly, and stocks and bonds have more often fallen together.
+
+The note links the difference to inflation. When inflation is near target, central banks can respond to falling stock prices by cutting rates, which lifts bond prices. When inflation is above target, or supply shocks push prices up, central banks may have to keep policy tight even as stocks fall, so stocks and bonds can drop at the same time. The authors expect bonds' hedging value to improve if inflation pressures ease.
+
+<Callout title="Correlations are regimes, not constants">
+  The stock-bond relationship has flipped twice in about thirty years. Any correlation you rely on, between two stocks, two futures contracts or two asset classes, can change when the economic environment changes.
+</Callout>
+
+## Correlations change under stress
+
+Correlations measured in calm markets can break down exactly when they matter most. In a sell-off, many investors reduce risk at the same time, and assets that usually move independently can fall together.
+
+The opposite can happen too: two closely related contracts can suddenly decouple. A study by SEC staff and a co-author of German and Nordic electricity futures, whose prices normally move together with a long-run correlation of about 68%, found that the correlation fell to around 15% during a shock in September 2018 before recovering. The authors concluded that such breakdowns happen more often than standard models assume, which matters for anyone holding a spread position that relies on two prices moving together.
+
+## Diversification: the math
+
+**Diversification** means spreading money across investments that do not all move together, so that losses in one may be offset by gains or smaller losses in others. Investor.gov describes it as a way to reduce risk by holding assets that respond differently to market conditions. The lower the correlation, the larger the benefit.
+
+For a portfolio of two assets, the volatility depends on each asset's volatility, their weights and their correlation (ρ):
+
+Portfolio variance = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·ρ·σ₁·σ₂
+
+<Example title="Same assets, different correlation">
+  A portfolio holds 50% in asset 1, with 16% annual volatility, and 50% in asset 2, with 8% volatility. The first two terms always add up to 0.25 × 256 + 0.25 × 64 = 80. The third term is 2 × 0.5 × 0.5 × 16 × 8 × ρ = 64ρ.
+
+  | Correlation | Variance | Portfolio volatility |
+  | --- | --- | --- |
+  | +1.0 | 144 | 12.0% |
+  | +0.5 | 112 | 10.6% |
+  | 0.0 | 80 | 8.9% |
+  | −0.3 | 60.8 | 7.8% |
+  | −1.0 | 16 | 4.0% |
+
+  Only with a correlation of +1 is the portfolio's volatility the simple average of the two (12%). Every lower correlation reduces risk without changing the assets themselves.
+</Example>
+
+## For traders: several positions can be one bet
+
+Correlation matters as much to an active trader as to a long-term investor.
+
+- **Correlated positions add up.** Being long an S&P 500 futures contract and a Nasdaq-100 futures contract at the same time is close to one larger bet on U.S. stocks, because the two indexes usually move together. If each position risks 1% of your account, a bad day can cost close to 2%.
+- **Hedges can fail.** A hedge built on a historical correlation can stop working when the relationship shifts, leaving you exposed on both sides.
+- **Check your total exposure.** Before adding a position, ask how it is likely to behave if your existing positions go wrong. If the answer is "the same way", size it as part of the same risk budget.
+
+The [position sizing lesson](/risk-management/position-sizing/) explains how to set risk per trade; correlation tells you when several trades should share that budget.
+
+<Callout type="warn" title="Diversification reduces risk, it does not remove it">
+  Spreading money across assets can lower volatility, but it does not guarantee a profit or protect against loss in a broad market decline, when many correlations rise at once.
+</Callout>
+
+## Key takeaways
+
+- Correlation runs from −1 to +1 and should be measured on returns, not prices.
+- It says nothing about the size of moves, cause and effect, or the future.
+- The stock-bond relationship has changed over the decades, and inflation is a key reason.
+- Correlations often shift in a crisis, sometimes toward moving together and sometimes apart.
+- Lower correlation reduces portfolio risk; highly correlated positions should be treated as one bet.

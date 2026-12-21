@@ -1,0 +1,98 @@
+---
+title: Market capitalization
+description: How market cap is calculated and adjusted for float, what large-, mid- and small-cap mean, how market cap decides a company's weight in most indexes, and how a price-weighted index like the Dow differs.
+section: stocks
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate market capitalization and float-adjusted market capitalization.
+  - Explain why share price alone says nothing about a company's size.
+  - Describe how size categories are used and how small and large companies tend to trade differently.
+  - Calculate index weights under market-cap weighting and price weighting.
+keyTerms: [market-capitalization, shares-outstanding, float, index-fund, liquidity, volatility]
+related: [stocks/what-is-a-stock, stocks/how-companies-issue-shares, stocks/etfs-and-index-funds, foundations/bid-ask-spread-and-liquidity]
+sources:
+  - title: "Icons: The S&P 500 and The Dow"
+    publisher: S&P Dow Jones Indices
+    url: https://www.spglobal.com/spdji/en/research-insights/index-literacy/the-sp-500-and-the-dow/
+  - title: Stocks FAQs
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks
+  - title: "Investor Bulletin: Microcap Stock Basics (Part 3 of 3: Risk)"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-2
+---
+
+Market capitalization is the single most common way to describe how big a public company is. It decides which index a company belongs to, how much weight it carries there, and often how its stock trades. The idea is simple, but a few details catch people out.
+
+## The calculation
+
+**Market capitalization** ("market cap") is the market value of all of a company's outstanding shares:
+
+> Market cap = share price × shares outstanding
+
+<Example title="Price is not size">
+  Company A trades at $400 with 100 million shares outstanding: a market cap of $40 billion. Company B trades at $25 with 4 billion shares: a market cap of $100 billion. B's shares are far cheaper, but B is the larger company by two and a half times.
+</Example>
+
+A high share price only means each slice is large. Splits change the slice size without changing the company's value, as the [lesson on issuing shares](/stocks/how-companies-issue-shares/) shows.
+
+### Float-adjusted market cap
+
+Some shares rarely trade because founders, governments or other companies hold them long term. **Float-adjusted** market cap counts only the shares available to public investors:
+
+> Float-adjusted market cap = share price × float
+
+<Example title="Float adjustment">
+  A company has 500 million shares outstanding at $60, a market cap of $30 billion. Its founder holds 150 million shares that are not available to trade. The float is 350 million shares, so the float-adjusted market cap is 350 million × $60 = $21 billion.
+</Example>
+
+### Market cap is not the price of the whole business
+
+Market cap values only the equity. A buyer of the entire company would also take on its debt and receive its cash. **Enterprise value** adjusts for that: roughly market cap plus debt minus cash. Two companies with the same market cap can have very different enterprise values if one carries heavy debt. The intermediate track covers valuation in depth.
+
+## Size categories
+
+Companies are commonly grouped as **large-cap**, **mid-cap** and **small-cap**, with **micro-cap** below that. There is no official cut-off: index providers and fund companies each set their own boundaries and revise them as markets grow. What matters more is how size tends to affect trading:
+
+| Trait | Large-cap | Small-cap and micro-cap |
+| --- | --- | --- |
+| Liquidity | Usually very high: tight spreads, deep order books | Often lower: wider spreads, thinner books |
+| Volatility | Usually lower | Usually higher, with larger percentage moves |
+| Information | Widely followed by analysts and the media | Less coverage; for micro-caps, the SEC warns information can be extremely hard to find |
+| Price impact | Large orders absorbed more easily | A single large order can move the price |
+
+These are tendencies. Large companies can be very volatile in a crisis, and some smaller companies trade actively.
+
+## Market cap and index weights
+
+Most major stock indexes weight their members by market cap. The S&P 500, which has 500 constituents, is **float-adjusted market-cap weighted**: each company's weight depends on its float-adjusted market cap, so the largest companies move the index the most.
+
+The Dow Jones Industrial Average, with 30 constituents, works differently. It is **price-weighted**: it adds up the share prices of its members and divides by a divisor. A higher-priced stock carries more weight, regardless of how large the company is. Both indexes adjust their divisors so that events such as stock splits or member changes do not by themselves make the index jump.
+
+<Example title="One index, two weightings">
+  Three stocks make up a small index.
+
+  | Stock | Price | Shares | Market cap | Cap weight | Price weight |
+  | --- | --- | --- | --- | --- | --- |
+  | A | $200 | 10 million | $2 billion | 10% | 74.1% |
+  | B | $50 | 200 million | $10 billion | 50% | 18.5% |
+  | C | $20 | 400 million | $8 billion | 40% | 7.4% |
+
+  If stock A rises 10% and the others are unchanged, a cap-weighted index rises 10% × 10% = **1.0%**. A price-weighted index rises by A's $20 gain divided by the $270 total of prices, about **7.4%**. The smallest company dominates the price-weighted index simply because its share price is highest.
+</Example>
+
+### Why this matters to traders
+
+- **Index funds buy by weight.** In a cap-weighted index, money flowing into index funds goes mostly to the largest companies.
+- **Concentration.** When a handful of very large companies make up a big share of a cap-weighted index, the index can rise or fall largely because of them, even if most stocks are moving the other way. Comparing a cap-weighted index with an equal-weighted version of the same index reveals this.
+- **Index changes.** Companies are added to or removed from indexes as their market caps change, and funds tracking those indexes must then buy or sell, which can move prices around the effective date.
+
+## Key takeaways
+
+- Market cap = share price × shares outstanding; float-adjusted cap uses only publicly available shares.
+- Share price alone says nothing about size; a $25 stock can belong to a much larger company than a $400 stock.
+- Size categories have no fixed boundaries, but smaller companies tend to be less liquid and more volatile.
+- The S&P 500 is float-adjusted market-cap weighted; the Dow is price-weighted.
+- In cap-weighted indexes, the largest companies have the most influence on the index's moves.

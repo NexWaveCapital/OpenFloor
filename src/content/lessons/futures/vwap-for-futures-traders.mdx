@@ -1,0 +1,85 @@
+---
+title: VWAP for futures traders
+description: How VWAP works in a market that trades nearly around the clock. Full-session and regular-hours VWAP compared on one session, anchored VWAPs, VWAP and daily settlement, and what changes at a roll.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain why a futures contract can have more than one VWAP for the same day.
+  - Compare full-session and regular-hours VWAP on one session and describe what each says about price.
+  - Use price's position and behaviour around VWAP to describe a trending or a balanced phase.
+  - Distinguish the VWAP indicator from the volume-weighted settlement price used for daily settlement.
+keyTerms: [vwap, anchored-vwap, globex, regular-trading-hours, settlement-price, point-of-control]
+related: [technical-analysis/vwap-explained, futures/globex-and-regular-trading-hours, futures/point-of-control, futures/settlement]
+sources:
+  - title: Understanding Equity Index Daily & Final Settlement
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/introduction-to-equity-index-products/understanding-equity-index-daily-and-final-settlement
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+---
+
+**VWAP**, the volume-weighted average price, is the average price of every contract traded since a chosen starting point, with each trade weighted by its size. [VWAP explained](/technical-analysis/vwap-explained/) covers the calculation and the bands around it. For stocks the starting point is obvious: the 9:30 a.m. open. A futures contract trades for 23 hours a day, so the first question is when to start.
+
+## Two VWAPs for one day
+
+The E-mini S&P 500 session starts at 6:00 p.m. Eastern the evening before and ends at 5:00 p.m. A **full-session VWAP** starts at 6:00 p.m. A **regular-hours VWAP** starts at 9:30 a.m., when the stock market opens. Both are common, and they can tell different stories.
+
+<CandleChart
+  id="vwap-two-sessions"
+  scenario="futures-globex-30m"
+  indicators={['vwap@Full-session VWAP (from 18:00)', 'avwap:31@Regular-hours VWAP (from 9:30)']}
+  spans={[{ from: 0, to: 30, label: 'Overnight' }, { from: 31, to: 43, label: 'Regular hours' }]}
+  digits={2}
+  xTitle="Eastern Time, 30-minute bars"
+  title="Full-session and regular-hours VWAP on the same session"
+  desc="Thirty-minute candles of a stock index future from 6:00 p.m. to 5:00 p.m. Eastern with two VWAP lines. The full-session VWAP starts at 6:00 p.m. and stands at 6,003.81 when regular hours open at 9:30 a.m., then rises slowly to 6,013.29 at 4:00 p.m. The regular-hours VWAP starts at 9:30 and rises from 6,012.50 to 6,018.88. From 10:00 to 12:00 every bar trades above both lines. From 12:00 to 4:00 p.m. price moves back and forth across the regular-hours VWAP, while staying above the full-session VWAP."
+  caption="The regular-hours line starts at 9:30; the full-session line includes the overnight trading."
+/>
+
+- **Full-session VWAP:** by 9:30 a.m. it already averages 207,269 overnight contracts, at **6,003.81**. The regular-hours open at 6,009.25 is more than 5 points above it, and every regular-hours bar trades above it. By 4:00 p.m. it has risen only to **6,013.29**, because the overnight trades still weigh on it.
+- **Regular-hours VWAP:** it starts fresh with the 9:30 bar and follows the day's trading closely, ending at **6,018.88**. The 4:00 p.m. close of 6,018.75 is almost exactly on it.
+
+A trader watching the full-session VWAP would describe the whole regular session as trading well above value. A trader watching the regular-hours VWAP would say price spent the afternoon at value. Both descriptions are correct for the period each line measures. Decide which one you use, and when you read someone else's analysis, check which one they mean.
+
+## Reading price around VWAP
+
+The regular-hours VWAP in this session separates two phases:
+
+1. **10:00 to 12:00, trending:** every 30-minute bar's low stayed above the regular-hours VWAP while price climbed to the day's high of 6,027.75 in the 11:00 bar. When pullbacks hold above a rising VWAP, buyers who bought earlier in the day are showing a profit on average and have little reason to sell.
+2. **12:00 to 16:00, balanced:** seven of the eight bars traded on both sides of the line, which flattened between 6,018.61 and 6,018.90. Price moving back and forth across a flat VWAP is a sign of balance: neither buyers nor sellers are in control.
+
+These readings describe the session so far. A trend phase can end at any time, and a VWAP that has flattened can start rising or falling again.
+
+## Anchored VWAPs
+
+An **anchored VWAP** starts from an event you choose instead of a session open. Futures traders often anchor to:
+
+- **The 8:30 a.m. economic release,** to see the average price of everyone who traded since the news.
+- **A prior day's high or low,** or the start of a trend.
+- **The start of the week,** giving a weekly VWAP.
+
+The regular-hours VWAP above is itself an anchored VWAP, anchored at 9:30.
+
+## VWAP and daily settlement
+
+Exchanges also use volume-weighted prices for **daily settlement**. For most CME equity index futures, the front month's daily settlement price is based on a VWAP of trades during the last 30 seconds of the trading day. That settlement price is what [mark-to-market](/futures/mark-to-market/) gains and losses are calculated from.
+
+The settlement VWAP and the VWAP indicator are different numbers: one covers 30 seconds, the other a whole session. They share only the method. [Settlement](/futures/settlement/) explains daily and final settlement in full.
+
+## VWAP and the roll
+
+VWAP belongs to one contract month. When volume moves from the expiring contract to the next, start a new VWAP on the new contract. A VWAP anchored weeks earlier on a continuous chart may mix prices from two contracts, which trade several points or more apart.
+
+## Key points
+
+- Futures have no single obvious VWAP start: full-session VWAP starts at 6:00 p.m. Eastern, regular-hours VWAP at 9:30 a.m.
+- The two lines can describe the same session very differently, so always know which one you are reading.
+- Pullbacks that hold above a rising VWAP suggest a trend; price crossing a flat VWAP suggests balance.
+- Daily settlement of most equity index futures uses a 30-second VWAP, a different calculation from the session VWAP indicator.
+- Restart VWAPs on the new contract after a roll.

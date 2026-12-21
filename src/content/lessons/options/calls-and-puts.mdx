@@ -1,0 +1,142 @@
+---
+title: Calls and puts
+description: The four basic option positions, long and short calls and puts, with their outlook, maximum profit and loss, breakeven and payoff diagram, and how a put compares with shorting the stock.
+section: options
+level: beginner
+minutes: 11
+published: 2026-12-21
+objectives:
+  - Match each of the four basic option positions to a market outlook.
+  - Calculate maximum profit, maximum loss and breakeven at expiration for each one.
+  - Read the payoff diagram of each position.
+  - Compare buying a put with shorting the stock.
+keyTerms: [call-option, put-option, strike-price, premium, contract-multiplier, breakeven, uncovered-option]
+related: [options/what-are-options, options/option-buyers-and-sellers, options/strike-price, options/intrinsic-and-extrinsic-value]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: "Investor Bulletin: An Introduction to Options"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/additional-resources/news-alerts/alerts-bulletins/investor-bulletin-introduction-options
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+---
+
+Every options strategy, however complex, is built from two kinds of contract, calls and puts, each of which can be bought or sold. That gives four basic positions. Learn these four thoroughly and every spread, straddle and condor later in the academy becomes a combination of pieces you already understand.
+
+All examples use stock XYZ trading at **$100**, standard contracts covering 100 shares, and results **at expiration**, before commissions and fees.
+
+## The four positions at a glance
+
+| Position | Outlook | Max profit | Max loss | Breakeven |
+| --- | --- | --- | --- | --- |
+| Long call | Bullish | Unlimited | Premium paid | Strike + premium |
+| Short call | Neutral to bearish | Premium received | Unlimited if uncovered | Strike + premium |
+| Long put | Bearish | Strike − premium (if the stock goes to zero) | Premium paid | Strike − premium |
+| Short put | Neutral to bullish | Premium received | Strike − premium (if the stock goes to zero) | Strike − premium |
+
+Notice that the buyer and the seller of the same option share a breakeven. Every dollar one gains at expiration, the other loses. The difference between them is the shape of the risk.
+
+## Long call: paying for upside
+
+You buy the 105 call for $2.50, paying **$250**.
+
+- **Outlook:** you expect XYZ to rise above $107.50 before expiration.
+- **Max loss:** $250, if XYZ is at or below $105 at expiration.
+- **Breakeven:** 105 + 2.50 = **$107.50**.
+- **Max profit:** unlimited. At $120, the call is worth $15, a profit of (15 − 2.50) × 100 = **$1,250**.
+
+<PayoffChart
+  id="cp-long-call"
+  legs={[{ kind: 'call', side: 'long', strike: 105, premium: 2.5, quantity: 1 }]}
+  min={90}
+  max={125}
+  title="Long 105 call for $2.50: profit and loss at expiration"
+  caption="Long call: losses are limited to the premium; gains grow without limit above the breakeven."
+/>
+
+## Short call: collecting premium, accepting upside risk
+
+You sell the same 105 call and receive **$250**.
+
+- **Outlook:** you expect XYZ to stay at or below $105, or at least below $107.50.
+- **Max profit:** $250, if XYZ finishes at or below $105 and the call expires worthless.
+- **Breakeven:** **$107.50**.
+- **Max loss:** unlimited if you do not own the shares. At $120 the loss is **$1,250**; at $150 it is $4,250.
+
+<PayoffChart
+  id="cp-short-call"
+  legs={[{ kind: 'call', side: 'short', strike: 105, premium: 2.5, quantity: 1 }]}
+  min={90}
+  max={125}
+  title="Short 105 call for $2.50: profit and loss at expiration"
+  caption="Uncovered short call: the gain is capped at the premium received, while the loss keeps growing as the stock rises."
+/>
+
+A call sold while owning 100 shares of the stock is a **covered call**, which changes the risk completely. It has its own strategy lesson.
+
+## Long put: paying for downside
+
+You buy the 95 put for $2.00, paying **$200**.
+
+- **Outlook:** you expect XYZ to fall below $93 before expiration, or you want to protect shares you own.
+- **Max loss:** $200, if XYZ is at or above $95.
+- **Breakeven:** 95 − 2 = **$93**.
+- **Max profit:** large but limited, because a stock cannot fall below zero: (95 − 2) × 100 = **$9,300** if XYZ goes to zero.
+
+<PayoffChart
+  id="cp-long-put"
+  legs={[{ kind: 'put', side: 'long', strike: 95, premium: 2, quantity: 1 }]}
+  min={75}
+  max={110}
+  title="Long 95 put for $2.00: profit and loss at expiration"
+  caption="Long put: the loss is limited to the premium; the gain grows as the stock falls below the breakeven."
+/>
+
+## Short put: getting paid to agree to buy
+
+You sell the 95 put and receive **$200**.
+
+- **Outlook:** you expect XYZ to stay at or above $95, or you would be happy to buy it at $95.
+- **Max profit:** $200, if XYZ finishes at or above $95.
+- **Breakeven:** **$93**. If assigned, you buy at $95 but collected $2, so your effective cost is $93.
+- **Max loss:** **$9,300** if XYZ goes to zero: you must still pay $95 a share for worthless stock, offset by the $2 received.
+
+<PayoffChart
+  id="cp-short-put"
+  legs={[{ kind: 'put', side: 'short', strike: 95, premium: 2, quantity: 1 }]}
+  min={75}
+  max={110}
+  title="Short 95 put for $2.00: profit and loss at expiration"
+  caption="Short put: the gain is capped at the premium; losses grow as the stock falls below the breakeven."
+/>
+
+Setting aside enough cash to buy the shares if assigned makes this a **cash-secured put**, covered in the strategy lessons.
+
+## A put versus shorting the stock
+
+Both a long put and a short stock position profit from a decline. They differ sharply in risk:
+
+| Feature | Short 100 shares at $100 | Buy one 95 put for $2.00 |
+| --- | --- | --- |
+| Cost to open | Margin and borrow fees | $200 premium |
+| Profit if XYZ falls to $80 | $2,000 | (95 − 80 − 2) × 100 = $1,300 |
+| Loss if XYZ rises to $130 | $3,000, and growing | $200, and no more |
+| Time limit | None, but borrow fees accrue | The put expires |
+
+The put gives up some profit and has a deadline, but its loss is capped. That trade-off, paying a known amount to cap risk, runs through every options strategy.
+
+<Callout title="Try it yourself">
+  The [option payoff calculator](/tools/option-payoff-calculator/) draws these diagrams for any strike and premium. Change one input at a time and watch how the breakeven and the maximum loss move.
+</Callout>
+
+## Key takeaways
+
+- Long call: bullish, risk the premium, unlimited upside. Breakeven = strike + premium.
+- Short call: neutral to bearish, keep at most the premium, unlimited risk if uncovered.
+- Long put: bearish or protective, risk the premium, large but limited upside. Breakeven = strike − premium.
+- Short put: neutral to bullish, keep at most the premium, risk of buying the stock at the strike.
+- Buyer and seller of the same option share the breakeven; what one gains at expiration, the other loses.

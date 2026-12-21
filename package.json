@@ -1,0 +1,35 @@
+{
+  "name": "openfloor-academy",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "A free, independent trading education website for stocks, options and futures.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "check:links": "node scripts/check-links.mjs dist",
+    "check:sources": "node scripts/check-sources.mjs",
+    "new-lesson": "node --disable-warning=ExperimentalWarning scripts/new-lesson.mjs",
+    "qa": "npm run check && npm test && npm run build && npm run check:links"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.6.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,81 @@
+---
+title: The DOM
+description: How to read a depth-of-market ladder, column by column, place and cancel orders on it, and understand where your order waits in the queue. Also covers the mistakes that one-click trading makes easy.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Read the columns of a DOM ladder, including traded volume at each price.
+  - Explain queue position and how first-in, first-out matching decides which orders fill.
+  - Place, move and cancel orders on a DOM while avoiding common mistakes.
+keyTerms: [dom, market-depth, queue-position, limit-order, bid, ask, volume]
+related: [futures/market-depth, futures/time-and-sales, futures/futures-order-types, futures/bid-and-ask-volume]
+sources:
+  - title: Matching Algorithm Overview
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/matching-algorithm-overview.html
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+The **DOM** (depth of market) is a price ladder: one row per tick, with the resting buy orders on one side and the resting sell orders on the other. Many futures traders use it as their main order-entry screen, because it shows the book and lets you place an order at a price with one click. Since each futures contract trades in a single central order book on its exchange, the DOM shows the whole visible book, not one venue among many as it would for a stock.
+
+## Reading the ladder
+
+<DomLadder
+  book="rth"
+  volume
+  marks={[{ price: 6000, label: 'Your buy order: 1 contract, behind 512' }]}
+  title="A DOM ladder during regular trading hours"
+  caption="Prices are in index points with a 0.25-point tick."
+/>
+
+Column by column:
+
+- **Price:** one row per tick. The highest prices are at the top. The outlined rows are the inside market, the best bid and best offer.
+- **Bids:** resting buy orders, waiting for a seller. The best bid is 6000.25, with 248 contracts.
+- **Offers:** resting sell orders, waiting for a buyer. The best offer is 6000.50, with 231 contracts.
+- **Volume traded:** contracts that have traded at each price so far in the session. Here 6000.00 has traded 16,520, the most of any price shown, so it has been an important price today.
+- **Last trade:** the most recent trade was at 6000.50, the offer, so the last trade was a buyer lifting the offer.
+
+The spread is one tick. Everything below 6000.25 is bid; everything above 6000.50 is offered. When a buyer takes all 231 contracts at 6000.50, the best offer moves up to 6000.75 and the inside market shifts.
+
+## Your place in the queue
+
+When you place a limit order at a price where others are already waiting, you join a queue. In the ladder, a one-contract buy order at 6000.00 sits behind 512 contracts.
+
+Under **first-in, first-out** (FIFO) matching, orders at the same price fill in the order they arrived. Your contract fills only after all 512 ahead of it have traded or been cancelled. If sellers trade 300 contracts at 6000.00 and the market turns back up, your order never fills, even though price touched your level. That is why "price traded at my limit but I wasn't filled" is normal.
+
+Some markets use other methods. CME Group lists several matching algorithms, including FIFO and pro-rata versions that share fills among orders by size. Your contract's specifications or the exchange documentation say which one applies.
+
+## Placing orders on a DOM
+
+On most platforms:
+
+- **Click in the bid column** to place a buy limit at that price, or **the offer column** for a sell limit.
+- **Drag an order** to a new price to modify it. Moving it to a new price sends you to the back of the queue there.
+- **Market and stop orders** usually have their own buttons or modifier keys.
+- **Cancel** with a click on the order or a cancel-all button.
+
+<Callout type="warn" title="One click is fast in both directions">
+A click above the market in the bid column places a buy limit that fills at once, like a market order. Doubled clicks, the wrong quantity selected and orders left behind after a position is closed are common, costly mistakes. Practise on a simulated account, check the quantity box before every order, and make sure every working order is cancelled when you leave a position.
+</Callout>
+
+## What the DOM does not show
+
+- **Intent:** displayed orders can be cancelled at any moment. See [Market depth](/futures/market-depth/).
+- **Hidden size:** iceberg orders show only part of their size.
+- **The trades themselves:** the DOM shows the book; the trades that change it appear in [Time and sales](/futures/time-and-sales/).
+
+## Key points
+
+- A DOM lists resting bids and offers at each price, the inside market and often the volume traded at each price.
+- Futures trade in one central book per contract, so the DOM shows the whole visible book.
+- Limit orders at the same price form a queue; under FIFO, earlier orders fill first, so a touch of your price does not guarantee a fill.
+- Moving an order sends it to the back of the queue at its new price.
+- One-click order entry makes mistakes easy; practise first and check quantities.

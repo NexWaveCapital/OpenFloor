@@ -1,0 +1,95 @@
+---
+title: Delta
+description: Volume delta is the volume bought at the offer minus the volume sold at the bid. How it is measured, how to read it bar by bar, why one bar's delta often disagrees with its candle, and how it differs from options delta.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate volume delta from bid and ask volume for a group of trades or a bar.
+  - Read a per-bar delta histogram alongside price, and compare delta with the bar's total volume.
+  - Explain why a single bar's delta can disagree with its candle, and why delta depends on how trades are classified.
+keyTerms: [volume-delta, aggressor, cumulative-volume-delta, volume, bid, ask, delta]
+related: [futures/bid-and-ask-volume, futures/cumulative-volume-delta, futures/footprint-charts, futures/time-and-sales]
+sources:
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+In order-flow analysis, **delta** (short for volume delta) is the volume traded at the offer minus the volume traded at the bid:
+
+**Delta = ask volume − bid volume**
+
+[Bid and ask volume](/futures/bid-and-ask-volume/) explained the two labels: a trade at the offer was started by an aggressive buyer, and a trade at the bid by an aggressive seller. Delta nets the two. A positive delta means buyers crossed the spread more than sellers did; a negative delta means the opposite.
+
+<Callout type="note" title="Two different deltas">
+  Options traders use "delta" for something unrelated: how much an option's price changes when the underlying moves by one point. That is covered in [Delta](/options/delta/) in the options track. In futures order flow, delta always means volume delta.
+</Callout>
+
+## A first example from the tape
+
+The fourteen seconds of trades in [Time and sales](/futures/time-and-sales/) had 629 contracts traded at the offer and 204 at the bid. Delta for those fourteen seconds was 629 − 204 = **+425**. Most of it came from one buyer's 600-contract sweep. A single large order can dominate the delta of a short period, so always check how many trades produced it.
+
+## Delta per bar
+
+Most platforms show delta for each bar, either as a number under the bar or as a histogram in a lower panel. The chart below shows a simulated regular-hours session of an index future in five-minute bars, with each bar's delta underneath.
+
+<CandleChart
+  id="delta-bars"
+  scenario="futures-delta-5m"
+  panel="delta"
+  digits={2}
+  xTitle="Eastern Time, 5-minute bars"
+  title="One session with delta for each bar"
+  desc="Five-minute candles of a stock index future from 9:30 a.m. to 4:00 p.m., with a delta histogram below. From 9:30 to 10:55 every bar has positive delta, adding up to 34,054 contracts, while price rises from 6,004.50 to 6,019.50. Around midday bars alternate between small positive and negative values. From 14:40 to the close every bar has negative delta, adding up to minus 61,928, while price falls from 6,023.25 to 6,011.75. The largest bars are plus 6,387 at 9:35 and minus 8,097 at 15:25."
+  caption="Bars above the line had more volume at the offer; bars below had more at the bid."
+/>
+
+The session falls into three parts:
+
+1. **9:30 to 10:55:** all 18 bars have positive delta, together +34,054 contracts. Price climbs from the 6,004.50 open to 6,019.50. Aggressive buyers are lifting offers, and price is moving with them.
+2. **11:00 to 14:35:** deltas are mixed and mostly small. Around midday they alternate between positive and negative while price moves sideways. From 13:25 most bars are negative, yet price edges up to the day's high of 6,024.75 at 14:25. [Cumulative volume delta](/futures/cumulative-volume-delta/) looks at that stretch more closely.
+3. **14:40 to the close:** all 16 bars have negative delta, together −61,928. Price falls from 6,023.25 to 6,011.75. The largest single bar of the day is −8,097 at 15:25.
+
+When delta and price move together for many bars in a row, as in the first and third parts, the market is being driven by aggressive orders. When delta is mixed and small, neither side is pressing.
+
+## Delta relative to volume
+
+A delta of +2,000 means more in a bar of 10,000 contracts than in a bar of 40,000. Dividing delta by the bar's volume makes bars comparable:
+
+- **9:35:** +6,387 on 39,173 contracts, or **+16.3%** of the volume.
+- **15:25:** −8,097 on 36,749 contracts, or **−22.0%**.
+
+Even these strongest bars had most of their volume on both sides. Across the whole session, 48.7% of the volume traded at the offer and 51.3% at the bid. Delta measures the margin between two large, nearly equal numbers, which is why it swings so much from bar to bar.
+
+## When a bar's delta disagrees with its candle
+
+In this session, 20 bars closed higher than they opened despite negative delta, and 13 closed lower despite positive delta. That is normal. Possible reasons include:
+
+- **Passive orders moved price.** If sellers pull their offers and buyers raise their bids, price can rise while the trades that do happen are mostly sellers hitting bids.
+- **Absorption.** Aggressive buyers can trade a lot against a large resting seller without moving price; the bar shows positive delta and a flat or lower close.
+- **Timing within the bar.** Heavy buying early in the bar and a late drop produce positive delta and a lower close.
+
+The whole day shows the same point on a larger scale. The session's delta added up to −36,105, yet price closed at 6,011.75, 7.25 points above its open. Delta describes who was aggressive; it does not decide where price ends up.
+
+## How delta is measured
+
+Delta depends on knowing which side started each trade:
+
+- **Exchange data:** CME Group's trade data identifies the aggressor side of each trade, so platforms that use it can classify trades exactly.
+- **Bid and ask comparison:** other feeds compare each trade's price with the best bid and offer at that moment. Trades at the offer count as buys and trades at the bid as sells.
+- **Estimates:** some charting services have neither and estimate the side from whether the price ticked up or down since the previous trade. Their delta can differ noticeably from an exact count.
+
+Before relying on delta, find out how your platform builds it, and whether its bars are built from every trade or from summarized data.
+
+## Key points
+
+- Volume delta is ask volume minus bid volume, for a bar, a price or any group of trades.
+- Runs of same-sign delta alongside price movement show aggressive orders driving the market.
+- Compare delta with the bar's volume; even strong bars trade heavily on both sides.
+- A bar's delta often disagrees with its candle because passive orders also move price.
+- Delta's accuracy depends on how the platform classifies each trade.

@@ -1,0 +1,104 @@
+---
+title: Futures versus stocks
+description: Ownership, leverage, trading hours, short selling, expiration, account protection and U.S. tax treatment, and what changes when you trade a futures contract instead of shares.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Contrast owning shares with holding a futures contract.
+  - Compare capital, leverage, trading hours and short selling in the two markets.
+  - Explain why an index future does not trade at exactly the index level.
+  - Recognize differences in expiration, regulation, account protection and U.S. tax treatment.
+keyTerms: [futures-contract, stock, notional-value, leverage, short-position, section-1256-contract, sipc, cost-of-carry]
+related: [stocks/what-is-a-stock, stocks/long-and-short-positions, futures/futures-versus-options, futures/leverage]
+sources:
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: Understanding E-mini S&P 500 futures
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/lessons/product-e-mini-s-and-p.html
+  - title: What SIPC protects
+    publisher: Securities Investor Protection Corporation
+    url: https://sipc.org/for-investors/what-sipc-protects
+  - title: Form 6781, Gains and Losses From Section 1256 Contracts and Straddles
+    publisher: Internal Revenue Service
+    url: https://www.irs.gov/pub/irs-pdf/f6781.pdf
+  - title: Intraday margin requirements
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/intraday-margin-requirements
+---
+
+Many traders come to futures from stocks, often through stock index futures such as the E-mini or Micro E-mini S&P 500. The price charts look similar, but almost everything around the chart is different: what you own, how much money you put up, when you can trade, how you are taxed and what protects your account.
+
+## The big differences
+
+| Feature | Stocks | Futures |
+| --- | --- | --- |
+| What you hold | A share of ownership in a company | A contract that obliges you to buy or sell later |
+| Expiration | None; you can hold shares for decades | Every contract expires; longer holds require rolling |
+| Money required | The full price, or at least half with a standard margin loan | A margin deposit that is a small fraction of notional value |
+| Trading hours (U.S.) | Main session 9:30 a.m. to 4:00 p.m. ET, plus extended sessions | Many contracts trade Sunday evening to Friday afternoon, nearly 24 hours a day |
+| Short selling | Borrow shares, pay a fee, and follow short-sale rules | Sell to open, exactly as easily as buying |
+| Dividends and votes | Shareholders receive dividends and can vote | No dividends or votes; expected dividends are built into the price |
+| U.S. regulators | SEC and FINRA | CFTC and NFA |
+| Account protection (U.S.) | SIPC covers customers of failed brokers, within limits | Not covered by SIPC; customer funds must be segregated |
+| U.S. tax treatment | Short or long term, based on holding period | Generally 60% long term and 40% short term, whatever the holding period |
+
+## Capital and leverage
+
+To own $30,000 of an S&P 500 index fund, you pay $30,000, or borrow up to half of it on margin and pay interest. To get the same exposure with one Micro E-mini S&P 500 contract at 6,000, you post a margin deposit that is a small fraction of $30,000, and you borrow nothing.
+
+<Example title="The same exposure two ways (hypothetical figures)">
+  You want $30,000 of exposure to the S&P 500.
+
+  - **Index fund:** buy 50 shares at $600 for $30,000.
+  - **Futures:** buy 1 Micro E-mini S&P 500 (MES) contract at 6,000.00. Its notional value is 6,000 × $5 = $30,000. Suppose margin is $2,500 (a hypothetical figure).
+
+  If the index rises 2%:
+
+  - The fund position gains about $600, a 2% return on $30,000.
+  - The futures position gains 120 points × $5 = $600, a **24%** return on the $2,500 deposit.
+
+  If the index falls 2%, the fund loses about $600 (2%), and the futures position loses $600, or 24% of the deposit, with the cash taken from your account that same day.
+</Example>
+
+The profit and loss are almost identical; what changes is how much money is tied up, and therefore how easy it is to take on far more exposure than your account can handle. See [Leverage](/futures/leverage/).
+
+## Why an index future is not priced at the index
+
+If you watch an index future next to the index, you will notice a gap. The future usually trades at a slightly different price because of the **cost of carry**:
+
+- Holding the stocks costs money (you could have earned interest instead), which pushes the futures price **up**.
+- Holding the stocks pays dividends, which a futures holder does not receive, which pushes the futures price **down**.
+
+The difference shrinks as expiration approaches, and at final settlement the future equals the settlement value of the index. The [Contract rollover](/futures/contract-rollover/) lesson shows how this affects traders who hold positions across contract months.
+
+## Short selling is symmetrical
+
+In stocks, a short seller must borrow shares, may pay a borrow fee, can be forced to return shares, and faces rules such as restrictions after a large price drop. In futures, there is nothing to borrow. You simply sell a contract you do not have, and you are short. Margin, tick values and risk are identical for longs and shorts.
+
+That symmetry makes futures popular for hedging and for traders who want to act on falling prices. It does not make shorting less risky: a short futures position can lose without limit as prices rise.
+
+## Hours and day trading rules
+
+Many futures, including the E-mini S&P 500, trade from Sunday evening to Friday afternoon with a short daily break. CME's lesson on the contract gives its hours as Sunday through Friday, 5:00 p.m. to 4:00 p.m. Central Time, which is 6:00 p.m. to 5:00 p.m. Eastern. You can react to news at night, but prices can also move sharply while you are asleep.
+
+U.S. rules for day trading in stock margin accounts, recently changed by FINRA, apply to securities accounts. They do not apply to futures accounts. Futures brokers set their own margin rules for day trades, covered in [Initial and maintenance margin](/futures/initial-and-maintenance-margin/).
+
+## Taxes (United States)
+
+Regulated futures contracts are generally **Section 1256 contracts** under U.S. tax law. IRS Form 6781 reports gains and losses on them, which are generally treated as **60% long-term and 40% short-term**, regardless of how long you held the position. Open Section 1256 contracts are also treated as if sold at fair market value at the end of the tax year.
+
+<Callout type="note" title="Not tax advice">
+  Tax rules depend on your country and situation and can change. This is a summary of how the U.S. treats futures in general, so check current rules with a qualified tax professional.
+</Callout>
+
+## Key takeaways
+
+- A share is ownership; a futures contract is an obligation that expires.
+- Futures need only a margin deposit, so the same profit or loss arrives on far less capital. That is leverage.
+- Index futures trade away from the index by the cost of carry, interest minus dividends, which shrinks to zero at expiration.
+- Shorting futures needs no borrowing, but short losses are still unlimited.
+- Futures are regulated by the CFTC and NFA, are not covered by SIPC and, in the U.S., are generally taxed 60/40.

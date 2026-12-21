@@ -1,0 +1,100 @@
+---
+title: Implied volatility
+description: What implied volatility is, how it is worked out backwards from an option's market price, what it tells you about expected movement, and how it differs across strikes, expirations and market conditions.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Define implied volatility and explain how it is calculated from option prices.
+  - Convert an annual implied volatility into an expected move over a shorter period.
+  - Explain why implied volatility differs across strikes and expirations.
+  - Describe what the VIX index measures and what it does not.
+keyTerms: [implied-volatility, historical-volatility, vega, expected-move, vix, black-scholes-model]
+related: [options/historical-volatility, options/vega, options/iv-rank-and-iv-percentile, options/expected-move]
+tools: [/tools/expected-move-calculator/, /tools/option-pricing-calculator/]
+sources:
+  - title: Technical Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/technical-information
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: VIX Index
+    publisher: Cboe Global Markets
+    url: https://www.cboe.com/tradable_products/vix/
+---
+
+Every input to an option pricing model can be looked up except one. The stock price, strike, time to expiration, interest rate and dividends are all known. The future volatility of the stock is not. **Implied volatility (IV)** is the volatility that makes the model's price match the option's actual market price. The OIC describes it as the market's prediction of expected volatility, calculated indirectly from current option prices.
+
+## Working backwards from the price
+
+A pricing model normally takes volatility as an input and returns a price. Implied volatility runs the model in reverse: start from the market price and search for the volatility that produces it.
+
+<Example title="Finding implied volatility">
+  A 30-day call with a $105 strike on a $100 stock trades at **$1.50**. The interest rate is 4% and there are no dividends.
+
+  - At 25% volatility, Black-Scholes gives $1.17. Too low.
+  - At 30% volatility, it gives more than $1.50. Too high.
+  - Searching between the two finds **28.4%**. That is the call's implied volatility.
+</Example>
+
+The [option pricing calculator](/tools/option-pricing-calculator/) does this search for you: enter an option's market price in the optional field and it reports the implied volatility.
+
+Because a higher volatility always means a higher option price under the model, each price corresponds to exactly one implied volatility, as long as the price is above the option's minimum possible value. Traders often quote options by their IV rather than their price, because IV lets them compare options with different strikes, expirations and underlying prices on the same scale.
+
+## What the number means
+
+Implied volatility is an **annualized standard deviation** of returns. An IV of 25% on a $100 stock says the market is pricing in a one-standard-deviation range of roughly ±$25 over a year.
+
+For shorter periods, scale by the square root of time:
+
+**Expected move ≈ price × IV × √(days ÷ 365)**
+
+For a $100 stock with 25% IV, the one-standard-deviation move over 30 days is 100 × 0.25 × √(30 ÷ 365), about **$7.17**. The [expected move lesson](/options/expected-move/) explains what this range does and does not mean.
+
+The same IV of 25% means very different dollar ranges for different stocks and time frames. IV is a rate, like a speed, not a distance.
+
+## What moves implied volatility
+
+Implied volatility is set by supply and demand for options. Things that tend to push it up:
+
+- **Scheduled events** such as earnings reports, product decisions or economic releases. IV often rises before the event and falls after it. See [volatility crush](/options/volatility-crush/).
+- **Falling markets and uncertainty.** Demand for protective puts tends to rise when prices fall quickly, lifting IV, particularly for stock indexes.
+- **Company-specific news** such as mergers, lawsuits or regulatory decisions.
+
+When the event passes or the market calms, IV often falls back. None of this is guaranteed: implied volatility can stay high or low for long periods.
+
+## IV across strikes and expirations
+
+If the market agreed with every assumption of the Black-Scholes model, every option on the same stock would have the same implied volatility. In practice it does not.
+
+- **Skew (or smile):** options at different strikes have different IVs. For stock indexes, out-of-the-money puts usually carry higher IV than out-of-the-money calls, reflecting demand for crash protection.
+- **Term structure:** options with different expirations have different IVs. An expiration that includes an earnings date usually shows a higher IV than one that does not.
+
+The OIC notes that most option pricing models assume stock prices are log-normally distributed. Skew is one way the market corrects for real-world prices that jump and fall faster than that assumption allows. The Advanced track covers skew and term structure in depth.
+
+## Implied versus historical volatility
+
+[Historical volatility](/options/historical-volatility/) measures how much the stock actually moved in the past. Implied volatility is the market's price for future movement. Comparing the two is a common starting point:
+
+- IV well **above** recent historical volatility means options are pricing in more movement than the stock has recently shown, often because an event is ahead.
+- IV well **below** historical volatility means options are pricing in a calmer future than the recent past.
+
+Neither comparison tells you what will happen. It tells you what the market is charging.
+
+## The VIX index
+
+Cboe describes the VIX Index as a leading measure of market expectations of near-term volatility conveyed by S&P 500 Index option prices. It is calculated from a wide range of S&P 500 options and expressed as an annualized percentage over roughly the next 30 days.
+
+- A VIX of 16 implies about 16% annualized volatility for the S&P 500, or about 16 × √(30 ÷ 365) ≈ 4.6% over 30 days for one standard deviation.
+- The VIX is about the **index**, not individual stocks. A single stock can have much higher or lower implied volatility than the VIX.
+- You cannot buy the VIX itself; products linked to it (futures, options and exchange-traded products) behave differently from the index and carry their own risks.
+
+## Key takeaways
+
+- Implied volatility is the volatility that makes a pricing model match an option's market price.
+- It is an annualized standard deviation; scale by the square root of time for shorter periods.
+- IV rises with demand for options, often before events and during sell-offs, and often falls afterward.
+- Different strikes and expirations carry different IVs: skew and term structure.
+- The VIX measures expected 30-day volatility for the S&P 500, derived from its option prices.

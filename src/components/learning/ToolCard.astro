@@ -1,0 +1,21 @@
+---
+import type { Tool } from '../../data/tools';
+interface Props {
+  tool: Tool;
+}
+const { tool } = Astro.props;
+---
+
+<article class={`card card--link tone-${tool.tone}`}>
+  <h3><a class="card-link" href={tool.href}>{tool.title}</a></h3>
+  <p>{tool.summary}</p>
+  <p class="for">For {tool.markets.join(' and ').toLowerCase()} · Runs in your browser</p>
+</article>
+
+<style>
+  .for {
+    margin-top: auto;
+    font-size: var(--text-xs) !important;
+    color: var(--ink-subtle) !important;
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+/**
+ * Futures prices by contract month (a futures curve) for one or more hypothetical curves in
+ * src/data/forward-curves.ts, drawn with the shared line chart. Used to show contango and
+ * backwardation.
+ */
+import { CURVES } from '../../data/forward-curves';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+import { curveShape } from '../../lib/futures';
+
+interface Props {
+  id: string;
+  curves: string[];
+  title: string;
+  caption?: string;
+}
+
+const { id, curves, title, caption } = Astro.props;
+const list = curves.map((k) => {
+  const c = CURVES[k];
+  if (!c) throw new Error(`Unknown futures curve "${k}"`);
+  return c;
+});
+const months = list[0]!.months;
+if (list.some((c) => c.months.join() !== months.join())) throw new Error(`${id}: curves must share the same months`);
+const series = list.map((c) => ({ label: `${c.label} (${curveShape(c.prices)})`, points: c.prices.map((p, i) => [i, p] as [number, number]) }));
+const desc =
+  `Futures prices by contract month, ${list[0]!.unit}. ` +
+  list.map((c) => `${c.label}, ${curveShape(c.prices)}: ${c.months.map((m, i) => `${m} ${c.prices[i]!.toFixed(2)}`).join(', ')}.`).join(' ') +
+  ' Hypothetical prices.';
+const opts = { title, desc, includeZero: false, xLabel: 'Contract month', xFormat: (n: number) => months[Math.round(n)] ?? '', yFormat: (n: number) => `$${n.toFixed(n % 1 === 0 ? 0 : 1)}` };
+const svg = lineSvg(series, { ...opts, id });
+const svgSm = lineSvg(series, { ...opts, id: `${id}-sm`, width: 400, height: 300 });
+---
+
+<figure class="chart-figure">
+  <div class="chart-lg"><Fragment set:html={svg} /></div>
+  <div class="chart-sm"><Fragment set:html={svgSm} /></div>
+  <ul class="lc-legend" aria-hidden="true">
+    {
+      series.map((s, i) => (
+        <li>
+          <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+            <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i % SERIES_CLASSES.length]}`} />
+          </svg>
+          {s.label}
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption>{caption ? `${caption} ` : ''}Hypothetical prices; not real quotes.</figcaption>
+</figure>

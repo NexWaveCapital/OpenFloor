@@ -1,0 +1,53 @@
+---
+import Icon from '../components/ui/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sections } from '../data/sections';
+const links = [sections.stocks, sections.options, sections.futures, sections.foundations, sections.learn, sections.glossary];
+---
+
+<BaseLayout title="Page not found" noSearch noIndex>
+  <section class="container nf">
+    <p class="code num">404</p>
+    <h1 class="display h2">This page is not on the syllabus</h1>
+    <p class="lead">The address may be mistyped, or the page may have moved. Try searching, or start from one of these.</p>
+    <div class="cluster">
+      <button type="button" class="btn btn--primary" data-search-open><Icon name="search" size={18} /> Search the academy</button>
+      <a class="btn" href="/">Go to the home page</a>
+    </div>
+    <ul role="list" class="nf-links">
+      {links.map((s) => <li><a href={s.href}><Icon name={s.icon} size={18} /> {s.title}</a></li>)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+    padding-block: var(--s-16) var(--s-20);
+  }
+  .code {
+    font-family: var(--font-serif);
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--brand);
+    font-weight: 600;
+  }
+  .nf-links {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2) var(--s-6);
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    width: 100%;
+    margin-top: var(--s-4);
+  }
+  .nf-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 40px;
+    font-weight: 600;
+  }
+</style>

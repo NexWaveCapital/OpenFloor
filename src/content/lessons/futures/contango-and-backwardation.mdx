@@ -1,0 +1,109 @@
+---
+title: Contango and backwardation
+description: What the shape of a futures curve says about supply and the cost of carry, why contango is limited and backwardation is not, and how the curve's shape creates roll yield for anyone who holds futures for months.
+section: futures
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Read a futures curve and classify it as contango, backwardation or mixed.
+  - Explain how storage, financing and current supply shape a commodity curve.
+  - Calculate the roll yield of a long position from the price difference between two months.
+  - Explain why the shape of the curve matters to funds and traders who hold futures for months.
+keyTerms: [contango, backwardation, roll-yield, cost-of-carry, calendar-spread, rollover, front-month, contract-month]
+related: [futures/basis-and-spreads, futures/contract-rollover, futures/settlement, futures/expiration]
+sources:
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+---
+
+Every futures contract month trades at its own price. Plot the prices of successive months from nearest to furthest and you get the **futures curve**, also called the forward curve or term structure. Its shape has names:
+
+- **Contango:** later months trade **higher** than nearer months.
+- **Backwardation:** later months trade **lower** than nearer months.
+- **Mixed:** the curve rises in some parts and falls in others.
+
+[Contract rollover](/futures/contract-rollover/) introduced the terms. This lesson looks at why curves take these shapes and what they cost or pay a trader who holds futures for months.
+
+## Two curves for the same commodity
+
+The chart shows two hypothetical crude oil curves for six consecutive months: one in a well-supplied market and one when supply is tight.
+
+<ForwardCurve
+  id="oil-curves"
+  curves={['oil-contango', 'oil-backwardation']}
+  title="Crude oil futures curves in two different markets"
+  caption="Prices in dollars per barrel, for six consecutive contract months."
+/>
+
+| Month | Well supplied | Tight supply |
+| --- | --- | --- |
+| Feb | 70.00 | 78.00 |
+| Mar | 70.55 | 77.20 |
+| Apr | 71.05 | 76.50 |
+| May | 71.50 | 75.90 |
+| Jun | 71.90 | 75.40 |
+| Jul | 72.25 | 75.00 |
+
+- **Well supplied (contango):** each month is higher than the one before. July is $2.25 above February, 3.2% higher. The step between months narrows from $0.55 to $0.35.
+- **Tight supply (backwardation):** each month is lower than the one before. July is $3.00 below February, 3.8% lower.
+
+The WTI crude oil contract covers 1,000 barrels, so a $0.55 difference between two months is $550 per contract.
+
+## Why curves have these shapes
+
+**Contango and the cost of carry.** Holding a physical commodity costs money: storage, insurance and the interest on the cash tied up in it. A buyer who wants oil in March can buy February oil and store it for a month, or buy the March contract. For the two to be equally attractive, March must cost more than February by roughly the cost of carrying the oil for that month.
+
+**Why contango has a ceiling.** If March traded far above February plus the carrying cost, a trader could buy February, store the oil, sell March and lock in a profit. That trade, called **cash and carry**, pulls the two prices back together. So in a storable commodity, contango tends to be limited to about the full cost of carry, assuming storage space is available.
+
+**Backwardation and tight supply.** When supply is short today, refiners and other users pay more for barrels they can have now than for barrels months away. There is no matching trade that caps backwardation: nobody can borrow next summer's oil and deliver it today. The premium for having the commodity now, often called the **convenience yield**, can grow large when supply is tight.
+
+**Other shapes.**
+
+- **Seasonal commodities** such as natural gas, where winter contracts usually trade above summer ones, have curves that rise and fall across the year.
+- **Stock index futures** are usually in contango, because the interest earned on cash is usually higher than the dividends the index pays. [Basis and spreads](/futures/basis-and-spreads/) works through the numbers.
+- **A changing shape** is information in itself. A curve that moves from contango into backwardation usually reflects supply tightening, and the reverse reflects supply building up.
+
+## Roll yield
+
+A trader or fund that wants to stay long crude oil for months must roll each expiring contract into the next. The curve's shape then adds a gain or a loss that has nothing to do with whether oil prices rise or fall. That is **roll yield**.
+
+<Example title="One roll in each market, if the curve keeps its shape">
+  **Contango.** Sell February at 70.00 and buy March at 70.55. A month later, if the curve has not changed, March has become the front month and trades where February did, at 70.00.
+
+  - Change in the March contract: 70.00 − 70.55 = **−$0.55** per barrel, or −0.78%.
+  - Per 1,000-barrel contract: **−$550**, although the front-month price did not move.
+
+  **Backwardation.** Sell February at 78.00 and buy March at 77.20. If the curve keeps its shape, March rises to 78.00 as it becomes the front month.
+
+  - Change: 78.00 − 77.20 = **+$0.80** per barrel, or +1.04%.
+  - Per contract: **+$800**, again with no change in the front-month price.
+</Example>
+
+Real curves do not keep their shape, and prices move every day, so actual results will differ. The example isolates one effect: in steep contango, a long position that is rolled every month tends to lose ground against the front-month price, and in backwardation it tends to gain.
+
+<Callout type="warn" title="Funds that hold futures">
+  Funds and exchange-traded products that track a commodity by holding its futures must roll them regularly. In a market that stays in contango, their returns can fall well short of the change in the commodity's spot price over the same period, even if that price ends where it started. Read how a product holds its exposure before buying it.
+</Callout>
+
+## Who cares about the shape
+
+- **Day traders** barely notice it. They trade one contract and close the same day.
+- **Swing and position traders** in commodities pay attention at each roll, because the spread between months is a cost or a credit.
+- **Hedgers** such as producers and refiners use the curve to decide which months to hedge in and at what prices.
+- **Spread traders** trade the shape itself with **calendar spreads**: long one month and short another. A trader who expects contango to steepen might sell the near month and buy a later one.
+
+## Key points
+
+- Contango: later months higher. Backwardation: later months lower.
+- In storable commodities, contango is limited by the cost of carry through the cash-and-carry trade; backwardation has no such limit.
+- Backwardation usually reflects tight current supply and a premium for having the commodity now.
+- Rolling a long position in contango tends to lose against the front-month price; in backwardation it tends to gain.
+- The shape matters most to anyone who holds futures over several rolls.

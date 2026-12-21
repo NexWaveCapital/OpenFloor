@@ -1,0 +1,206 @@
+---
+import PayoffChart from '../../components/diagrams/PayoffChart.astro';
+import LessonCard from '../../components/learning/LessonCard.astro';
+import LevelJump from '../../components/learning/LevelJump.astro';
+import PageHero from '../../components/learning/PageHero.astro';
+import PathCard from '../../components/learning/PathCard.astro';
+import SkillLinks from '../../components/learning/SkillLinks.astro';
+import ToolCallout from '../../components/learning/ToolCallout.astro';
+import TrackList from '../../components/learning/TrackList.astro';
+import Callout from '../../components/ui/Callout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { curricula } from '../../data/curriculum';
+import { learningPaths } from '../../data/paths';
+import { sections } from '../../data/sections';
+import { tools } from '../../data/tools';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLessons, inSyllabusOrder, getTrackStatus, topicCount } from '../../lib/content';
+
+const section = sections.options;
+const tracks = await getTrackStatus('options');
+const lessons = inSyllabusOrder((await getLessons()).filter((l) => l.data.section === 'options'));
+const tool = tools.find((t) => t.href === '/tools/option-payoff-calculator/')!;
+const paths = learningPaths.filter((p) => ['options-from-zero', 'options-greeks', 'volatility-trading'].includes(p.id));
+const strategyCount = tracks.find((t) => t.id === 'strategies')!.topics.length;
+
+const standard = [
+  ['Market outlook', 'The view on direction, volatility and time that the strategy expresses.'],
+  ['Construction', 'Each leg: calls or puts, strikes, expirations, bought or sold.'],
+  ['Maximum profit', 'The best case at expiration, or “unlimited” where it applies.'],
+  ['Maximum loss', 'The worst case, stated plainly, including when it is unlimited.'],
+  ['Breakeven', 'The underlying price or prices where the position neither gains nor loses.'],
+  ['Risk profile', 'The shape of the payoff and where risk concentrates.'],
+  ['Greeks exposure', 'Typical delta, gamma, theta and vega of the position.'],
+  ['Volatility sensitivity', 'What a rise or fall in implied volatility does to it.'],
+  ['Time decay', 'Whether the passage of time helps or hurts.'],
+  ['Expiration scenarios', 'Outcomes below, between and above the strikes.'],
+  ['Early assignment', 'When early exercise is likely and what it does to the position.'],
+  ['Worked example', 'A full numerical example with an original payoff diagram.'],
+];
+---
+
+<BaseLayout
+  title={section.title}
+  description="A free options trading course: calls and puts, the Greeks, implied volatility, and every major strategy with payoff diagrams and worked numbers."
+  current="options"
+  searchSection={section.title}
+  crumbs={[{ label: section.title }]}
+>
+  <PageHero
+    title="Options Trading Academy"
+    lead={curricula.options.intro}
+    icon="options"
+    tone="options"
+    stats={[
+      { value: topicCount('options'), label: 'topics in the syllabus' },
+      { value: strategyCount, label: 'strategies covered' },
+      { value: lessons.length, label: lessons.length === 1 ? 'lesson live' : 'lessons live' },
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/options/what-are-options/">Start with “What are options?” <Icon name="arrowRight" size={16} /></a>
+      <a class="btn" href={tool.href}>Try the payoff calculator</a>
+    </Fragment>
+    <div slot="aside">
+      <PayoffChart
+        id="hero-call"
+        legs={[{ kind: 'call', side: 'long', strike: 105, premium: 2.5, quantity: 1 }]}
+        min={90}
+        max={125}
+        title="Long 105 call bought for $2.50"
+        caption="Example from the first lesson: one long call, profit and loss at expiration. Hypothetical prices."
+      />
+    </div>
+  </PageHero>
+
+  <LevelJump tracks={tracks} label="Options trading levels" />
+
+  {
+    lessons.length > 0 && (
+      <section class="section section--tight" aria-labelledby="live-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="live-title">Read now</h2>
+            </div>
+          </div>
+          <div class="grid grid--3">
+            {lessons.map((l) => (
+              <LessonCard lesson={l} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--tight" aria-labelledby="standard-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="standard-title">Every strategy, the same twelve questions</h2>
+          <p>
+            Strategy lessons follow one template so you can compare them directly. No strategy is presented without its
+            maximum loss and the conditions that produce it.
+          </p>
+        </div>
+      </div>
+      <ol class="standard" role="list">
+        {
+          standard.map(([title, text], i) => (
+            <li>
+              <span class="sn num">{i + 1}</span>
+              <div>
+                <p class="st">{title}</p>
+                <p class="sd">{text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="syllabus-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="syllabus-title">The syllabus</h2>
+          <p>Beginner, intermediate, strategies and advanced. Live lessons are links; the rest are in development.</p>
+        </div>
+      </div>
+      <div class="tracks">
+        {tracks.map((t) => <TrackList track={t} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container stack" style="--stack-gap: var(--s-5)">
+      <ToolCallout tool={tool} text="Build long and short calls, puts and stock into one position and see its maximum profit, maximum loss and breakevens at expiration." />
+      <Callout type="warn" title="Know the risks before you trade options">
+        <p>
+          Options can expire worthless, and selling options can lose far more than the premium received. In the United
+          States, brokers provide the options disclosure document before approving an account for options. You can read it
+          free from <a href="https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document" rel="noopener" target="_blank">The Options Clearing Corporation</a>.
+        </p>
+      </Callout>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="paths-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="paths-title">Options learning paths</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {paths.map((p) => <PathCard path={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <SkillLinks />
+</BaseLayout>
+
+<style>
+  .tracks {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .standard {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3) var(--s-6);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+  .standard li {
+    display: flex;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .sn {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 8px;
+    background: var(--options-soft);
+    color: var(--options);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+  .st {
+    font-weight: 650;
+  }
+  .sd {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+</style>

@@ -1,0 +1,180 @@
+---
+import { futuresContracts } from '../../data/futures-contracts';
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+
+const tool = tools.find((t) => t.href === '/tools/position-size-calculator/')!;
+const contracts = futuresContracts.map((c) => ({ symbol: c.symbol, name: c.name, pointValue: c.pointValue }));
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Choose where your stop goes first, then let the arithmetic decide the size. Enter your account, the share of it you are willing to lose on this trade, and your entry and stop."
+>
+  <div class="calc calc--split">
+    <form class="calc-panel" data-sizing-form novalidate>
+      <h2>Your trade</h2>
+      <div class="calc-fields">
+        <div class="field">
+          <label for="ps-market">Market</label>
+          <select id="ps-market" class="select" name="market">
+            <option value="stock">Stocks or ETFs (shares)</option>
+            <option value="futures">Futures (contracts)</option>
+          </select>
+        </div>
+        <div class="field" data-futures-only hidden>
+          <label for="ps-contract">Contract</label>
+          <select id="ps-contract" class="select" name="contract">
+            {contracts.map((c) => <option value={c.symbol}>{c.symbol} · {c.name}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="ps-account">Account size ($)</label>
+          <input id="ps-account" class="input" name="account" type="number" inputmode="decimal" min="0" step="any" value="25000" />
+        </div>
+        <div class="field">
+          <label for="ps-risk">Risk per trade (%)</label>
+          <input id="ps-risk" class="input" name="risk" type="number" inputmode="decimal" min="0" max="100" step="any" value="1" />
+          <span class="hint">Share of the account you accept losing if the stop is hit.</span>
+        </div>
+        <div class="field">
+          <label for="ps-entry">Entry price</label>
+          <input id="ps-entry" class="input" name="entry" type="number" inputmode="decimal" min="0" step="any" value="50" />
+        </div>
+        <div class="field">
+          <label for="ps-stop">Stop price</label>
+          <input id="ps-stop" class="input" name="stop" type="number" inputmode="decimal" min="0" step="any" value="48" />
+          <span class="hint">Below entry for a long, above for a short.</span>
+        </div>
+      </div>
+      <p class="calc-error" role="alert" data-error hidden></p>
+    </form>
+
+    <section class="calc-panel" aria-labelledby="ps-results-title" data-pagefind-ignore>
+      <h2 id="ps-results-title">Result</h2>
+      <dl class="calc-results" aria-live="polite">
+        <div class="result result--main">
+          <dt>Position size</dt>
+          <dd><span data-out="units">125</span> <span class="sub" data-out="unitLabel">shares</span></dd>
+        </div>
+        <div class="result">
+          <dt>Risk budget</dt>
+          <dd data-out="budget">$250</dd>
+        </div>
+        <div class="result">
+          <dt>Risk per <span data-out="unitSingular">share</span></dt>
+          <dd data-out="perUnit">$2</dd>
+        </div>
+        <div class="result">
+          <dt>Loss if stopped out</dt>
+          <dd class="loss-text" data-out="actual">−$250</dd>
+        </div>
+        <div class="result">
+          <dt>Position value</dt>
+          <dd data-out="notional">$6,250</dd>
+          <dd class="sub" data-out="leverage">0.25× the account</dd>
+        </div>
+        <div class="result">
+          <dt>Direction</dt>
+          <dd data-out="direction">Long</dd>
+        </div>
+      </dl>
+      <p class="explain" data-out="explain">$250 ÷ ($50 − $48 = $2 per share) = 125 shares.</p>
+    </section>
+  </div>
+
+  <section slot="after" class="section section--subtle" aria-labelledby="how-title">
+    <div class="container prose">
+      <h2 id="how-title">How it works</h2>
+      <p>
+        The calculator divides the dollars you are willing to risk by the dollars you lose per share or contract if the stop
+        is hit, then rounds down so the planned loss never exceeds your budget.
+      </p>
+      <p>
+        <code>size = (account × risk %) ÷ (|entry − stop| × point value)</code>. For shares the point value is 1. For futures
+        it is the contract’s dollar value per point, for example $5 for the Micro E-mini S&amp;P 500.
+      </p>
+      <p>
+        A stop is a plan, not a guarantee: gaps and fast markets can fill a stop beyond its price, and several positions in
+        related instruments can lose together. The <a href="/risk-management/position-sizing/">position sizing lesson</a>
+        covers these limits in detail.
+      </p>
+    </div>
+  </section>
+</ToolLayout>
+
+<script>
+  import { futuresContracts as contracts } from '../../data/futures-contracts';
+  import { money } from '../../lib/options';
+  import { positionSize } from '../../lib/sizing';
+
+  const form = document.querySelector<HTMLFormElement>('[data-sizing-form]')!;
+  const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+  const out = (key: string) => document.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const futuresOnly = form.querySelector<HTMLElement>('[data-futures-only]')!;
+  const KEY = 'ofa:tool:sizing';
+  const names = ['market', 'contract', 'account', 'risk', 'entry', 'stop'];
+
+  const num = (v: string) => (v.trim() === '' ? NaN : Number(v));
+  const plain = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 4 });
+
+  function update() {
+    const isFutures = el('market').value === 'futures';
+    futuresOnly.hidden = !isFutures;
+    const contract = contracts.find((c) => c.symbol === el('contract').value) ?? contracts[0]!;
+    const pointValue = isFutures ? contract.pointValue : 1;
+    const values = { account: num(el('account').value), risk: num(el('risk').value), entry: num(el('entry').value), stop: num(el('stop').value) };
+
+    for (const [k, v] of Object.entries(values)) {
+      const bad = !Number.isFinite(v) || v <= 0 || (k === 'risk' && v > 100);
+      el(k).setAttribute('aria-invalid', String(bad));
+    }
+    const result = positionSize({ accountSize: values.account, riskPercent: values.risk, entry: values.entry, stop: values.stop, pointValue });
+    const singular = isFutures ? 'contract' : 'share';
+    out('unitSingular').textContent = singular;
+
+    if (!result || values.risk > 100) {
+      error.hidden = false;
+      error.textContent =
+        values.entry === values.stop ? 'Entry and stop must be different prices.' : 'Enter positive numbers in every field. Risk must be 100% or less.';
+      return;
+    }
+    error.hidden = true;
+    out('units').textContent = result.units.toLocaleString('en-US');
+    out('unitLabel').textContent = `${singular}${result.units === 1 ? '' : 's'}${isFutures ? ` of ${contract.symbol}` : ''}`;
+    out('budget').textContent = money(round(result.riskBudget));
+    out('perUnit').textContent = money(round(result.riskPerUnit));
+    out('actual').textContent = money(-round(result.actualRisk));
+    out('notional').textContent = money(round(result.notional));
+    out('leverage').textContent = `${result.leverage.toFixed(2)}× the account`;
+    out('direction').textContent = result.direction === 'long' ? 'Long (stop below entry)' : 'Short (stop above entry)';
+    const dist = Math.abs(values.entry - values.stop);
+    out('explain').textContent = isFutures
+      ? `${money(round(result.riskBudget))} ÷ (${plain(dist)} points × $${plain(pointValue)} = ${money(round(result.riskPerUnit))} per contract) = ${plain(result.riskBudget / result.riskPerUnit)}, rounded down to ${result.units}.`
+      : `${money(round(result.riskBudget))} ÷ (${money(round(dist))} per share) = ${plain(result.riskBudget / result.riskPerUnit)}, rounded down to ${result.units}.`;
+    if (result.units === 0) out('explain').textContent += ' The stop is too wide for this risk budget: even one unit would risk more than planned.';
+  }
+
+  function round(n: number) {
+    return Math.round(n * 100) / 100;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved && typeof saved === 'object') for (const n of names) if (typeof saved[n] === 'string') el(n).value = saved[n];
+  } catch {
+    /* ignore unreadable storage */
+  }
+
+  form.addEventListener('input', () => {
+    update();
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, el(n).value]))));
+    } catch {
+      /* storage unavailable */
+    }
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>

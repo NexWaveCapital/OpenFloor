@@ -1,0 +1,98 @@
+---
+title: Historical volatility
+description: How to measure how much a price has actually moved, step by step, how to annualize the result, and how historical volatility compares with the implied volatility in option prices.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate historical volatility from a series of closing prices.
+  - Annualize daily volatility using the square-root-of-time rule.
+  - Explain how the look-back window changes the result.
+  - Compare historical volatility with implied volatility and explain the limits of both.
+keyTerms: [historical-volatility, standard-deviation, implied-volatility, volatility]
+related: [options/implied-volatility, foundations/volume-and-volatility, options/iv-rank-and-iv-percentile, options/expected-move]
+sources:
+  - title: Technical Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/technical-information
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+---
+
+**Historical volatility (HV)**, also called realized or statistical volatility, measures how much a price actually moved over a past period. It is the annualized standard deviation of the price's daily returns. The OIC points out that historical volatility is not a forecast: it describes the past.
+
+## Step by step
+
+Here are 11 hypothetical daily closes for a stock, which give 10 daily returns.
+
+| Day | Close | Daily return (log) |
+| --- | --- | --- |
+| 0 | $100.00 | n/a |
+| 1 | $101.20 | +1.19% |
+| 2 | $100.50 | −0.69% |
+| 3 | $102.10 | +1.58% |
+| 4 | $101.40 | −0.69% |
+| 5 | $99.80 | −1.59% |
+| 6 | $100.90 | +1.10% |
+| 7 | $102.30 | +1.38% |
+| 8 | $101.60 | −0.69% |
+| 9 | $103.00 | +1.37% |
+| 10 | $102.40 | −0.58% |
+
+<Example title="Calculating historical volatility">
+  1. **Daily returns.** For each day, take the natural log of today's close divided by yesterday's: ln(101.20 ÷ 100.00) = +1.19%. Simple percentage changes give nearly the same answer for small moves.
+  2. **Average return.** The ten returns average **+0.237%**.
+  3. **Squared deviations.** Subtract the average from each return, square the result and add them up. Here the total is **12.63** (in percent squared).
+  4. **Variance and standard deviation.** Divide by the number of returns minus one (9) to get 1.403, then take the square root: **1.184% per day**.
+  5. **Annualize.** Multiply by the square root of the number of trading days in a year, usually 252: 1.184% × √252 ≈ **18.8%**.
+</Example>
+
+This stock's 10-day historical volatility is about 18.8%. Spreadsheet functions such as STDEV.S do steps 2 to 4 in one go.
+
+## Why the square root of time
+
+Under the usual assumption that daily returns are independent, variances add up over time, so standard deviations grow with the **square root** of time. That is why 1.184% a day becomes about 18.8% a year, not 1.184% × 252 = 298%. The same rule converts annual volatility back to shorter periods, as in the [expected move lesson](/options/expected-move/).
+
+Real returns are not fully independent and have more extreme days than a normal distribution predicts. The square-root rule is a useful approximation, not a law.
+
+## The look-back window
+
+The number you get depends on how many days you include.
+
+- **Short windows** (10 or 20 days) react quickly to recent changes, but a single large move can dominate.
+- **Longer windows** (60, 100 or 252 days) are steadier but slow to reflect a change in behavior.
+- Results also change if a window includes or excludes an event such as an earnings gap.
+
+Always state the window: "20-day HV of 31%" means something, while "HV of 31%" alone does not.
+
+## Historical versus implied volatility
+
+| Feature | Historical volatility | [Implied volatility](/options/implied-volatility/) |
+| --- | --- | --- |
+| What it measures | How much the price moved | How much movement option prices assume |
+| Time direction | Backward-looking | Forward-looking |
+| Source | Past closing prices | Current option prices |
+| One number per stock? | One per window | One per option; varies by strike and expiration |
+
+Traders often compare the two:
+
+- If implied volatility is well above recent historical volatility, options are priced for more movement than the stock has lately shown. That may be justified, for example ahead of earnings.
+- If implied volatility is below historical volatility, options are priced for a calmer future than the recent past.
+
+An option buyer profits, roughly speaking, when the stock's **future** realized volatility turns out higher than the implied volatility they paid. A seller profits when it turns out lower. Past historical volatility is only a clue to the future.
+
+## Limits
+
+- Close-to-close volatility ignores what happens during the day. A stock that swings 4% intraday but closes unchanged shows no volatility for that day.
+- Other estimators use the high, low and open as well as the close. They can be more efficient but rest on their own assumptions.
+- Volatility tends to cluster: calm periods and turbulent periods each tend to persist for a while. A low historical volatility is not a promise that it will stay low.
+
+## Key takeaways
+
+- Historical volatility is the annualized standard deviation of past daily returns.
+- Calculate log returns, find their standard deviation, then multiply by √252 to annualize.
+- The look-back window changes the answer; always state it.
+- Historical volatility describes the past; implied volatility is the price of expected future movement.
+- Neither is a forecast you can rely on alone.

@@ -1,0 +1,249 @@
+---
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+
+const tool = tools.find((t) => t.href === '/tools/option-pricing-calculator/')!;
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Enter an option's terms and a volatility to see what the Black-Scholes model says it is worth, and how its value responds to price, time, volatility and interest rates. Or enter a market price to find the implied volatility."
+>
+  <div class="calc calc--split">
+    <form class="calc-panel" data-pricing-form novalidate>
+      <h2>The option</h2>
+      <div class="calc-fields">
+        <div class="field">
+          <label for="op-type">Type</label>
+          <select id="op-type" class="select" name="type">
+            <option value="call">Call</option>
+            <option value="put">Put</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="op-spot">Underlying price</label>
+          <input id="op-spot" class="input" name="spot" type="number" inputmode="decimal" min="0" step="any" value="100" />
+        </div>
+        <div class="field">
+          <label for="op-strike">Strike price</label>
+          <input id="op-strike" class="input" name="strike" type="number" inputmode="decimal" min="0" step="any" value="105" />
+        </div>
+        <div class="field">
+          <label for="op-days">Days to expiration</label>
+          <input id="op-days" class="input" name="days" type="number" inputmode="decimal" min="0" step="any" value="30" />
+          <span class="hint">Calendar days.</span>
+        </div>
+        <div class="field">
+          <label for="op-vol">Volatility (% a year)</label>
+          <input id="op-vol" class="input" name="vol" type="number" inputmode="decimal" min="0" step="any" value="25" />
+          <span class="hint">Use the option's implied volatility, or your own estimate.</span>
+        </div>
+        <div class="field">
+          <label for="op-rate">Interest rate (%)</label>
+          <input id="op-rate" class="input" name="rate" type="number" inputmode="decimal" step="any" value="4" />
+          <span class="hint">A risk-free rate for the option's life, such as a Treasury bill yield.</span>
+        </div>
+        <div class="field">
+          <label for="op-div">Dividend yield (%)</label>
+          <input id="op-div" class="input" name="div" type="number" inputmode="decimal" min="0" step="any" value="0" />
+        </div>
+        <div class="field">
+          <label for="op-market">Market price (optional)</label>
+          <input id="op-market" class="input" name="market" type="number" inputmode="decimal" min="0" step="any" value="" />
+          <span class="hint">Enter a quoted price per share to solve for implied volatility.</span>
+        </div>
+      </div>
+      <p class="calc-error" role="alert" data-error hidden></p>
+    </form>
+
+    <section class="calc-panel" aria-labelledby="op-results-title" data-pagefind-ignore>
+      <h2 id="op-results-title">Model value</h2>
+      <dl class="calc-results" aria-live="polite">
+        <div class="result result--main">
+          <dt>Price per share</dt>
+          <dd><span data-out="price">$1.17</span> <span class="sub" data-out="contract">$116.77 per contract of 100 shares</span></dd>
+        </div>
+        <div class="result">
+          <dt>Intrinsic value</dt>
+          <dd data-out="intrinsic">$0</dd>
+        </div>
+        <div class="result">
+          <dt>Extrinsic (time) value</dt>
+          <dd data-out="extrinsic">$1.17</dd>
+        </div>
+        <div class="result">
+          <dt>Delta</dt>
+          <dd data-out="delta">0.275</dd>
+          <dd class="sub" data-out="deltaNote">About $0.275 per share for a $1 rise in the underlying</dd>
+        </div>
+        <div class="result">
+          <dt>Gamma</dt>
+          <dd data-out="gamma">0.0465</dd>
+          <dd class="sub">Change in delta per $1 move</dd>
+        </div>
+        <div class="result">
+          <dt>Theta</dt>
+          <dd data-out="theta">−$0.043</dd>
+          <dd class="sub">Per calendar day</dd>
+        </div>
+        <div class="result">
+          <dt>Vega</dt>
+          <dd data-out="vega">$0.096</dd>
+          <dd class="sub">Per 1 point of volatility</dd>
+        </div>
+        <div class="result">
+          <dt>Rho</dt>
+          <dd data-out="rho">$0.022</dd>
+          <dd class="sub">Per 1 point of interest rate</dd>
+        </div>
+        <div class="result">
+          <dt>Chance of expiring in the money</dt>
+          <dd data-out="itm">25.1%</dd>
+          <dd class="sub">Model estimate, not a forecast</dd>
+        </div>
+        <div class="result">
+          <dt>Implied volatility</dt>
+          <dd data-out="iv">Not set</dd>
+          <dd class="sub" data-out="ivNote">Enter a market price to solve for it</dd>
+        </div>
+      </dl>
+      <p class="explain" data-out="explain"></p>
+    </section>
+  </div>
+
+  <section slot="after" class="section section--subtle" aria-labelledby="how-title">
+    <div class="container prose">
+      <h2 id="how-title">How it works</h2>
+      <p>
+        The calculator uses the Black-Scholes-Merton model for European-style options, with a continuous dividend yield.
+        Greeks are shown in the units traders use: theta per calendar day, vega per one point of volatility (for example 25%
+        to 26%), and rho per one percentage point of interest rate. Values are per share; one standard U.S. equity option
+        contract covers 100 shares.
+      </p>
+      <p>
+        The model assumes constant volatility and interest rates, no transaction costs, and prices that move continuously
+        without jumps. Real options can be exercised early (American style), pay discrete dividends, and trade at different
+        implied volatilities for different strikes and expirations. Treat the result as a reference point for understanding
+        an option, not as its correct price.
+      </p>
+      <p>
+        The "chance of expiring in the money" is the model's risk-neutral probability, N(d2) for a call. It is a standard
+        quote on trading platforms, but it is not a prediction of what will happen.
+      </p>
+      <p>
+        Everything is calculated in your browser. Nothing you enter is sent anywhere; your last inputs are kept only in this
+        browser's storage.
+      </p>
+    </div>
+  </section>
+</ToolLayout>
+
+<script>
+  import { money } from '../../lib/options';
+  import { blackScholes, daysToYears, impliedVolatility, type OptionType } from '../../lib/pricing';
+
+  const form = document.querySelector<HTMLFormElement>('[data-pricing-form]')!;
+  const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+  const out = (key: string) => document.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const KEY = 'ofa:tool:pricing';
+  const names = ['type', 'spot', 'strike', 'days', 'vol', 'rate', 'div', 'market'];
+
+  const num = (v: string) => (v.trim() === '' ? NaN : Number(v));
+  const fixed = (n: number, digits: number) => {
+    const s = Math.abs(n).toFixed(digits);
+    return n < 0 && Number(s) !== 0 ? `−${s}` : s;
+  };
+  const dollars = (n: number) => {
+    const a = Math.abs(n);
+    if (a < 0.0005) return '$0';
+    const s = `$${a.toFixed(a < 1 ? 3 : 2)}`;
+    return n < 0 ? `−${s}` : s;
+  };
+
+  function update() {
+    const type = el('type').value as OptionType;
+    const v = {
+      spot: num(el('spot').value),
+      strike: num(el('strike').value),
+      days: num(el('days').value),
+      vol: num(el('vol').value),
+      rate: num(el('rate').value),
+      div: num(el('div').value),
+    };
+    const market = num(el('market').value);
+    const invalid: Record<string, boolean> = {
+      spot: !(v.spot > 0),
+      strike: !(v.strike > 0),
+      days: !(v.days >= 0) || v.days > 3650,
+      vol: !(v.vol >= 0) || v.vol > 500,
+      rate: !Number.isFinite(v.rate) || Math.abs(v.rate) > 50,
+      div: !(v.div >= 0) || v.div > 50,
+      market: el('market').value.trim() !== '' && !(market >= 0),
+    };
+    for (const [k, bad] of Object.entries(invalid)) el(k).setAttribute('aria-invalid', String(bad));
+    if (Object.values(invalid).some(Boolean)) {
+      error.hidden = false;
+      error.textContent =
+        'Check the highlighted fields: prices must be positive, days up to 3,650, volatility up to 500% and rates within ±50%.';
+      return;
+    }
+    error.hidden = true;
+
+    const input = {
+      type,
+      spot: v.spot,
+      strike: v.strike,
+      years: daysToYears(v.days),
+      rate: v.rate / 100,
+      dividendYield: v.div / 100,
+    };
+    const r = blackScholes({ ...input, vol: v.vol / 100 });
+
+    out('price').textContent = dollars(r.price);
+    out('contract').textContent = `${money(Math.round(r.price * 100 * 100) / 100)} per contract of 100 shares`;
+    out('intrinsic').textContent = dollars(r.intrinsic);
+    out('extrinsic').textContent = dollars(r.extrinsic);
+    out('delta').textContent = fixed(r.delta, 3);
+    out('deltaNote').textContent = `About ${dollars(r.delta)} per share for a $1 rise in the underlying`;
+    out('gamma').textContent = fixed(r.gamma, 4);
+    out('theta').textContent = dollars(r.theta);
+    out('vega').textContent = dollars(r.vega);
+    out('rho').textContent = dollars(r.rho);
+    out('itm').textContent = `${(r.probabilityItm * 100).toFixed(1)}%`;
+
+    if (el('market').value.trim() === '') {
+      out('iv').textContent = 'Not set';
+      out('ivNote').textContent = 'Enter a market price to solve for it';
+    } else {
+      const iv = impliedVolatility(market, input);
+      out('iv').textContent = iv === null ? 'No fit' : `${(iv * 100).toFixed(2)}%`;
+      out('ivNote').textContent =
+        iv === null ? 'No volatility between 0.1% and 500% gives this price' : `The volatility that makes the model price ${dollars(market)}`;
+    }
+
+    const moneyness = r.intrinsic > 0 ? 'in the money' : v.spot === v.strike ? 'at the money' : 'out of the money';
+    out('explain').textContent =
+      `This ${type} is ${moneyness}. Of its ${dollars(r.price)} model value, ${dollars(r.intrinsic)} is intrinsic and ` +
+      `${dollars(r.extrinsic)} is time value, which theta says shrinks by about ${dollars(Math.abs(r.theta))} a day ` +
+      `if nothing else changes.`;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved && typeof saved === 'object') for (const n of names) if (typeof saved[n] === 'string') el(n).value = saved[n];
+  } catch {
+    /* ignore unreadable storage */
+  }
+
+  form.addEventListener('input', () => {
+    update();
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, el(n).value]))));
+    } catch {
+      /* storage unavailable */
+    }
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>

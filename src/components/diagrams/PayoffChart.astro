@@ -1,0 +1,74 @@
+---
+import { analyze, money, payoffSvg, type Leg } from '../../lib/options';
+
+interface Props {
+  legs: Leg[];
+  min?: number;
+  max?: number;
+  title?: string;
+  caption?: string;
+  id: string;
+  /** Show the summary row under the chart. */
+  summary?: boolean;
+}
+
+const { legs, min, max, title, caption, id, summary = true } = Astro.props;
+const svg = payoffSvg(legs, { min, max, title, id });
+const svgSm = payoffSvg(legs, { min, max, title, id: `${id}-sm`, width: 400, height: 300 });
+const s = analyze(legs);
+const fmt = (v: number | null) => (v === null ? 'Unlimited' : money(v));
+---
+
+<figure class="chart-figure">
+  <div class="chart-lg"><Fragment set:html={svg} /></div>
+  <div class="chart-sm"><Fragment set:html={svgSm} /></div>
+  {
+    summary && (
+      <dl class="pf-summary">
+        <div>
+          <dt>Max profit</dt>
+          <dd class="gain">{fmt(s.maxProfit)}</dd>
+        </div>
+        <div>
+          <dt>Max loss</dt>
+          <dd class="loss">{fmt(s.maxLoss)}</dd>
+        </div>
+        <div>
+          <dt>Breakeven</dt>
+          <dd>{s.breakevens.length ? s.breakevens.map((b) => money(b)).join(' / ') : 'None'}</dd>
+        </div>
+        <div>
+          <dt>{s.netPremium < 0 ? 'Net debit' : 'Net credit'}</dt>
+          <dd>{money(Math.abs(s.netPremium))}</dd>
+        </div>
+      </dl>
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .pf-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--s-3);
+    margin-top: var(--s-3);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border);
+  }
+  dt {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  dd {
+    margin: 0;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .gain {
+    color: var(--gain);
+  }
+  .loss {
+    color: var(--loss);
+  }
+</style>

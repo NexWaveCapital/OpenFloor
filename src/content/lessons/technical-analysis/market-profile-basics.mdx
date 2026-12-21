@@ -1,0 +1,73 @@
+---
+title: Market profile basics
+description: How a market profile records each 30-minute period with a letter at every price it traded, and how to read its point of control, value area, initial balance and tails.
+section: technical-analysis
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Read a market profile chart built from lettered 30-minute periods.
+  - Find the point of control, value area and initial balance on it.
+  - Explain how a time-based profile differs from a volume profile of the same session.
+keyTerms: [market-profile, tpo, initial-balance, value-area, point-of-control, volume-profile]
+related: [technical-analysis/volume-profile-basics, technical-analysis/trading-session-analysis, technical-analysis/vwap-explained]
+sources:
+  - title: Market Profile (MP)
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+  - title: Market profile
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Market_profile
+---
+
+A [volume profile](/technical-analysis/volume-profile-basics/) measures how much traded at each price. A **market profile** measures how long the market spent at each price. The method was devised by J. Peter Steidlmayer, a trader at the Chicago Board of Trade, and it organizes a trading day into a picture of where the market found value and where it moved through quickly.
+
+## Letters instead of candles
+
+The session is cut into periods, usually 30 minutes each, and each period gets a letter: A for the first half hour, B for the second, and so on. For every price a period traded at, its letter is printed in that price's row. Each printed letter is a **TPO**, short for time-price opportunity: a record that the market was at that price during that period.
+
+Stack all the letters to the left and the day forms a sideways histogram of time. Rows with many letters are prices the market kept coming back to. Rows with one letter are prices it visited only briefly.
+
+<TpoChart
+  id="mp-session"
+  scenario="session-5m"
+  step={2}
+  title="Market profile of the same session, in 30-minute letters"
+  desc="Thirteen periods lettered A to M, from 9:30 to 16:00, in rows two index points tall from 4500 to 4534. Period A prints in the rows from 4500 to 4510, B from 4504 to 4514 and C from 4502 to 4512. From period D on, the letters move higher, and the rows from 4516 to 4530 fill with letters D to M. The rows at 4520, 4522 and 4524 have nine letters each, and 4520 is marked as the point of control. The value area runs from 4514 to 4530. The initial balance bracket covers periods A and B, from 4500 to 4514. Only L appears at 4532 and 4534, and only A at 4500."
+  caption="Same simulated session as the volume profile lesson. Each row covers two index points; each letter is one 30-minute period."
+/>
+
+## Reading the chart
+
+- **Point of control:** the row with the most letters, where the market spent the most time. Here three rows (4520, 4522 and 4524) tie with nine letters each. Software has to break the tie somehow; the convention used here picks the row nearest the middle of the day's range, 4520. Other tools may break ties differently, which is a reminder to treat the POC as an area rather than one exact price.
+- **Value area:** the range holding about 70% of all letters, built outward from the point of control. Here it runs from 4514 to 4530 and holds 56 of the day's 77 letters.
+- **Initial balance:** the range of the first two periods, A and B, so the first hour of the session. Here it runs from 4499 to 4514.75. The initial balance shows how far the early traders were willing to push price before the rest of the day began.
+- **Range extension:** any later trading outside the initial balance. Period D (11:00 to 11:30) was the first to trade above it, reaching 4522, and later periods carried the high up to 4533.25 in period L.
+- **Tails:** single letters at the extremes. Only L traded at 4532 and 4534, and only A at 4500. A tail shows a price that was reached and quickly rejected: sellers met the late push to the high, and buyers met the opening low. Some software ignores a tail only one letter long.
+
+## The shape of the day
+
+This profile is thin at the bottom and fat at the top. The market rallied out of the opening range in the morning and then spent the rest of the day trading back and forth higher up, building value between about 4514 and 4530. Traders sometimes call this a P-shaped day. A day that builds value in the middle with tails on both ends looks more like a bell and suggests balance; a long, thin profile with few repeated letters suggests a trending day.
+
+<Callout type="note" title="Time and volume can disagree">
+The volume profile of this same session put its value area at 4509 to 4530, lower than the market profile's 4514 to 4530. The first hour was very busy, so it carries a lot of volume, but it lasted only two periods, so it carries few letters. When the two profiles disagree, the gap tells you something: heavy, brief trading versus long, quieter acceptance. Different row heights also play a part here: one point on the volume profile, two points on this chart.
+</Callout>
+
+## Using it
+
+- Like the volume profile, the previous day's point of control, value area high and value area low are common reference levels for the next session.
+- A day that opens inside the prior value area and stays there is often read as balanced. A day that opens outside it and builds new value there suggests that participants have accepted a new price.
+- The initial balance is a yardstick for the rest of the day. A wide initial balance often leaves less room for range extension; a narrow one leaves more.
+
+None of these readings predict the next move. They describe how the auction went so far, and they work best alongside the price action and volume covered earlier in this track.
+
+<Callout type="note" title="About the name">
+Market Profile is a registered trademark of CME Group. This lesson uses the term to describe the general charting method; this site is not affiliated with or endorsed by CME Group.
+</Callout>
+
+## Key points
+
+- A market profile prints a letter for each 30-minute period at every price it traded.
+- The point of control is the price with the most time; the value area holds about 70% of the letters.
+- The initial balance is the first hour's range; trading beyond it is range extension.
+- Single-letter tails at the extremes mark prices that were quickly rejected.

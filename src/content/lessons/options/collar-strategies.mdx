@@ -1,0 +1,133 @@
+---
+title: Collar strategies
+description: Protecting shares with a put paid for by selling a call. A defined floor and ceiling for little or no net cost. Construction, payoff, breakeven, Greeks, assignment and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build a collar and calculate its maximum profit, maximum loss and breakeven.
+  - Explain how the call's premium pays for the put and what that costs in upside.
+  - Describe the position's Greeks and its low sensitivity to volatility.
+  - Plan for assignment of the short call and for expiration.
+keyTerms: [collar, protective-put, covered-call, premium, breakeven, hedge, assignment]
+related: [options/protective-puts, options/covered-calls, options/synthetic-positions, options/bull-call-spreads]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Collar (Protective Collar)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A collar wraps a stock position between a floor and a ceiling. You own 100 shares, buy a put below the current price for protection, and sell a call above it to pay for the put. It combines a [protective put](/options/protective-puts/) with a [covered call](/options/covered-calls/). When the call's premium fully pays for the put, it is called a zero-cost collar.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position before commissions.
+
+<StrategySummary
+  id="collar-strategies"
+  title="Collar: long 100 shares at $100, long $95 put, short $105 call"
+  legs={[
+    { kind: 'stock', side: 'long', strike: 100, premium: 0, quantity: 100 },
+    { kind: 'put', side: 'long', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={85}
+  max={115}
+  caption="Original diagram. The result is fixed between a $473 loss below $95 and a $527 gain above $105. The breakeven is $99.73."
+/>
+
+## Market outlook
+
+**Holding shares, wanting protection, willing to cap gains.** Typical users have a large gain in a stock they cannot or do not want to sell yet, or face an event they want to be protected through at little cost.
+
+## Construction
+
+Own 100 shares, buy one out-of-the-money put and sell one out-of-the-money call, same expiration. In the example: shares at **$100**, buy the **$95** put for **$0.90**, sell the **$105** call for **$1.17**. Net credit: **$0.27** ($27).
+
+The strikes set the trade-off. A put closer to the money gives a higher floor but costs more, so the call must be sold closer to the money too, lowering the ceiling.
+
+## Maximum profit
+
+**(Call strike − stock cost + net credit) × 100 = ($105 − $100 + $0.27) × 100 = $527**, at or above $105.
+
+## Maximum loss
+
+**(Stock cost − put strike − net credit) × 100 = ($100 − $95 − $0.27) × 100 = $473**, at or below $95, however far the stock falls.
+
+## Breakeven
+
+**Stock cost − net credit = $100 − $0.27 = $99.73.**
+
+## Risk profile
+
+A narrow, fully defined range: at most $473 lost and $527 gained over the month. The model gives about a **52%** chance of finishing above the breakeven. The cost of the protection is mostly the gains given up above $105, not cash. Notice that the shape is the same as a [bull call spread](/options/bull-call-spreads/) with strikes at $95 and $105: by put-call parity, stock plus a long put is a synthetic long call.
+
+## Greeks exposure
+
+- **Delta +51:** about half the exposure of the shares alone.
+- **Gamma −0.60:** close to zero; the put's and call's gammas largely cancel.
+- **Theta +$1.05 a day:** slightly positive, because the call sold is worth more than the put bought.
+- **Vega −$1.24 per point:** nearly neutral.
+
+## Volatility sensitivity
+
+**Nearly neutral.** With the stock at $100, implied volatility rising from 25% to 30% changes the position by about −$6; falling to 20% by about +$7. In practice, out-of-the-money puts often trade at higher implied volatility than equally distant calls, so a real zero-cost collar usually needs a call strike closer to the money than the put strike, or accepts a small debit.
+
+## Time decay
+
+<HorizonChart
+  id="collar-strategies-time"
+  legs={[
+    { kind: 'stock', side: 'long', strike: 100, premium: 0, quantity: 100 },
+    { kind: 'put', side: 'long', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={85}
+  max={115}
+  title="Collar: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Before expiration the floor and ceiling are softer; they take full effect at expiration."
+/>
+
+Time decay is small: the short call's decay roughly offsets the long put's. Many investors roll collars forward each month or quarter, choosing new strikes around the current price.
+
+## Expiration scenarios
+
+| Stock at expiration | Shares | $95 put | $105 call | Profit or loss |
+| --- | --- | --- | --- | --- |
+| $85 | −$1,500 | +$910 | +$117 | −$473 |
+| $95 | −$500 | −$90 | +$117 | −$473 |
+| $97.50 | −$250 | −$90 | +$117 | −$223 |
+| $100 | $0 | −$90 | +$117 | +$27 |
+| $105 | +$500 | −$90 | +$117 | +$527 |
+| $115 | +$1,500 | −$90 | −$883 | +$527 |
+
+Below $95, the put is normally exercised at expiration and the shares are sold at $95. Above $105, the call is normally assigned and the shares are sold at $105. To keep the shares, close or roll the options before expiration.
+
+## Early assignment
+
+The short call can be assigned early, especially if it is deep in the money or before an ex-dividend date. The OIC notes that a call holder is entitled to the dividend if they exercise before the ex-dividend date. Assignment sells your shares at $105, which is the collar's maximum profit, but it can create a taxable sale you were trying to avoid. The long put is yours to exercise and cannot be assigned.
+
+## Worked example
+
+An investor holds 100 shares bought long ago at $40, now trading at $100, and wants protection through a volatile month without selling. They buy the $95 put and sell the $105 call for a $0.27 credit.
+
+- **The stock drops to $82.** The put lets the investor sell at $95. Compared with today's $100 value, the loss is limited to **$473**, instead of $1,800.
+- **The stock rises to $112.** The shares are called away at $105. The gain over today's value is **$527**, instead of $1,200.
+- **The stock ends at $101.** Both options expire worthless. Result: $100 on the shares plus the $27 credit = **$127**.
+
+## Key takeaways
+
+- A collar is long shares, a long protective put and a short covered call.
+- Maximum loss and maximum profit are both fixed by the strikes and the net premium.
+- The call's premium pays for the put; the true cost is the upside above the call strike.
+- Delta is roughly halved; gamma, theta and vega are small.
+- Assignment of the short call sells the shares at the call strike, which may have tax consequences.

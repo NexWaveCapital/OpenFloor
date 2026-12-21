@@ -1,0 +1,103 @@
+---
+title: Initial and maintenance margin
+description: What futures margin really is, who sets it, how initial, maintenance and day-trading margins differ, what triggers a margin call, and why requirements can rise overnight when markets turn volatile.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Distinguish futures margin from a margin loan for stocks.
+  - Explain initial margin, maintenance margin and broker day-trading margin.
+  - Work through a margin call and how it is met.
+  - Explain why and how margin requirements change.
+keyTerms: [initial-margin, maintenance-margin, margin-call, performance-bond, variation-margin, day-trading-margin, clearing-house]
+related: [futures/mark-to-market, futures/leverage, futures/exchanges-and-clearing, futures/notional-value]
+sources:
+  - title: "Margin: Know What's Needed"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed
+  - title: Understanding margin changes
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/articles-and-reports/understanding-margin-changes
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: Financial safeguards
+    publisher: CME Group
+    url: https://www.cmegroup.com/solutions/risk-management/financial-safeguards.html
+---
+
+"Margin" means something different in futures than in stocks. In a stock account, margin is a loan: you borrow money from your broker to buy more shares and pay interest on it. In futures, nobody lends you anything. Margin is a **good-faith deposit**, sometimes called a **performance bond**, that shows you can cover the daily losses your position might produce.
+
+CME Group's introduction to futures stresses that margin is not a down payment. Posting it does not buy you any part of the underlying asset; it only backs your obligation.
+
+## Who sets margin
+
+- **The clearing house** sets the minimum margin for each contract, using risk models that estimate how far the price could move in a day. These are often called exchange margins.
+- **Your broker** must collect at least that minimum and often asks for more, especially from individual traders. This higher figure is the broker's house margin.
+
+Margin figures change with market conditions, which is why this academy does not list current numbers. Check the exchange's margin page and your broker's requirements before trading.
+
+## Initial and maintenance margin
+
+There are two levels to watch:
+
+- **Initial margin** is the amount you need in your account to **open** a position.
+- **Maintenance margin** is the minimum you must **keep** while the position is open. It is lower than initial margin.
+
+Your account's equity changes every day as gains and losses are settled. As long as equity stays above maintenance margin, nothing happens. If it falls below, you receive a margin call.
+
+## How a margin call works
+
+When equity drops below maintenance margin, your broker issues a **margin call**. According to CME Group, meeting it means bringing the account back up to the **initial** margin level, not just to maintenance.
+
+<Example title="A margin call on two Micro E-mini contracts (hypothetical margins)">
+  You deposit **$5,000** and buy 2 Micro E-mini S&P 500 contracts at 6,000.00. Suppose initial margin is $2,200 per contract and maintenance margin is $2,000 per contract.
+
+  - Initial margin for the position: 2 × $2,200 = **$4,400**. You have $5,000, so you can open it.
+  - Maintenance margin: 2 × $2,000 = **$4,000**.
+  - Each point is worth $5 × 2 = **$10** for the whole position.
+
+  Equity falls below $4,000 once you have lost more than $1,000, which is a fall of 100 points to below 5,900.00.
+
+  Suppose the market settles at **5,890.00**: you have lost 110 points × $10 = $1,100, and your equity is **$3,900**. That is below maintenance, so you get a margin call for **$500**, the amount needed to bring the account back to the $4,400 initial level.
+</Example>
+
+You can meet a margin call in two ways: **deposit more money**, or **reduce the position** so that the requirement falls. If you do neither in time, your broker can close positions for you, at market prices, without asking.
+
+<Callout type="warn" title="Brokers may not wait">
+  Many futures brokers monitor accounts in real time and can liquidate positions as soon as equity falls too low, even before a formal margin call. If liquidation leaves your account negative, you owe the broker the deficit.
+</Callout>
+
+## Variation margin
+
+The daily gains and losses that move between accounts are called **variation margin**. Each day, the clearing house collects variation margin from positions that lost value and pays it to positions that gained. Your equity is your deposits plus all variation margin received, minus all variation margin paid. The [Mark-to-market](/futures/mark-to-market/) lesson walks through several days of it.
+
+## Day-trading margin
+
+Many brokers offer much lower margin for positions opened and closed within the same session, sometimes a small fraction of exchange margin. This is a **broker policy**, not an exchange requirement, and it comes with conditions:
+
+- If you hold the position past the broker's cutoff, full overnight (exchange) margin applies, and the broker may close the position automatically if you cannot cover it.
+- A low day-trading margin lets you open a position far larger than your account can safely carry. The margin requirement is the most you are **allowed** to trade, not a guide to what you **should** trade.
+
+## Why margin requirements change
+
+CME Group adjusts margins frequently. When daily price moves become more volatile, it typically raises margins to cover the greater risk, and lowers them when volatility falls. It says it provides at least 24 hours' notice of margin changes, which typically take effect after the close.
+
+That means your requirement can rise even if the price does not move against you.
+
+<Example title="A margin increase with no price change (hypothetical figures)">
+  You hold 2 contracts with $4,300 of equity. Maintenance margin is $2,000 per contract, so you need $4,000 and have room to spare.
+
+  After a volatile week, the exchange raises maintenance margin by 25%, to $2,500 per contract. You now need **$5,000** for the same position, and with $4,300 you are short by $700, so you must add money or cut the position, even though the market did not move against you.
+</Example>
+
+Volatile markets are exactly when margins rise, and also when losses are largest. Leaving a buffer of unused funds in your account protects you from being forced out at the worst moment.
+
+## Key takeaways
+
+- Futures margin is a good-faith deposit, not a loan and not a down payment.
+- The clearing house sets minimum margins; brokers can and often do require more.
+- Initial margin opens a position; falling below maintenance margin triggers a margin call that must restore initial margin.
+- Brokers can liquidate positions without waiting, and you owe any negative balance.
+- Margins rise when volatility rises, so keep a cash buffer well above the minimum.

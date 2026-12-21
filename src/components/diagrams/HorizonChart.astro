@@ -1,0 +1,57 @@
+---
+/**
+ * Profit and loss of a position at several points in time, from today to expiration, using
+ * Black-Scholes with volatility and rates held constant. Shows how time decay and the Greeks
+ * reshape a payoff before expiration, and values calendar and diagonal spreads, whose legs
+ * expire on different dates.
+ */
+import { money, type Leg } from '../../lib/options';
+import { horizonSeries } from '../../lib/horizon';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+
+interface Props {
+  id: string;
+  legs: Leg[];
+  /** Days to expiration for legs that do not set their own. */
+  days: number;
+  /** Days from today at which to draw a curve. 0 is today. */
+  horizons: number[];
+  min?: number;
+  max?: number;
+  vol?: number;
+  rate?: number;
+  title: string;
+  caption?: string;
+}
+
+const { id, legs, days, horizons, vol = 0.25, rate = 0.04, title, caption } = Astro.props;
+const { series, desc, strikes } = horizonSeries(legs, { days, horizons, vol, rate, min: Astro.props.min, max: Astro.props.max });
+
+const opts = {
+  title,
+  desc,
+  xMarks: strikes,
+  yFormat: (n: number) => money(n),
+  xFormat: (n: number) => String(n),
+};
+const svg = lineSvg(series, { ...opts, id, height: 320 });
+const svgSm = lineSvg(series, { ...opts, id: `${id}-sm`, width: 400, height: 300 });
+---
+
+<figure class="chart-figure">
+  <div class="chart-lg"><Fragment set:html={svg} /></div>
+  <div class="chart-sm"><Fragment set:html={svgSm} /></div>
+  <ul class="lc-legend" aria-hidden="true">
+    {
+      series.map((s, i) => (
+        <li>
+          <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+            <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i % SERIES_CLASSES.length]}`} />
+          </svg>
+          {s.label}
+        </li>
+      ))
+    }
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,105 @@
+---
+title: Tick size
+description: The smallest price step each futures contract can trade in, how prices are quoted from stock indexes to Treasury 32nds and grain eighths, and why counting in ticks keeps your stops and costs honest.
+section: futures
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Define tick size and find it for any futures contract.
+  - Read prices quoted in decimals, cents, eighths and 32nds.
+  - Convert any price move into a number of ticks.
+  - Explain why trading costs are best measured in ticks.
+keyTerms: [tick-size, tick-value, point-value, spread, slippage]
+related: [futures/tick-value, futures/point-value, futures/contract-specifications, foundations/bid-ask-spread-and-liquidity]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A futures price cannot move by any amount it likes. Each contract has a **tick size**, the smallest price increment the exchange allows. The E-mini S&P 500 can trade at 6,000.00 or 6,000.25, but never at 6,000.10. Orders at prices that are not on the tick grid are rejected.
+
+## Tick sizes differ by contract
+
+The exchange chooses a tick size that suits the market: small enough for fine pricing, large enough to keep the order book orderly.
+
+| Contract | Price quoted in | Tick size |
+| --- | --- | --- |
+| E-mini and Micro E-mini S&P 500 (ES, MES) | Index points | 0.25 |
+| E-mini and Micro E-mini Nasdaq-100 (NQ, MNQ) | Index points | 0.25 |
+| E-mini and Micro E-mini Dow (YM, MYM) | Index points | 1.00 |
+| E-mini and Micro E-mini Russell 2000 (RTY, M2K) | Index points | 0.10 |
+| WTI crude oil (CL, MCL) | Dollars per barrel | $0.01 |
+| Natural gas (NG) | Dollars per million British thermal units | $0.001 |
+| Gold (GC, MGC) | Dollars per troy ounce | $0.10 |
+| Silver (SI) | Dollars per troy ounce | $0.005 |
+| 10-year Treasury note (ZN) | Points and 32nds of a point | Half of 1/32 (1/64 of a point) |
+| Treasury bond (ZB) | Points and 32nds of a point | 1/32 of a point |
+| Euro FX (6E) | U.S. dollars per euro | $0.00005 |
+| Corn (ZC) | Cents per bushel | 1/4 cent |
+| Bitcoin (BTC, MBT) | Dollars per bitcoin | $5 |
+
+*CME Group contract terms, as summarized in this academy's contract reference. Always confirm on the exchange's page.*
+
+## Counting ticks
+
+To turn a price move into ticks, divide it by the tick size:
+
+**Ticks = price move ÷ tick size**
+
+<Example title="Converting moves into ticks">
+  - **E-mini S&P 500:** 6,000.00 to 6,003.75 is a 3.75-point move. 3.75 ÷ 0.25 = **15 ticks**.
+  - **Crude oil:** $71.20 to $70.85 is a $0.35 move. 0.35 ÷ 0.01 = **35 ticks**.
+  - **Russell 2000:** 2,250.0 to 2,251.5 is a 1.5-point move. 1.5 ÷ 0.10 = **15 ticks**.
+  - **Gold:** $4,000.0 to $3,996.5 is a $3.50 move. 3.50 ÷ 0.10 = **35 ticks**.
+</Example>
+
+## Unusual price formats
+
+Most contracts are quoted in plain decimals, but two important families use fractions.
+
+**Treasury futures** are quoted in points and 32nds of a point. A bond future at **118-16** is at 118 and 16/32, or 118.5. The 10-year note future trades in half-32nds, so you may see a price such as 110-16.5, which some platforms show as 110'165 or 110-16+.
+
+**Grain futures** are quoted in cents per bushel, with the fraction shown in eighths of a cent. Corn at **452'2** is 452 and 2/8 cents, or $4.5225 per bushel. Since corn's tick is 1/4 cent, the fraction is always 0, 2, 4 or 6.
+
+If a price looks strange on your platform, check the display format before placing an order.
+
+## Why ticks matter more than points
+
+Thinking in ticks keeps your attention on what actually costs you money.
+
+### The spread is usually one tick or more
+
+In a busy contract such as the E-mini S&P 500, the bid and ask are usually one tick apart during active hours. That means buying at the ask and selling at the bid costs at least one tick before anything else. In quieter contracts, or overnight, the spread can be several ticks.
+
+### Costs are measured in ticks
+
+<Example title="What a small target is up against (hypothetical costs)">
+  A trader in Micro E-mini S&P 500 futures (tick value $1.25) aims to make **4 ticks** ($5.00) per trade.
+
+  - Crossing a one-tick spread: **$1.25**.
+  - Commissions and exchange fees of $1.00 per side, or **$2.00** round trip (a hypothetical figure; check your broker).
+  - Total cost: **$3.25**, or **2.6 ticks**.
+
+  More than half of the hoped-for 4-tick gain goes to costs, before any slippage. A target of 20 ticks makes the same costs about 13% of the gain.
+</Example>
+
+### Stops and targets in ticks
+
+Platforms let you set stops and targets a number of ticks from your entry. That is convenient, but it can hide the dollars: 20 ticks is $25 on MES and $250 on ES. Always translate ticks into dollars with the [tick value](/futures/tick-value/).
+
+## Key takeaways
+
+- The tick size is the smallest price step a contract can trade in; orders off the tick grid are rejected.
+- Ticks = price move ÷ tick size.
+- Treasury futures are quoted in 32nds and grains in eighths of a cent, so read the format carefully.
+- The bid-ask spread and trading costs are best counted in ticks, and they can swallow small targets.
+- Ticks only mean something in dollars once you know the tick value.

@@ -1,0 +1,171 @@
+---
+import type { TrackStatus } from '../../lib/content';
+import Icon from '../ui/Icon.astro';
+import LevelBadge from '../ui/LevelBadge.astro';
+
+interface Props {
+  track: TrackStatus;
+  /** Heading level for the track title. */
+  as?: 'h2' | 'h3';
+}
+
+const { track, as: Heading = 'h3' } = Astro.props;
+const total = track.topics.length;
+---
+
+<section class="track" id={track.id} aria-labelledby={`${track.id}-title`}>
+  <header class="track-head">
+    <div>
+      <div class="cluster track-meta">
+        <LevelBadge level={track.level} />
+        <span class="count num">{track.published} of {total} lessons live</span>
+      </div>
+      <Heading id={`${track.id}-title`} class="track-title">{track.title}</Heading>
+      <p class="track-summary">{track.summary}</p>
+    </div>
+    <div class="meter" aria-hidden="true"><span style={`width:${(track.published / total) * 100}%`}></span></div>
+  </header>
+  <ol class="topics" role="list">
+    {
+      track.topics.map((topic) =>
+        topic.href ? (
+          <li class="topic topic--live">
+            <a href={topic.href} data-progress-id={topic.lesson!.id}>
+              <span class="dot" aria-hidden="true">
+                <Icon name="check" size={14} />
+              </span>
+              <span class="topic-title">{topic.title}</span>
+              <span class="topic-meta">
+                <Icon name="clock" size={14} /> {topic.lesson!.data.minutes} min
+              </span>
+            </a>
+          </li>
+        ) : (
+          <li class="topic topic--soon">
+            <span class="dot" aria-hidden="true" />
+            <span class="topic-title">{topic.title}</span>
+            <span class="topic-meta">In development</span>
+          </li>
+        ),
+      )
+    }
+  </ol>
+</section>
+
+<style>
+  .track {
+    padding: var(--s-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .track-head {
+    display: grid;
+    gap: var(--s-4);
+    margin-bottom: var(--s-5);
+  }
+  .track-meta {
+    --cluster-gap: var(--s-2);
+  }
+  .count {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  .track-title {
+    margin-top: var(--s-2);
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .track-summary {
+    margin-top: var(--s-1);
+    color: var(--ink-muted);
+  }
+  .meter {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--bg-subtle);
+    overflow: hidden;
+  }
+  .meter span {
+    display: block;
+    height: 100%;
+    min-width: 6px;
+    border-radius: inherit;
+    background: var(--tone, var(--brand));
+  }
+  .topics {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 2px var(--s-6);
+  }
+  .topic > a,
+  .topic--soon {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 44px;
+    padding: 0.45rem 0.5rem;
+    margin-inline: -0.5rem;
+    border-radius: var(--radius-sm);
+  }
+  .topic > a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .topic > a:hover {
+    background: var(--bg-subtle);
+  }
+  .topic > a:hover .topic-title {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .dot {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border-radius: 50%;
+    border: 1.5px dashed var(--border-strong);
+  }
+  .topic--live .dot {
+    border: 2px solid var(--tone, var(--brand));
+    color: transparent;
+  }
+  .topic--live a[data-done] .dot {
+    background: var(--tone, var(--brand));
+    color: var(--on-brand);
+  }
+  .topic-title {
+    flex: 1;
+    font-weight: 550;
+    line-height: 1.35;
+  }
+  .topic--soon .topic-title {
+    color: var(--ink-subtle);
+    font-weight: 450;
+  }
+  .topic-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  @media (min-width: 760px) {
+    .track-head {
+      grid-template-columns: minmax(0, 1fr) 200px;
+      align-items: end;
+    }
+    .meter {
+      margin-bottom: var(--s-2);
+    }
+  }
+</style>

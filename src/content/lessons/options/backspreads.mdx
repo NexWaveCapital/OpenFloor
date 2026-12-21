@@ -1,0 +1,138 @@
+---
+title: Backspreads
+description: Selling one option and buying more options at a further strike, often for a credit, to profit from a large move. The opposite of a ratio spread. Construction, payoff, breakevens, Greeks and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build a 1×2 call backspread and calculate its maximum loss and breakevens.
+  - Explain why the worst outcome is a moderate move to the long strike.
+  - Describe its Greeks and its exposure to volatility and time.
+  - Compare it with a long call and with a ratio spread.
+keyTerms: [backspread, ratio-spread, breakeven, gamma, vega, theta, assignment]
+related: [options/ratio-spreads, options/long-calls, options/straddles, options/bull-call-spreads]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Long Ratio Call Spread
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/long-ratio-call-spread
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A backspread sells one option and buys a larger number of options at a strike further out of the money, all with the same expiration. A 1×2 call backspread sells one call and buys two calls at a higher strike. It is the [ratio spread](/options/ratio-spreads/) turned around: unlimited profit on a big rally, a small credit kept if the stock falls, and the largest loss if the stock rises only to the long strike. The OIC calls it a long ratio call spread and describes it as a bear call spread combined with a long call.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position before commissions.
+
+<StrategySummary
+  id="backspreads"
+  title="1×2 call backspread: short one $100 call, long two $105 calls"
+  legs={[
+    { kind: 'call', side: 'short', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 105, premium: 1.17, quantity: 2 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={90}
+  max={120}
+  caption="Original diagram. Below $100 the $68 credit is kept. The worst case is a $432 loss at exactly $105. Above the $109.32 breakeven, the profit grows by $100 for each $1 rise, without limit."
+/>
+
+## Market outlook
+
+**Strongly bullish or expecting a sharp move**, with some protection if you are wrong about the direction. A put backspread (sell one put, buy two lower-strike puts) is the bearish mirror image.
+
+## Construction
+
+Sell one lower-strike call and buy two higher-strike calls, same expiration. In the example: sell the **$100** call for **$3.02** and buy two **$105** calls for **$1.17** each ($2.34). Net credit: **$0.68** ($68). Every short call is covered by a long call, so there is no uncovered leg.
+
+## Maximum profit
+
+**Unlimited** above the upper breakeven: one net long call keeps gaining. If the stock falls below $100, the profit is the **$68** credit.
+
+## Maximum loss
+
+**(Width − net credit) × 100 = ($5 − $0.68) × 100 = $432**, with the stock exactly at $105 at expiration.
+
+## Breakeven
+
+- **Lower:** short strike + net credit = $100 + $0.68 = **$100.68**
+- **Upper:** long strike + maximum loss per share = $105 + $4.32 = **$109.32**
+
+## Risk profile
+
+The model gives about a **64%** chance of profit, most of it from keeping the small credit if the stock stays below $100.68. The payoff is shaped for a big move up: a moderate rise to around $105 is the worst outcome.
+
+| Stock at expiration | Long $105 call alone (cost $117) | Backspread (credit $68) |
+| --- | --- | --- |
+| $95 | −$117 | +$68 |
+| $105 | −$117 | −$432 |
+| $115 | +$883 | +$568 |
+| $125 | +$1,883 | +$1,568 |
+
+Compared with simply buying a call, the backspread wins when the stock falls and loses more in the middle.
+
+## Greeks exposure
+
+- **Delta +2:** about neutral at entry; it grows positive as the stock rallies.
+- **Gamma +3.76:** long gamma: large moves help.
+- **Theta −$3.24 a day:** time hurts, because you are net long options.
+- **Vega +$7.72 per point:** long volatility.
+
+## Volatility sensitivity
+
+**Long volatility.** With the stock at $100, implied volatility rising from 25% to 30% adds about $41; falling to 20% costs about $35. Backspreads are often considered when implied volatility is low, so the extra long options are relatively cheap.
+
+## Time decay
+
+<HorizonChart
+  id="backspreads-time"
+  legs={[
+    { kind: 'call', side: 'short', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 105, premium: 1.17, quantity: 2 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={90}
+  max={120}
+  title="Call backspread: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. The dip at $105 deepens as expiration approaches; halfway through, a move to $110 already shows about $180 of profit."
+/>
+
+Time is the enemy in the middle of the range. If the big move does not come, decay pulls the position toward its worst case at the long strike.
+
+## Expiration scenarios
+
+| Stock at expiration | Short $100 call | Two long $105 calls | Profit or loss |
+| --- | --- | --- | --- |
+| $95 | $0 | $0 | +$68 |
+| $100 | $0 | $0 | +$68 |
+| $102.50 | −$2.50 | $0 | −$182 |
+| $105 | −$5.00 | $0 | −$432 |
+| $110 | −$10.00 | +$10.00 | +$68 |
+| $115 | −$15.00 | +$20.00 | +$568 |
+| $120 | −$20.00 | +$30.00 | +$1,068 |
+
+## Early assignment
+
+The short $100 call can be assigned early if it is deep in the money or before an ex-dividend date. If assigned, you are short 100 shares, covered by your two long calls; exercising one of them delivers the shares, though selling a long call and buying the shares usually keeps more time value. The OIC notes there is no definitive way to know when a holder will exercise.
+
+## Worked example
+
+A trader expects a $100 stock to break out sharply after a product launch, and opens the 1×2 call backspread for a $0.68 credit.
+
+- **The stock jumps to $118 by expiration.** The two long calls are worth $13 each ($2,600) and the short call costs $18 ($1,800) to settle. Profit: $2,600 − $1,800 + $68 = **$868**.
+- **The launch disappoints and the stock falls to $96.** Everything expires worthless. Profit: the **$68** credit.
+- **The stock drifts to $105.** The worst case: **−$432**.
+
+## Key takeaways
+
+- A 1×2 call backspread sells one call and buys two calls at a higher strike, often for a credit.
+- It has unlimited upside, keeps the credit on a fall and loses most at the long strike.
+- It is long gamma and long vega and pays time decay.
+- It is the reverse of a ratio spread and has no uncovered legs.
+- It suits a view that a large move is coming, not a gradual drift.

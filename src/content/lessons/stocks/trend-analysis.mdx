@@ -1,0 +1,86 @@
+---
+title: Trend analysis
+description: Reading a stock's trend together with the market's. Covers working from market to sector to stock, and building a relative-strength line, with an example of a stock that held up during a 9% index correction.
+section: stocks
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Check the market and sector trend before judging a single stock's trend.
+  - Build and read a relative-strength line that compares a stock with an index.
+  - Describe what relative strength can and cannot tell you.
+keyTerms: [trend, relative-strength, swing-high, swing-low, etf]
+related: [technical-analysis/trend-identification, technical-analysis/higher-highs-and-higher-lows, technical-analysis/multi-timeframe-analysis, stocks/moving-averages]
+sources:
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+  - title: Fundamental Analysis vs Technical Analysis
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/fundamental-analysis-vs-technical-analysis.html
+---
+
+[Trend identification](/technical-analysis/trend-identification/) shows how to read a trend from swing highs and lows. With stocks there is an extra question: is the stock trending on its own strength, or is it being carried by the market? Two stocks can both rise 10% in a month while one of them did much better than the market and the other did worse.
+
+## Work from the top down
+
+Much of the time, most stocks move with the broad market and with their sector. A practical order of reading is:
+
+1. **The market:** the trend of a broad index, such as one covering large U.S. companies.
+2. **The sector:** the trend of the stock's industry group, often read from a sector ETF.
+3. **The stock:** its own structure of highs and lows.
+
+When all three agree, a trade goes with the tide. When the stock is rising while its market and sector fall, it is showing unusual strength, or it may be about to be pulled down with them. Comparing the stock with the index makes that question measurable.
+
+## The relative-strength line
+
+A **relative-strength line** divides the stock's price by the index level each day. To make it readable, the first value is set to 100. If the line rises, the stock is doing better than the index; if it falls, the stock is doing worse, whatever the price itself is doing. This is a different thing from the RSI, an oscillator that compares a market only with its own recent moves.
+
+<CandleChart
+  id="ta-index"
+  scenario="index-daily"
+  digits={0}
+  title="The index: a correction of about 9%"
+  desc="One hundred days of a broad stock index. It rises from about 4,000 to a high of 4,254.89 on day 37, falls 9.3% to 3,860.53 on day 57, and recovers to 4,246.46 by day 100, still a little below its high."
+  markers={[{ i: 36, label: 'High', at: 'high' }, { i: 56, label: 'Low', at: 'low' }]}
+/>
+
+<CandleChart
+  id="ta-leader"
+  scenario="leader-stock"
+  panel="rs:index-daily"
+  title="A stock that held up, with its relative strength against the index"
+  desc="The same hundred days for one stock. It rises from 40.01 to a high of 44.87 on day 41, dips only 4.2% to 43.00 on day 51 while the index corrects, first closes above its old high on day 70 and ends at 51.26. In the lower panel, the relative-strength line starts at 100, makes a new high on day 45, reaches 112.8 at the index low on day 57 and ends at 120.7."
+  levels={[{ price: 44.87, label: 'Prior high 44.87', kind: 'resistance', from: 40, to: 75, labelAt: 'end' }]}
+  markers={[{ i: 69, label: 'Breakout', at: 'low' }]}
+/>
+
+## Reading the example
+
+- **The index** fell 9.3% from its high on day 37 to its low on day 57. By day 100 it had recovered most of the drop but had not closed above its high.
+- **The stock** fell only 4.2% from its high, and its low came on day 51, six days before the index found its low.
+- **The relative-strength line** made a new high on day 45. At that point the stock's price, at 43.95, was still below its day-41 high. The line kept rising through the index's correction, to 112.8 at the index low.
+- **The breakout:** the stock first closed above its old high on day 70, at 44.91. By then its relative strength had been rising for weeks.
+
+Over the hundred days the stock gained 28.1% and the index 6.1%. The relative-strength line showed the difference long before the price breakout did, because it was measuring how the stock behaved while the market was under pressure.
+
+## What relative strength tells you, and what it does not
+
+Relative strength describes the past. Stocks that have led the market can keep leading for a while, and many traders prefer to buy strength rather than weakness, but leaders also fall, sometimes hard, when the market turns or their own news disappoints.
+
+Some cautions:
+
+- **Defensive strength:** during a decline, stocks in steady industries often hold up better than the market. A rising line then reflects the type of business, not a new uptrend in demand for the shares.
+- **A rising price with a falling line:** the stock is going up, but less than the market. It is being carried by the tide.
+- **The right benchmark:** compare a stock with its own market and sector. A small company measured against a large-company index can look strong or weak for reasons that have nothing to do with the company.
+
+## Combine it with structure
+
+Relative strength works best alongside the tools from the Technical Analysis track: swing highs and lows for [structure](/technical-analysis/higher-highs-and-higher-lows/), a longer time frame for [context](/technical-analysis/multi-timeframe-analysis/), and the [50-day and 200-day averages](/stocks/moving-averages/) that many stock investors watch.
+
+## Key points
+
+- Read the market and the sector before the stock; most stocks move with them much of the time.
+- A relative-strength line divides the stock by an index. Rising means outperforming, whatever the price does.
+- A stock that holds up while its index corrects, with a relative-strength line making new highs, is showing unusual demand.
+- Relative strength describes the past and depends on the benchmark you choose.

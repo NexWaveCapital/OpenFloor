@@ -1,0 +1,85 @@
+---
+title: Point of control
+description: The point of control is the price with the most trading in a session. Why its exact value depends on the method, how it moves during the day, how it compares with VWAP, and what traders mean by a naked POC.
+section: futures
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Explain why volume-based and time-based points of control, and different row sizes, give different values.
+  - Describe how a developing point of control moves during a session and what a lagging POC suggests.
+  - Compare the point of control with VWAP for the same session.
+  - Identify naked points of control from a series of sessions and state the limits of using them.
+keyTerms: [point-of-control, naked-poc, value-area, volume-profile, market-profile, vwap]
+related: [futures/volume-profile, futures/value-area, futures/market-profile, futures/vwap-for-futures-traders]
+sources:
+  - title: Market Profile (MP)
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+  - title: Market profile
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Market_profile
+---
+
+The **point of control** (POC) is the price where a session did the most business: the most volume in a [volume profile](/futures/volume-profile/), or the most TPO letters in a [market profile](/futures/market-profile/). It is the centre that the [value area](/futures/value-area/) is built around, and futures traders often carry the previous session's POC forward as a reference level.
+
+## One session, four answers
+
+The regular-hours session used in the previous lessons has a POC of:
+
+| Method | Point of control |
+| --- | --- |
+| Volume, one-point rows | 6,026 |
+| Volume, one-tick rows (0.25 points) | 6,025.75 |
+| Time (TPO letters), two-point rows | 6,026 |
+| Time (TPO letters), one-point rows | 6,025 |
+
+All four fall within one point of each other, in the area where the afternoon traded for three hours. That is the useful information: the market's busiest prices were around 6,025 to 6,026. Treat the POC as a small zone rather than an exact price, and use the same method each day so that your levels are comparable.
+
+## The developing POC
+
+During the session, the POC is recalculated as trades come in. In this session it stayed at **6,013** from the first hour until after 13:30, even though price last traded there at 10:30 and spent the afternoon between 6,021.50 and 6,029, about 8 to 16 points higher. By 14:30 it had moved to 6,025, and it finished at 6,026.
+
+A POC that lags far behind price means the market has moved but has not yet done most of its trading at the new prices. If price falls back toward the old POC, traders read that as a failed move. If volume keeps building at the new prices and the POC moves up to meet them, the new area has been accepted.
+
+## POC and VWAP
+
+Both the POC and [VWAP](/futures/vwap-for-futures-traders/) describe where a session's trading was centred, in different ways:
+
+- **VWAP** is the average price of every contract traded, weighted by volume.
+- **The POC** is the single busiest price, the most common one rather than the average.
+
+In this session the POC was 6,026 and the regular-hours VWAP at the close was 6,021.14, almost 5 points lower. The heavy trading of the first hour at 6,008.75 to 6,016.75 pulls the average down, but it does not change which single price was busiest. When the two are far apart, the session's volume was lopsided, with one large concentration and a smaller, separate one.
+
+## Naked points of control
+
+A **naked POC** (also called a virgin POC) is an earlier session's POC that price has not traded at since. Some traders mark them as possible targets or reaction areas.
+
+<Example title="Finding naked POCs over five sessions (hypothetical earlier days)">
+
+  | Session | Range | POC | Revisited later |
+  | --- | --- | --- | --- |
+  | Monday | 5,950 to 5,975 | 5,962 | Yes, on Wednesday |
+  | Tuesday | 5,978 to 6,004 | 5,988 | No |
+  | Wednesday | 5,960 to 5,983 | 5,975 | No |
+  | Thursday | 5,996 to 6,020 | 6,013 | Yes, on Friday |
+  | Friday (this lesson's session) | 6,008.75 to 6,029 | 6,026 | Not yet |
+
+  At Friday's close, Tuesday's POC at 5,988 and Wednesday's at 5,975 are naked: no later session's range has included them. Monday's POC was crossed on Wednesday, and Thursday's at 6,013 was crossed early on Friday. Friday's own POC becomes a reference for the next session.
+</Example>
+
+The idea behind watching naked POCs is that a price where the market once did heavy business may attract trading again. Keep the limits in mind:
+
+- There is no rule that price must return. After a strong trend, naked POCs can stay untouched for months.
+- A naked POC far below the current price says nothing about when or whether price will get there.
+- POCs from an expired contract month must be shifted by the roll difference or dropped.
+
+Use them as places to watch for a reaction, alongside price action, not as targets to trade toward.
+
+## Key points
+
+- The POC is the busiest price in a profile, by volume or by time.
+- Its exact value depends on the method and row size; treat it as a small zone.
+- The developing POC can lag price for hours after a move, until volume builds at the new prices.
+- The POC is the busiest price and VWAP the average price; a large gap between them shows lopsided volume.
+- Naked POCs are earlier POCs not yet revisited; they are reference points, not predictions.

@@ -1,0 +1,186 @@
+---
+/**
+ * The standard block at the top of every options strategy lesson: how the position is built,
+ * its payoff at expiration (with maximum profit, maximum loss and breakevens calculated from the
+ * legs), optional position Greeks at entry, and a link that opens the same position in the
+ * payoff calculator. All numbers come from the legs, so the text and the chart cannot disagree.
+ *
+ * When the legs expire on different dates (calendar and diagonal spreads) there is no single
+ * expiration payoff: the chart then shows model profit and loss at the near-term expiration and
+ * today, which needs `greeks` for the volatility and rate, and the calculator link is left out
+ * because the calculator handles one expiration only.
+ */
+import { encodeLegs, hasMixedExpirations, money, type Leg } from '../../lib/options';
+import { positionGreeks } from '../../lib/pricing';
+import HorizonChart from './HorizonChart.astro';
+import PayoffChart from './PayoffChart.astro';
+
+interface Props {
+  id: string;
+  legs: Leg[];
+  title: string;
+  caption: string;
+  min?: number;
+  max?: number;
+  /** Market assumptions for the Greeks table, at the moment the position is opened. */
+  greeks?: { spot: number; days: number; vol: number; rate?: number };
+}
+
+const { id, legs, title, caption, min, max, greeks } = Astro.props;
+
+const action = (l: Leg) => (l.side === 'long' ? 'Buy' : 'Sell');
+const what = (l: Leg) =>
+  l.kind === 'stock'
+    ? `${l.quantity.toLocaleString('en-US')} shares`
+    : `${l.quantity} ${l.kind}${l.quantity === 1 ? '' : 's'}`;
+const price = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+const g = greeks ? positionGreeks(legs, { ...greeks, rate: greeks.rate ?? 0 }) : null;
+const signed = (n: number, digits = 2) => {
+  const r = Number(n.toFixed(digits));
+  const s = Math.abs(r).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return r > 0 ? `+${s}` : r < 0 ? `−${s}` : s;
+};
+const signedMoney = (n: number) => (Math.abs(n) < 0.005 ? '$0.00' : money(Math.round(n * 100) / 100, { sign: true }));
+const deltaText = g
+  ? `${g.delta >= 0 ? 'Gains' : 'Loses'} about ${money(Math.abs(Math.round(g.delta * 100) / 100))} for each $1 rise in the underlying, and the reverse for a fall` +
+    (Math.abs(Math.round(g.delta)) >= 1 ? `, much like ${Math.abs(Math.round(g.delta))} shares ${g.delta >= 0 ? 'long' : 'short'}.` : '.')
+  : '';
+const calcHref = `/tools/option-payoff-calculator/?legs=${encodeLegs(legs)}`;
+const mixed = hasMixedExpirations(legs);
+if (mixed && !greeks) throw new Error(`StrategySummary ${id}: legs with different expirations need the greeks prop`);
+const showDays = legs.some((l) => l.days !== undefined);
+const frontDays = Math.min(...legs.filter((l) => l.kind !== 'stock').map((l) => l.days ?? greeks?.days ?? 0));
+---
+
+<div class="strategy-summary">
+  <table>
+    <caption>How the position is built</caption>
+    <thead>
+      <tr>
+        <th scope="col">Leg</th>
+        <th scope="col">Action</th>
+        <th scope="col">Strike or price</th>
+        {showDays && <th scope="col">Expiration</th>}
+        <th scope="col">Premium per share</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        legs.map((l, i) => (
+          <tr>
+            <td>{i + 1}</td>
+            <td>
+              {action(l)} {what(l)}
+            </td>
+            <td>{price(l.strike)}</td>
+            {showDays && <td>{l.kind === 'stock' ? 'None' : `${l.days ?? greeks?.days} days`}</td>}
+            <td>{l.kind === 'stock' ? 'None' : `${price(l.premium)} ${l.side === 'long' ? 'paid' : 'received'}`}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  {
+    mixed && greeks ? (
+      <HorizonChart
+        id={id}
+        legs={legs}
+        days={greeks.days}
+        horizons={[frontDays, 0]}
+        min={min}
+        max={max}
+        vol={greeks.vol}
+        rate={greeks.rate ?? 0}
+        title={title}
+        caption={caption}
+      />
+    ) : (
+      <PayoffChart id={id} legs={legs} min={min} max={max} title={title} caption={caption} />
+    )
+  }
+
+  {
+    g && greeks && (
+      <table>
+        <caption>
+          Position Greeks at entry (model estimate: underlying at {price(greeks.spot)}, {frontDays} days to{' '}
+          {mixed ? 'the near-term expiration' : 'expiration'}, {Math.round(greeks.vol * 100)}% volatility)
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Greek</th>
+            <th scope="col">Value</th>
+            <th scope="col">What it means for this position</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Delta</td>
+            <td>{signed(g.delta, 1)}</td>
+            <td>{deltaText}</td>
+          </tr>
+          <tr>
+            <td>Gamma</td>
+            <td>{signed(g.gamma, 2)}</td>
+            <td>{g.gamma >= 0 ? 'Delta grows as the underlying rises and shrinks as it falls: moves help.' : 'Delta moves against you as the underlying moves: large moves hurt.'}</td>
+          </tr>
+          <tr>
+            <td>Theta</td>
+            <td>{signedMoney(g.theta)} a day</td>
+            <td>{g.theta >= 0 ? 'Time passing adds value, all else equal.' : 'Time passing costs money, all else equal.'}</td>
+          </tr>
+          <tr>
+            <td>Vega</td>
+            <td>{signedMoney(g.vega)} per vol point</td>
+            <td>{g.vega >= 0 ? 'Rising implied volatility helps; falling volatility hurts.' : 'Falling implied volatility helps; rising volatility hurts.'}</td>
+          </tr>
+        </tbody>
+      </table>
+    )
+  }
+
+  {
+    !mixed && (
+      <p class="strategy-calc">
+        <a href={calcHref}>Open this position in the payoff calculator</a> to change the strikes, premiums and quantities.
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .strategy-summary {
+    margin-block: 1.75em;
+  }
+  .strategy-summary table {
+    margin-block: 0 1.25em;
+  }
+  /* These tables are short enough to fit a phone screen if their text wraps, which keeps
+     the captions readable instead of scrolling them out of view. */
+  @media (max-width: 700px) {
+    .strategy-summary table {
+      display: table;
+      overflow: visible;
+    }
+    .strategy-summary thead th {
+      white-space: normal;
+    }
+    .strategy-summary th,
+    .strategy-summary td {
+      padding: 0.5rem 0.6rem;
+    }
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding-bottom: var(--s-2);
+  }
+  .strategy-calc {
+    font-size: var(--text-sm);
+  }
+</style>

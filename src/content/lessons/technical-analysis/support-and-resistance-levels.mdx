@@ -1,0 +1,76 @@
+---
+title: Support and resistance levels
+description: Where support and resistance come from, how to draw them as zones rather than thin lines, what makes a level stronger, and why broken resistance often becomes support.
+section: technical-analysis
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Find support and resistance from swing points, round numbers and prior ranges.
+  - Draw levels as zones and judge their strength.
+  - Explain role reversal, when broken resistance becomes support and the reverse.
+keyTerms: [support, resistance, role-reversal, trading-range, swing-high, swing-low, breakout]
+related: [technical-analysis/supply-and-demand, technical-analysis/breakouts-and-retests, risk-management/stop-loss-placement]
+sources:
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+  - title: Fundamental Analysis vs Technical Analysis
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/fundamental-analysis-vs-technical-analysis.html
+---
+
+**Support** is a price area below the market where declines have tended to stop. **Resistance** is a price area above the market where advances have tended to stop. They are the most widely used ideas in technical analysis, and the reason is practical: they tell you where to expect a reaction, which is where entries, exits and stops belong.
+
+## Why levels form
+
+Levels form because people remember prices. Traders who sold at 44 and watched the market rally may buy if it comes back there. Traders who bought at the top of a range and are under water may sell to get out at breakeven when price returns. Orders cluster at round numbers and at recent highs and lows. None of this is guaranteed, but it happens often enough that a level touched several times tends to matter again.
+
+## Where to look
+
+- **Swing highs and lows**, especially where several line up at the same price.
+- **The edges of a range**, where price has turned repeatedly.
+- **Round numbers**, such as 50 or 100, where many orders are placed.
+- **The previous day's or week's high and low**, which many short-term traders watch.
+- **Moving averages** on longer timeframes, which some traders treat as dynamic support or resistance.
+
+<CandleChart
+  id="sr-range"
+  scenario="range-breakout"
+  volume
+  title="Support, resistance and role reversal"
+  desc="Sixty days. For the first 35 days price swings between support near 40.4 and resistance near 44.4, touching each three times. Around day 38 it breaks above resistance on heavy volume and rises to about 47. A pullback around day 48 stops at about 44.5, right at the old resistance, on light volume, and price then climbs to about 49."
+  levels={[
+    { price: 44.4, label: 'Resistance, later support', kind: 'resistance', to: 49 },
+    { price: 40.4, label: 'Support', kind: 'support', to: 35 },
+  ]}
+  markers={[{ i: 47, label: 'Retest holds', at: 'low' }]}
+/>
+
+## Zones, not lines
+
+In the chart, the three peaks in the range reach 44.21, 44.55 and 44.19. The troughs reach 40.27, 40.24 and 40.69. No single price holds exactly, which is normal. Draw a level as a **zone**, here roughly 44.2 to 44.6 for resistance and 40.2 to 40.7 for support, and expect price to poke into it or slightly through it.
+
+## What makes a level stronger
+
+- **More touches.** A level that has turned price three times is more widely noticed than one that has turned it once.
+- **Sharp reactions.** A level from which price moved away quickly shows strong interest there.
+- **Volume.** Heavy trading at or near the level means many participants have positions tied to it.
+- **Recency and timeframe.** Levels from recent weeks, and from daily or weekly charts, carry more weight than old or very short-term ones.
+
+A level touched too many times can also weaken: each test absorbs some of the orders that were defending it.
+
+## Role reversal
+
+When resistance breaks, it often becomes support, and broken support often becomes resistance. In the chart, the area near 44.4 capped three rallies. After the breakout, the pullback stopped around 44.5, right on top of it, on light volume. Traders who missed the breakout buy the retest, and those who sold short in the range may buy back their positions there.
+
+<Example title="Planning a trade around a retest">
+Suppose you want to buy the retest of the old resistance. A buy near 44.80 with a stop below the zone, at 43.90, risks 0.90 per share. If the next target is the breakout high near 47.20, the potential reward is 2.40, a [risk-reward ratio](/risk-management/risk-reward-ratio/) of about 2.7 to 1. If price instead falls back into the old range, the breakout has failed and the stop takes you out.
+</Example>
+
+## Key points
+
+- Support stops declines; resistance stops advances. Both come from traders' memories and orders.
+- Find levels at swing points, range edges, round numbers and prior highs and lows.
+- Draw zones, and judge strength by touches, reactions, volume and timeframe.
+- Broken resistance often turns into support, and the reverse; retests are where that shows.

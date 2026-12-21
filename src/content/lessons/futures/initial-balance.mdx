@@ -1,0 +1,105 @@
+---
+title: Initial balance
+description: The initial balance is the range of the first hour of regular trading. How to mark it, judge its width, measure range extension in multiples of the first hour's range, and read a session from it.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Mark the initial balance of an equity index future and measure its width.
+  - Judge whether an initial balance is wide or narrow by comparing it with recent sessions.
+  - Measure range extension in multiples of the initial balance and follow it through a session.
+  - Explain what one-sided, two-sided and no range extension suggest about the day.
+keyTerms: [initial-balance, range-extension, opening-range, market-profile, value-area, regular-trading-hours]
+related: [futures/opening-range, futures/market-profile, futures/value-area, technical-analysis/trading-session-analysis]
+sources:
+  - title: Market Profile (MP)
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+  - title: Market profile
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Market_profile
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+---
+
+The **initial balance** (IB) is the high and low of the first hour of a session. In a [market profile](/futures/market-profile/) it is the range of the first two 30-minute periods, A and B. For equity index futures it is almost always measured on regular trading hours, from 9:30 to 10:30 a.m. Eastern.
+
+The first hour is when the most participants are active, and it often sets the range that the rest of the day is measured against. Trading beyond it later in the day is called **range extension**.
+
+## Marking the initial balance
+
+The chart shows the simulated regular-hours session from the profile lessons, with its initial balance and two extension levels.
+
+<CandleChart
+  id="ib-session"
+  scenario="futures-ib-5m"
+  volume
+  digits={2}
+  spans={[{ from: 0, to: 11, label: 'First hour' }]}
+  levels={[
+    { price: 6024.75, label: '+100% of IB 6,024.75', kind: 'neutral', labelAt: 'start' },
+    { price: 6020.75, label: '+50% of IB 6,020.75', kind: 'neutral', labelAt: 'start' },
+    { price: 6016.75, label: 'IB high 6,016.75', kind: 'resistance', labelAt: 'end' },
+    { price: 6008.75, label: 'IB low 6,008.75', kind: 'support', labelAt: 'end' },
+  ]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="The initial balance and range extension in one session"
+  desc="Five-minute candles of a stock index future from 9:30 a.m. to 4:00 p.m. The first hour trades between 6,008.75 and 6,016.75. Price first trades and closes above the first hour's high at 10:40, reaches 6,020.75 at 10:50 and 6,024.75 at 11:35, makes the day's high of 6,029 at 13:30 and closes at 6,024.75. From 10:40 on, price never trades below 6,015.75."
+  caption="The initial balance is 8 points wide. Extension levels are measured from its high."
+/>
+
+- **IB high:** 6,016.75, made in the first half hour.
+- **IB low:** 6,008.75, made at 10:10 in the second half hour.
+- **Width:** 8.00 points.
+
+The first hour accounted for 26.2% of the day's volume in 2 of its 13 half hours.
+
+## Wide or narrow
+
+An IB width means little on its own. Compare it with the IB widths of recent sessions in the same contract, for example the average of the last 20 days.
+
+- **A narrow IB,** well below its recent average, often means the early traders did not push price far. It leaves more room for the rest of the day to extend, and range extension is more likely.
+- **A wide IB,** well above average, often contains much of the day's range already. Days with wide IBs more often stay inside them or extend only a little.
+
+These are tendencies described in market profile literature, not rules. A news release in the afternoon can extend any range.
+
+## Measuring range extension
+
+Traders measure extension in multiples of the IB width, added to the IB high or subtracted from the IB low:
+
+| Level | Calculation | Price | First reached |
+| --- | --- | --- | --- |
+| IB high | | 6,016.75 | First trade above at 10:40 |
+| +50% of IB | 6,016.75 + 4.00 | 6,020.75 | 10:50 |
+| +100% of IB | 6,016.75 + 8.00 | 6,024.75 | 11:35 |
+| Day's high | | 6,029.00 | 13:30 |
+
+The day's high was 12.25 points above the IB high, about 1.5 IB widths, and the full day's range of 20.25 points was about 2.5 times the IB. The session closed at 6,024.75, exactly on the +100% level, after spending the afternoon rotating around it.
+
+The extension levels are reference points, not targets that price must reach. They help put a move in proportion: a breakout that has already travelled one full IB width has done more than one that has just cleared the high.
+
+## Reading the day from the IB
+
+How the market treats the IB after the first hour describes the day:
+
+- **Extension on one side only,** as here: one side took control after the first hour. In this session buyers broke the IB high at 10:40, and from 10:45 on price came back inside the IB by only one tick, to 6,016.50.
+- **Extension on both sides:** both buyers and sellers pushed beyond the IB at different times. These days often close near the middle of the range.
+- **No extension:** the day stays inside the first hour's range, a sign of balance.
+
+Watch how a break of the IB behaves. A break that is followed by trading and volume building beyond it, as at 10:40 to 11:35 here, suggests acceptance. A break that quickly returns inside the IB suggests the move was rejected, and traders often then look toward the other side of the IB.
+
+## Futures notes
+
+- **Use regular hours.** For equity index futures the IB is measured from the 9:30 a.m. open, even though trading started the evening before. Some traders also mark the overnight high and low; see [Globex and regular trading hours](/futures/globex-and-regular-trading-hours/).
+- **Data releases at 10:00 a.m.** Some U.S. economic reports are released at 10:00 a.m. Eastern, in the middle of the IB. They can widen it suddenly.
+- **Other markets.** For contracts with different hours, such as crude oil or grains, define the first hour from the open of the session you are using, and keep it the same every day.
+
+## Key points
+
+- The initial balance is the first hour's range, 9:30 to 10:30 a.m. Eastern for equity index futures.
+- Compare its width with recent sessions: narrow IBs leave more room for extension.
+- Measure extension in multiples of the IB width to judge how far a move has gone.
+- One-sided extension suggests one side took control; extension on both sides or none suggests balance.
+- Watch whether a break beyond the IB is accepted or quickly rejected.

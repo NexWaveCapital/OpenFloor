@@ -1,0 +1,93 @@
+---
+title: Fibonacci retracements
+description: Where the Fibonacci ratios come from, how to draw retracement levels on a swing, a worked example with every level calculated, and why the levels need other evidence before they mean much.
+section: technical-analysis
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Calculate retracement levels for a price swing.
+  - Choose the swing points a retracement is drawn from.
+  - Explain why Fibonacci levels are a framework for planning, not evidence on their own.
+keyTerms: [fibonacci-retracement, pullback, swing-high, swing-low, support, trend]
+related: [technical-analysis/higher-highs-and-higher-lows, technical-analysis/support-and-resistance-levels, technical-analysis/multi-timeframe-analysis]
+sources:
+  - title: Fibonacci Retracements and Extensions
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/fibonacci-retracements-and-extensions.html
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+---
+
+Trends rarely move in a straight line. After a strong leg, price usually gives some of it back in a **pullback** before the trend either resumes or fails. Fibonacci retracements are a way to measure how deep that pullback has gone, as a fraction of the leg before it, and to mark in advance the areas where traders will be watching for it to stop.
+
+## Where the ratios come from
+
+The Fibonacci sequence starts 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, and each number is the sum of the two before it. Far enough along, the ratios between its numbers settle down:
+
+- A number divided by the next one approaches 0.618 (34 ÷ 55 ≈ 0.618).
+- A number divided by the one two places later approaches 0.382 (21 ÷ 55 ≈ 0.382).
+- A number divided by the one three places later approaches 0.236 (13 ÷ 55 ≈ 0.236).
+
+Charting software draws retracements at 23.6%, 38.2%, 61.8% and usually 78.6%. Most also add 50%, which is not a Fibonacci ratio at all; it is there because traders have long watched the halfway point of a move.
+
+## Drawing the levels
+
+Pick a clear swing: a [swing low](/technical-analysis/higher-highs-and-higher-lows/) and the swing high that ends the leg up (or the reverse for a downtrend). Then each level is:
+
+- Level = swing high − (swing high − swing low) × ratio.
+
+<CandleChart
+  id="fib-pullback"
+  scenario="fib-pullback"
+  segments={[{ from: [0, 19.62], to: [21, 30.52] }]}
+  levels={[
+    { price: 27.95, label: '23.6%  27.95', kind: 'neutral', from: 21, labelAt: 'end' },
+    { price: 26.36, label: '38.2%  26.36', kind: 'neutral', from: 21, labelAt: 'end' },
+    { price: 25.07, label: '50%  25.07', kind: 'neutral', from: 21, labelAt: 'end' },
+    { price: 23.78, label: '61.8%  23.78', kind: 'neutral', from: 21, labelAt: 'end' },
+    { price: 21.95, label: '78.6%  21.95', kind: 'neutral', from: 21, labelAt: 'end' },
+  ]}
+  markers={[{ i: 21, label: 'High 30.52', at: 'high' }, { i: 31, label: 'Low 23.95', at: 'low' }]}
+  title="Fibonacci retracement levels on a rally and its pullback"
+  desc="Sixty days. Price rallies from a low of 19.62 on day 1 to a high of 30.52 on day 22. Dashed lines from day 22 onward mark the retracement levels: 23.6% at 27.95, 38.2% at 26.36, 50% at 25.07, 61.8% at 23.78 and 78.6% at 21.95. Price falls to a low of 23.95 on day 32, just above the 61.8% line, moves sideways for a few days, then rallies past the old high on day 49 and reaches about 32.8 by day 60."
+/>
+
+<Example title="The levels in the chart">
+The rally ran from a low of 19.62 to a high of 30.52, a move of 10.90.
+
+- 23.6%: 30.52 − 10.90 × 0.236 = 27.95
+- 38.2%: 30.52 − 10.90 × 0.382 = 26.36
+- 50%: 30.52 − 10.90 × 0.5 = 25.07
+- 61.8%: 30.52 − 10.90 × 0.618 = 23.78
+- 78.6%: 30.52 − 10.90 × 0.786 = 21.95
+
+The pullback bottomed at 23.95, a retracement of (30.52 − 23.95) ÷ 10.90 ≈ 60%, just 0.17 above the 61.8% level. Price moved sideways for four days, rallied, and traded above the old high on day 49.
+</Example>
+
+## How traders use the levels
+
+- **Planning, not prediction:** before the pullback ends, the levels give you places to watch. A trader might plan to look for buying signs between 50% and 61.8%, and to step aside if price closes well below 78.6%, where much of the rally has been undone.
+- **Confluence:** a Fibonacci level means more when something else is there too, such as an old [support](/technical-analysis/support-and-resistance-levels/) level, a rising moving average, a high-volume node or a round number.
+- **Depth as information:** a shallow pullback (to 23.6% or 38.2%) suggests a strong trend with eager buyers. A pullback past 61.8% suggests the trend has weakened, even if it later resumes.
+- **Extensions:** the same ratios, applied beyond the swing (for example 161.8% of the move), are sometimes used to sketch profit targets. They carry the same caveats.
+
+<Callout type="warn" title="Five levels will always find something">
+With five lines across the pullback, any stopping point lands near one of them. Here the lines are only 1.3 to 1.8 points apart, so almost any low would look like a Fibonacci level after the fact. There is no well-established evidence that markets respect these ratios more than any others. They work partly because many traders watch them. Look for what price and volume are doing at the level, such as a rejection wick or a higher low, before acting.
+</Callout>
+
+## Choosing the swing points
+
+Different swing points give different levels, which is the method's weak spot. Some guidelines:
+
+- Use obvious swings that other traders would pick too. If you have to hunt for the anchor, the levels will not matter to anyone else.
+- Use the swing's extremes (the lowest low and the highest high), not closes, unless you are consistent about using closes.
+- Match the swing to your timeframe. A pullback on a daily chart and a pullback on a five-minute chart need different anchors; the [multi-timeframe analysis](/technical-analysis/multi-timeframe-analysis/) lesson covers how they fit together.
+
+## Key points
+
+- Retracement levels divide a swing by 23.6%, 38.2%, 50%, 61.8% and 78.6%.
+- Level = swing high − swing size × ratio in an uptrend, and the mirror image in a downtrend.
+- Use them to plan where to watch, and look for confluence and confirmation from price.
+- They are popular because they are watched, not because the ratios have a proven effect.

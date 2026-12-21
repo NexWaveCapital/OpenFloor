@@ -1,0 +1,108 @@
+---
+title: Market, limit and stop orders
+description: The three order types every trader must understand, what each one guarantees and what it does not, with examples of how they fill.
+section: foundations
+level: beginner
+minutes: 9
+published: 2026-12-20
+objectives:
+  - Choose between a market and a limit order based on what matters more, speed or price.
+  - Explain how a stop order becomes a market order and why it can fill past the stop.
+  - Describe how a stop-limit order differs and the risk it introduces.
+keyTerms: [market-order, limit-order, stop-order, stop-limit-order, slippage, gap]
+related: [foundations/bid-ask-spread-and-liquidity, risk-management/position-sizing]
+featured: true
+sources:
+  - title: Types of Orders
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+  - title: "Investor Bulletin: Stop, Stop-Limit, and Trailing Stop Orders"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/additional-resources/news-alerts/alerts-bulletins/investor-bulletin-stop-stop-limit-trailing-stop
+  - title: Order Types
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/stocks/order-types
+---
+
+An order is an instruction to your broker: what to trade, which direction, how much, and under what conditions. The conditions are what separate one order type from another, and each type trades away one thing to get another. The core trade-off is simple: **you can be sure of getting filled, or sure of your price, but not both.**
+
+## Market orders: certainty of execution
+
+A **market order** says "fill me now at the best available price". It buys at the ask or sells at the bid, and keeps working through the order book until the full size is filled.
+
+- **Guarantees:** the order will almost always fill, and quickly, during normal trading.
+- **Does not guarantee:** the price. In a fast or thin market the fill can be well away from the last price you saw.
+
+<Example title="A market order in a thin book">
+  You send a market order to buy 500 shares. The ask shows 200 shares at $20.10, and the next offers are 150 at $20.15 and 300 at $20.25.
+
+  Your fills: 200 at $20.10, 150 at $20.15 and 150 at $20.25. Average price: **$20.16**, six cents above the quote you saw. On 500 shares that is $30 of slippage.
+</Example>
+
+Market orders suit liquid instruments, small sizes and situations where getting out matters more than the exact price.
+
+## Limit orders: certainty of price
+
+A **limit order** sets the worst price you will accept: a maximum for a buy, a minimum for a sell.
+
+- A **buy limit** at $49.90 fills only at $49.90 or lower.
+- A **sell limit** at $52.00 fills only at $52.00 or higher.
+
+If the market is already better than your limit, the order fills immediately at the better price. If not, it rests in the order book and waits.
+
+- **Guarantees:** you will never pay more (or receive less) than your limit.
+- **Does not guarantee:** a fill. Price can touch your level and leave without trading your order, because other orders at that price were ahead of yours in the queue.
+
+<Callout title="Limit orders and the spread">
+  A resting limit order joins the bid or the ask instead of crossing it. That can save the spread on entry, but the order may never fill, or may fill only partly. Trading is full of moves that "missed by a cent".
+</Callout>
+
+## Stop orders: action when a price is reached
+
+A **stop order** waits, inactive, until the market trades at or through a price you choose, the *stop price*. Then it becomes a **market order**.
+
+- A **sell stop** sits below the current price. Traders use it to limit a loss on a long position, or to enter a short when support breaks.
+- A **buy stop** sits above the current price. Traders use it to limit a loss on a short position, or to enter long when resistance breaks.
+
+Because it turns into a market order, a stop does not guarantee the stop price. It guarantees only that the order is *activated* once the stop is reached.
+
+<Example title="When the stop is not the fill">
+  You own shares bought at $40 and place a sell stop at $37. The stock closes at $38.20. Overnight the company reports bad news and the next session opens at **$33.50**.
+
+  Your stop triggers at the open, because the price is now through $37, and becomes a market order. You are filled near **$33.50**, not $37. The planned loss of $3 per share became about $6.50.
+</Example>
+
+This is **gap risk**: when price jumps from one level to another with no trading in between, stops fill at the first available price. It is why position sizing based on the stop distance (covered in risk management) is a starting point, not a guarantee.
+
+## Stop-limit orders: a stop with a price floor
+
+A **stop-limit order** has two prices. When the stop price is reached, it becomes a **limit** order instead of a market order.
+
+Using the example above with a stop at $37 and a limit at $36.50: when the stock opens at $33.50, the order activates but cannot fill, because nobody is bidding $36.50 or more. You keep the shares and the loss keeps growing.
+
+- **Guarantees:** you will not sell below your limit.
+- **Does not guarantee:** that you get out at all.
+
+Use stop-limits knowing that, in exactly the situation a stop is meant for, they may not fill.
+
+## Choosing an order type
+
+| Situation | Usually suits | Why |
+| --- | --- | --- |
+| Must get out now, liquid market | Market order | Speed matters more than a few cents |
+| Patient entry at a chosen price | Limit order | Price matters more than certainty of fill |
+| Exit automatically if wrong | Stop order | Acts without you watching |
+| Wide-spread or thin instrument | Limit order | A market order could fill far from the quote |
+| Avoid selling into a panic at any price | Stop-limit order | Caps the price, at the risk of no fill |
+
+## Time in force
+
+Orders also say how long they stay alive. **Day** orders expire at the end of the session. **Good-til-canceled (GTC)** orders stay open until filled or canceled, often with a broker-set maximum. Check whether your orders are active outside regular trading hours: many are not by default.
+
+## Key takeaways
+
+- Market orders guarantee a fill, not a price.
+- Limit orders guarantee a price, not a fill.
+- Stop orders become market orders when triggered and can fill beyond the stop, especially on gaps.
+- Stop-limit orders cap the price but may not fill at all.
+- Always know which guarantee you are buying and which risk you are accepting.

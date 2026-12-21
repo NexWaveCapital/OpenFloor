@@ -1,0 +1,70 @@
+---
+title: Supply and demand
+description: How charts show imbalances between buyers and sellers. Bases and sharp departures mark demand and supply zones, why the first return to a zone matters most, and the limits of the idea.
+section: technical-analysis
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Explain how imbalances between buyers and sellers move prices.
+  - Mark demand and supply zones from a base followed by a sharp move.
+  - Describe how price often reacts on the first return to a zone, and when zones fail.
+keyTerms: [demand-zone, supply-zone, support, resistance, volume, price-discovery]
+related: [technical-analysis/support-and-resistance-levels, foundations/price-discovery, technical-analysis/reading-volume]
+sources:
+  - title: Fundamental Analysis vs Technical Analysis
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/fundamental-analysis-vs-technical-analysis.html
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+---
+
+Prices move because, at the current price, there is more eagerness on one side than the other. If buyers want more than sellers will offer, price rises until enough sellers appear. If sellers want out faster than buyers will take, price falls until enough buyers appear. This is [price discovery](/foundations/price-discovery/), and a chart is its record.
+
+**Supply and demand zones** are a way of marking on a chart where an imbalance started. They are closely related to support and resistance, with one difference in emphasis: instead of counting how many times a level was touched, they focus on where price left an area quickly.
+
+## Base, then departure
+
+The pattern to look for has two parts:
+
+1. **A base.** Price goes sideways for a few bars in a tight area, with small candles. Buyers and sellers are trading at roughly the same price.
+2. **A departure.** Price then leaves the base sharply, with large candles and higher volume. Something has tipped the balance.
+
+If price leaves upward, the base is a **demand zone**: buyers were able to absorb all the selling there and then some. If price leaves downward, the base is a **supply zone**.
+
+<CandleChart
+  id="sd-zones"
+  scenario="supply-demand"
+  volume
+  title="A demand zone and a supply zone"
+  desc="72 days. Price drifts down to a tight base between about 22.4 and 23.1 from day 9 to day 17, then leaves it sharply upward on high volume, rallying to about 29. A second tight base forms between about 28.8 and 29.4 from day 34 to day 41, and price leaves it sharply downward on high volume. Price later falls back to about 23.05, the top of the demand zone, and turns up; the rally that follows stalls at about 28.7, just under the supply zone."
+  zones={[
+    { from: 8, top: 23.1, bottom: 22.44, label: 'Demand zone', kind: 'demand' },
+    { from: 33, top: 29.4, bottom: 28.8, label: 'Supply zone', kind: 'supply' },
+  ]}
+/>
+
+## The first return
+
+The idea behind a zone is that not every order was filled before price left. Buyers who missed the move out of a demand zone, and traders who were caught short in it, may be waiting to buy if price ever returns. In the chart:
+
+- Price returns to the demand zone around day 56, dipping to about 23.05 at the top of the zone, and turns up.
+- The rally that follows stalls at about 28.7 around day 69, just below the supply zone that starts at 28.8.
+
+Traders usually treat the **first** return to a zone as the most important. Each later visit uses up some of the remaining orders, and a zone that is visited again and again tends to weaken and eventually break.
+
+## How zones fail
+
+Zones are an interpretation of past trading. They fail when the reason for the original imbalance has changed: new information, a shift in the broader trend, or more sellers than there were before. A close well beyond the far edge of a zone means the zone did not hold, and it should be removed from the chart rather than redrawn to fit.
+
+<Callout type="tip" title="Combine zones with structure">
+A demand zone in an uptrend, where higher lows are still forming, has the trend on its side. The same zone in a downtrend is fighting it. Read the [trend](/technical-analysis/trend-identification/) first, then the zones.
+</Callout>
+
+## Key points
+
+- Prices move when demand and supply are out of balance at the current price.
+- A tight base followed by a sharp departure on volume marks a demand or supply zone.
+- The first return to a zone is the one traders watch most; repeated visits weaken it.
+- A clear close beyond a zone means it failed. Remove it rather than adjusting it.

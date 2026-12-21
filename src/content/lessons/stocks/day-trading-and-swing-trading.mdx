@@ -1,0 +1,98 @@
+---
+title: Day trading and swing trading
+description: How day trading and swing trading differ in time frames, risks, costs, workload and account rules, with one worked day trade and one swing trade sized to the same risk, including a stop that was hit.
+section: stocks
+level: intermediate
+minutes: 11
+published: 2026-12-21
+objectives:
+  - Compare day trading and swing trading on holding period, risk, cost and time needed.
+  - Size a day trade and a swing trade to the same dollar risk and explain the trade-offs of stop distance.
+  - Describe the account rules and costs that apply to frequent trading.
+keyTerms: [day-trading, swing-trading, intraday-margin, position-sizing, risk-per-trade, r-multiple, slippage, gap]
+related: [stocks/trading-versus-investing, stocks/gap-trading, risk-management/position-sizing, risk-management/stop-loss-placement]
+sources:
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+  - title: "FINRA Adopts New Intraday Margin Standards to Replace the Day Trading Margin Requirements (Regulatory Notice 26-10)"
+    publisher: FINRA
+    url: https://www.finra.org/rules-guidance/notices/26-10
+  - title: Understanding Settlement Cycles
+    publisher: FINRA
+    url: https://finra.org/investors/insights/understanding-settlement-cycles
+---
+
+**Day trading** means opening and closing positions within the same session, so nothing is held overnight. **Swing trading** means holding for a few days to a few weeks to catch one move. Both use the chart-reading tools from the earlier lessons, but they ask very different things of your time, your account and your nerves. [Trading versus investing](/stocks/trading-versus-investing/) places both on the wider spectrum that runs to long-term investing.
+
+## Side by side
+
+| Aspect | Day trading | Swing trading |
+| --- | --- | --- |
+| Holding period | Minutes to hours | Days to weeks |
+| Main charts | One- to five-minute bars, with the daily chart for context | Daily bars, with weekly or hourly charts for context |
+| Overnight risk | None, because positions are closed | Gaps on news and earnings, which stops cannot prevent |
+| Number of trades | Many | Fewer |
+| Costs per trade compared with the target | High, because targets are small | Lower |
+| Time needed | Watching during the session | Reviewing charts once or twice a day |
+| Main account rules | Intraday margin requirements | Overnight margin and maintenance requirements |
+
+Neither style is easier. Day traders avoid overnight gaps but pay spreads and slippage many times over and must make decisions quickly. Swing traders have time to think but must accept that news can move a stock far past their stop while the market is closed.
+
+## A day trade, step by step
+
+The gap-and-go session from [Gap trading](/stocks/gap-trading/) gives a complete example. The account holds $20,000 and the trader risks 1% per trade, $200.
+
+<Example title="Day trade sized to $200 of risk">
+- **Rule:** buy on a five-minute close above the opening-range high while price is above VWAP; stop below the opening-range low; exit by the close.
+- **Entry:** 54.12, the 10:40 close.
+- **Stop:** 52.94, one cent below the opening-range low of 52.95. Risk per share: 54.12 − 52.94 = 1.18.
+- **Size:** $200 ÷ 1.18 = 169 shares (rounded down), a position worth about $9,146.
+- **Exit:** 56.29 at the close. Gain per share: 2.17. Total: 169 × 2.17 = $366.73 before costs, or about 1.8 times the amount risked (1.8R).
+</Example>
+
+On the gap-fade session the same rule never triggered, so there was no trade and no loss. On a day when the stock had triggered and then fallen back, the loss would have been about $200 plus slippage.
+
+## A swing trade, step by step
+
+The earnings gap from the [VWAP lesson](/stocks/vwap/#anchored-vwap-from-an-earnings-release) shows the swing trader's main decision: where to put the stop. The trader buys at the close of the gap day, 54.90, and again risks $200.
+
+| Plan | Stop | Risk per share | Shares | What happened |
+| --- | --- | --- | --- | --- |
+| Tight | 53.50, under the gap day's low of 53.55 | 1.40 | 142 | Two days later the low reached 53.24. Stopped out for about −$199 |
+| Wide | 49.20, under the pre-release close of 49.30 | 5.70 | 35 | Never hit; the lowest low was 52.46. At 60.42 on day 80, a gain of $193.20 |
+
+The tight stop sat inside the normal noise after an earnings gap, and the first pullback took it out. The wide stop survived because it was placed where the idea would really be wrong (the gap filling), but it allowed only 35 shares. Even after a 10% rise in the stock, that position earned slightly less than the $200 it risked, a result of 0.97R.
+
+There is no free choice here: a wider stop means a smaller position, and a tighter stop means more chance of being shaken out. Swing traders also have to allow for a gap through the stop. A stop order becomes a market order when it triggers, and if the stock opens below it, the fill comes at the open. See [Stop-loss placement](/risk-management/stop-loss-placement/).
+
+## Costs grow with frequency
+
+Commission-free trading does not make trading free. Every round trip pays the bid-ask spread and some slippage. Suppose those come to $7 per round trip. A day trader making 4 round trips a day for 20 trading days pays about $560 a month, 2.8% of a $20,000 account, before any trade makes or loses a cent. A swing trader making 8 round trips a month pays about $56. Costs like these are one reason short-term trading results are so hard to keep positive.
+
+## Account rules
+
+- **Intraday margin.** In a U.S. margin account, FINRA's intraday margin rules replaced the old pattern day trader rule and its $25,000 minimum from June 4, 2026, with firms allowed to phase the change in through October 20, 2027. Firms now measure your margin during the day and require any intraday deficit to be covered promptly, and can restrict accounts that repeatedly fail to do so. Details are in [Trading versus investing](/stocks/trading-versus-investing/).
+- **Cash accounts.** Stock trades settle one business day after the trade (T+1). In a cash account you trade with money you have, and selling shares before the purchase is paid for can break your broker's cash-account rules. Ask your broker how it treats unsettled funds.
+- **Taxes.** In the U.S., gains on positions held one year or less are taxed as ordinary income, without the lower long-term rates; rules differ by country. Frequent trading also makes record-keeping heavier. See [Trading versus investing](/stocks/trading-versus-investing/#taxes-in-the-united-states).
+
+## What the evidence says
+
+The SEC's guide to day trading puts it bluntly: "Day traders typically suffer severe financial losses in their first months of trading." It also warns against advertisements that promise quick profits and against paying for tips or courses from people who profit from your trading. The examples in this lesson were chosen to show how the arithmetic works. One good day or one good swing says nothing about whether a method makes money over hundreds of trades.
+
+<Callout type="tip" title="Practise before you risk money">
+Many platforms offer simulated trading. Use it to follow a written plan for weeks, keep a journal of every trade with its R result, and include realistic costs. If the plan does not work on paper, it will not work with money.
+</Callout>
+
+## Choosing a time frame
+
+Your schedule often decides for you. Day trading requires attention during market hours; swing trading fits around a job but means living with overnight risk. Start with the one that fits your time and the size of loss you can accept calmly, keep risk per trade small, and judge the method by a large sample of trades.
+
+## Key points
+
+- Day trades close by the end of the session; swing trades last days to weeks and carry overnight gap risk.
+- Size every trade from the stop distance so the planned loss is the same whatever the style.
+- A tight stop gives a bigger position but more shake-outs; a wide stop survives noise but earns less per unit of risk.
+- Spreads and slippage add up quickly with frequent trading.
+- FINRA's intraday margin rules replaced the $25,000 pattern day trader minimum in 2026; cash accounts must respect T+1 settlement.
+- The SEC warns that new day traders typically suffer severe losses; test any method on paper with realistic costs first.

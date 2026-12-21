@@ -1,0 +1,65 @@
+---
+title: Reading volume
+description: What volume adds to a price chart. How rising volume confirms a move, how fading volume warns, what a climax looks like, and why volume must be compared with its own recent average.
+section: technical-analysis
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Compare a bar's volume with its recent average rather than reading the raw number.
+  - Use volume to judge whether a breakout or trend has broad participation.
+  - Recognize climax volume at the end of a move and quiet volume in a base.
+keyTerms: [volume, breakout, selling-climax, trading-range, liquidity]
+related: [technical-analysis/breakouts-and-retests, technical-analysis/volume-profile-basics, foundations/volume-and-volatility]
+sources:
+  - title: "Chart Types: candlestick, line, bar"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/chart-types-candlestick-line-bar.html
+  - title: Fundamental Analysis vs Technical Analysis
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/fundamental-analysis-vs-technical-analysis.html
+---
+
+Price tells you where the market went. **Volume**, the number of shares or contracts traded, tells you how many participants took part in getting it there. A move on heavy volume has many traders behind it; a move on light volume can be the work of a few, and is easier to reverse. That is why this site teaches volume before any indicator.
+
+## Volume is relative
+
+A million shares is huge for a small company and tiny for a large one. Volume also varies by time of day (heavy at the open and close, light at midday for U.S. stocks) and around holidays. The useful question is never "how much traded?" but "how much more or less than usual?" Compare each bar with the average of the last 20 or so bars at the same timeframe.
+
+## Volume that confirms
+
+- **Breakouts:** a [breakout](/technical-analysis/breakouts-and-retests/) on volume well above average shows broad participation. In the breakout lesson, volume on the breakout days was nearly three times the average inside the range.
+- **Trends:** in a healthy uptrend, volume tends to be heavier on the rallies and lighter on the pullbacks. The [price action](/technical-analysis/price-action/) lesson's chart shows this pattern.
+- **Pullbacks and retests:** a pullback on light volume suggests profit-taking rather than a rush of new sellers.
+
+## Volume that warns
+
+- **Fading volume in a trend:** if each new high comes on less volume than the last, fewer traders are willing to pay up. The second top in the [reversals](/technical-analysis/reversals/) lesson came on lighter volume than the first.
+- **Breakouts on thin volume:** often fail, as in the failed breakout example.
+- **Heavy volume with little progress:** many shares changing hands while price barely moves can mean that a large seller is absorbing all the buying (or the reverse).
+
+## Climax volume
+
+<CandleChart
+  id="rv-climax"
+  scenario="selling-climax"
+  volume
+  title="A selling climax, a quiet base and a recovery"
+  desc="Sixty-four days. Price falls from 58 to about 50.5 over 25 days, with volume rising. On day 28 a wide bar drops to 46.35 on volume more than four times the recent average, but closes at 47.95, well off its low. Over the next two and a half weeks price moves sideways between about 47.4 and 49.9 on volume well below average. From about day 46 price rises on increasing volume to about 55.5."
+  markers={[{ i: 27, label: 'Selling climax', at: 'low' }]}
+/>
+
+A **selling climax** is a burst of extremely heavy volume and a wide down bar after a long decline. The last holders who were determined to sell all sell at once, often in a panic, and buyers absorb it. The bar in the chart traded more than four times the average of the previous 20 days and closed well off its low: sellers pushed hard, but buyers took price back up before the close.
+
+A climax does not have to mark the exact bottom, and it does not guarantee a reversal. What makes it more meaningful is what follows: here, a quiet base on low volume (selling has dried up) and then a rise on increasing volume (buyers returning). A **buying climax** is the mirror image at the top of a long advance.
+
+<Callout type="tip" title="Read volume and price together">
+Volume never stands alone. The same volume spike means one thing on a wide bar that closes near its high and something else on a bar with a long upper wick. Always ask what price did on the heavy volume.
+</Callout>
+
+## Key points
+
+- Compare volume with its own recent average and time of day.
+- Rising volume confirms breakouts and trend legs; light volume on pullbacks is healthy.
+- New highs on fading volume and breakouts on thin volume are warnings.
+- Climax volume after a long move, followed by a quiet base, often marks exhaustion.

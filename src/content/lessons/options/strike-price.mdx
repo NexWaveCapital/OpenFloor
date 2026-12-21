@@ -1,0 +1,95 @@
+---
+title: Strike price
+description: What the strike price fixes, how strikes are listed, and how your choice of strike trades cost against the chance and size of a payoff, shown with a worked comparison of four calls.
+section: options
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Define the strike price and explain how it sets an option's value at expiration.
+  - Describe standard strike intervals and how strikes are adjusted after a stock split.
+  - Compare options at different strikes on cost, breakeven and return.
+  - Choose a strike to match an outlook, a time frame and a risk budget.
+keyTerms: [strike-price, premium, in-the-money, at-the-money, out-of-the-money, breakeven, adjusted-option]
+related: [options/calls-and-puts, options/itm-atm-and-otm, options/intrinsic-and-extrinsic-value, options/option-chains]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Equity Options Product Specifications
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+The **strike price** (or exercise price) is the fixed price at which an option lets its holder buy (a call) or sell (a put) the underlying. It is the single most important number you choose when you trade an option, because it decides how far the stock has to move before the option pays off, and how much you pay for the chance.
+
+## What the strike fixes
+
+At expiration, an option is worth exactly the amount by which it is in the money, and nothing else:
+
+- **Call value at expiration** = stock price − strike, or zero if that is negative.
+- **Put value at expiration** = strike − stock price, or zero if that is negative.
+
+So with XYZ at $112 at expiration, a 105 call is worth $7 and a 115 call is worth nothing; a 115 put is worth $3 and a 105 put is worth nothing. Before expiration, options are also worth extra time value, covered in the [intrinsic and extrinsic value lesson](/options/intrinsic-and-extrinsic-value/).
+
+## How strikes are listed
+
+Exchanges list a range of strikes around the current price for each expiration, and add more as the price moves. OCC's specifications for standard equity options give intervals of **$2.50** for strikes below $25, **$5** from $25 to $200 and **$10** above $200, while also noting that exchange programs allow other intervals. In practice, heavily traded stocks and ETFs often have strikes every $1, or even closer, near the current price.
+
+### Strikes change when the shares change
+
+Corporate actions can produce **adjusted options** with non-standard terms. In a 2-for-1 stock split, for example, a holder of one 100-strike call on 100 shares typically ends up with two 50-strike calls, each on 100 shares: the same total right, divided differently. Other actions, such as some mergers or special dividends, can change what each contract delivers. Check the contract terms in your broker's platform before trading any option marked as adjusted or non-standard.
+
+## Choosing a strike: a worked comparison
+
+XYZ trades at **$100**. These are hypothetical prices for calls expiring in 30 days:
+
+| Strike | Premium | Cost per contract | Breakeven at expiration |
+| --- | --- | --- | --- |
+| 95 (in the money) | $6.40 | $640 | $101.40 |
+| 100 (at the money) | $3.10 | $310 | $103.10 |
+| 105 (out of the money) | $1.20 | $120 | $106.20 |
+| 110 (further out of the money) | $0.40 | $40 | $110.40 |
+
+Now look at the return on each, as a percentage of the premium paid, for three possible prices at expiration:
+
+| XYZ at expiration | 95 call | 100 call | 105 call | 110 call |
+| --- | --- | --- | --- | --- |
+| $102 | +9% | −35% | −100% | −100% |
+| $108 | +103% | +158% | +150% | −100% |
+| $115 | +213% | +384% | +733% | +1,150% |
+
+<Example title="Reading the comparison">
+  - The **95 call** costs the most but needs only a small rise to profit, and it still has value if XYZ drifts slightly lower. It behaves most like owning the stock.
+  - The **100 call** balances cost and sensitivity.
+  - The **105 and 110 calls** are cheap and offer the largest percentage gains, but only if XYZ makes a big move. In most outcomes they expire worthless.
+
+  None of them is "best". Each is a different bet on how far, and how surely, XYZ will rise.
+</Example>
+
+## A practical way to pick a strike
+
+1. **Start with your target and your stop.** Where do you expect the price to go, and by when? Where would you be proven wrong?
+2. **Check the breakeven.** If the breakeven is beyond your target, the trade does not make sense, however cheap it is.
+3. **Size by the premium at risk.** For a long option, the premium is your maximum loss. Decide that dollar amount first, then see how many contracts it buys at each strike.
+4. **Consider liquidity.** Strikes near the current price usually have tighter bid-ask spreads and more open interest than far-away strikes.
+
+<Callout type="warn" title="Cheap is not the same as good value">
+  Far out-of-the-money options look attractive because they cost little and can multiply in value. But a low price usually reflects a low chance of paying off. Buying them repeatedly tends to mean many small losses; make sure the occasional win is large enough, and likely enough, to cover them.
+</Callout>
+
+## Strikes for sellers
+
+The same trade-off runs the other way for option sellers. Selling a strike closer to the money collects more premium but is more likely to be assigned or to lose money. Selling further away collects less but gives the stock more room. The strategy lessons work through this in detail for covered calls and cash-secured puts.
+
+## Key takeaways
+
+- The strike fixes the price at which the option can be exercised and sets its value at expiration.
+- Standard equity option strikes are spaced at $2.50, $5 or $10 intervals by price, with tighter intervals for many active names.
+- Splits and other corporate actions can adjust strikes and deliverables; check before trading adjusted contracts.
+- In-the-money strikes cost more but need smaller moves; out-of-the-money strikes cost less but need larger ones.
+- Choose a strike from your target, breakeven, risk budget and the option's liquidity, not from its price alone.

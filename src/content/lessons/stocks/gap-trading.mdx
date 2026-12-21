@@ -1,0 +1,126 @@
+---
+title: Gap trading
+description: Why stocks gap at the open, what to check before the bell, and how a gap that holds differs from one that fills, using two sessions with the same opening gap and opposite outcomes. Also covers trading pauses.
+section: stocks
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Explain why stocks gap at the open and list what to check before trading one.
+  - Use the opening range and VWAP to tell a gap that holds from one that fades.
+  - Describe the extra risks of the open, including wide spreads and trading pauses.
+keyTerms: [gap, gap-fill, earnings-release, earnings-surprise, opening-range, vwap, limit-up-limit-down, extended-hours-trading]
+related: [technical-analysis/gaps, stocks/vwap, stocks/day-trading-and-swing-trading, technical-analysis/trading-session-analysis]
+sources:
+  - title: How to Read an 8-K
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8
+  - title: Guardrails for Market Volatility
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/guardrails-market-volatility
+  - title: "Extended-Hours Trading: Know the Facts"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/extended-hours-trading
+---
+
+A stock **gaps** when it opens well above or below the previous day's close. [Gaps](/technical-analysis/gaps/) covers the patterns on daily charts. This lesson looks at the gap day itself: the first hour, when the market decides whether the news justifies the new price.
+
+## Why stocks gap
+
+Much of the news that moves a stock arrives while the regular session is closed:
+
+- **Earnings releases,** which many companies publish in a press release and a Form 8-K before the open or after the close. The gap reflects the **earnings surprise**: how far results and forecasts differ from what analysts expected.
+- **Company news** such as deals, product results, guidance changes or management departures.
+- **Analyst upgrades and downgrades,** usually published before the open.
+- **Sector and market moves,** when a competitor reports or overnight futures move the whole market.
+
+Some trading happens in extended hours, but liquidity there is thin and spreads are wide. The regular session's opening auction is where most investors act on the news at once.
+
+## Before the open
+
+| Check | Why it matters |
+| --- | --- |
+| The cause | A gap on earnings or a deal has substance; a gap with no news is often thin and fragile |
+| The size | Measure it in percent and against the stock's normal daily range |
+| Pre-market volume | Heavy volume shows wide interest; a gap on a few thousand shares can vanish at the open |
+| The daily chart | A gap above a long base or a prior high is different from a gap straight into resistance |
+| The market | A gap up on a day when the whole market is falling has less help |
+| Liquidity | The open has the widest spreads of the day, especially in smaller stocks |
+
+## The opening range
+
+Many gap traders do not act in the first minutes. They let the **opening range** form, often the first 15 or 30 minutes, and then watch which side of it breaks. Session VWAP gives a second reference: buyers in control keep price above it, sellers keep it below.
+
+Both sessions below are simulated with the same starting point: a stock that closed at 50.00 the day before and opened more than 5% higher.
+
+## A gap that held
+
+<CandleChart
+  id="gt-go"
+  scenario="gap-and-go-5m"
+  indicators={['vwap']}
+  title="Gap and go: the gap holds and the stock trends higher"
+  desc="One day of five-minute bars after a close of 50.00. The stock opens at 53.40. Its first 30 minutes range from 52.95 to 54.10. A dip at 10:10 reaches 53.04, just above the opening-range low, and below VWAP. Price reclaims VWAP at 10:35, closes above the opening range at 10:40 at 54.12 and trends to 56.73 at 15:30, closing at 56.29 with VWAP at 54.76."
+  spans={[{ from: 0, to: 5, label: 'Opening range' }]}
+  levels={[
+    { price: 54.1, label: 'Range high 54.10', kind: 'resistance', labelAt: 'end' },
+    { price: 52.95, label: 'Range low 52.95', kind: 'support', labelAt: 'end' },
+  ]}
+  markers={[{ i: 8, label: 'Dip holds', at: 'low' }, { i: 14, label: 'Close above range', at: 'low' }]}
+/>
+
+- **The open:** 53.40, a gap of 6.8%.
+- **The opening range:** 52.95 to 54.10 in the first 30 minutes.
+- **The test:** at 10:10 price dipped to 53.04, below VWAP but 9 cents above the opening-range low. Sellers had their chance and could not break the range.
+- **The turn:** price closed back above VWAP at 10:35 and above the opening-range high at 10:40, at 54.12.
+- **The rest of the day:** from 10:45 on, every five-minute low stayed at least 39 cents above VWAP. The stock reached 56.73 at 15:30 and closed at 56.29, up 12.6% on the day.
+
+## A gap that filled
+
+<CandleChart
+  id="gt-fade"
+  scenario="gap-fade-5m"
+  indicators={['vwap']}
+  title="Gap fade: the gap fails and fills completely"
+  desc="One day of five-minute bars after a close of 50.00. The stock opens at 52.60 and makes its high of the day, 53.12, at 9:40. Its first 30 minutes range from 52.58 to 53.12 while price swings across VWAP. At 10:15 it closes below the opening range. It trades back to the previous close of 50.00 at 13:15, filling the gap, and closes at 49.95 after a low of 49.62."
+  spans={[{ from: 0, to: 5, label: 'Opening range' }]}
+  levels={[
+    { price: 53.12, label: 'Range high 53.12', kind: 'resistance', labelAt: 'end' },
+    { price: 52.58, label: 'Range low 52.58', kind: 'support', labelAt: 'end' },
+    { price: 50, label: 'Previous close 50.00', kind: 'neutral', labelAt: 'end' },
+  ]}
+  markers={[{ i: 9, label: 'Close below range', at: 'low' }, { i: 45, label: 'Gap filled', at: 'low' }]}
+/>
+
+- **The open:** 52.60, a gap of 5.2%.
+- **The high came early:** 53.12 at 9:40, ten minutes after the open. The stock never traded above it again.
+- **No control:** in the first 35 minutes, closes crossed VWAP five times.
+- **The break:** at 10:15 the stock closed at 52.33, below the opening-range low of 52.58, and it never closed above VWAP again.
+- **The fill:** at 13:15 it traded at 49.98, back through the previous close. The whole gap was gone, and the stock closed at 49.95, slightly down on the day.
+
+## The same rule on both days
+
+Take one simple rule: buy on a five-minute close above the opening-range high while price is above VWAP, with a stop below the opening-range low.
+
+- On the gap-and-go day it triggered at 10:40 at 54.12.
+- On the gap-fade day it never triggered, because price never closed above 53.12.
+
+The mirror-image rule for a short, a close below the opening-range low while price is below VWAP, triggered on the fade day at 10:15 and not on the other day. Rules like these keep you from guessing in the first minutes, which is their main value. Two simulated days prove nothing about whether a rule makes money. That takes testing over many days, with realistic costs and slippage. [Day trading and swing trading](/stocks/day-trading-and-swing-trading/) works through the numbers for one trade.
+
+## Risks at the open
+
+<Callout type="warn" title="The open is the most expensive time to trade">
+Spreads are widest and prices move fastest in the first minutes. Market orders can fill far from the last price, and stop orders become market orders when they trigger. Many brokers also do not trigger stop orders in extended hours, so a stop may do nothing until the regular open.
+</Callout>
+
+- **Trading pauses.** Under the Limit Up-Limit Down rules, a stock's trading pauses for five minutes if its price reaches a band around its recent average and does not come back within 15 seconds. For most stocks over $3 the band is 5% (larger stocks) or 10% (others). Bands are wider for cheaper stocks, and they double in the last 25 minutes of the session for the larger stocks and for stocks priced at $3 or less. Gap stocks are the ones most likely to hit a band, and a pause can stop you from getting out.
+- **News halts.** An exchange can halt a stock while important news is released. The stock can reopen far from where it stopped.
+- **Thin stocks.** In small or low-float stocks, a few large orders can move the price several percent, and the opening range can be huge.
+
+## Key points
+
+- Stocks gap because news arrives while the regular session is closed; earnings releases are the biggest source.
+- Before the open, check the cause, size, pre-market volume, daily chart, market direction and liquidity.
+- The opening range and VWAP help separate a gap that holds from one that fades.
+- In the examples, the held gap never broke its opening-range low, while the fading gap made its high at 9:40 and filled by 13:15.
+- Opening trades carry wide spreads, fast moves and the chance of a trading pause.

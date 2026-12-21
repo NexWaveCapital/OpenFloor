@@ -1,0 +1,153 @@
+---
+/**
+ * A depth-of-market (DOM) ladder drawn as a table from a simulated order book in
+ * src/data/orderflow.ts: resting bids and offers at each price, optionally the session's traded
+ * volume at each price, and notes such as the best bid, best offer, last trade or the reader's own
+ * order. Sizes are also shown as bars so the shape of the book is visible at a glance.
+ */
+import { BOOKS } from '../../data/orderflow';
+import { bestAsk, bestBid, sortBook } from '../../lib/orderflow';
+
+interface Props {
+  book: keyof typeof BOOKS | string;
+  title: string;
+  caption?: string;
+  /** Show the session's traded volume at each price. */
+  volume?: boolean;
+  /** Extra notes by price, such as { price: 6000, label: 'Your buy order (1)' }. */
+  marks?: { price: number; label: string }[];
+}
+
+const { book, title, caption, volume = false, marks = [] } = Astro.props;
+const data = BOOKS[book];
+if (!data) throw new Error(`Unknown order book "${book}"`);
+const rows = sortBook(data.levels);
+const bb = bestBid(rows);
+const ba = bestAsk(rows);
+const maxSize = Math.max(...rows.map((r) => Math.max(r.bid ?? 0, r.ask ?? 0)));
+if (volume && !data.volume) throw new Error(`Order book "${book}" has no volume column`);
+const maxVol = data.volume ? Math.max(...Object.values(data.volume)) : 1;
+const n = (x?: number) => (x ? x.toLocaleString('en-US') : '');
+const pct = (x: number | undefined, max: number) => `${Math.round(((x ?? 0) / max) * 100)}%`;
+const notes = (price: number) => {
+  const list: string[] = [];
+  if (price === ba) list.push('Best offer');
+  if (price === bb) list.push('Best bid');
+  if (data.last === price) list.push('Last trade');
+  for (const m of marks) if (m.price === price) list.push(m.label);
+  return list.join('; ');
+};
+---
+
+<figure class="dom">
+  <figcaption class="dom-title">{title}</figcaption>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={title}>
+    <table class="table dom-table">
+      <thead>
+        <tr>
+          {volume && <th scope="col" class="dom-num">Volume traded</th>}
+          <th scope="col" class="dom-num">Bids (buyers waiting)</th>
+          <th scope="col" class="dom-num">Price</th>
+          <th scope="col" class="dom-askcol">Offers (sellers waiting)</th>
+          <th scope="col">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr class:list={['dom-row', { 'dom-inside': r.price === bb || r.price === ba, 'dom-last': data.last === r.price }]}>
+              {volume && (
+                <td class="dom-num dom-vol" style={`--w: ${pct(data.volume?.[r.price], maxVol)}`}>
+                  {n(data.volume?.[r.price])}
+                </td>
+              )}
+              <td class="dom-num dom-bid" style={`--w: ${pct(r.bid, maxSize)}`}>{n(r.bid)}</td>
+              <th scope="row" class="dom-num dom-price">{r.price.toFixed(2)}</th>
+              <td class="dom-askcol dom-ask" style={`--w: ${pct(r.ask, maxSize)}`}>{n(r.ask)}</td>
+              <td class="dom-note">{notes(r.price)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="dom-foot">{caption ? `${caption} ` : ''}Simulated order book; not a real market.</p>
+</figure>
+
+<style>
+  .dom {
+    margin-block: 1.75em;
+  }
+  .dom-title {
+    font-weight: 650;
+    margin-bottom: var(--s-2);
+  }
+  .dom-table {
+    display: table;
+    border: 0;
+    font-size: var(--text-sm);
+  }
+  .dom-table th,
+  .dom-table td {
+    padding: 0.32rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .dom-table thead th {
+    background: var(--surface-2);
+    font-size: var(--text-xs, 0.8rem);
+    vertical-align: bottom;
+  }
+  .dom-table .dom-num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .dom-price {
+    font-weight: 600;
+    background: var(--surface-2);
+  }
+  .dom-bid {
+    background: linear-gradient(to left, var(--gain-soft) var(--w), transparent var(--w));
+  }
+  .dom-ask {
+    background: linear-gradient(to right, var(--loss-soft) var(--w), transparent var(--w));
+  }
+  .dom-askcol {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .dom-vol {
+    color: var(--ink-muted);
+    background: linear-gradient(to left, var(--surface-2) var(--w), transparent var(--w));
+  }
+  .dom-inside .dom-price {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .dom-last .dom-price::before {
+    content: '▸ ';
+    color: var(--accent);
+  }
+  .dom-note {
+    color: var(--ink-muted);
+    font-size: var(--text-xs, 0.8rem);
+    /* Keep each row one line tall on narrow screens; the table scrolls sideways instead. */
+    white-space: nowrap;
+  }
+  .dom-table tbody tr:last-child th,
+  .dom-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .dom-foot {
+    margin-top: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  @media (max-width: 560px) {
+    .dom-table th,
+    .dom-table td {
+      padding: 0.3rem 0.4rem;
+    }
+  }
+</style>

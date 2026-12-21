@@ -1,0 +1,96 @@
+---
+title: Cumulative volume delta
+description: Cumulative volume delta adds up each bar's delta into a running line. How to read its slope, why its starting point matters, and how to spot when price and the line stop agreeing.
+section: futures
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build cumulative volume delta from per-bar delta and explain why its absolute level depends on where it starts.
+  - Read the slope of the line alongside price to see whether aggressive buying or selling is driving a move.
+  - Recognize a divergence between price and cumulative volume delta and explain why it is a warning, not a signal on its own.
+keyTerms: [cumulative-volume-delta, volume-delta, aggressor, divergence, regular-trading-hours]
+related: [futures/delta, futures/footprint-charts, futures/bid-and-ask-volume, technical-analysis/rsi-and-macd]
+sources:
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+**Cumulative volume delta** (CVD) is the running total of [delta](/futures/delta/): each bar's ask volume minus bid volume, added to everything before it. Where per-bar delta jumps around, CVD shows the direction of aggressive orders over a whole session.
+
+## Building the line
+
+Take the four one-minute bars of the [footprint chart](/futures/footprint-charts/) example. Their deltas were −35, +616, +101 and −482. The running totals are:
+
+| Bar | Delta | Cumulative volume delta |
+| --- | --- | --- |
+| 10:30 | −35 | −35 |
+| 10:31 | +616 | +581 |
+| 10:32 | +101 | +682 |
+| 10:33 | −482 | +200 |
+
+The line rises while bars have positive delta and falls when they turn negative. After the 10:33 bar, CVD is still positive, but it has given back most of the gains of the previous two bars.
+
+## Reading a session
+
+The chart shows the same simulated session as the delta lesson, with CVD in the lower panel. The line starts at zero before the 9:30 bar.
+
+<CandleChart
+  id="cvd-session"
+  scenario="futures-delta-5m"
+  panel="cvd"
+  digits={2}
+  levels={[{ price: 6022, kind: 'resistance', from: 33, to: 61 }]}
+  markers={[{ i: 33, label: 'High 6,022.00', at: 'high' }, { i: 59, label: 'High 6,024.75', at: 'high' }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="One session with cumulative volume delta"
+  desc="Five-minute candles of a stock index future from 9:30 a.m. to 4:00 p.m., with cumulative volume delta below. The line rises with every bar from 1,614 after the first bar to 34,054 at 10:55 while price rises from 6,004.50 to 6,019.50. It stays between about 32,000 and 36,000 until 13:15, with a peak of 36,088 at 11:40, while price makes a high of 6,022.00 at 12:15. Price then makes a higher high of 6,024.75 at 14:25 while the line falls to 26,933. From 14:40 the line falls steeply to minus 36,105 at the close and price falls to 6,011.75."
+  caption="The line starts at zero at 9:30; its level depends on that starting point."
+/>
+
+- **9:30 to 10:55:** CVD climbs with every bar, from +1,614 after the first bar to +34,054. Price rises with it, from 6,004.50 to 6,019.50. Aggressive buyers are in control.
+- **11:00 to 13:15:** CVD moves sideways between +32,257 and +36,088 and price holds between 6,016.75 and 6,022.00. Neither side is pressing; the earlier buying is not being reversed.
+- **13:20 to 14:35:** price breaks above the midday high of 6,022.00 and reaches 6,024.75 at 14:25. CVD falls over the same stretch, from +35,709 to +26,933 at the new high.
+- **14:40 to 16:00:** CVD drops steeply, below zero by 15:20, and ends the day at −36,105. Price falls back to 6,011.75.
+
+The slope is what matters most. A rising line means aggressive buying outweighs aggressive selling over that stretch, whatever the line's level.
+
+## Divergence
+
+In the third stretch, price made a **higher high** while CVD made a **lower high**: 6,022.00 with CVD at +32,755 at 12:15, then 6,024.75 with CVD at +26,933 at 14:25. This is a **divergence** between price and CVD, similar in idea to the momentum divergences in [RSI and MACD](/technical-analysis/rsi-and-macd/).
+
+What it suggests is that the move to the new high was not driven by buyers crossing the spread. Price rose while more volume traded at the bid than at the offer. That can happen when sellers pull their offers, or when a large passive buyer keeps raising its bids and sellers hit them. Either way, the new high had less aggressive buying behind it than the first one.
+
+In this session, the divergence came before a steep fall. That will not always be true:
+
+- Divergences can last for hours while price keeps rising.
+- A passive buyer absorbing aggressive sellers can be a sign of strength, if price holds.
+- A divergence says nothing about when a turn might happen or how far it might go.
+
+Treat a divergence as a reason to look harder at price structure and to tighten risk, and wait for price itself to confirm a change, such as a break below a recent swing low. The advanced futures track covers divergence in more depth.
+
+## Where the line starts
+
+CVD has no natural zero. Its level depends entirely on when the counting began:
+
+- **Session reset:** most platforms restart CVD at the start of each regular session or each full electronic session. The same bars give different levels in each case.
+- **Chart start:** some platforms count from the first bar loaded on the chart, so scrolling back changes every value.
+- **Anchored:** some let you start the count from a chosen bar, such as a news release.
+
+A reading such as "CVD is at −36,105" means little on its own. Compare slopes and swing highs and lows within the same line, and check that two charts use the same starting point before comparing them.
+
+<Callout type="warn" title="Data quality matters more here">
+  Every small error in classifying trades as buys or sells is added into the running total and never drops out. Two platforms can show different CVD lines for the same contract and day, especially if one estimates the aggressor side instead of using the exchange's data.
+</Callout>
+
+## Key points
+
+- Cumulative volume delta is the running total of per-bar delta.
+- Read its slope: a rising line means aggressive buying is outweighing aggressive selling over that stretch.
+- A higher price high with a lower CVD high, or the reverse at lows, is a divergence: a warning that the move has less aggressive participation.
+- Divergences are not timing signals; wait for price to confirm.
+- The line's level depends on its starting point, so compare shapes, not raw numbers.

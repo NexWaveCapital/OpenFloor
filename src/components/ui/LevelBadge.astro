@@ -1,0 +1,9 @@
+---
+import { levelLabels, type Level } from '../../config/site';
+interface Props {
+  level: Level;
+}
+const { level } = Astro.props;
+---
+
+<span class={`badge badge--${level}`}>{levelLabels[level]}</span>

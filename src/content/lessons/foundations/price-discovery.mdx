@@ -1,0 +1,95 @@
+---
+title: Price discovery
+description: How a market turns orders and information into a price, through the order book, opening and closing auctions, arbitrage between related markets, and the pauses that kick in when prices move too fast.
+section: foundations
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Explain how the order book and incoming orders set the traded price.
+  - Describe what opening and closing auctions are for.
+  - Explain how arbitrage links prices across venues and related instruments.
+  - Describe trading halts and market-wide circuit breakers.
+keyTerms: [price-discovery, bid, ask, market-order, limit-order, gap, circuit-breaker]
+related: [foundations/what-is-a-financial-market, foundations/bid-ask-spread-and-liquidity, foundations/market-structure, foundations/trading-sessions-and-market-hours]
+sources:
+  - title: Guardrails for Market Volatility
+    publisher: FINRA
+    url: https://finra.org/investors/insights/guardrails-market-volatility
+  - title: Types of Orders
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+---
+
+Nobody sets the price of a share or a futures contract. It emerges, trade by trade, from what buyers and sellers are willing to do at that moment. **Price discovery** is the name for that process: how a market absorbs orders and information and arrives at a price.
+
+## The order book is where it happens
+
+At any instant, an electronic market holds a list of resting **limit orders**: buyers below the current price, sellers above it.
+
+| Bids (buy orders) | Price | Asks (sell orders) |
+| --- | --- | --- |
+| | 100.04 | 900 |
+| | 100.03 | 1,200 |
+| | 100.02 | 400 |
+| 600 | 100.00 | |
+| 1,500 | 99.99 | |
+| 2,000 | 99.98 | |
+
+Two kinds of orders change the price:
+
+- **Aggressive orders** (market orders, or limit orders priced to trade immediately) take liquidity. A buy order for 1,000 shares here would fill 400 at 100.02 and 600 at 100.03. The last trade, and the best ask, are now higher.
+- **Passive orders** (limit orders that rest in the book) add liquidity and shape where the next trade can happen. A seller who adds 5,000 shares at 100.02 makes it harder for the price to rise.
+
+The price moves when one side is more urgent than the other. Patient traders set the levels; urgent traders decide which levels get crossed.
+
+<Callout title="Price moves need no big trades">
+  If the best bid is cancelled, the next bid down becomes the best bid, and the quoted price has fallen without a single trade. In thin markets, cancellations and small orders can move prices a lot. That is part of what "low liquidity" means.
+</Callout>
+
+## Information gets into prices quickly
+
+New information changes what traders are willing to pay. When a company reports earnings far above expectations, sellers raise their asks and buyers become willing to pay more, often within a fraction of a second. By the time most people read the headline, the obvious part of the news is already in the price.
+
+This is the practical meaning of saying markets are fairly **efficient** for widely watched instruments: public news is absorbed fast. Prices can still overshoot, reverse and drift, which is where much of technical analysis lives, but "the news was good, so I'll buy" rarely works on its own.
+
+## Opening and closing auctions
+
+Continuous trading is not the only way prices are found. Major stock exchanges run **auctions** at the open and the close:
+
+- During a set period before the open, orders accumulate without trading. The exchange publishes indicative prices and imbalances.
+- At the opening time, it calculates the single price at which the most shares can trade and executes everything that can be matched there.
+- The **closing auction** works the same way at the end of the day and sets the official closing price, which index funds and many other investors use. Closing auctions often account for a large share of a stock's daily volume.
+
+Auctions concentrate liquidity at moments when overnight news needs to be absorbed (the open) or when many investors need a fair reference price (the close).
+
+## Gaps: when the price jumps
+
+If important news arrives while a market is closed, the next session can open far from the previous close, with no trading in between. This is a **gap**. Orders resting between the two prices are skipped: a stop order to sell at 95 when the stock opens at 90 is triggered and filled near 90, not at 95.
+
+## Arbitrage keeps related prices in line
+
+The same thing often trades in several places, or in several forms: a stock on many venues, an index through its futures and through ETFs, a currency in spot and futures markets. If prices drift apart, **arbitrage** traders buy the cheaper one and sell the dearer one until the gap closes.
+
+Two useful consequences:
+
+- You can generally trust that a liquid stock's price on one venue matches its price on others.
+- Price discovery can happen in whichever market is open or most liquid. Stock index futures trade nearly around the clock, so overnight moves in index futures often show where the stock market is likely to open.
+
+## When discovery is paused
+
+Prices sometimes move faster than orderly markets can handle. U.S. stock markets have guardrails:
+
+- **Single-stock pauses (Limit Up-Limit Down).** If a stock moves outside price bands around its recent average price and does not come back within 15 seconds, trading in that stock pauses, typically for five minutes.
+- **Market-wide circuit breakers.** If the S&P 500 index falls 7% (Level 1) or 13% (Level 2) from the previous close before 3:25 p.m. Eastern time, trading in all U.S.-listed stocks halts on every venue for 15 minutes. A 20% fall (Level 3) at any time halts trading for the rest of the day.
+- **Regulatory or news halts.** An exchange can halt a stock so that significant news can be published and absorbed.
+
+Futures exchanges use their own **price limits** and short trading pauses on many contracts.
+
+## Key takeaways
+
+- The traded price is set by orders meeting in the order book; urgency decides which levels get crossed.
+- Public information is usually absorbed into liquid prices within seconds.
+- Opening and closing auctions concentrate liquidity to find a single fair price.
+- Arbitrage keeps prices of the same or related instruments aligned across venues and markets.
+- Halts and circuit breakers pause trading when prices move too far, too fast.

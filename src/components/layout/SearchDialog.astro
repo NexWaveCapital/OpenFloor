@@ -1,0 +1,220 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<dialog class="search-dialog" data-search-dialog aria-labelledby="search-dialog-title">
+  <div class="search-panel">
+    <h2 id="search-dialog-title" class="visually-hidden">Search the academy</h2>
+    <form class="search-form" role="search" action="/search/" method="get" data-search-form>
+      <Icon name="search" size={20} />
+      <label for="search-dialog-input" class="visually-hidden">Search lessons, tools and glossary</label>
+      <input
+        id="search-dialog-input"
+        name="q"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Search lessons, tools and terms"
+        data-search-input
+      />
+      <button type="button" class="close" data-search-close aria-label="Close search">
+        <kbd>Esc</kbd>
+      </button>
+    </form>
+    <div class="search-body">
+      <p class="search-status" role="status" aria-live="polite" data-search-status>
+        Try “spread”, “iron condor” or “tick value”.
+      </p>
+      <ul class="search-results" role="list" data-search-results></ul>
+      <a class="see-all" href="/search/" data-search-all hidden>See all results <Icon name="arrowRight" size={16} /></a>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .search-dialog {
+    width: min(680px, calc(100vw - 2rem));
+    max-height: min(640px, calc(100dvh - 4rem));
+    margin: 8vh auto auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+  .search-dialog::backdrop {
+    background: rgb(8 12 24 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+  .search-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+  }
+  .search-form {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-subtle);
+  }
+  .search-form input {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+  .search-form input:focus-visible {
+    outline: none;
+  }
+  .search-form:focus-within {
+    box-shadow: inset 0 -2px 0 var(--focus);
+  }
+  .close {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+  }
+  .search-body {
+    overflow-y: auto;
+    padding: var(--s-3) var(--s-3) var(--s-4);
+  }
+  .search-status {
+    padding: var(--s-2) var(--s-2);
+    color: var(--ink-subtle);
+    font-size: var(--text-sm);
+  }
+  .search-results {
+    list-style: none;
+    padding: 0;
+  }
+  .see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    margin: var(--s-3) var(--s-2) 0;
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+</style>
+
+<style is:global>
+  .search-hit {
+    display: block;
+    padding: var(--s-3);
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .search-hit:hover,
+  .search-hit:focus-visible {
+    background: var(--bg-subtle);
+  }
+  .search-hit-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2);
+  }
+  .search-hit-title {
+    font-weight: 650;
+  }
+  .search-hit-section {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  .search-hit-excerpt {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .search-hit-excerpt mark {
+    background: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: inherit;
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+  import { renderHits, search, SEARCH_UNAVAILABLE } from '../../scripts/search';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]')!;
+  const input = dialog.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const status = dialog.querySelector<HTMLElement>('[data-search-status]')!;
+  const list = dialog.querySelector<HTMLElement>('[data-search-results]')!;
+  const all = dialog.querySelector<HTMLAnchorElement>('[data-search-all]')!;
+  const hint = status.textContent ?? '';
+  let opener: HTMLElement | null = null;
+  let timer: number | undefined;
+  let seq = 0;
+
+  function open(from?: HTMLElement | null) {
+    opener = from ?? (document.activeElement as HTMLElement | null);
+    if (!dialog.open) dialog.showModal();
+    input.focus();
+    input.select();
+  }
+
+  async function run() {
+    const query = input.value.trim();
+    const mine = ++seq;
+    if (!query) {
+      list.replaceChildren();
+      status.textContent = hint;
+      all.hidden = true;
+      return;
+    }
+    try {
+      const { total, hits } = await search(query, 8);
+      if (mine !== seq) return;
+      renderHits(list, hits);
+      status.textContent = total === 0 ? `No results for “${query}”.` : `${total} result${total === 1 ? '' : 's'}`;
+      all.hidden = total <= hits.length;
+      all.href = `/search/?q=${encodeURIComponent(query)}`;
+    } catch {
+      if (mine !== seq) return;
+      list.replaceChildren();
+      status.textContent = SEARCH_UNAVAILABLE;
+      all.hidden = true;
+    }
+  }
+
+  input.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(run, 120);
+  });
+
+  document.addEventListener('click', (event) => {
+    const trigger = (event.target as Element).closest<HTMLElement>('[data-search-open]');
+    if (trigger) {
+      event.preventDefault();
+      open(trigger);
+    }
+  });
+
+  dialog.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+
+  // Clicking the backdrop (the dialog element itself, outside the panel) closes it.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener('close', () => opener?.focus());
+
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement;
+    const typing = target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+    if ((event.key === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !typing)) {
+      event.preventDefault();
+      open();
+    }
+  });
+</script>

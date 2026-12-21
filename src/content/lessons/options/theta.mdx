@@ -1,0 +1,101 @@
+---
+title: Theta
+description: How much value an option loses each day from the passage of time, how theta differs by strike and time to expiration, and why it is a cost for buyers and income for sellers.
+section: options
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Read theta as the expected daily change in an option's price from time alone.
+  - Explain why at-the-money options have the largest theta in dollars.
+  - Describe how theta grows as expiration approaches.
+  - Connect theta to gamma and explain why neither side has a built-in edge.
+keyTerms: [theta, extrinsic-value, at-the-money, gamma, premium]
+related: [options/time-decay, options/gamma, options/vega, options/intrinsic-and-extrinsic-value]
+tools: [/tools/time-decay-explorer/, /tools/option-pricing-calculator/]
+sources:
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: "Investor Bulletin: An Introduction to Options"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/news-alerts/investor-bulletins/investor-bulletin-introduction-options
+---
+
+Every option has an expiration date, and every day closer to it removes some of the option's [extrinsic value](/options/intrinsic-and-extrinsic-value/). **Theta** estimates how much an option's price changes from one day passing, with the stock price, volatility and interest rate unchanged. The OIC notes that time decay accelerates as expiration approaches.
+
+The examples use the Black-Scholes model with a $100 stock, 25% volatility, a 4% rate and no dividends. Theta here is per **calendar** day.
+
+## Reading theta
+
+A 30-day call with a $100 strike costs **$3.02** and has a theta of **−0.053**.
+
+- If nothing else changes, the option should be worth about $0.053 less tomorrow.
+- Per contract (100 shares), that is about **$5.30 a day**.
+- The holder of the call pays that cost. The seller of the call collects it.
+
+Theta is quoted as a negative number for long options because time works against the buyer. A short option position has positive theta.
+
+<Example title="One week passes">
+  The stock stays at $100 for a week. The 30-day call becomes a 23-day call and its model price falls from **$3.02 to $2.63**, a loss of **$0.39** per share, or **$39 per contract**.
+
+  Seven days × theta of −0.053 predicted about −$0.37. The actual drop is slightly larger because theta itself grows as time passes.
+</Example>
+
+## Theta by strike
+
+Only extrinsic value decays, and at-the-money options have the most extrinsic value. So they lose the most in dollars each day.
+
+| Strike | Call price | Call theta | Put theta | Daily decay as % of call price |
+| --- | --- | --- | --- | --- |
+| $90 | $10.49 | −0.023 | −0.014 | 0.2% |
+| $95 | $6.21 | −0.043 | −0.032 | 0.7% |
+| $100 | $3.02 | −0.053 | −0.042 | 1.8% |
+| $105 | $1.17 | −0.043 | −0.031 | 3.7% |
+| $110 | $0.35 | −0.023 | −0.011 | 6.5% |
+
+*30 days to expiration, Black-Scholes values.*
+
+Two details stand out:
+
+- **In dollars**, at-the-money options decay fastest.
+- **As a share of the price**, out-of-the-money options decay fastest. The $110 call loses about 6.5% of its value per day if the stock does not move. Cheap options are not cheap to hold.
+
+Puts show a smaller theta than calls with the same strike here because of interest rates. A put pays the strike price at expiration, and the model discounts that payment for the time remaining. As each day passes the discount shrinks, which adds back a little of the value that time decay removes. For a call the rate effect works the other way.
+
+## Theta and time to expiration
+
+| Days to expiration | At-the-money call price | Theta per day |
+| --- | --- | --- |
+| 60 | $4.36 | −0.039 |
+| 30 | $3.02 | −0.053 |
+| 14 | $2.03 | −0.075 |
+| 7 | $1.42 | −0.104 |
+| 2 | $0.75 | −0.190 |
+
+Theta for an at-the-money option roughly doubles between 30 days and 7 days, and nearly doubles again in the last week. The [time decay lesson](/options/time-decay/) shows the whole curve and explains why it bends this way.
+
+Far out-of-the-money options behave differently. Their value is mostly gone some time before expiration, so their theta in dollars shrinks toward zero in the final days.
+
+## Theta is not free money
+
+Option sellers like positive theta: if the stock sits still, they make money every day. But theta is the price of [gamma](/options/gamma/). The options that decay fastest are the ones whose value can jump most when the stock moves.
+
+- **Buyers** pay theta for the chance of a move large enough to beat it.
+- **Sellers** collect theta and carry the risk of that move. The SEC's investor bulletin warns that option writers may carry an even higher level of risk, and that some short positions can expose writers to unlimited potential losses.
+
+Under the model, the fair price of an option balances these two sides for the volatility assumed. Whether buyer or seller comes out ahead depends on how much the stock actually moves compared with the volatility priced in.
+
+## Practical notes
+
+- **Calendar days or trading days.** Some tools spread theta over calendar days, others over trading days only. Weekend decay is a common source of confusion. Check which convention your platform uses before comparing numbers.
+- **Theta is an estimate.** It assumes nothing else changes. In practice, a small change in implied volatility can easily outweigh a day of theta. See [vega](/options/vega/).
+- **Position theta** adds across legs. A spread that is long one option and short another may have small net theta, even if each leg's theta is large.
+
+## Key takeaways
+
+- Theta is the expected daily change in an option's price from time passing alone.
+- Long options have negative theta; short options have positive theta.
+- At-the-money options lose the most dollars per day; out-of-the-money options lose the most as a percentage.
+- Theta accelerates as expiration approaches, especially for at-the-money options.
+- Theta and gamma are two sides of the same trade-off.

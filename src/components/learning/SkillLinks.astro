@@ -1,0 +1,37 @@
+---
+import { sections, type SectionId } from '../../data/sections';
+
+interface Props {
+  exclude?: SectionId;
+  title?: string;
+}
+const { exclude, title = 'Core skills for every market' } = Astro.props;
+const ids = (['foundations', 'technical-analysis', 'strategies', 'risk-management', 'psychology'] as const).filter(
+  (id) => id !== exclude,
+);
+---
+
+<section class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="skills-title">{title}</h2>
+        <p>Whatever you trade, these skills carry across. Each has its own syllabus.</p>
+      </div>
+    </div>
+    <div class="grid" style="--grid-min: 220px">
+      {
+        ids.map((id) => (
+          <article class="card card--link tone-brand">
+            <h3>
+              <a class="card-link" href={sections[id].href}>
+                {sections[id].title}
+              </a>
+            </h3>
+            <p>{sections[id].summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

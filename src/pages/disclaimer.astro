@@ -1,0 +1,54 @@
+---
+import { site } from '../config/site';
+import DocLayout from '../layouts/DocLayout.astro';
+---
+
+<DocLayout title="Educational disclaimer" description={`The terms on which ${site.name} provides educational content.`} updated="December 20, 2026">
+  <p>
+    {site.name} provides general educational information about financial markets. By using the site you agree to read
+    its content on the terms below.
+  </p>
+  <h2>Education only, not advice</h2>
+  <p>
+    Nothing on this site is investment, financial, legal, tax or accounting advice, and nothing is a recommendation or
+    solicitation to buy, sell or hold any security, option, futures contract or other instrument. The content is general
+    and impersonal. It does not take into account your objectives, financial situation or needs. Consider speaking to a
+    qualified, licensed professional before making financial decisions.
+  </p>
+  <h2>No adviser relationship</h2>
+  <p>
+    {site.operator} is not a broker-dealer, investment adviser, futures commission merchant, introducing broker,
+    commodity trading advisor or commodity pool operator, and using the site does not create any such relationship. The
+    academy does not provide trade signals, managed accounts or individual recommendations.
+  </p>
+  <h2>Risk of loss</h2>
+  <p>
+    Trading and investing involve substantial risk of loss and are not suitable for everyone. You can lose some or all of
+    the money you invest. Options can expire worthless, and selling options can lose far more than the premium received.
+    Futures and other leveraged products can lose more than the initial margin deposit. Past performance, whether actual or
+    simulated, does not guarantee future results.
+  </p>
+  <h2>Hypothetical examples</h2>
+  <p>
+    Examples, charts and calculator outputs use hypothetical or simulated numbers to illustrate how a concept works. They
+    do not describe real trades, are not predictions, and ignore costs such as commissions, fees, taxes, spreads and
+    slippage unless they say otherwise. Simulated results have inherent limitations, including the benefit of hindsight.
+  </p>
+  <h2>Accuracy and changes</h2>
+  <p>
+    We work hard to keep lessons accurate and cite public sources for facts. Markets, rules and contract specifications
+    change, and errors can occur. Always confirm current details, such as margin requirements or contract terms, with the
+    exchange, your broker or the relevant regulator before trading.
+  </p>
+  <h2>Third-party links</h2>
+  <p>
+    Links to regulators, exchanges and other sites are provided for reference. We do not control or endorse those sites
+    and are not responsible for their content.
+  </p>
+  <h2>Trademarks</h2>
+  <p>
+    Index, exchange and product names, such as S&amp;P 500, Nasdaq-100, Dow, Russell 2000, E-mini and Micro E-mini, are
+    trademarks of their respective owners. They are used only to identify the products discussed. {site.name} is not
+    affiliated with, endorsed by or sponsored by any exchange, index provider or broker.
+  </p>
+</DocLayout>

@@ -1,0 +1,363 @@
+# Project status
+
+Last updated: 2026-12-21 · Phase 4 complete and released to Production; Phase 5 next · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 1 (2026-12-21)
+
+The product owner approved the first Production release on 2026-12-21: the Phase 1 to 4 work (157 lessons
+across 157 of 259 syllabus topics, 328 glossary terms, 787 tests) moved from `develop` to `main` by pull
+request.
+
+| | Development | Production |
+| --- | --- | --- |
+| Address | `https://dev.openfloor.nexwavecapital.net` | `https://openfloor.nexwavecapital.net` |
+| Cloudflare Pages project | `openfloor-dev` (builds `develop`) | `openfloor` (builds `main`) |
+| Pages address | `https://openfloor-dev.pages.dev` | `https://openfloor-54v.pages.dev` |
+| Hostinger record | CNAME `dev.openfloor` → `openfloor-dev.pages.dev` | CNAME `openfloor` → `openfloor-54v.pages.dev` |
+
+From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
+A trademark search on the name before wider promotion is still advised (Phase 8).
+
+## Milestone report: Phase 4, technical analysis and futures market structure (complete 2026-12-21)
+
+### 1. What was completed
+
+- **60 new lessons; 157 lessons live** (from 97), covering 157 of the 259 syllabus topics.
+  - **Technical Analysis: 23 of 23.** Price action, market structure and volume come first; moving
+    averages, VWAP, Fibonacci, RSI, MACD and volatility indicators follow as supporting tools.
+  - **Stocks Intermediate: 17 of 17.** Fundamentals (statements, EPS, P/E and PEG, balance sheets, cash
+    flow, valuation) use one fictional company whose statements tie; the technical lessons use stock
+    charts, gaps, earnings moves and limit up-limit down rules.
+  - **Futures Intermediate: 20 of 20.** Order types, market depth, the DOM, time and sales, volume, open
+    interest, bid and ask volume, delta, cumulative volume delta, footprint charts, volume profile, VWAP,
+    market profile, value area, point of control, initial balance, opening range, Globex and regular
+    hours, contango and backwardation, basis and spreads.
+- **Original chart components, all built from simulated data:** candlestick, OHLC and line charts with
+  volume, indicator panels and annotations; market profile (TPO); candle anatomy; financial statements; a
+  DOM ladder; a time-and-sales tape; footprint charts with diagonal imbalances; futures curves. Every chart
+  is labelled as simulated, and every number quoted in a lesson is computed from the chart's own data.
+- **Glossary: 328 terms** (from 229).
+- **Design:** the "remove AI traces" cleanup and the Navy and Sky colour theme you picked are applied, and a
+  contrast test now checks every colour pair in light and dark mode.
+- Sources (checked 2026-12-21): CME Group (order types, matching algorithms, trading hours, volume and open
+  interest, roll dates, equity index daily and final settlement, WTI fact card), CFTC (Commitments of
+  Traders, the first Dodd-Frank spoofing case, futures basics), SEC, Investor.gov and FINRA (filings,
+  earnings, limit up-limit down, day trading), and CME education pages on technical analysis.
+
+### 2. Files created or modified
+
+- `src/content/lessons/technical-analysis/**` (23), `src/content/lessons/stocks/**` (17 new),
+  `src/content/lessons/futures/**` (20 new).
+- `src/lib/`: `marketdata.ts`, `indicators.ts`, `candlechart.ts`, `tpochart.ts`, `fundamentals.ts`,
+  `orderflow.ts`, `futures.ts` (new); `linechart.ts` (optional zero baseline).
+- `src/data/`: `chart-scenarios.ts`, `example-company.ts`, `orderflow.ts`, `forward-curves.ts` (new);
+  `glossary.ts`.
+- `src/components/diagrams/`: `CandleChart`, `TpoChart`, `CandleAnatomy`, `FinancialStatement`,
+  `DomLadder`, `TimeAndSales`, `FootprintChart`, `ForwardCurve` (new).
+- `tests/`: `indicators`, `chart-scenarios`, `fundamentals`, `orderflow`, `contrast` (new).
+- `src/styles/charts.css`, `src/styles/tokens.css`, `docs/ARCHITECTURE.md` (charts and simulated data),
+  `DEVELOPMENT_ROADMAP.md`, `PROJECT_STATUS.md`.
+
+### 3. What is functional
+
+- All 157 lessons render with objectives, key terms, sources and related lessons, and appear in hubs,
+  learning paths, search and "Recently added". Charts have full and compact versions for phones, and text
+  descriptions for screen readers.
+- `npm run qa` passes: 0 type errors, 787 unit and content tests, 182 pages built, 23,795 internal links
+  resolve. A chart scenario with an impossible bar, or an order book or footprint that does not add up,
+  fails the build.
+- Accessibility checks (axe) report no violations on the new futures pages and the glossary; no page
+  scrolls sideways at phone width (wide tables scroll inside their own frame).
+- CI is green on `develop` for every Phase 4 commit (latest: `879ced4`).
+
+### 4. What remains
+
+- Hosting: the Development site (`dev.nexwavecapital.net`) still waits on the hosting and DNS decisions.
+- 102 of 259 syllabus topics remain: Trading Strategies (17), Trading Psychology (16), Risk Management
+  account-level topics (11), and the advanced tracks (Stocks 13, Options 12, Futures Instruments 13,
+  Futures Advanced 20).
+
+### 5. Issues requiring your decision
+
+No new decisions. Still open (see the Phase 1 table below): hosting and DNS, what lives at
+`nexwavecapital.net` today, and whether Development sits behind Cloudflare Access.
+
+### 6. Next task
+
+Phase 5: Trading Strategies, Trading Psychology and the remaining Risk Management topics, plus
+self-check quizzes scored in the browser.
+
+## Milestone report: Phase 3, options strategies, Greeks and tools (complete 2026-12-21)
+
+### 1. What was completed
+
+- **34 new options lessons; 97 lessons live** (from 63). Options Trading now has 46 of its 58 syllabus topics:
+  Beginner 12 of 12, Intermediate 15 of 15, Strategies 19 of 19. Options Advanced (12) is Phase 6.
+- **Options Intermediate:** delta, gamma, theta, vega, rho, implied volatility, historical volatility,
+  IV Rank and IV Percentile, time decay, volatility crush, put-call parity, probability of profit,
+  expected move, option pricing models, and liquidity and spreads in options.
+- **All 19 strategies**, each covering the 12 required points in order: outlook, construction, maximum
+  profit, maximum loss, breakeven, risk profile, Greeks, volatility, time decay, expiration scenarios,
+  early assignment and worked numbers. Every page opens with a computed summary (legs, maximum profit and
+  loss, breakevens, net premium and the position's Greeks), an original payoff chart, a chart of profit
+  and loss today, midway and at expiration, and a link that opens the position in the payoff calculator.
+- **One consistent worked example:** every lesson prices its options with Black-Scholes from the same
+  hypothetical stock ($100, 25% volatility, 4% rate, 30 days), so figures can be compared across pages.
+  Every number in the text was recomputed from the site's own pricing code before publishing.
+- **Tools: 6** (from 3). New: option pricing and Greeks calculator, expected move calculator (with a
+  straddle reading), time decay explorer, and a "before expiration" chart in the option payoff
+  calculator. All run in the browser, need no account, and keep inputs in `localStorage` only.
+- **Glossary: 229 terms** (from 197), each linked to the lesson that teaches it.
+- **Charts readable on phones:** every chart is now drawn in a full and a compact version.
+- Sources (checked 2026-12-21): the Options Industry Council strategy and education pages, the OCC
+  (Characteristics and Risks of Standardized Options, exercise and assignment), FINRA, Investor.gov, Cboe
+  and nobelprize.org (the history of Black-Scholes).
+
+### 2. Files created or modified
+
+- `src/content/lessons/options/**`: 34 new lessons.
+- `src/lib/pricing.ts` (Black-Scholes, Greeks, implied volatility solver, position Greeks, profit and loss
+  before expiration, expected move), `src/lib/linechart.ts`, `src/lib/horizon.ts`, `src/lib/decay.ts`,
+  `src/lib/movechart.ts`, `src/lib/options.ts` (legs with their own expiration).
+- `src/components/diagrams/`: `StrategySummary`, `HorizonChart`, `DecayChart` (new), `PayoffChart`
+  (compact version for phones).
+- `src/data/strategy-template.ts` (the 12 headings), `src/data/tools.ts`, `src/data/glossary.ts`.
+- `src/pages/tools/`: `option-pricing-calculator`, `expected-move-calculator`, `time-decay-explorer` (new),
+  `option-payoff-calculator` (before-expiration chart).
+- `tests/`: `pricing`, `options`, `lessons` (12-point check), `decay` and `horizon` tests.
+- `scripts/new-lesson.mjs` (scaffolds the 12 headings for strategies), `docs/LESSON_QUALITY.md`,
+  `docs/ARCHITECTURE.md`, `DEVELOPMENT_ROADMAP.md`, `PROJECT_STATUS.md`, `src/styles/charts.css`.
+
+### 3. What is functional
+
+- All 97 lessons render with objectives, key terms, sources, related lessons and tool links, and appear in
+  hubs, learning paths, search and "Recently added".
+- `npm run qa` passes: 0 type errors, 473 unit and content tests, 122 pages built, 15,768 internal links
+  resolve. A strategy lesson that skips or reorders one of the 12 points fails the build.
+- Accessibility checks (axe, light and dark) report no violations on all 34 new lessons and the tool
+  pages, and no page scrolls sideways at phone width.
+- CI is green on `develop` for every Phase 3 commit.
+
+### 4. What remains
+
+- Hosting: the Development site (`dev.nexwavecapital.net`) still waits on the hosting and DNS decisions.
+- 162 of 259 syllabus topics remain. Next: Technical Analysis (23), Stocks Intermediate (17) and Futures
+  Intermediate (20), with original chart components (candlesticks, volume profile, market profile, DOM).
+- Options Advanced (12 topics, such as skew, portfolio Greeks and gamma exposure) is scheduled for Phase 6.
+
+### 5. Issues requiring your decision
+
+Licenses decided on 2026-12-21 (CC BY-NC-SA 4.0 for content, MIT for code) and applied. Still open (see
+the Phase 1 table below): hosting and DNS, what lives at `nexwavecapital.net` today, and whether
+Development sits behind Cloudflare Access.
+
+### 6. Next task
+
+Phase 4: original chart components drawn from simulated data, then the Technical Analysis track (price
+action and volume first, indicators after), then Stocks and Futures Intermediate.
+
+## Phase 2 progress (beginner core)
+
+| Track | Lessons live | Status |
+| --- | --- | --- |
+| Market Foundations: Markets and participants | 6 of 6 | Done 2026-12-21 |
+| Market Foundations: Orders, prices and liquidity | 7 of 7 | Done 2026-12-21 |
+| Market Foundations: The economy and the markets | 6 of 6 | Done 2026-12-21 |
+| Stock Trading: Beginner | 10 of 10 | Done 2026-12-21 |
+| Options Trading: Beginner | 12 of 12 | Done 2026-12-21 |
+| Futures Trading: Beginner | 17 of 17 | Done 2026-12-21 |
+| Risk Management: Risk on every trade | 5 of 5 | Done 2026-12-21 |
+
+Added on 2026-12-21: 10 Market Foundations lessons (primary and secondary markets; exchanges and market
+participants; retail and institutional traders; market makers; brokers and clearing houses; price
+discovery; volume and volatility; bull, bear and sideways markets; market structure; trading sessions and
+market hours), 12 new glossary terms (100 in total), and hub pages that list lessons in syllabus order.
+Every lesson cites SEC, Investor.gov, FINRA, DTCC, OCC, SIPC, NYSE or CME Group pages checked on
+2026-12-21.
+
+Also added on 2026-12-21: the 6 intermediate lessons of "The economy and the markets" (economic
+indicators; GDP, inflation and employment; the Federal Reserve and interest rates; central bank policy;
+global financial markets; asset-class correlations) and 24 glossary terms in a new Economy category plus
+correlation and diversification (124 in total). Sources: BEA, BLS, Census Bureau, Department of Labor,
+Federal Reserve Board (including an October 2026 FEDS Note on stock-bond correlation), ECB, Bank of
+England, Bank of Japan, BIS (2025 Triennial Survey), Japan Exchange Group and the London Stock Exchange.
+Lessons avoid quoting current policy rates, which change; they point readers to the official source.
+Market Foundations is now complete: 19 of 19 topics live.
+
+Also added on 2026-12-21: the 9 remaining Stock Trading beginner lessons (how companies issue shares; stock
+exchanges; common and preferred stock; ETFs and index funds; market capitalization; dividends; trading versus
+investing; long and short positions; stock order types) and 25 glossary terms (149 in total). The trading
+versus investing lesson reflects FINRA's intraday margin rules, which replaced the pattern day trader rule
+and its $25,000 minimum from June 4, 2026 (firms may transition through October 20, 2027). Sources: SEC and
+Investor.gov bulletins (IPOs, SPACs, ETFs, Regulation SHO, order types, ex-dividend dates, extended hours,
+microcap risk, listing standards), FINRA (corporate actions, order types, non-traditional ETFs, intraday
+margin), the IRS (capital gains holding periods) and S&P Dow Jones Indices (index weighting).
+
+Also added on 2026-12-21: the 11 remaining Options Trading beginner lessons (calls and puts; option buyers and
+sellers; strike price; expiration; premium; intrinsic and extrinsic value; ITM, ATM and OTM; exercise and
+assignment; American and European options; option chains; bid, ask and open interest), with four original
+payoff diagrams, and 15 glossary terms (164 in total). Sources: OCC (equity option specifications, the options
+disclosure document), the Options Industry Council (pricing, exercise, weeklies, open interest, penny
+increments), FINRA (assignment allocation under Rule 2360) and Cboe (SPX exercise style, settlement and
+trading hours).
+
+Also added on 2026-12-21: the 16 remaining Futures Trading beginner lessons (history of futures markets;
+exchanges and clearing; standardized contracts; futures versus stocks; futures versus options; contract
+specifications; tick size; tick value; point value; notional value; initial and maintenance margin;
+leverage; mark-to-market; expiration; settlement; contract rollover), with two original payoff diagrams and
+29 glossary terms (193 in total). Margin figures are hypothetical throughout, because exchange margins change
+with volatility. Sources: CFTC (futures history, market basics, FCM segregation, the April 2020 WTI report),
+CME Group (rulebook chapter 358, WTI fact card, month codes, equity roll dates, margin education, financial
+safeguards, product anniversaries, history), Japan Exchange Group (Dojima), SIPC and IRS Form 6781.
+
+Also added on 2026-12-21: the 4 remaining Risk Management "Risk on every trade" lessons (risk per trade; stop-loss
+placement; risk-reward ratio; leverage and margin risk) and 4 glossary terms (197 in total). Streak
+probabilities in the risk per trade lesson are calculated exactly, assuming independent trades. Sources: SEC
+(day trading risks), Investor.gov (types of orders, understanding margin accounts), FINRA (order types,
+options, Rule 2264 margin disclosure statement, intraday margin) and CME Group (futures margin). The beginner
+core of Phase 2 is now complete: 63 lessons live.
+
+## Milestone report: Phase 2, beginner core (content complete 2026-12-21)
+
+### 1. What was completed
+
+- **63 lessons live** (from 7): Market Foundations 19 of 19, Stock Trading beginner 10 of 10, Options
+  Trading beginner 12 of 12, Futures Trading beginner 17 of 17, Risk Management "Risk on every trade" 5 of 5.
+  A beginner can now take a complete first pass through markets, stocks, options and futures.
+- Every lesson cites primary sources checked on 2026-12-21 (regulators, exchanges, clearing houses,
+  central banks, the IRS), uses original text and diagrams, and labels invented numbers as hypothetical.
+- **Glossary: 197 terms** (from 88), each linked to the lesson that teaches it, with a new Economy category.
+- **Quality tooling:** `docs/LESSON_QUALITY.md` (the publishing checklist), automated content tests
+  (sources present, no scaffold text, no empty table headers, unique chart ids, glossary links valid),
+  `npm run new-lesson` to scaffold a draft from the syllabus, and a monthly source-link check in CI.
+
+### 2. Files created or modified
+
+- `src/content/lessons/**`: 56 new lessons.
+- `src/data/glossary.ts`: 109 new terms; existing terms relinked to their new lessons.
+- `tests/lessons.test.ts`, `scripts/new-lesson.mjs`, `scripts/check-sources.mjs`,
+  `.github/workflows/source-links.yml`, `docs/LESSON_QUALITY.md`.
+- `README.md`, `DEVELOPMENT_ROADMAP.md`, `PROJECT_STATUS.md`, `package.json` (two new scripts).
+
+### 3. What is functional
+
+- All 63 lessons render with objectives, key terms, sources, related lessons and tool links, and appear in
+  hubs, learning paths, search and "Recently added".
+- `npm run qa` passes: 0 type errors, 270 unit and content tests, 85 pages built, 10,444 internal links
+  resolve. Accessibility checks (axe, light and dark) report no violations on every new page, and no page
+  scrolls sideways at phone width.
+- CI is green on `develop`.
+
+### 4. What remains
+
+- Hosting: the Development site (`dev.nexwavecapital.net`) still waits on the hosting and DNS decisions.
+- The monthly source check starts running once the workflow reaches `main` (GitHub runs scheduled
+  workflows only from the default branch). It can be run any time with `npm run check:sources`.
+- 196 of 259 syllabus topics remain, starting with options strategies and Greeks (Phase 3).
+
+### 5. Issues requiring your decision
+
+Unchanged from Phase 1 (see the table below): content license, code license, hosting and DNS, what lives
+at `nexwavecapital.net` today, and whether Development sits behind Cloudflare Access. Nothing new.
+
+### 6. Next task
+
+Phase 3: the options strategy page template that enforces the 12 required points, then the 19 strategy
+lessons and Options Intermediate (Greeks, volatility and pricing), with new in-browser tools.
+
+## Milestone report: Phase 1, Foundation
+
+### 1. What was completed
+
+- **Assessment (Step 1):** requirements review, stack choice, free-tier limits, technical, legal and
+  licensing concerns, three name and branding options. See `docs/ASSESSMENT.md`.
+- **Architecture (Step 2):** sitemap, desktop and mobile navigation, homepage layout, design system,
+  folder structure, content architecture (no database needed), environments and deployment.
+  See `docs/ARCHITECTURE.md` and `DEVELOPMENT_ROADMAP.md`.
+- **Working site (Step 3):** a static Astro site with 29 pages:
+  - Homepage with every block from section 3.1 of the instructions.
+  - Stock, Options and Futures academies with their full syllabus by level, plus five core-skill hubs
+    (Market Foundations, Technical Analysis, Trading Strategies, Risk Management, Trading Psychology).
+  - Seven original, sourced lessons: What is a financial market?; Bid, ask, spread and liquidity;
+    Market, limit and stop orders; What is a stock?; What are options?; What are futures?; Position sizing.
+  - Three calculators: position size (stocks and futures), option payoff (10 presets, up to 6 legs, chart,
+    max profit and loss, breakevens), futures contract (20 CME Group contracts, tick and point values).
+  - Learning Center (10 learning paths, progress saved on the device), Glossary (88 terms with filter and
+    categories), Videos & Podcasts (standards and official resources), About, Disclaimer, Privacy,
+    Sources and licensing, 404.
+  - Mega menus, mobile drawer, site search (`/` or Ctrl/Cmd+K), breadcrumbs, related lessons, footer.
+  - Light and dark themes (follows the device, with a toggle).
+- **Standards (Step 4):** mobile-first, no paid dependencies, no sign-up, no cookies, no tracking, no
+  external requests, no placeholder links (unwritten topics are labelled "In development", not linked),
+  all content original with cited public sources.
+- **Quality:** Lighthouse (mobile) performance 96 to 98, accessibility 100, best practices 100, SEO 100 on
+  the homepage, a lesson and a calculator; axe-core finds no WCAG A/AA issues on 16 key pages in light and
+  dark; 15 unit tests; 3,370 internal links verified.
+- **Environments:** `DEPLOY_ENV` switch. Development builds carry a preview banner, a `noindex` tag on
+  every page and a `robots.txt` that blocks crawlers; only Production is indexable.
+
+### 2. Files created or modified
+
+Everything in the repository is new in this milestone:
+
+- Config: `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`,
+  `.nvmrc`, `.gitignore`, `.env.example`, `.github/workflows/ci.yml`, `public/_headers`, `public/favicon.svg`
+- Docs: `README.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_ROADMAP.md`, `docs/ASSESSMENT.md`,
+  `docs/ARCHITECTURE.md`
+- Data: `src/config/site.ts`, `src/data/` (sections, curriculum, paths, glossary, tools,
+  futures-contracts, navigation), `src/content.config.ts`
+- Lessons: `src/content/lessons/` (7 MDX files)
+- Code: `src/lib/` (content, options, sizing), `src/scripts/` (search, progress), `src/styles/` (4 files),
+  `src/components/` (20 components and an original icon set), `src/layouts/` (3 layouts), `src/pages/` (20 route files)
+- Tests and tooling: `tests/options.test.ts`, `tests/sizing.test.ts`, `scripts/check-links.mjs`
+
+### 3. What is functional
+
+All 29 pages, navigation on desktop and mobile, search, theme switching, lesson progress tracking, the
+three calculators, glossary filtering, and every internal link. `npm run qa` passes (type check, tests,
+build, link check). The site is in the repository on the `develop` branch; it is not hosted yet.
+
+### 4. What remains
+
+- Hosting: Cloudflare account and project, DNS, `dev.nexwavecapital.net` (needs decisions below).
+- Content: 252 of 259 syllabus topics still to write, starting with the beginner core (Phase 2).
+- Options strategy template with the 12 required points, and the 19 strategy pages (Phase 3).
+- Videos & Podcasts library (Phase 7); quizzes and practice tools (Phase 5).
+- See `DEVELOPMENT_ROADMAP.md` for the full order.
+
+### 5. Issues requiring your decision
+
+| # | Decision | Options | Recommendation |
+| --- | --- | --- | --- |
+| 1 | Site name | **Decided 2026-12-20: OpenFloor Academy.** | A trademark search before the public launch is still advised (Phase 8). |
+| 2 | Lesson content license | **Decided 2026-12-21: CC BY-NC-SA 4.0.** | Applied: `LICENSE-CONTENT.md`, footer, licensing page, every lesson. |
+| 3 | Code license | **Decided 2026-12-21: MIT.** | Applied: `LICENSE`, `package.json`. |
+| 4 | Hosting and DNS | **Decided 2026-12-21: Cloudflare Pages; DNS stays at Hostinger.** | Pages projects `openfloor` (Production) and `openfloor-dev` (Development), each on a subdomain by a CNAME record at Hostinger. See `docs/ARCHITECTURE.md` section 7. |
+| 5 | Address of the academy | **Decided 2026-12-21: `openfloor.nexwavecapital.net`.** | The main domain is left as it is. |
+| 6 | Development access | Public but hidden from search; or the Pages access policy, which limits previews to members of the Cloudflare account | Open until the product owner chooses. Either way the Development build is noindex. |
+
+### 6. Next task
+
+Phase 2: as soon as the Cloudflare account exists, connect the repository and bring up the Development site;
+in parallel, write the Market Foundations track (19 topics) and the Stock, Options and Futures beginner
+tracks.
+
+## Change log
+
+| Date | Change |
+| --- | --- |
+| 2026-12-20 | Phase 1 foundation built and pushed to `develop`. |
+| 2026-12-20 | Name decided: OpenFloor Academy. |
+| 2026-12-21 | 10 Market Foundations lessons, 12 glossary terms; hubs list lessons in syllabus order. |
+| 2026-12-21 | 6 economy lessons complete Market Foundations; glossary at 124 terms with a new Economy category. |
+| 2026-12-21 | Stock Trading beginner track complete (9 lessons); glossary at 149 terms; empty table headers fixed. |
+| 2026-12-21 | Options Trading beginner track complete (11 lessons); glossary at 164 terms. |
+| 2026-12-21 | Futures Trading beginner track complete (16 lessons); glossary at 193 terms. |
+| 2026-12-21 | Risk Management per-trade track complete (4 lessons); glossary at 197 terms; Phase 2 beginner core done. |
+| 2026-12-21 | Lesson quality checklist, content tests, `new-lesson` scaffold and monthly source-link check. |
+| 2026-12-21 | Black-Scholes pricing library and option pricing and Greeks calculator. |
+| 2026-12-21 | Options strategy template enforcing the 12 required points. |
+| 2026-12-21 | Options Intermediate track complete (15 lessons); glossary at 216 terms. |
+| 2026-12-21 | All 19 options strategy lessons; glossary at 229 terms. |
+| 2026-12-21 | Expected move calculator, time decay explorer, before-expiration chart in the payoff calculator; Phase 3 done. |
+| 2026-12-21 | Licenses decided and applied: CC BY-NC-SA 4.0 for content, MIT for code. |

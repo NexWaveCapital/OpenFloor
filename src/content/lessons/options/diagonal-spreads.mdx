@@ -1,0 +1,142 @@
+---
+title: Diagonal spreads
+description: Buying a longer-dated option and selling a shorter-dated option at a different strike. A covered-call-like position with far less capital. Construction, model payoff, Greeks, risks and a worked example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Build a diagonal spread and identify its maximum loss and profit zone.
+  - Compare a long-dated call diagonal with a covered call.
+  - Describe its Greeks and its exposure to volatility and time.
+  - Manage the short leg at the near-term expiration, including assignment.
+keyTerms: [diagonal-spread, calendar-spread, covered-call, delta, theta, vega, assignment]
+related: [options/calendar-spreads, options/covered-calls, options/bull-call-spreads, options/time-decay]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: Long Call Calendar Spread (Call Horizontal)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/long-call-calendar-spread-call-horizontal
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A diagonal spread combines the two other spread families. Like a [calendar spread](/options/calendar-spreads/), its options expire on different dates; like a vertical spread, they have different strikes. The most common version buys a longer-dated, in-the-money call and sells a shorter-dated, out-of-the-money call against it, behaving much like a [covered call](/options/covered-calls/) for a fraction of the capital. Traders sometimes call it a "poor man's covered call."
+
+The legs expire on different dates, so the chart shows the model's profit and loss **at the near-term expiration**. Assumptions as in every strategy lesson: stock at **$100**, **25%** implied volatility for both options, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position before commissions.
+
+<StrategySummary
+  id="diagonal-spreads"
+  title="Call diagonal: long 90-day $95 call, short 30-day $105 call"
+  legs={[
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1, days: 30 },
+    { kind: 'call', side: 'long', strike: 95, premium: 8.34, quantity: 1, days: 90 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={85}
+  max={120}
+  caption="Original diagram. Model profit and loss with implied volatility unchanged. At the near-term expiration the spread breaks even near $99.74 and peaks at about $421 with the stock at $105. Below the breakeven, the loss can reach the $717 debit."
+/>
+
+## Market outlook
+
+**Moderately bullish.** You expect the stock to rise slowly toward the short strike, and you plan to sell further short-term calls against the long call month after month.
+
+## Construction
+
+Buy a longer-dated call at a lower strike and sell a shorter-dated call at a higher strike. In the example: buy the **90-day $95 call** for **$8.34** (delta about 0.71) and sell the **30-day $105 call** for **$1.17**. Net debit: **$7.17** ($717).
+
+Compared with a covered call on 100 shares at $100 ($10,000 of stock), the diagonal ties up $717.
+
+## Maximum profit
+
+Not fixed; it depends on the long call's value at the near-term expiration. With implied volatility unchanged, the model's best result is about **$421**, with the stock at the short strike of $105: the short call expires worthless and the long call is worth about $11.38.
+
+## Maximum loss
+
+**The net debit: $717**, approached if the stock falls far enough that the long call becomes nearly worthless. On the upside, because the long call's strike is $10 lower, the position keeps a profit even in a large rally: the long call is always worth at least the $10 difference in strikes over the short call's obligation, and $10 exceeds the $7.17 debit.
+
+## Breakeven
+
+One model breakeven at the near-term expiration, with implied volatility unchanged: about **$99.74**. It depends on implied volatility at that time.
+
+## Risk profile
+
+Limited risk on both sides, but the risk is mostly **downside**: the long call loses value quickly if the stock falls. The model gives about a **52%** chance of profit at the near-term expiration.
+
+| Measure | Covered call (100 shares + short $105 call) | Diagonal (long $95 90-day call + short $105 call) |
+| --- | --- | --- |
+| Capital | $10,000 less $117 premium | $717 |
+| Delta at entry | +72 | +44 |
+| Result if stock is at $105 at the near-term expiration | +$617 | about +$421 |
+| Result if stock is at $92 | −$683 | about −$447 |
+| Worst case | −$9,883 | −$717 |
+
+The diagonal risks far less in dollars, but loses a much larger share of its capital in a decline.
+
+## Greeks exposure
+
+- **Delta +44:** bullish, like owning about 44 shares.
+- **Gamma −1.90:** mildly short gamma, from the short near-term call.
+- **Theta +$1.22 a day:** the short call decays faster than the long call.
+- **Vega +$7.43 per point:** long volatility, because the longer-dated call has more vega.
+
+## Volatility sensitivity
+
+**Long volatility.** At the near-term expiration with the stock at $100, the model result is about **−$45** if implied volatility has fallen to 20%, **+$19** if unchanged and **+$88** if it has risen to 30%. A drop in implied volatility after buying the long call hurts the whole position.
+
+## Time decay
+
+<HorizonChart
+  id="diagonal-spreads-time"
+  legs={[
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1, days: 30 },
+    { kind: 'call', side: 'long', strike: 95, premium: 8.34, quantity: 1, days: 90 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={85}
+  max={120}
+  title="Call diagonal: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. As the short call nears expiration, the peak near $105 rises."
+/>
+
+The plan relies on time decay of the short call, repeated: each month a new short call is sold against the long call, which itself decays slowly while it has months left.
+
+## Expiration scenarios
+
+At the near-term expiration (long call has 60 days left), implied volatility unchanged:
+
+| Stock price | Short $105 call | Long $95 call value | Profit or loss |
+| --- | --- | --- | --- |
+| $85 | $0 | about $0.71 | −$646 |
+| $90 | $0 | about $1.94 | −$523 |
+| $95 | $0 | about $4.15 | −$302 |
+| $100 | $0 | about $7.36 | +$19 |
+| $105 | $0 | about $11.38 | +$421 |
+| $110 | −$5.00 | about $15.92 | +$375 |
+| $120 | −$15.00 | about $25.65 | +$348 |
+
+## Early assignment
+
+The short call can be assigned early if it goes deep in the money or before an ex-dividend date. If assigned, you are short 100 shares while holding the long $95 call. Exercising the long call delivers the shares at $95 but forfeits its remaining time value; selling the long call and buying back the shares is usually better. The OIC notes there is no definitive way to know when a holder will exercise. Avoid diagonals with a short strike below the long strike, which can lose more than the debit.
+
+## Worked example
+
+A trader is moderately bullish on a $100 stock but does not want to tie up $10,000. They buy the 90-day $95 call and sell the 30-day $105 call for a $7.17 debit.
+
+- **At the near-term expiration the stock is at $103.** The short call expires worthless; the long call is worth about $9.70. Profit: about **$253**. The trader sells a new 30-day call against the long call.
+- **The stock rallies to $108.** Profit: about **$389**. The upside was capped by the short call, as with a covered call.
+- **The stock falls to $92.** Loss: about **$447**, more than 60% of the capital, although far less in dollars than 100 shares would have lost.
+
+## Key takeaways
+
+- A diagonal spread uses different strikes and different expirations.
+- A long in-the-money call with a short near-term out-of-the-money call works like a low-capital covered call.
+- The maximum loss is the debit when the long strike is below the short strike.
+- It is long vega and earns net time decay; its payoff at the near-term expiration comes from a model.
+- It loses a large share of its capital in a decline, even though the dollar loss is limited.

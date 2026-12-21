@@ -1,0 +1,493 @@
+---
+import { render } from 'astro:content';
+import LessonCard from '../../components/learning/LessonCard.astro';
+import PayoffChart from '../../components/diagrams/PayoffChart.astro';
+import StrategySummary from '../../components/diagrams/StrategySummary.astro';
+import DecayChart from '../../components/diagrams/DecayChart.astro';
+import HorizonChart from '../../components/diagrams/HorizonChart.astro';
+import CandleChart from '../../components/diagrams/CandleChart.astro';
+import TpoChart from '../../components/diagrams/TpoChart.astro';
+import CandleAnatomy from '../../components/diagrams/CandleAnatomy.astro';
+import FinancialStatement from '../../components/diagrams/FinancialStatement.astro';
+import DomLadder from '../../components/diagrams/DomLadder.astro';
+import TimeAndSales from '../../components/diagrams/TimeAndSales.astro';
+import FootprintChart from '../../components/diagrams/FootprintChart.astro';
+import ForwardCurve from '../../components/diagrams/ForwardCurve.astro';
+import Callout from '../../components/ui/Callout.astro';
+import Example from '../../components/ui/Example.astro';
+import Icon from '../../components/ui/Icon.astro';
+import LevelBadge from '../../components/ui/LevelBadge.astro';
+import { site, levelLabels } from '../../config/site';
+import { curricula } from '../../data/curriculum';
+import { glossaryById } from '../../data/glossary';
+import { sections } from '../../data/sections';
+import { tools } from '../../data/tools';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getLessons, getNeighbours, splitId, type Lesson } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const lessons = await getLessons();
+  return lessons.map((lesson) => {
+    const [section, slug] = splitId(lesson.id);
+    return { params: { section, lesson: slug }, props: { lesson } };
+  });
+}
+
+interface Props {
+  lesson: Lesson;
+}
+
+const { lesson } = Astro.props;
+const { data } = lesson;
+const section = sections[data.section];
+const [, slug] = splitId(lesson.id);
+const track = curricula[data.section].tracks.find((t) => t.topics.some((p) => p.slug === slug))!;
+const { Content } = await render(lesson);
+const { prev, next } = await getNeighbours(lesson);
+const all = await getLessons();
+const related = data.related.map((id) => all.find((l) => l.id === id)).filter((l): l is Lesson => Boolean(l));
+const terms = data.keyTerms.map((id) => glossaryById.get(id)).filter((t) => t !== undefined);
+const lessonTools = data.tools.map((href) => tools.find((t) => t.href === href)).filter((t) => t !== undefined);
+
+for (const id of data.keyTerms) if (!glossaryById.has(id)) throw new Error(`${lesson.id}: unknown glossary term "${id}"`);
+for (const id of data.related) if (!all.some((l) => l.id === id)) throw new Error(`${lesson.id}: unknown related lesson "${id}"`);
+for (const href of data.tools) if (!tools.some((t) => t.href === href)) throw new Error(`${lesson.id}: unknown tool "${href}"`);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: data.title,
+  description: data.description,
+  educationalLevel: levelLabels[data.level],
+  learningResourceType: 'Lesson',
+  timeRequired: `PT${data.minutes}M`,
+  datePublished: data.published.toISOString().slice(0, 10),
+  ...(data.updated ? { dateModified: data.updated.toISOString().slice(0, 10) } : {}),
+  isAccessibleForFree: true,
+  license: site.contentLicense.url,
+  copyrightHolder: { '@type': 'Organization', name: site.operator },
+  inLanguage: 'en',
+  teaches: data.objectives,
+  publisher: { '@type': 'Organization', name: site.name },
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  current={data.section}
+  ogType="article"
+  searchSection={section.title}
+  jsonLd={jsonLd}
+  crumbs={[
+    { label: section.title, href: section.href },
+    { label: track.title, href: `${section.href}#${track.id}` },
+    { label: data.title },
+  ]}
+>
+  <article class={`container lesson tone-${section.tone}`}>
+    <header class="lesson-head">
+      <div class="cluster meta">
+        <a class="sec" href={section.href}><Icon name={section.icon} size={16} /> {section.title}</a>
+        <LevelBadge level={data.level} />
+        <span class="small muted inline"><Icon name="clock" size={15} /> {data.minutes} min read</span>
+      </div>
+      <h1 class="display h1">{data.title}</h1>
+      <p class="lead">{data.description}</p>
+      <p class="small muted" data-pagefind-ignore>
+        Published {formatDate(data.published)}{data.updated && <> · Updated {formatDate(data.updated)}</>}
+      </p>
+    </header>
+
+    <div class="layout">
+      <div class="main">
+        <section class="objectives" aria-labelledby="objectives-title">
+          <h2 id="objectives-title">By the end of this lesson you can</h2>
+          <ul role="list">
+            {
+              data.objectives.map((o) => (
+                <li>
+                  <Icon name="check" size={18} />
+                  <span>{o}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <div class="prose">
+          <Content components={{ Callout, Example, PayoffChart, StrategySummary, DecayChart, HorizonChart, CandleChart, TpoChart, CandleAnatomy, FinancialStatement, DomLadder, TimeAndSales, FootprintChart, ForwardCurve }} />
+        </div>
+
+        <div class="complete no-print" data-pagefind-ignore>
+          <button type="button" class="btn btn--primary" data-complete={lesson.id} aria-pressed="false">
+            <Icon name="checkCircle" />
+            <span data-complete-label>Mark lesson as complete</span>
+          </button>
+          <p class="small muted">Progress is saved in this browser only. No account needed.</p>
+        </div>
+
+        {
+          data.sources.length > 0 && (
+            <section class="sources" aria-labelledby="sources-title" data-pagefind-ignore>
+              <h2 id="sources-title">Sources and further reading</h2>
+              <p class="small muted">
+                This lesson is original writing. These public references were used to check facts and are worth reading in
+                full.
+              </p>
+              <ul role="list">
+                {data.sources.map((s) => (
+                  <li>
+                    <a href={s.url} rel="noopener" target="_blank">
+                      {s.title}
+                      <Icon name="external" size={14} />
+                      <span class="visually-hidden">(opens in a new tab)</span>
+                    </a>
+                    <span class="muted"> · {s.publisher}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <p class="lesson-disclaimer small" data-pagefind-ignore>
+          Educational content only, not investment advice. Examples use hypothetical numbers. Trading involves substantial
+          risk of loss. <a href="/disclaimer/">Full disclaimer</a>
+        </p>
+        <p class="lesson-license small" data-pagefind-ignore>
+          © {data.published.getUTCFullYear()} {site.operator}. You may share and adapt this lesson for non-commercial use under{' '}
+          <a href={site.contentLicense.url} rel="license noopener">{site.contentLicense.label}</a>, with credit.{' '}
+          <a href="/licensing/">How to reuse it</a>
+        </p>
+
+        <nav class="pager" aria-label="Lessons in this section" data-pagefind-ignore>
+          {
+            prev ? (
+              <a class="pager-link" href={prev.href} rel="prev">
+                <span class="pager-dir">
+                  <Icon name="chevronLeft" size={16} /> Previous lesson
+                </span>
+                <span class="pager-title">{prev.title}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            next ? (
+              <a class="pager-link pager-next" href={next.href} rel="next">
+                <span class="pager-dir">
+                  Next lesson <Icon name="chevronRight" size={16} />
+                </span>
+                <span class="pager-title">{next.title}</span>
+              </a>
+            ) : (
+              <a class="pager-link pager-next" href={section.href}>
+                <span class="pager-dir">
+                  Back to the syllabus <Icon name="chevronRight" size={16} />
+                </span>
+                <span class="pager-title">{section.title}</span>
+              </a>
+            )
+          }
+        </nav>
+      </div>
+
+      <aside class="side" aria-label="Lesson tools" data-pagefind-ignore>
+        {
+          terms.length > 0 && (
+            <section class="side-box">
+              <h2 class="side-title">Key terms</h2>
+              <ul role="list" class="terms">
+                {terms.map((t) => (
+                  <li>
+                    <a href={`/glossary/#${t.id}`}>{t.term}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          lessonTools.length > 0 && (
+            <section class="side-box">
+              <h2 class="side-title">Practice</h2>
+              <ul role="list" class="side-tools">
+                {lessonTools.map((t) => (
+                  <li>
+                    <a href={t.href}>
+                      <Icon name={t.icon} size={18} /> {t.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <section class="side-box">
+          <h2 class="side-title">Part of</h2>
+          <p>
+            <a href={`${section.href}#${track.id}`}>{section.title}: {track.title}</a>
+          </p>
+        </section>
+      </aside>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section section--subtle related" aria-labelledby="related-title" data-pagefind-ignore>
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="related-title">Related lessons</h2>
+            </div>
+          </div>
+          <div class="grid grid--3">
+            {related.map((l) => (
+              <LessonCard lesson={l} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .lesson {
+    padding-block: var(--s-6) var(--s-16);
+  }
+  .lesson-head {
+    max-width: 860px;
+    display: grid;
+    gap: var(--s-4);
+    padding-bottom: var(--s-8);
+    margin-bottom: var(--s-8);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta {
+    --cluster-gap: var(--s-3);
+  }
+  .sec {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--tone);
+    text-decoration: none;
+  }
+  .sec:hover {
+    text-decoration: underline;
+  }
+  .inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .layout {
+    display: grid;
+    gap: var(--s-10);
+  }
+  .main {
+    min-width: 0;
+  }
+  .objectives {
+    max-width: var(--prose);
+    padding: var(--s-5) var(--s-6);
+    margin-bottom: var(--s-8);
+    background: var(--tone-soft);
+    border-radius: var(--radius-lg);
+  }
+  .objectives h2 {
+    font-size: 1rem;
+    margin-bottom: var(--s-3);
+  }
+  .objectives ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .objectives li {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+  }
+  .objectives li :global(.icon) {
+    color: var(--tone);
+    margin-top: 0.2em;
+  }
+  .complete {
+    max-width: var(--prose);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+    margin-top: var(--s-12);
+    padding: var(--s-5) var(--s-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+  }
+  .complete [aria-pressed='true'] {
+    --btn-bg: var(--gain);
+    border-color: var(--gain);
+  }
+  .sources {
+    max-width: var(--prose);
+    margin-top: var(--s-10);
+  }
+  .sources h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--s-2);
+  }
+  .sources ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-4);
+    display: grid;
+    gap: var(--s-2);
+  }
+  .sources a {
+    font-weight: 600;
+  }
+  .sources a :global(.icon) {
+    margin-left: 3px;
+    vertical-align: -1px;
+  }
+  .lesson-license {
+    max-width: var(--prose);
+    margin-top: var(--s-2);
+    color: var(--ink-subtle);
+  }
+  .lesson-disclaimer {
+    max-width: var(--prose);
+    margin-top: var(--s-8);
+    color: var(--ink-subtle);
+  }
+  .pager {
+    max-width: var(--prose);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--s-4);
+    margin-top: var(--s-8);
+  }
+  .pager-link {
+    display: grid;
+    gap: 2px;
+    padding: var(--s-4) var(--s-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .pager-link:hover {
+    border-color: var(--brand);
+  }
+  .pager-next {
+    text-align: right;
+  }
+  .pager-dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  .pager-next .pager-dir {
+    justify-content: flex-end;
+  }
+  .pager-title {
+    font-weight: 650;
+  }
+  .side {
+    display: grid;
+    gap: var(--s-5);
+    align-content: start;
+  }
+  .side-box {
+    padding: var(--s-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .side-title {
+    font-size: var(--text-sm);
+    font-weight: 650;
+    color: var(--ink-subtle);
+    margin-bottom: var(--s-3);
+  }
+  .terms {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .terms a {
+    display: inline-block;
+    padding: 0.3rem 0.65rem;
+    border-radius: 99px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .terms a:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  .side-tools {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .side-tools a {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 600;
+    text-decoration: none;
+    min-height: 36px;
+  }
+  .side-tools a:hover {
+    text-decoration: underline;
+  }
+  @media (min-width: 1080px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+    .side {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-6));
+    }
+  }
+</style>
+
+<script>
+  import { applyProgress, getCompleted, setCompleted } from '../../scripts/progress';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-complete]');
+  if (button) {
+    const id = button.dataset.complete!;
+    const label = button.querySelector('[data-complete-label]')!;
+    const sync = () => {
+      const done = getCompleted().has(id);
+      button.setAttribute('aria-pressed', String(done));
+      label.textContent = done ? 'Completed. Mark as not done' : 'Mark lesson as complete';
+    };
+    button.addEventListener('click', () => {
+      const saved = setCompleted(id, !getCompleted().has(id));
+      if (!saved) label.textContent = 'Could not save: browser storage is turned off';
+      else sync();
+      applyProgress();
+    });
+    sync();
+  }
+</script>

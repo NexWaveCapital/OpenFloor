@@ -1,0 +1,149 @@
+---
+title: Iron butterflies
+description: Selling an at-the-money straddle and buying wings to cap the risk. A large credit, a narrow profit zone and a defined loss. Construction, payoff, breakevens, Greeks, scenarios and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build an iron butterfly and calculate its maximum profit, maximum loss and breakevens.
+  - Compare it with an iron condor and a short straddle.
+  - Describe the position's Greeks and why gamma risk is concentrated at the center strike.
+  - Explain how pin risk and early assignment affect the position.
+keyTerms: [iron-butterfly, straddle, premium, breakeven, gamma, vega, assignment]
+related: [options/iron-condors, options/straddles, options/bull-call-spreads, options/expected-move]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Short Iron Butterfly
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/short-iron-butterfly
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+An iron butterfly sells a call and a put at the same strike, usually at the money, and buys a further out-of-the-money call and put as protection. The short options form a [straddle](/options/straddles/) that collects a large premium; the long "wings" cap the loss. The profit is greatest if the stock finishes exactly at the center strike.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position (one contract per leg) before commissions.
+
+<StrategySummary
+  id="iron-butterflies"
+  title="Iron butterfly: long $90 put, short $100 put, short $100 call, long $110 call"
+  legs={[
+    { kind: 'put', side: 'long', strike: 90, premium: 0.19, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 100, premium: 2.69, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 110, premium: 0.35, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={82}
+  max={118}
+  caption="Original diagram. The maximum profit of $517 is reached only at exactly $100. Beyond $90 or $110 the loss is capped at $483. Breakevens are $94.83 and $105.17."
+/>
+
+## Market outlook
+
+**Neutral, with a precise target.** You expect the stock to stay very close to the center strike, and implied volatility to stay level or fall.
+
+## Construction
+
+Four legs, one contract each, same expiration:
+
+- Sell the **$100 call** ($3.02) and the **$100 put** ($2.69): a short straddle.
+- Buy the **$110 call** ($0.35) and the **$90 put** ($0.19): the wings.
+- **Net credit: $5.17** ($517).
+
+## Maximum profit
+
+**The net credit: $517**, if the stock finishes exactly at $100. Any distance from the center reduces it dollar for dollar.
+
+## Maximum loss
+
+**(Wing width − net credit) × 100 = ($10 − $5.17) × 100 = $483**, at or beyond $90 or $110.
+
+## Breakeven
+
+- **Lower:** center strike − credit = $100 − $5.17 = **$94.83**
+- **Upper:** center strike + credit = $100 + $5.17 = **$105.17**
+
+## Risk profile
+
+A large credit relative to the risk ($517 versus $483), but a peaked payoff: the full profit needs the stock to finish at one price. The model gives about a **53%** chance of finishing between the breakevens.
+
+| Measure | Iron condor (90/95/105/110) | Iron butterfly (90/100/110) |
+| --- | --- | --- |
+| Credit | $153 | $517 |
+| Maximum loss | $347 | $483 |
+| Breakevens | $93.47 and $106.53 | $94.83 and $105.17 |
+| Model probability of profit | about 64% | about 53% |
+| Full profit zone | $95 to $105 | only at $100 |
+
+Compared with a short straddle, the wings give up $54 of credit to turn unlimited risk into a $483 maximum loss.
+
+## Greeks exposure
+
+- **Delta −2:** close to neutral at entry.
+- **Gamma −6.87:** the largest of the neutral strategies here, concentrated at the center strike.
+- **Theta +$5.85 a day:** fast time decay while the stock stays near $100.
+- **Vega −$14.12 per point:** strongly short volatility.
+
+## Volatility sensitivity
+
+**Strongly short volatility.** With the stock at $100, implied volatility rising from 25% to 30% costs about $63; falling to 20% adds about $79. Iron butterflies are sometimes used around events to sell the inflated premium before a [volatility crush](/options/volatility-crush/), accepting that a large move will cause a loss.
+
+## Time decay
+
+<HorizonChart
+  id="iron-butterflies-time"
+  legs={[
+    { kind: 'put', side: 'long', strike: 90, premium: 0.19, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 100, premium: 2.69, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 110, premium: 0.35, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={82}
+  max={118}
+  title="Iron butterfly: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Halfway through with the stock at $100, only about $123 of the $517 credit has been earned; most of the profit arrives in the final days."
+/>
+
+The peak at the center strike only sharpens near expiration, and that is also when gamma is highest. Most of the profit comes late, which is the trade-off of this strategy.
+
+## Expiration scenarios
+
+| Stock at expiration | Profit or loss |
+| --- | --- |
+| $85 | −$483 |
+| $92.50 | −$233 |
+| $95 | +$17 |
+| $97.50 | +$267 |
+| $100 | +$517 |
+| $102.50 | +$267 |
+| $105 | +$17 |
+| $107.50 | −$233 |
+| $115 | −$483 |
+
+## Early assignment
+
+One of the two short options is always in the money unless the stock is exactly at $100, so assignment risk is ever-present, especially near expiration or, for the short call, before an ex-dividend date. If the stock finishes near $100, it may be unclear whether the short options will be exercised (pin risk), which can leave an unexpected stock position after expiration. Closing the position before expiration avoids this. The OIC notes there is no definitive way to know when a holder will exercise.
+
+## Worked example
+
+A trader expects a $100 stock to stay near $100 for a month and sells the 90/100/110 iron butterfly for $5.17.
+
+- **Halfway through, the stock is at $100.** The position can be bought back for about $3.94. Closing locks in about **$123**.
+- **At expiration the stock is at $98.** The short put is worth $2. Profit: $517 − $200 = **$317**.
+- **The stock falls to $88.** The put spread is at its maximum. Net: **−$483**.
+
+## Key takeaways
+
+- An iron butterfly is a short straddle with protective wings, for a large net credit.
+- Maximum profit is the credit, only at the center strike; maximum loss is the wing width minus the credit.
+- Breakevens are the center strike plus and minus the credit.
+- It carries the most gamma and vega of the neutral credit strategies here.
+- One short option is almost always in the money: manage assignment and pin risk.

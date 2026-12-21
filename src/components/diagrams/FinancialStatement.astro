@@ -1,0 +1,217 @@
+---
+/**
+ * One of the fictional example company's financial statements as a table, built from
+ * src/data/example-company.ts with subtotals calculated by src/lib/fundamentals.ts, so a lesson's
+ * table always matches the numbers quoted in its text. Costs and cash outflows are shown as
+ * negative numbers so each subtotal is a plain sum of the lines above it.
+ */
+import { balance, cashFlow, income } from '../../lib/fundamentals';
+import { BALANCE, CASH_FLOW, COMPANY, INCOME } from '../../data/example-company';
+
+interface Props {
+  statement: 'income' | 'balance' | 'cashflow';
+  caption?: string;
+}
+
+type Kind = 'item' | 'subtotal' | 'total' | 'heading' | 'note';
+interface Row {
+  label: string;
+  values?: number[];
+  kind?: Kind;
+  digits?: number;
+}
+
+const { statement, caption } = Astro.props;
+
+let title = '';
+let columns: string[] = [];
+let rows: Row[] = [];
+
+if (statement === 'income') {
+  title = `${COMPANY.name}: income statement`;
+  columns = INCOME.map((s) => s.label);
+  const d = INCOME.map(income);
+  const col = (f: (i: number) => number) => INCOME.map((_, i) => f(i));
+  rows = [
+    { label: 'Revenue', values: col((i) => INCOME[i]!.revenue) },
+    { label: 'Cost of goods sold', values: col((i) => -INCOME[i]!.costOfGoodsSold) },
+    { label: 'Gross profit', values: col((i) => d[i]!.grossProfit), kind: 'subtotal' },
+    { label: 'Selling, general and administrative', values: col((i) => -INCOME[i]!.sellingGeneralAdmin) },
+    { label: 'Research and development', values: col((i) => -INCOME[i]!.researchDevelopment) },
+    { label: 'Depreciation and amortization', values: col((i) => -INCOME[i]!.depreciationAmortization) },
+    { label: 'Operating income', values: col((i) => d[i]!.operatingIncome), kind: 'subtotal' },
+    { label: 'Interest expense', values: col((i) => -INCOME[i]!.interestExpense) },
+    { label: 'Pre-tax income', values: col((i) => d[i]!.pretaxIncome), kind: 'subtotal' },
+    { label: 'Income tax', values: col((i) => -INCOME[i]!.incomeTax) },
+    { label: 'Net income', values: col((i) => d[i]!.netIncome), kind: 'total' },
+    { label: 'Diluted shares (millions)', values: col((i) => INCOME[i]!.dilutedShares), kind: 'note' },
+    { label: 'Diluted earnings per share ($)', values: col((i) => d[i]!.dilutedEps), kind: 'note', digits: 2 },
+  ];
+} else if (statement === 'balance') {
+  title = `${COMPANY.name}: balance sheet`;
+  columns = BALANCE.map((b) => b.label);
+  const d = BALANCE.map(balance);
+  const col = (f: (i: number) => number) => BALANCE.map((_, i) => f(i));
+  rows = [
+    { label: 'Assets', kind: 'heading' },
+    { label: 'Cash', values: col((i) => BALANCE[i]!.cash) },
+    { label: 'Accounts receivable', values: col((i) => BALANCE[i]!.receivables) },
+    { label: 'Inventory', values: col((i) => BALANCE[i]!.inventory) },
+    { label: 'Other current assets', values: col((i) => BALANCE[i]!.otherCurrentAssets) },
+    { label: 'Total current assets', values: col((i) => d[i]!.currentAssets), kind: 'subtotal' },
+    { label: 'Property, plant and equipment (net)', values: col((i) => BALANCE[i]!.propertyPlantEquipment) },
+    { label: 'Goodwill and intangible assets', values: col((i) => BALANCE[i]!.goodwillIntangibles) },
+    { label: 'Total assets', values: col((i) => d[i]!.totalAssets), kind: 'total' },
+    { label: 'Liabilities and shareholders’ equity', kind: 'heading' },
+    { label: 'Accounts payable', values: col((i) => BALANCE[i]!.payables) },
+    { label: 'Accrued liabilities', values: col((i) => BALANCE[i]!.accruedLiabilities) },
+    { label: 'Short-term debt', values: col((i) => BALANCE[i]!.shortTermDebt) },
+    { label: 'Total current liabilities', values: col((i) => d[i]!.currentLiabilities), kind: 'subtotal' },
+    { label: 'Long-term debt', values: col((i) => BALANCE[i]!.longTermDebt) },
+    { label: 'Other long-term liabilities', values: col((i) => BALANCE[i]!.otherLongTermLiabilities) },
+    { label: 'Total liabilities', values: col((i) => d[i]!.totalLiabilities), kind: 'subtotal' },
+    { label: 'Shareholders’ equity', values: col((i) => BALANCE[i]!.equity) },
+    { label: 'Total liabilities and equity', values: col((i) => d[i]!.totalLiabilities + BALANCE[i]!.equity), kind: 'total' },
+  ];
+} else {
+  title = `${COMPANY.name}: cash flow statement`;
+  columns = [CASH_FLOW.label];
+  const c = CASH_FLOW;
+  const d = cashFlow(c);
+  const start = BALANCE[0]!.cash;
+  rows = [
+    { label: 'Operating activities', kind: 'heading' },
+    { label: 'Net income', values: [c.netIncome] },
+    { label: 'Depreciation and amortization', values: [c.depreciationAmortization] },
+    { label: 'Stock-based compensation', values: [c.stockCompensation] },
+    { label: 'Increase in accounts receivable', values: [c.changeReceivables] },
+    { label: 'Increase in inventory', values: [c.changeInventory] },
+    { label: 'Increase in other current assets', values: [c.changeOtherCurrentAssets] },
+    { label: 'Increase in accounts payable', values: [c.changePayables] },
+    { label: 'Increase in accrued liabilities', values: [c.changeAccrued] },
+    { label: 'Cash from operating activities', values: [d.operating], kind: 'subtotal' },
+    { label: 'Investing activities', kind: 'heading' },
+    { label: 'Capital expenditures', values: [-c.capitalExpenditures] },
+    { label: 'Cash from investing activities', values: [d.investing], kind: 'subtotal' },
+    { label: 'Financing activities', kind: 'heading' },
+    { label: 'Debt repaid', values: [-c.debtRepaid] },
+    { label: 'Dividends paid', values: [-c.dividendsPaid] },
+    { label: 'Cash from financing activities', values: [d.financing], kind: 'subtotal' },
+    { label: 'Net change in cash', values: [d.netChange], kind: 'total' },
+    { label: 'Cash at start of year', values: [start], kind: 'note' },
+    { label: 'Cash at end of year', values: [start + d.netChange], kind: 'note' },
+  ];
+}
+
+const fmt = (n: number, digits?: number) => {
+  const r = Math.round(n * 100) / 100;
+  const dp = digits ?? (Number.isInteger(Math.round(r * 10) / 10) ? 0 : 1);
+  const s = Math.abs(r).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  return r < 0 ? `−${s}` : s;
+};
+const label = `${title}, in millions of dollars`;
+---
+
+<figure class="fs">
+  <figcaption class="fs-title">{title} <span>($ millions)</span></figcaption>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={label}>
+    <table class="table fs-table">
+      <thead>
+        <tr>
+          <th scope="col">Line item</th>
+          {columns.map((c) => <th scope="col" class="fs-num">{c}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) =>
+            r.kind === 'heading' ? (
+              <tr class="fs-heading">
+                <th scope="colgroup" colspan={columns.length + 1}>{r.label}</th>
+              </tr>
+            ) : (
+              <tr class={`fs-${r.kind ?? 'item'}`}>
+                <th scope="row">{r.label}</th>
+                {(r.values ?? []).map((v) => <td class="fs-num">{fmt(v, r.digits)}</td>)}
+              </tr>
+            ),
+          )
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="fs-foot">{caption ? `${caption} ` : ''}Fictional company; figures invented for teaching.</p>
+</figure>
+
+<style>
+  .fs {
+    margin-block: 1.75em;
+  }
+  .fs-title {
+    font-weight: 650;
+    margin-bottom: var(--s-2);
+  }
+  .fs-title span {
+    font-weight: 400;
+    color: var(--ink-subtle);
+  }
+  .fs-table {
+    display: table;
+    border: 0;
+    font-size: var(--text-sm);
+  }
+  .fs-table th,
+  .fs-table td {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .fs-table thead th {
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  .fs-table tbody th {
+    font-weight: 400;
+  }
+  .fs-table .fs-num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .fs-heading th {
+    font-weight: 650;
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    font-size: var(--text-xs, 0.8rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .fs-subtotal th,
+  .fs-subtotal td {
+    font-weight: 650;
+  }
+  .fs-total th,
+  .fs-total td {
+    font-weight: 700;
+    border-top: 2px solid var(--ink-muted);
+  }
+  .fs-note th,
+  .fs-note td {
+    color: var(--ink-muted);
+  }
+  .fs-table tbody tr:last-child th,
+  .fs-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .fs-foot {
+    margin-top: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  @media (max-width: 560px) {
+    .fs-table th,
+    .fs-table td {
+      padding: 0.35rem 0.45rem;
+    }
+  }
+</style>

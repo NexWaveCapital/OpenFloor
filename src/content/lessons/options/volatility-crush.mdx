@@ -1,0 +1,86 @@
+---
+title: Volatility crush
+description: Why implied volatility often collapses after a scheduled event such as earnings, how that can make option buyers lose money even when they get the direction right, and how to read the move already priced in.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain why implied volatility rises before scheduled events and falls after them.
+  - Work through the profit and loss of a long call and a long straddle across an earnings release.
+  - Estimate the move the options market is pricing in before an event.
+  - Describe how buyers and sellers are each exposed to an event.
+keyTerms: [volatility-crush, implied-volatility, vega, expected-move, extrinsic-value]
+related: [options/vega, options/implied-volatility, options/expected-move, options/iv-rank-and-iv-percentile]
+tools: [/tools/expected-move-calculator/, /tools/option-pricing-calculator/]
+sources:
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: "Investor Bulletin: An Introduction to Options"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/news-alerts/investor-bulletins/investor-bulletin-introduction-options
+---
+
+Before a scheduled event with an uncertain outcome, such as an earnings report, traders expect a bigger-than-usual move, and option prices rise to reflect it. Once the news is out, that uncertainty is gone. **Implied volatility falls, often sharply, and option prices fall with it.** This is called a volatility crush, or IV crush.
+
+The effect is most visible in short-dated options on single stocks around earnings, but it can follow any known event: a court ruling, a drug trial result or a central bank announcement.
+
+## A worked example
+
+All figures are hypothetical Black-Scholes values for a $100 stock, a $100 strike and a 4% rate.
+
+- **Before the report:** 7 days to expiration, implied volatility **60%**. The call costs **$3.35** and the put **$3.27**. Together (a straddle) they cost **$6.63**.
+- **The morning after:** 6 days to expiration, implied volatility back to **30%**, a typical level for this stock without an event.
+
+| Stock the morning after | Call value | Long call result | Straddle value | Long straddle result |
+| --- | --- | --- | --- | --- |
+| $90 | $0.00 | −$335 | $9.94 | +$332 |
+| $94 | $0.09 | −$326 | $6.11 | −$51 |
+| $97 | $0.48 | −$288 | $3.89 | −$274 |
+| $100 | $1.57 | −$178 | $3.07 | −$356 |
+| $103 | $3.55 | +$20 | $4.03 | −$260 |
+| $106 | $6.17 | +$282 | $6.28 | −$34 |
+| $110 | $10.07 | +$672 | $10.08 | +$346 |
+
+*Results per contract (100 shares), from unrounded prices, before commissions and spreads.*
+
+Look at the $103 row. The stock rose 3%, the call buyer guessed the direction right, and the call is barely above what they paid. If implied volatility had stayed at 60%, the same call would have been worth about $4.88. **The fall in volatility took away about $1.33 per share.**
+
+The straddle buyer, who only needed a big move in either direction, needed the stock below about **$93.43** or above about **$106.39** just to break even the next morning.
+
+## Why it happens
+
+Implied volatility is an annualized number. When a single day is expected to carry a large move, that day's uncertainty is spread across the whole remaining life of the option, lifting its implied volatility. Once the day passes:
+
+- The uncertainty that justified the higher price is gone.
+- The remaining days look ordinary, so implied volatility drops back.
+- The option loses the extra [extrinsic value](/options/intrinsic-and-extrinsic-value/) it carried for the event, whatever direction the stock moved.
+
+Short-dated options show the biggest jump in implied volatility before the event and the biggest drop after it, because the event is a larger share of their remaining life. Longer-dated options are affected less in percentage terms, though their higher [vega](/options/vega/) means the dollar effect can still be meaningful.
+
+## The move the market is pricing in
+
+You can estimate the move priced in before an event from the at-the-money straddle.
+
+- In the example, the straddle costs **$6.63**, about 6.6% of the stock price.
+- A common rule of thumb treats the straddle price as the market's estimate of the size of the move, up or down, by expiration.
+- Using implied volatility directly: 100 × 0.60 × √(7 ÷ 365) ≈ **$8.31** for one standard deviation. The straddle is about 0.8 times that, a ratio explained in the [expected move lesson](/options/expected-move/).
+
+If you expect a move larger than the market is pricing in, buying options may make sense. If you expect a smaller one, the market's price may look generous to sellers. Either view can be wrong.
+
+## Buyers and sellers around events
+
+- **Buyers** pay for the event in advance. To profit, the stock must move by more than what is already priced in, and quickly enough.
+- **Sellers** collect that inflated premium and gain from the crush if the move is smaller than expected. They take on the risk of a surprise. The SEC's investor bulletin warns that option writers may carry an even higher level of risk, and that some short positions can lead to unlimited potential losses.
+- **Spreads** that are long one option and short another (for example a vertical spread) reduce exposure to the crush, because the short leg loses value too.
+
+Past earnings moves give context but no guarantee. Companies can surprise by much more, or much less, than their history suggests.
+
+## Key takeaways
+
+- Implied volatility often rises before scheduled events and falls sharply afterward.
+- A volatility crush can make a long option lose money even when the direction is right.
+- The at-the-money straddle price is a rough guide to the move priced in for the event.
+- Buyers need a move bigger than what is priced in; sellers profit from smaller moves but carry the risk of surprises.
+- Short-dated options are most affected in percentage terms.

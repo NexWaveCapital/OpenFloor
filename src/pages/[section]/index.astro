@@ -1,0 +1,131 @@
+---
+import LessonCard from '../../components/learning/LessonCard.astro';
+import LevelJump from '../../components/learning/LevelJump.astro';
+import PageHero from '../../components/learning/PageHero.astro';
+import PathCard from '../../components/learning/PathCard.astro';
+import SkillLinks from '../../components/learning/SkillLinks.astro';
+import TrackList from '../../components/learning/TrackList.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { curricula } from '../../data/curriculum';
+import { learningPaths } from '../../data/paths';
+import { sections, type CurriculumSectionId } from '../../data/sections';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLessons, inSyllabusOrder, getTrackStatus, topicCount } from '../../lib/content';
+
+/** Hubs for the cross-market skill sections. Stocks, options and futures have their own pages. */
+export function getStaticPaths() {
+  const hubIds = ['foundations', 'technical-analysis', 'strategies', 'risk-management', 'psychology'];
+  return hubIds.map((section) => ({ params: { section } }));
+}
+
+const id = Astro.params.section as CurriculumSectionId;
+const section = sections[id];
+const curriculum = curricula[id];
+const tracks = await getTrackStatus(id);
+const lessons = inSyllabusOrder((await getLessons()).filter((l) => l.data.section === id));
+const live = tracks.reduce((n, t) => n + t.published, 0);
+const firstLive = tracks.flatMap((t) => t.topics).find((t) => t.href);
+const paths = learningPaths.filter((p) => p.steps.some((s) => s.startsWith(`${id}/`)));
+---
+
+<BaseLayout
+  title={section.title}
+  description={`${section.summary} A free syllabus of ${topicCount(id)} topics.`}
+  current={id}
+  searchSection={section.title}
+  crumbs={[{ label: section.title }]}
+>
+  <PageHero
+    title={section.title}
+    lead={curriculum.intro}
+    icon={section.icon}
+    tone={section.tone}
+    stats={[
+      { value: topicCount(id), label: 'topics in the syllabus' },
+      { value: live, label: live === 1 ? 'lesson live' : 'lessons live' },
+      { value: tracks.length, label: 'tracks' },
+    ]}
+  >
+    <Fragment slot="actions">
+      {
+        firstLive ? (
+          <a class="btn btn--primary" href={firstLive.href}>
+            Start with “{firstLive.title}” <Icon name="arrowRight" size={16} />
+          </a>
+        ) : (
+          <a class="btn btn--primary" href="#syllabus">
+            See the syllabus <Icon name="arrowRight" size={16} />
+          </a>
+        )
+      }
+      <a class="btn" href="/learn/">Browse learning paths</a>
+    </Fragment>
+  </PageHero>
+
+  <LevelJump tracks={tracks} label={`${section.title} tracks`} />
+
+  {
+    lessons.length > 0 && (
+      <section class="section section--tight" aria-labelledby="live-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="live-title">Read now</h2>
+              <p>Lessons in this section that are written and published.</p>
+            </div>
+          </div>
+          <div class="grid grid--3">
+            {lessons.map((l) => (
+              <LessonCard lesson={l} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--tight" id="syllabus" aria-labelledby="syllabus-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="syllabus-title">The full syllabus</h2>
+          <p>
+            Every topic this section will cover. Live lessons are links; the rest are in development and are listed so you
+            can see where the course is going.
+          </p>
+        </div>
+      </div>
+      <div class="tracks">
+        {tracks.map((t) => <TrackList track={t} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    paths.length > 0 && (
+      <section class="section section--subtle" aria-labelledby="paths-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="paths-title">Learning paths that use this section</h2>
+            </div>
+          </div>
+          <div class="grid grid--3">
+            {paths.map((p) => (
+              <PathCard path={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <SkillLinks exclude={id} title="More core skills" />
+</BaseLayout>
+
+<style>
+  .tracks {
+    display: grid;
+    gap: var(--s-6);
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+title: Volume analysis
+description: Reading stock volume against what is normal for that stock and that time of day. Covers average daily volume, relative volume, breakout and pullback volume, the intraday volume curve and data pitfalls.
+section: stocks
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate average daily volume and relative volume, including partway through a session.
+  - Compare volume on a breakout with volume on the pullback that follows.
+  - Recognize volume that reflects mechanical trading or a data problem.
+keyTerms: [volume, average-daily-volume, relative-volume, breakout, retest, float]
+related: [technical-analysis/reading-volume, stocks/support-and-resistance, stocks/breakouts-and-reversals, stocks/technical-analysis-for-stocks]
+sources:
+  - title: "Extended-Hours Trading: Know the Facts"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/extended-hours-trading
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+  - title: Corporate Actions by Public Companies—What You Should Know
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/corporate-actions-public-companies-what-you-should-know
+---
+
+[Reading volume](/technical-analysis/reading-volume/) explains how volume shows the effort behind a price move. With stocks, the raw number on its own says little: 2 million shares is a quiet day for one company and a frantic one for another. Volume becomes useful when you compare it with what is normal for that stock.
+
+## Average and relative volume
+
+**Average daily volume** is the mean number of shares traded per day over a recent period, often 20 or 50 days. Multiplying by the price gives the dollar volume, a better measure of how easy the stock is to trade in size.
+
+**Relative volume** compares a day's volume with that average. A relative volume of 3 means three times the normal amount. It answers the question that matters: is today unusual for this stock?
+
+Partway through a session, compare like with like. Trading is usually heaviest after the open and before the close, so a raw comparison with a full day's average misleads. In the simulated session below, the first hour carried 34.4% of the day's volume.
+
+<CandleChart
+  id="va-intraday"
+  scenario="gap-and-go-5m"
+  volume
+  title="Where a day's volume comes from"
+  desc="One day of five-minute bars with volume. Volume is heaviest in the first 30 minutes, which carry 23.1% of the day's total, lighter from 11:30 to 14:00, which carry 19.9% over two and a half hours, and picks up again in the last hour, which carries 16.1%."
+  spans={[{ from: 0, to: 11, label: 'First hour' }, { from: 24, to: 53, label: 'Midday' }, { from: 66, to: 77, label: 'Last hour' }]}
+/>
+
+Suppose a stock normally trades 2 million shares a day and about a third of that comes in the first hour. Then about 700,000 shares by 10:30 a.m. is normal, and 2.1 million by 10:30 is a relative volume of about 3, even though it is only the stock's average full-day volume.
+
+## Volume at a breakout and on the pullback
+
+<CandleChart
+  id="va-breakout"
+  scenario="round-number"
+  volume
+  from={56}
+  to={110}
+  title="Heavy volume through 100, light volume on the way back"
+  desc="Fifty-five days around a breakout through 100. Volume averages about 2.6 million shares a day before the breakout. It jumps to 7.0 million on day 77, when the stock closes at 99.01, and 7.7 million on day 78, when it closes at 101.49. During the pullback to about 99 between days 91 and 98, volume averages about 1.4 million a day."
+  levels={[{ price: 100, label: '100', kind: 'neutral' }]}
+  markers={[{ i: 77, label: 'Breakout', at: 'low' }, { i: 96, label: 'Retest', at: 'low' }]}
+/>
+
+Against the 20-day average before it, the volume reads like this:
+
+| Days | What price did | Volume compared with normal |
+| --- | --- | --- |
+| 57 to 76 | Ranged below 100 | About 2.58 million a day (the baseline) |
+| 77 | Closed at 99.01, just under the level | 2.72 times average |
+| 78 | Closed at 101.49, above the level | 2.75 times average |
+| 91 to 98 | Pulled back to test 100 | About 1.44 million a day, 56% of the baseline |
+
+Two things stand out. Heavy volume arrived the day before the breakout, while the stock was still under 100: buyers were absorbing the supply at the level. And the pullback came on light volume. Sellers were not rushing out; the stock was resting. A pullback on heavier volume than the breakout would have been a warning that the move was being rejected. [Breakouts and reversals](/stocks/breakouts-and-reversals/) builds a trade plan from this.
+
+## Volume around events
+
+Earnings releases bring the heaviest volume most stocks see. In the earnings example in the [VWAP lesson](/stocks/vwap/#anchored-vwap-from-an-earnings-release), the release day traded about 11.7 times the previous 20-day average, and the next three days 2.4, 4.5 and 2.8 times. Event volume tells you that investors are repositioning; the price action tells you in which direction.
+
+Some heavy-volume days say nothing about opinion:
+
+- **Index changes and rebalancing:** funds that track an index must trade at set times, often at the close, whatever they think of the stock.
+- **Options expiration days:** hedging and closing of positions can add a lot of volume.
+- **Stock splits:** without adjustment, volume after a split looks higher because there are more shares. See [Technical analysis for stocks](/stocks/technical-analysis-for-stocks/).
+
+## Check your data
+
+The volume on a U.S. stock chart normally comes from the consolidated tape, which includes trades on every exchange and off-exchange venue. Some free data feeds show only the trades on a single exchange, which can be a small part of the total. If a stock's volume looks oddly low, check the data source before drawing conclusions.
+
+It also helps to compare volume with the **float**, the shares available to trade. A day that trades a large fraction of a small float is far more significant than the same number of shares in a company with billions of shares.
+
+## Key points
+
+- Judge volume against the stock's own average: relative volume, not raw shares.
+- Intraday, compare with what is normal by that time of day, because volume is heaviest near the open and close.
+- Heavy volume through a level and light volume on the pullback is the classic healthy breakout.
+- Index changes, options expiration and splits can create volume that reflects mechanics, not opinion.
+- Make sure your chart shows consolidated volume.

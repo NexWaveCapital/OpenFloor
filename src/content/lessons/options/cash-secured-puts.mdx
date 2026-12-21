@@ -1,0 +1,129 @@
+---
+title: Cash-secured puts
+description: Selling a put while holding enough cash to buy the shares if assigned. How it earns premium, what it risks, its breakeven and Greeks, when assignment happens and a worked example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Build a cash-secured put and calculate its maximum profit, maximum loss and breakeven.
+  - Explain the effective purchase price if the put is assigned.
+  - Describe the position's Greeks and its response to volatility and time.
+  - Compare a cash-secured put with a covered call and with a limit order to buy.
+keyTerms: [cash-secured-put, put-option, premium, breakeven, assignment, uncovered-option, theta]
+related: [options/covered-calls, options/bull-put-spreads, options/put-call-parity, options/probability-of-profit]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Cash-Secured Put
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/cash-secured-put
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A cash-secured put is a short put backed by enough cash to buy the shares at the strike price if the put is assigned. You collect the premium now. If the stock stays above the strike, you keep it. If it falls below, you buy the shares at the strike, at an effective price reduced by the premium.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per contract of 100 shares before commissions.
+
+<StrategySummary
+  id="cash-secured-puts"
+  title="Cash-secured $95 put: profit and loss at expiration"
+  legs={[{ kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 }]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={80}
+  max={110}
+  caption="Original diagram. The profit is capped at the $90 premium above $95. Below the $94.10 breakeven, the position loses $100 for every $1 fall, like owning the shares."
+/>
+
+## Market outlook
+
+**Neutral to moderately bullish.** You would be glad to own the stock at the strike price and expect it to stay above that level, or you want to be paid while waiting to buy at a lower price.
+
+## Construction
+
+Sell one put and set aside the cash to buy 100 shares at the strike. In the example: sell the 30-day **$95** put for **$0.90** ($90), and hold **$9,500** in cash.
+
+Because the cash covers the obligation, many brokers allow cash-secured puts at a lower options approval level than uncovered (naked) puts, which rely on margin instead. See [option buyers and sellers](/options/option-buyers-and-sellers/).
+
+## Maximum profit
+
+**The premium: $90**, kept in full if the stock is at or above $95 at expiration. FINRA reminds investors that the premium is the most an option seller can make.
+
+## Maximum loss
+
+**(Strike − premium) × 100 = $9,410**, if the stock went to zero. You would have paid $9,500 for shares worth nothing, less the $90 received.
+
+## Breakeven
+
+**Strike − premium = $95 − $0.90 = $94.10** at expiration. This is also the **effective purchase price** if you are assigned: you pay $95 a share but have already received $0.90.
+
+## Risk profile
+
+A high chance of a small profit and a small chance of a large loss. The model gives about an **80%** chance of finishing above $94.10. When the stock falls well below the strike, losses grow just as they would for an owner of the shares.
+
+By [put-call parity](/options/put-call-parity/), a short put has the same payoff shape as a [covered call](/options/covered-calls/) at the same strike. The difference is practical: you hold cash instead of shares, and you do not receive dividends.
+
+## Greeks exposure
+
+- **Delta +21:** the position behaves like owning about 21 shares for small moves.
+- **Gamma −4.05:** a fall in the stock increases your long exposure; a rally decreases it.
+- **Theta +$3.22 a day:** time works for you.
+- **Vega −$8.32 per point:** a fall in implied volatility helps.
+
+## Volatility sensitivity
+
+The position is **short volatility**. With the stock at $100, implied volatility rising from 25% to 30% costs about $43; falling to 20% adds about $39. Put premiums are richest after sell-offs, when implied volatility is high, which is also when further sharp falls are more likely.
+
+## Time decay
+
+<HorizonChart
+  id="cash-secured-puts-time"
+  legs={[{ kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 }]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={80}
+  max={110}
+  title="Cash-secured $95 put: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. With 15 days left and the stock at $100, about $52 of the $90 premium has been earned."
+/>
+
+Time decay earns the premium. An out-of-the-money put loses much of its value in the middle of its life; holding into the last days earns relatively little more while keeping the gap risk.
+
+## Expiration scenarios
+
+| Stock at expiration | Outcome | Profit or loss |
+| --- | --- | --- |
+| $105 | Put expires worthless | +$90 |
+| $100 | Put expires worthless | +$90 |
+| $95 | Put expires worthless (at the money) | +$90 |
+| $92.50 | Assigned: buy 100 shares at $95 | −$160 |
+| $90 | Assigned: buy 100 shares at $95 | −$410 |
+| $85 | Assigned: buy 100 shares at $95 | −$910 |
+
+The loss figures assume the shares are valued at the expiration price. After assignment you own the shares and their future gains or losses.
+
+## Early assignment
+
+The put can be assigned on any business day before expiration. It is most likely when the put is **deep in the money with little time value left**, because the holder may prefer to sell the shares at the strike now. A coming dividend can also matter: holders of in-the-money puts have a reason to wait until after the ex-dividend date, since the stock price is expected to drop by about the dividend. Early assignment of a cash-secured put simply means buying the shares earlier than planned, with cash already set aside.
+
+## Worked example
+
+An investor would like to own a $100 stock at around $95. Instead of placing a limit order at $95, they sell one 30-day $95 put for $0.90 and hold $9,500.
+
+- **Stock at $101 at expiration:** the put expires worthless. The investor keeps **$90**, about 0.95% on the $9,500 set aside for the month, but does not get the shares.
+- **Stock at $93:** the investor is assigned and buys 100 shares at $95. Net cost $9,410, or **$94.10 a share**. The shares are worth $9,300, a paper loss of **$110**.
+- **Stock at $80 after bad news:** assigned at $95, net cost $94.10. Paper loss: **$1,410**. A limit order at $95 would have lost $1,500.
+
+A limit order to buy would have filled in the second and third cases too, but without the premium, and would have missed nothing in the first. The trade-off: the put pays you to wait, but it does not participate if the stock rallies.
+
+## Key takeaways
+
+- A cash-secured put is a short put backed by cash to buy the shares at the strike.
+- Maximum profit is the premium; the effective purchase price if assigned is the strike minus the premium.
+- Losses below the breakeven match owning the shares.
+- It is short gamma and short vega and earns time decay.
+- It has the same payoff shape as a covered call at the same strike.
