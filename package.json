@@ -14,6 +14,8 @@
     "check": "astro check",
     "test": "vitest run",
     "check:links": "node scripts/check-links.mjs dist",
+    "check:sources": "node scripts/check-sources.mjs",
+    "new-lesson": "node --disable-warning=ExperimentalWarning scripts/new-lesson.mjs",
     "qa": "npm run check && npm test && npm run build && npm run check:links"
   },
   "dependencies": {

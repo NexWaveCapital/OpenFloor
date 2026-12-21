@@ -1,0 +1,24 @@
+# Monthly check that the regulator, exchange and other sources cited by lessons still resolve.
+# A broken source (404, 410 or a missing host) fails the run; sources that refuse automated requests
+# are listed in the run summary to check by hand. Needs no secrets and only reads the repository.
+name: Source links
+
+on:
+  schedule:
+    - cron: '0 6 1 * *' # 06:00 UTC on the 1st of every month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Check cited sources
+        run: npm run check:sources

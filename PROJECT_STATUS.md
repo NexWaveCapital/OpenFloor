@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-21 · Phase 2 (beginner core) in progress · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-21 · Phase 2 beginner content complete; Phase 3 next · Name: OpenFloor Academy (decided 2026-12-20)
 
 ## Phase 2 progress (beginner core)
 
@@ -62,6 +62,54 @@ probabilities in the risk per trade lesson are calculated exactly, assuming inde
 (day trading risks), Investor.gov (types of orders, understanding margin accounts), FINRA (order types,
 options, Rule 2264 margin disclosure statement, intraday margin) and CME Group (futures margin). The beginner
 core of Phase 2 is now complete: 63 lessons live.
+
+## Milestone report: Phase 2, beginner core (content complete 2026-12-21)
+
+### 1. What was completed
+
+- **63 lessons live** (from 7): Market Foundations 19 of 19, Stock Trading beginner 10 of 10, Options
+  Trading beginner 12 of 12, Futures Trading beginner 17 of 17, Risk Management "Risk on every trade" 5 of 5.
+  A beginner can now take a complete first pass through markets, stocks, options and futures.
+- Every lesson cites primary sources checked on 2026-12-21 (regulators, exchanges, clearing houses,
+  central banks, the IRS), uses original text and diagrams, and labels invented numbers as hypothetical.
+- **Glossary: 197 terms** (from 88), each linked to the lesson that teaches it, with a new Economy category.
+- **Quality tooling:** `docs/LESSON_QUALITY.md` (the publishing checklist), automated content tests
+  (sources present, no scaffold text, no empty table headers, unique chart ids, glossary links valid),
+  `npm run new-lesson` to scaffold a draft from the syllabus, and a monthly source-link check in CI.
+
+### 2. Files created or modified
+
+- `src/content/lessons/**`: 56 new lessons.
+- `src/data/glossary.ts`: 109 new terms; existing terms relinked to their new lessons.
+- `tests/lessons.test.ts`, `scripts/new-lesson.mjs`, `scripts/check-sources.mjs`,
+  `.github/workflows/source-links.yml`, `docs/LESSON_QUALITY.md`.
+- `README.md`, `DEVELOPMENT_ROADMAP.md`, `PROJECT_STATUS.md`, `package.json` (two new scripts).
+
+### 3. What is functional
+
+- All 63 lessons render with objectives, key terms, sources, related lessons and tool links, and appear in
+  hubs, learning paths, search and "Recently added".
+- `npm run qa` passes: 0 type errors, 270 unit and content tests, 85 pages built, 10,444 internal links
+  resolve. Accessibility checks (axe, light and dark) report no violations on every new page, and no page
+  scrolls sideways at phone width.
+- CI is green on `develop`.
+
+### 4. What remains
+
+- Hosting: the Development site (`dev.nexwavecapital.net`) still waits on the hosting and DNS decisions.
+- The monthly source check starts running once the workflow reaches `main` (GitHub runs scheduled
+  workflows only from the default branch). It can be run any time with `npm run check:sources`.
+- 196 of 259 syllabus topics remain, starting with options strategies and Greeks (Phase 3).
+
+### 5. Issues requiring your decision
+
+Unchanged from Phase 1 (see the table below): content license, code license, hosting and DNS, what lives
+at `nexwavecapital.net` today, and whether Development sits behind Cloudflare Access. Nothing new.
+
+### 6. Next task
+
+Phase 3: the options strategy page template that enforces the 12 required points, then the 19 strategy
+lessons and Options Intermediate (Greeks, volatility and pricing), with new in-browser tools.
 
 ## Milestone report: Phase 1, Foundation
 
@@ -152,3 +200,4 @@ tracks.
 | 2026-12-21 | Options Trading beginner track complete (11 lessons); glossary at 164 terms. |
 | 2026-12-21 | Futures Trading beginner track complete (16 lessons); glossary at 193 terms. |
 | 2026-12-21 | Risk Management per-trade track complete (4 lessons); glossary at 197 terms; Phase 2 beginner core done. |
+| 2026-12-21 | Lesson quality checklist, content tests, `new-lesson` scaffold and monthly source-link check. |

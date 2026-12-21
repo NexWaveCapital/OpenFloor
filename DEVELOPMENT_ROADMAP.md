@@ -16,21 +16,23 @@ sourced page; the rest of the syllabus is visible on the site as "In development
 - Full syllabus as data; 7 starter lessons; 3 calculators; 10 learning paths; 88 glossary terms.
 - Quality gates: type check, unit tests, link checker, CI; Development builds hidden from search engines.
 
-## Phase 2: Go live on Development, beginner core (next)
+## Phase 2: Go live on Development, beginner core (content done 2026-12-21; hosting waits on a decision)
 
 Goal: a beginner can finish a complete first pass through markets, stocks, options and futures.
 
 - Hosting: Cloudflare Pages project, `dev.nexwavecapital.net` on `develop` (after the DNS decision).
-- Market Foundations: all 19 topics.
-- Stock Trading, Beginner: all 10 topics.
-- Options Trading, Beginner: all 12 topics.
-- Futures Trading, Beginner: all 17 topics (with exchange-sourced contract examples).
-- Risk Management, "Risk on every trade": all 5 topics.
-- Lesson quality checklist (sources, hypothetical-number labels, accessibility of diagrams) and a
+  **Waiting on the product owner.**
+- Done: Market Foundations, all 19 topics.
+- Done: Stock Trading, Beginner, all 10 topics.
+- Done: Options Trading, Beginner, all 12 topics.
+- Done: Futures Trading, Beginner, all 17 topics (with exchange-sourced contract examples).
+- Done: Risk Management, "Risk on every trade", all 5 topics.
+- Done: lesson quality checklist (`docs/LESSON_QUALITY.md`), automated content tests and a
   `npm run new-lesson` scaffold.
-- External link check (monthly) so cited regulator and exchange pages stay valid.
+- Done: monthly external source check (`npm run check:sources`, `.github/workflows/source-links.yml`).
+  GitHub runs scheduled workflows only from the default branch, so it starts once this reaches `main`.
 
-## Phase 3: Options strategies and Greeks
+## Phase 3: Options strategies and Greeks (next)
 
 - A strategy page template that enforces the 12 required points (outlook, construction, max profit,
   max loss, breakeven, risk profile, Greeks, volatility, time decay, expiration scenarios, early

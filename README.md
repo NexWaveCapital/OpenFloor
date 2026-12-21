@@ -23,9 +23,11 @@ npm run dev        # http://localhost:4321
 | `npm run build` | Static build into `dist/`, then the Pagefind search index |
 | `npm run preview` | Serves `dist/` locally (search works here, not in `dev`) |
 | `npm run check` | Type and template check |
-| `npm test` | Unit tests for the calculator maths |
+| `npm test` | Unit tests for the calculator maths, plus content checks on every lesson and the glossary |
 | `npm run check:links` | Verifies every internal link and anchor in `dist/` |
 | `npm run qa` | All of the above, in order. Run before every pull request. |
+| `npm run new-lesson -- <section> "<topic>"` | Creates a draft lesson for a syllabus topic |
+| `npm run check:sources` | Checks that every external source cited by a lesson still resolves (runs monthly in CI) |
 
 ## Environments
 
@@ -43,9 +45,9 @@ to `.env` to set `SITE_URL` and `DEPLOY_ENV` locally.
 ## Adding a lesson
 
 1. Find the topic in `src/data/curriculum.ts`.
-2. Create `src/content/lessons/<section>/<topic-slug>.mdx`, copying the front matter of an existing lesson.
+2. Run `npm run new-lesson -- <section> "<topic>"` to create a draft at `src/content/lessons/<section>/<topic-slug>.mdx`.
 3. Write original text and list every source you relied on.
-4. Run `npm run qa`.
+4. Check it against `docs/LESSON_QUALITY.md`, remove `draft: true`, and run `npm run qa`.
 
 The topic then links from its hub, learning paths, search and the homepage's "Recently added". Details in
 `docs/ARCHITECTURE.md`.
@@ -63,6 +65,7 @@ The topic then links from its hub, learning paths, search and the homepage's "Re
 - `DEVELOPMENT_ROADMAP.md`: phases and what comes next
 - `docs/ASSESSMENT.md`: stack, free-tier limits, legal and licensing notes, name options
 - `docs/ARCHITECTURE.md`: sitemap, navigation, design system, folders, content model, deployment
+- `docs/LESSON_QUALITY.md`: the checklist every lesson passes before it is published
 
 ## Licensing
 
