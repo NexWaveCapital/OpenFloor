@@ -232,7 +232,7 @@ alias. A branded Development address would need a second Pages project whose pro
 **Host setup (Cloudflare Pages):**
 
 1. Workers & Pages → Create application → Pages → Import an existing Git repository → GitHub →
-   `NexWaveCapital/MasterWebsite`. Project name `openfloor`, production branch `main`, build command
+   `NexWaveCapital/OpenFloor`. Project name `openfloor`, production branch `main`, build command
    `npm run build`, output directory `dist`. Node comes from `.nvmrc`.
 2. Settings → Variables and Secrets: Production `SITE_URL=https://openfloor.nexwavecapital.net`,
    `DEPLOY_ENV=production`; Preview `SITE_URL=https://develop.openfloor.pages.dev`,

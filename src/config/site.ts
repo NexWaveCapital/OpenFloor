@@ -9,7 +9,7 @@ export const site = {
     'A free, independent trading university for stocks, options and futures. Structured lessons from first principles to advanced market structure, with interactive tools. No sign-up, no paywalls, no signals.',
   /** Legal entity that publishes the site. */
   operator: 'NexWave Capital LLC',
-  repoUrl: 'https://github.com/NexWaveCapital/MasterWebsite',
+  repoUrl: 'https://github.com/NexWaveCapital/OpenFloor',
   startYear: 2026,
   /**
    * License for the original educational content (lessons, glossary, page text, diagrams).
@@ -24,7 +24,7 @@ export const site = {
   codeLicense: {
     label: 'MIT',
     name: 'MIT License',
-    url: 'https://github.com/NexWaveCapital/MasterWebsite/blob/develop/LICENSE',
+    url: 'https://github.com/NexWaveCapital/OpenFloor/blob/develop/LICENSE',
   },
   locale: 'en-US',
 } as const;
