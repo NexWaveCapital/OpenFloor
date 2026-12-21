@@ -1,0 +1,90 @@
+---
+title: Trading session analysis
+description: How to read a trading day as a sequence of sessions and phases, using the opening range, the midday lull, the close and the previous session's levels as a framework for intraday decisions.
+section: technical-analysis
+level: advanced
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Describe the usual rhythm of volume and range through a U.S. trading day.
+  - Mark and use the opening range and the previous session's key levels.
+  - Explain how overnight trading and scheduled events change the context for a session.
+keyTerms: [opening-range, initial-balance, extended-hours-trading, volume, vwap, gap]
+related: [technical-analysis/market-profile-basics, technical-analysis/vwap-explained, foundations/trading-sessions-and-market-hours]
+sources:
+  - title: "Extended-Hours Trading: Know the Facts"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/extended-hours-trading
+  - title: E-mini S&P 500 Product Overview
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/lessons/product-e-mini-s-and-p.html
+---
+
+A trading day is not one uniform block of time. Volume, volatility and the kind of participant active in the market change from the open to the close, and from one session to the next. Session analysis means noticing where in the day you are, because the same pattern means different things at 9:45 and at 12:45. The [trading sessions and market hours](/foundations/trading-sessions-and-market-hours/) lesson covers when each market is open; this lesson is about reading what happens inside those hours.
+
+## The shape of a day
+
+<CandleChart
+  id="session-phases"
+  scenario="session-5m"
+  volume
+  spans={[{ from: 0, to: 5, label: 'Opening range' }, { from: 30, to: 53, label: 'Midday' }]}
+  levels={[
+    { price: 4509, label: 'Opening range high 4509', kind: 'resistance', labelAt: 'end' },
+    { price: 4499, label: 'Opening range low 4499', kind: 'support', labelAt: 'end' },
+  ]}
+  title="One session with its opening range and midday lull marked"
+  desc="A day of five-minute candles in a stock index future, from 9:30 to 16:00. The first 30 minutes trade between 4499 and 4509 on the day's heaviest volume. Price closes above 4509 at 10:00, falls back to 4501.25 by 10:35, then closes above the range again at 10:55 and, from 11:00 on, never trades back into it. Between 12:00 and 14:00 volume is about a third of the first hour's pace while price moves between about 4513 and 4529. Volume picks up again in the last hour, when price reaches 4533.25 and closes at 4518.25."
+  caption="This simulated day was built with the volume pattern commonly seen in U.S. stocks and stock index futures: heavy at the open, light at midday and heavier again into the close."
+/>
+
+The volume bars make a rough U shape:
+
+- **The open:** the first hour carried about 27% of the day's volume, and the first 30 minutes alone carried about 17%. Overnight news, orders that built up before the open and the first reactions to economic reports all meet here. Ranges are wide and moves can reverse quickly.
+- **Midday:** from 12:00 to 14:00, five-minute volume averaged about 6,500 contracts, roughly a third of the first hour's 20,600. Thin trading makes breakouts less reliable and moves slower.
+- **The close:** the last hour carried about 21% of the volume. Funds rebalancing, orders to trade at the closing price and traders closing day positions all add activity.
+
+Knowing the phase sets expectations. A breakout on light midday volume deserves more doubt than the same breakout in the first hour or the last.
+
+## The opening range
+
+The **opening range** is the high and low of the first part of the session, often the first 15 or 30 minutes. Here, the first 30 minutes ran from 4499 to 4509. It is a simple, objective reference: everything after it is either inside the range or outside it.
+
+- **Breaks often fail first.** The first close above the opening range came at 10:00, at 4513. It did not hold: by 10:35 price was back down to 4501.25, near the bottom of the range. The second break, at 10:55, was the one that lasted: from 11:00 on, price never traded back into the range.
+- **Acceptance matters more than the first poke.** A break that holds for several bars and builds volume outside the range is stronger evidence than a single bar beyond it.
+- **Related measures:** the [initial balance](/technical-analysis/market-profile-basics/) is the same idea over the first hour, and [VWAP](/technical-analysis/vwap-explained/) gives a moving reference that starts at the open.
+
+## Levels from the previous session
+
+A session starts with a map drawn by the one before it. Common reference levels:
+
+- The previous session's high, low and close.
+- The previous session's point of control and value area, from a [volume profile](/technical-analysis/volume-profile-basics/).
+- For futures, the **overnight high and low**: futures such as the E-mini S&P 500 trade from Sunday evening to Friday afternoon, nearly around the clock, so by the U.S. stock market open an overnight session has already set a range.
+
+Where the new session opens relative to these levels sets the tone. An open inside the previous day's range suggests balance and rotation between its edges. An open outside it, a [gap](/technical-analysis/gaps/), shows that something changed overnight, and the first hour often decides whether the market accepts the new price or fills back into the old range.
+
+<Callout type="warn" title="Thin sessions, bigger risks">
+Pre-market and after-hours trading in stocks, and the overnight session in futures, usually have far less volume than the regular session. FINRA warns that extended-hours trading can come with lower liquidity, wider spreads and sharper price changes. Levels set in thin trading can matter, but they are made by fewer participants.
+</Callout>
+
+## Scheduled events
+
+Session analysis also means knowing the calendar. Many major U.S. economic reports come out at 8:30 a.m. Eastern time, an hour before stocks open, so futures react first and stocks open with the news already priced in part. Federal Reserve policy statements come out in the afternoon, which can turn a quiet midday into the most active part of the day. Company earnings usually come out before the open or after the close. The [economic indicators](/foundations/economic-indicators/) lesson lists the main releases.
+
+On those days the usual rhythm does not apply. Many traders reduce size, widen stops or wait for the release before trading.
+
+## A pre-session routine
+
+1. Note the previous session's high, low, close and value area, and, for futures, the overnight high and low.
+2. Check the economic and earnings calendar for the day.
+3. Mark the higher-timeframe context from the [multi-timeframe analysis](/technical-analysis/multi-timeframe-analysis/) lesson: trend, and the nearest key levels.
+4. After the open, mark the opening range and watch whether price is accepted outside it or keeps returning inside.
+5. Adjust expectations for midday and for the close.
+
+## Key points
+
+- Volume and range follow a daily rhythm: heavy at the open, light at midday, heavier into the close.
+- The opening range is a simple reference; the first break often fails, and acceptance outside it matters more.
+- The previous session's levels and the overnight range frame the new day.
+- Scheduled releases and thin extended sessions change the usual patterns and the risks.

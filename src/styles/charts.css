@@ -151,3 +151,187 @@
   font-weight: 650;
   fill: var(--ink-muted);
 }
+
+/* Price charts (candlesticks, OHLC bars, volume, profiles). Up candles are hollow and down candles
+   filled, so direction reads without colour. */
+.payoff-svg .cc-up line,
+.payoff-svg .cc-up rect {
+  stroke: var(--gain);
+  stroke-width: 1.25;
+}
+
+.payoff-svg .cc-up rect {
+  fill: var(--surface);
+}
+
+.payoff-svg .cc-down line,
+.payoff-svg .cc-down rect {
+  stroke: var(--loss);
+  stroke-width: 1.25;
+}
+
+.payoff-svg .cc-down rect {
+  fill: var(--loss);
+}
+
+.payoff-svg .cc-close {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.payoff-svg .cc-overlay {
+  stroke-width: 2;
+}
+
+.payoff-svg .cc-vol-up {
+  fill: color-mix(in srgb, var(--gain) 45%, transparent);
+}
+
+.payoff-svg .cc-vol-down {
+  fill: color-mix(in srgb, var(--loss) 45%, transparent);
+}
+
+.payoff-svg .cc-axis text,
+.payoff-svg .cc-axis-text {
+  font-size: 11px;
+}
+
+.payoff-svg .cc-panel-title {
+  font-size: 11px;
+  font-weight: 650;
+  fill: var(--ink-muted);
+}
+
+.payoff-svg .cc-panel-bg {
+  fill: none;
+  stroke: var(--border);
+}
+
+.payoff-svg .cc-guide {
+  stroke: var(--neutral-line);
+  stroke-dasharray: 3 4;
+}
+
+.payoff-svg .cc-label {
+  font-size: 11.5px;
+  font-weight: 650;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.payoff-svg .cc-level {
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  stroke: var(--neutral-line);
+}
+
+.payoff-svg .cc-level--support {
+  stroke: var(--gain);
+}
+
+.payoff-svg .cc-level--resistance {
+  stroke: var(--loss);
+}
+
+.payoff-svg .cc-zone {
+  fill: color-mix(in srgb, var(--neutral-line) 16%, transparent);
+}
+
+.payoff-svg .cc-zone--demand {
+  fill: color-mix(in srgb, var(--gain) 16%, transparent);
+}
+
+.payoff-svg .cc-zone--supply {
+  fill: color-mix(in srgb, var(--loss) 14%, transparent);
+}
+
+.payoff-svg .cc-span {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.payoff-svg .cc-band {
+  fill: color-mix(in srgb, var(--brand) 10%, transparent);
+  stroke: color-mix(in srgb, var(--brand) 45%, transparent);
+  stroke-width: 1;
+}
+
+.payoff-svg .cc-trend {
+  stroke: var(--ink);
+  stroke-width: 1.75;
+}
+
+.payoff-svg .cc-marker {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 0.75;
+}
+
+.payoff-svg .cc-prof {
+  fill: color-mix(in srgb, var(--neutral-line) 35%, transparent);
+}
+
+.payoff-svg .cc-prof--va {
+  fill: color-mix(in srgb, var(--brand) 40%, transparent);
+}
+
+.payoff-svg .cc-prof--poc {
+  fill: var(--accent);
+}
+
+.payoff-svg .cc-poc {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 3;
+}
+
+.payoff-svg .cc-va {
+  stroke: var(--brand);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.payoff-svg .cc-va-label {
+  font-size: 10.5px;
+}
+
+/* Market profile (TPO) letters */
+.payoff-svg.tpo-svg {
+  max-width: 560px;
+}
+
+.payoff-svg .tpo-letters {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.payoff-svg .tpo-letters--poc {
+  font-weight: 700;
+}
+
+.payoff-svg .tpo-price {
+  font-size: 11px;
+}
+
+.payoff-svg .tpo-va {
+  fill: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
+.payoff-svg .tpo-poc {
+  fill: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.payoff-svg .tpo-ib {
+  fill: none;
+  stroke: var(--futures);
+  stroke-width: 2;
+}
+
+.payoff-svg .tpo-note {
+  font-size: 10.5px;
+}

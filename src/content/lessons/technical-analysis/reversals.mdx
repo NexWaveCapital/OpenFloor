@@ -1,0 +1,73 @@
+---
+title: Reversals
+description: How trends end. Double tops and bottoms, head and shoulders, the neckline that confirms them, and why a reversal is only a reversal once structure has changed.
+section: technical-analysis
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Describe the sequence of swings that turns an uptrend into a downtrend.
+  - Recognize double tops and bottoms and the head and shoulders pattern.
+  - Use the neckline to confirm a reversal and to judge risk.
+keyTerms: [double-top, head-and-shoulders, neckline, swing-high, swing-low, break-of-structure]
+related: [technical-analysis/higher-highs-and-higher-lows, technical-analysis/breakouts-and-retests, technical-analysis/rsi-and-macd]
+sources:
+  - title: "Technical Patterns: Reversals"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/technical-patterns-reversals.html
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+---
+
+Trends end, but rarely in one bar. A reversal is a process: momentum fades, a rally fails to make real progress, and finally the swing structure flips. Reversal patterns are names for the common shapes this process leaves on a chart.
+
+## The sequence underneath every top
+
+At its core, every top follows the sequence from [higher highs and higher lows](/technical-analysis/higher-highs-and-higher-lows/): the market makes a high, fails to exceed it meaningfully, and then breaks below the low between them. Patterns differ only in how many attempts are made and how they are spaced.
+
+## Double top
+
+<CandleChart
+  id="rv-double-top"
+  scenario="double-top"
+  volume
+  title="A double top confirmed by a break of the neckline"
+  desc="Sixty-four days. Price climbs from 80 to a first top near 92.2 on day 15, pulls back to about 87.0 on day 21, and rallies to a second top near 92.8 on day 28 on lighter volume. It then falls, closing below the neckline at 87.0 on day 35 on heavy volume. A rally on day 43 reaches about 86.7, just under the neckline, and fails, and price falls to about 77.5."
+  levels={[{ price: 86.98, label: 'Neckline', kind: 'support', from: 14, to: 46 }]}
+  markers={[
+    { i: 14, label: 'Top 1', at: 'high' },
+    { i: 27, label: 'Top 2', at: 'high' },
+    { i: 42, label: 'Retest', at: 'high' },
+  ]}
+/>
+
+A **double top** is two rallies to roughly the same high, separated by a pullback. The low of that pullback is the **neckline**. In the chart:
+
+- The first top reaches about 92.2. The pullback finds support at about 87.0, the neckline.
+- The second rally reaches about 92.8, slightly higher, but on lighter volume than the first. Buyers are pushing less.
+- On day 35, price closes below the neckline on heavy volume. Only now is the pattern confirmed. Before that, it was a range.
+- A rally to about 86.7 on day 43 fails just under the old neckline: [role reversal](/technical-analysis/support-and-resistance-levels/) in action.
+
+A **double bottom** is the mirror image at the end of a downtrend, confirmed by a close above the high between the two lows. A **triple top or bottom** adds a third attempt before the break.
+
+## Head and shoulders
+
+A **head and shoulders** top has three peaks: a left shoulder, a higher head, and a right shoulder that is lower than the head. The neckline joins the lows between them. The right shoulder is the lower high that warns of trouble; the break of the neckline is the lower low that confirms it. The inverse pattern appears at the end of downtrends.
+
+## Measuring and managing the move
+
+A traditional rule of thumb projects the height of the pattern from the neckline. Here the second top is about 5.8 above the neckline, which projects to about 81.2. Treat such projections as rough guides to where the next support might lie, not as targets the market owes you; in this chart price went further, in other cases it stops short.
+
+For risk, the pattern supplies natural levels. A short sale on the neckline break might use a stop above the retest high or above the right shoulder. If price climbs back above the neckline and holds, the pattern has failed.
+
+<Callout type="warn" title="Do not anticipate the break">
+Many double tops never break their neckline and turn into ranges or continuation patterns. Acting before confirmation means betting against the trend on a guess. The neckline break is what turns a shape into a signal.
+</Callout>
+
+## Key points
+
+- Reversals unfold as a failed high followed by a break of the low between the highs.
+- Double tops, triple tops and head and shoulders differ in the number of attempts, not in the logic.
+- The neckline confirms the pattern and often acts as resistance afterwards.
+- Pattern projections are rough guides; stops belong where the pattern is proven wrong.

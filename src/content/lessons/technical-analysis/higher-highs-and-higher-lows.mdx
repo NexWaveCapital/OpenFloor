@@ -1,0 +1,81 @@
+---
+title: Higher highs and higher lows
+description: The simplest definition of a trend. How to mark swing highs and lows, what a higher low says about buyers, and how a lower high followed by a lower low warns that an uptrend has ended.
+section: technical-analysis
+level: beginner
+minutes: 7
+published: 2026-12-21
+objectives:
+  - Mark swing highs and swing lows consistently on a chart.
+  - Define an uptrend and a downtrend by their swing sequence.
+  - Identify the first lower high and lower low that end an uptrend.
+keyTerms: [swing-high, swing-low, trend, break-of-structure, support]
+related: [technical-analysis/market-structure-basics, technical-analysis/trend-identification, technical-analysis/reversals]
+sources:
+  - title: "Technical Patterns: Reversals"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/technical-patterns-reversals.html
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+---
+
+The oldest and simplest definition of an uptrend is a series of **higher highs and higher lows**. A downtrend is the mirror image: lower highs and lower lows. Everything else in trend analysis builds on this idea.
+
+## Marking swings
+
+A **swing high** is a bar whose high is above the highs of the bars around it. A **swing low** is a bar whose low is below the lows around it. To keep your marks consistent, pick a rule and stick to it. A common one: a swing high needs at least two or three lower highs on each side.
+
+The chart below marks swings with a three-bar rule: each marked high is above the three bars before and after it.
+
+<CandleChart
+  id="hh-swings"
+  scenario="uptrend-swings"
+  title="An uptrend of higher highs and higher lows, and its end"
+  desc="Seventy days. Swing highs at about 54.3, 57.4, 61.0 and 64.3 each exceed the one before, and swing lows at about 51.9, 54.5, 57.9 and 61.3 each sit above the one before. Then a swing high at about 63.4 fails to exceed 64.3, a lower high, and price falls to about 58.3, below the last higher low at 61.3: a lower low."
+  markers={[
+    { i: 8, label: 'HH', at: 'high' },
+    { i: 22, label: 'HH', at: 'high' },
+    { i: 36, label: 'HH', at: 'high' },
+    { i: 50, label: 'HH', at: 'high' },
+    { i: 61, label: 'Lower high', at: 'high' },
+    { i: 13, label: 'HL', at: 'low' },
+    { i: 29, label: 'HL', at: 'low' },
+    { i: 42, label: 'HL', at: 'low' },
+    { i: 55, label: 'HL', at: 'low' },
+    { i: 65, label: 'Lower low', at: 'low' },
+  ]}
+  levels={[{ price: 61.27, kind: 'support', from: 55 }]}
+  caption="HH marks a higher high and HL a higher low. The dashed line is the last higher low."
+/>
+
+## What each swing tells you
+
+- **A higher high** means buyers were willing to pay more than at the last peak.
+- **A higher low** is arguably more important: on the pullback, buyers stepped in at a higher price than last time. Sellers could not push price back to where it was.
+
+In the chart, the swing lows climb from about 51.9 to 54.5, 57.9 and 61.3. As long as that sequence holds, the uptrend is intact, however choppy the bars look in between.
+
+## How an uptrend ends
+
+Trends rarely end with a single dramatic bar. The usual sequence is:
+
+1. **A lower high.** A rally fails to exceed the previous peak. In the chart, price turns down at about 63.4, below the high of 64.3. On its own this is a warning, not a verdict: trends often pause.
+2. **A lower low.** Price then falls below the last higher low, here 61.3. The pattern of higher lows is broken. This is the point where the definition of an uptrend no longer fits.
+
+Once both have happened, the market is at best in a range and possibly starting a downtrend. A trader holding a long position based on the uptrend no longer has the reason they entered with.
+
+<Example title="Using the last higher low as a line in the sand">
+A trader bought at 62.50 during the uptrend, reasoning that the trend of higher lows would continue. The last higher low was 61.27. That level is a logical place for the [stop-loss](/risk-management/stop-loss-placement/): if price trades below it, the higher-low pattern, and with it the reason for the trade, is gone. The risk per share is 62.50 − 61.27 = 1.23 before allowing for slippage.
+</Example>
+
+## Downtrends are the mirror image
+
+In a downtrend, sellers keep accepting less: each rally peaks below the last (lower highs) and each drop goes further (lower lows). The first sign of a turn is a **higher low**, and the confirmation is a **higher high** above the last lower high.
+
+## Key points
+
+- Uptrend: higher highs and higher lows. Downtrend: lower highs and lower lows.
+- Mark swings with a consistent rule so you are not fitting the chart to your opinion.
+- The higher lows carry the trend; the first lower low after a lower high ends it.
+- The last swing point is a natural reference for stops and for judging when a trade's reason has gone.

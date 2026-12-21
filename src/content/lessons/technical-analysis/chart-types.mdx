@@ -1,0 +1,103 @@
+---
+title: Chart types
+description: Line, bar and candlestick charts show the same prices in different amounts of detail. Learn what each one draws, when each is useful, and how the time period of each bar changes the picture.
+section: technical-analysis
+level: beginner
+minutes: 7
+published: 2026-12-21
+objectives:
+  - Read a line chart, an OHLC bar chart and a candlestick chart of the same prices.
+  - Explain what the open, high, low and close of a period are.
+  - Choose a chart type and bar period that suit the question you are asking.
+keyTerms: [line-chart, ohlc-bar, candlestick, volume, trend]
+related: [technical-analysis/candlestick-basics, technical-analysis/price-action, foundations/volume-and-volatility]
+sources:
+  - title: "Chart Types: candlestick, line, bar"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/chart-types-candlestick-line-bar.html
+  - title: Fundamental Analysis vs Technical Analysis
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/fundamental-analysis-vs-technical-analysis.html
+---
+
+Technical analysis studies what price and volume have done, to judge what they are more or less likely to do next. Everything starts with a chart, and the same prices can be drawn in several ways. This lesson shows one set of simulated prices three times, so you can see exactly what each chart type adds or leaves out.
+
+## Four prices per period
+
+Every bar on a price chart covers one **period**: a minute, an hour, a day or a week. Within that period, four prices matter:
+
+- **Open:** the first trade of the period.
+- **High:** the highest trade.
+- **Low:** the lowest trade.
+- **Close:** the last trade.
+
+Different chart types show different subsets of these four numbers.
+
+## Line chart
+
+A **line chart** joins the closing prices with a line. It ignores the open, high and low, which makes it the cleanest way to see the overall direction of a market over months or years.
+
+<CandleChart
+  id="ct-line"
+  scenario="uptrend-swings"
+  to={39}
+  type="line"
+  title="Line chart of closing prices"
+  desc="A line joining 40 daily closes. It rises from about 50 to about 61 with three dips along the way."
+  xTitle="Each point is one day's close"
+/>
+
+What a line chart hides is just as important: you cannot see how far prices travelled during each day, or where they opened. A day that swung wildly and closed unchanged looks the same as a calm one.
+
+## OHLC bar chart
+
+An **OHLC bar** draws a vertical line from the high to the low. A small tick on the left marks the open, and a tick on the right marks the close. If the close tick is higher than the open tick, the period rose.
+
+<CandleChart
+  id="ct-ohlc"
+  scenario="uptrend-swings"
+  to={39}
+  type="ohlc"
+  title="OHLC bar chart of the same prices"
+  desc="The same 40 days as OHLC bars. Each bar spans the day's high and low, with the open on the left tick and the close on the right tick."
+  xTitle="Each bar is one trading day"
+/>
+
+## Candlestick chart
+
+A **candlestick** shows the same four prices as an OHLC bar, but fills in the space between the open and close as a **body**. Thin lines above and below, called **wicks** or shadows, reach the high and low. Because the body stands out, it is easy to see at a glance which side won each period and by how much.
+
+<CandleChart
+  id="ct-candle"
+  scenario="uptrend-swings"
+  to={39}
+  volume
+  title="Candlestick chart of the same prices, with volume"
+  desc="The same 40 days as candlesticks, with daily volume bars underneath. Up days are hollow candles and down days are filled."
+  xTitle="Each candle is one trading day"
+/>
+
+On this site, up candles (close above open) are hollow and down candles (close below open) are filled, so you can read direction without relying on colour. Many charting platforms use green and red instead; check your own platform's settings, because colours are a preference, not a standard.
+
+The bars under the candles show **volume**, the number of shares or contracts traded in each period. Volume is not part of the chart type, but most price charts include it, and later lessons use it often.
+
+## Which chart, and which period?
+
+| Chart | Shows | Best for |
+| --- | --- | --- |
+| Line | Closes only | Long-term direction, comparing markets |
+| OHLC bar | Open, high, low, close | Compact detail, many bars on screen |
+| Candlestick | Open, high, low, close, with a body | Reading each period's battle between buyers and sellers |
+
+The bar period matters as much as the chart type. A daily chart of one month has about 21 bars; a five-minute chart of one day has 78 for a U.S. stock session. Shorter periods show more noise and more detail. Longer periods show the bigger trend. The [multi-timeframe analysis](/technical-analysis/#putting-it-together) lesson covers how traders combine them.
+
+<Callout type="tip" title="Start simple">
+When you look at a new market, start with a line chart over a long period to see the big picture, then switch to candlesticks over a shorter period to study recent behavior.
+</Callout>
+
+## Key points
+
+- Each bar summarizes one period with four prices: open, high, low and close.
+- Line charts show closes only; OHLC bars and candlesticks show all four.
+- Candlesticks make the open-to-close move easy to see; the [next lesson](/technical-analysis/candlestick-basics/) shows how to read them.
+- The bar period changes the picture as much as the chart type does.

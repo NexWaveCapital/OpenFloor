@@ -1,0 +1,81 @@
+---
+title: VWAP explained
+description: What the volume-weighted average price measures, how it is calculated from the session's start, how traders use it as a benchmark and a reference line, and why it slows down as the day goes on.
+section: technical-analysis
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Calculate a volume-weighted average price from a few trades.
+  - Explain why VWAP is used as an execution benchmark and as an intraday reference.
+  - Describe how VWAP and its bands behave on a trending day and late in the session.
+keyTerms: [vwap, anchored-vwap, volume, moving-average, standard-deviation]
+related: [technical-analysis/volume-profile-basics, technical-analysis/moving-averages-explained, technical-analysis/trading-session-analysis]
+sources:
+  - title: Volume-weighted average price
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Volume-weighted_average_price
+  - title: "CQG Primer: Volume-Weighted Average Price"
+    publisher: CQG
+    url: https://news.cqg.com/workspaces/2025/09/cqg-primer-volume-weighted-average-price
+---
+
+**VWAP**, the volume-weighted average price, is the average price of everything traded so far in the session, with each price counted in proportion to how much traded there. It starts fresh at the beginning of each session. A moving average tracks the typical closing price over recent periods; VWAP tracks the average price at which shares or contracts changed hands today.
+
+## How it is calculated
+
+Multiply each price by the volume traded at it, add those up, and divide by the total volume.
+
+<Example title="Three trades">
+Suppose a stock trades 100 shares at 50.00, then 300 shares at 50.40, then 100 shares at 50.20.
+
+- Value traded: 100 × 50.00 + 300 × 50.40 + 100 × 50.20 = 5,000 + 15,120 + 5,020 = 25,140.
+- Volume: 100 + 300 + 100 = 500 shares.
+- VWAP: 25,140 ÷ 500 = 50.28.
+
+The plain average of the three prices is 50.20. VWAP is higher because most of the shares traded at 50.40.
+</Example>
+
+Charting software usually works from bars rather than single trades. It takes one representative price per bar, such as the bar's midpoint or the average of its high, low and close, multiplies it by the bar's volume, and keeps a running total from the session's first bar. The chart on this page uses the average of high, low and close.
+
+## VWAP through one session
+
+<CandleChart
+  id="vwap-session"
+  scenario="session-5m"
+  volume
+  indicators={['vwap-bands:1']}
+  markers={[{ i: 13, label: 'Back above VWAP', at: 'low' }]}
+  title="VWAP with one-standard-deviation bands through one session"
+  desc="A day of five-minute candles in a stock index future, from 9:30 to 16:00. VWAP starts at the first bar near 4500 and rises slowly through the day to 4516.65 at the close. Price closes below VWAP from 10:20 to 10:30, trades down to 4501.25, and closes back above it at 10:35. It then stays above VWAP for the rest of the day, often near or above the upper band, which ends at 4525.33. Price closes at 4518.25."
+/>
+
+Price closed above VWAP on 74 of the day's 78 bars. Apart from a fraction below it on the opening bar, the only dip came early: the three bars from 10:20 to 10:30 closed below VWAP, and the 10:35 bar closed back above it. The next two bars pulled back to within half a point of the line, one dipping just below it, and both closed above. After that, price did not trade back down to VWAP until the last five minutes of the day.
+
+That pattern is what traders mean by a trend day. Buyers were willing to pay above the day's average price for hours, and anyone waiting to buy on a touch of VWAP after 10:45 was not filled until the final bar.
+
+## How traders use it
+
+- **Execution benchmark:** large investors measure their fills against VWAP. A fund that bought during the day below VWAP paid less than the average participant did. Some brokers' execution algorithms try to match VWAP by spreading an order across the day in step with expected volume.
+- **Intraday bias:** price above VWAP means that, on average, the people who bought today are in profit. Many day traders treat that as a sign that buyers have the upper hand and look for long setups above VWAP and short setups below it.
+- **Reference level:** pullbacks in a trend often pause near VWAP, as the 10:40 pullback here did. As with any level, it is a zone and it can fail.
+- **Anchored VWAP:** the same calculation started from a chosen event, such as a breakout, a gap or an earnings release, instead of the session's open. It shows the average price paid by everyone who traded since that event.
+
+## Bands around VWAP
+
+The shaded area shows bands one standard deviation above and below VWAP, measured from how far the session's prices have strayed from it, weighted by volume. On a quiet, balanced day, price tends to rotate between the bands. On this trend day, price spent much of the late morning and afternoon at or above the upper band. A trader who sold every touch of the upper band, expecting a return to VWAP, would have been fighting the trend all day.
+
+<Callout type="warn" title="VWAP slows down as the day goes on">
+Every new bar is added to all the trading before it, so the later it gets, the less one bar can move VWAP. From 15:25 to the close, price fell from 4526.50 to 4518.25, more than eight points, while VWAP rose by less than one point, from 4515.92 to 4516.65. Early in the session VWAP is sensitive; by the afternoon it is close to fixed.
+</Callout>
+
+## Choosing the start
+
+VWAP depends on where the running total begins. For U.S. stocks it is normally the 9:30 a.m. Eastern open. Futures trade nearly around the clock, so traders choose: some start at the regular session open to match the stock market, and others include the overnight session. Two traders using different starts will see different lines, so know which one your chart is using.
+
+## Key points
+
+- VWAP is the volume-weighted average price since the session began.
+- It serves as an execution benchmark and as an intraday reference for who is in control.
+- On a trend day, price can stay on one side of VWAP for hours.
+- VWAP becomes less responsive as the session goes on, and its value depends on where it starts.

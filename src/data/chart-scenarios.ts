@@ -1,0 +1,242 @@
+/**
+ * Named, scripted price scenarios for lesson charts. Each is simulated from a fixed seed, so a
+ * lesson's figures and the numbers quoted in its text stay in step on every build. Prices are
+ * invented and do not depict any real instrument.
+ */
+import { clockLabels, simulateBars, type Bar, type PathSpec } from '../lib/marketdata';
+
+type Scenario = { spec: PathSpec } | { bars: Bar[] };
+
+const day = (every: number) => (i: number) => (i % every === 0 ? `Day ${i + 1}` : undefined);
+
+/** Hand-written bars: [open, high, low, close, volume]. */
+const hand = (rows: [number, number, number, number, number][], labels?: string[]): Bar[] =>
+  rows.map(([o, h, l, c, v], i) => ({ o, h, l, c, v, askVol: Math.round(v * (c >= o ? 0.56 : 0.44)), ...(labels?.[i] ? { label: labels[i] } : {}) }));
+
+export const SCENARIOS: Record<string, Scenario> = {
+  /** A steady advance with pullbacks: higher highs and higher lows, then a lower low ends it. */
+  'uptrend-swings': {
+    spec: {
+      seed: 11,
+      bars: 70,
+      path: [
+        [0, 50], [8, 54], [13, 52], [22, 57.5], [27, 55], [36, 61], [41, 58.5], [50, 64], [55, 61.5], [60, 63], [65, 58.5], [69, 59.5],
+      ],
+      noise: 0.45,
+      wick: 0.45,
+      volume: 1_200_000,
+      volumeBoosts: [[0, 8, 1.15], [14, 22, 1.2], [28, 36, 1.2], [42, 50, 1.1], [61, 66, 1.5]],
+      labels: day(10),
+    },
+  },
+  /** Sideways range between support and resistance, a breakout on heavy volume, and a retest. */
+  'range-breakout': {
+    spec: {
+      seed: 7,
+      bars: 60,
+      path: [
+        [0, 40], [5, 43.6], [10, 40.6], [15, 43.7], [20, 40.4], [25, 43.5], [30, 40.7], [35, 43.6], [38, 45.6], [41, 46.4], [44, 45.0],
+        [46, 44.9], [50, 46.5], [55, 48.2], [59, 49.5],
+      ],
+      noise: 0.35,
+      wick: 0.4,
+      volume: 900_000,
+      volumeBoosts: [[36, 40, 2.4], [42, 46, 0.55]],
+      labels: day(10),
+    },
+  },
+  /** An advance that stalls in a double top, breaks its neckline and trends down. */
+  'double-top': {
+    spec: {
+      seed: 19,
+      bars: 64,
+      path: [
+        [0, 80], [14, 92], [20, 87.5], [27, 92.2], [33, 87.4], [37, 85], [41, 86.6], [48, 82], [56, 79], [63, 77.5],
+      ],
+      noise: 0.6,
+      wick: 0.65,
+      volume: 2_000_000,
+      volumeBoosts: [[12, 15, 1.4], [25, 28, 0.75], [34, 37, 1.6]],
+      labels: day(10),
+    },
+  },
+  /** Daily bars with a breakaway gap up that holds, and a later gap down that fills. */
+  gaps: {
+    spec: {
+      seed: 23,
+      bars: 60,
+      path: [
+        [0, 30], [18, 31.2], [19, 31], [20, 34.2], [30, 35.5], [38, 36.4], [39, 36.3], [40, 34.6], [46, 35.4], [50, 36.6], [59, 37.4],
+      ],
+      noise: 0.28,
+      wick: 0.3,
+      volume: 700_000,
+      volumeBoosts: [[20, 21, 3]],
+      gaps: [20, 40],
+      labels: day(10),
+    },
+  },
+  /** Strong trend, then a choppy sideways stretch where moving averages whipsaw. */
+  'trend-then-chop': {
+    spec: {
+      seed: 31,
+      bars: 120,
+      path: [
+        [0, 100], [45, 118], [52, 115], [58, 119], [64, 114.5], [70, 119.5], [76, 114], [82, 119], [88, 114.5], [94, 118.5], [100, 114.5],
+        [108, 109], [119, 104],
+      ],
+      noise: 0.8,
+      wick: 0.7,
+      volume: 3_000_000,
+      labels: day(20),
+    },
+  },
+  /** One regular session of five-minute bars, 9:30 to 16:00, drifting up and fading late. */
+  'session-5m': {
+    spec: {
+      seed: 5,
+      bars: 78,
+      path: [
+        [0, 4500], [6, 4512], [12, 4504], [24, 4522], [36, 4516], [48, 4528], [60, 4521], [70, 4530], [77, 4518],
+      ],
+      noise: 2.2,
+      wick: 1.8,
+      tick: 0.25,
+      volume: 9000,
+      volumeBoosts: [[0, 5, 2.4], [6, 12, 1.4], [30, 54, 0.65], [70, 77, 1.6]],
+      labels: clockLabels(9 * 60 + 30, 5, 12),
+    },
+  },
+  /** A sharp rally, a retracement that pauses near 61.8%, then a resumption. */
+  'fib-pullback': {
+    spec: {
+      seed: 41,
+      bars: 60,
+      path: [
+        [0, 20], [4, 20.4], [20, 30], [30, 24.1], [33, 24.2], [36, 25.6], [46, 29.8], [59, 32.5],
+      ],
+      noise: 0.3,
+      wick: 0.35,
+      volume: 500_000,
+      labels: day(10),
+    },
+  },
+  /** An uptrend whose last push makes a new high on weaker momentum, then turns down. */
+  'momentum-divergence': {
+    spec: {
+      seed: 47,
+      bars: 110,
+      path: [
+        [0, 60], [30, 70], [40, 67], [62, 74], [74, 71], [90, 74.8], [99, 71], [109, 68],
+      ],
+      noise: 0.55,
+      wick: 0.5,
+      volume: 1_500_000,
+      labels: day(20),
+    },
+  },
+  /** Quiet, narrowing ranges (a squeeze) followed by a volatility expansion. */
+  'squeeze-expansion': {
+    spec: {
+      seed: 53,
+      bars: 90,
+      path: [
+        [0, 50], [10, 53], [20, 49.5], [30, 52], [40, 50.5], [50, 51.4], [58, 50.9], [62, 51.2], [68, 55], [78, 58.5], [89, 60],
+      ],
+      noise: 0.5,
+      wick: 0.5,
+      volume: 1_000_000,
+      volumeBoosts: [[44, 62, 0.6], [63, 70, 2]],
+      labels: day(15),
+    },
+  },
+  /** Base then rally (demand), later base then drop (supply). */
+  'supply-demand': {
+    spec: {
+      seed: 59,
+      bars: 72,
+      path: [
+        [0, 25], [8, 23], [10, 22.7], [16, 22.8], [22, 26.5], [32, 28.8], [34, 29.1], [40, 29], [46, 25.8], [54, 23.3], [56, 23.5], [64, 27.6], [68, 28.5], [71, 28.1],
+      ],
+      noise: 0.22,
+      wick: 0.25,
+      volume: 800_000,
+      volumeBoosts: [[17, 21, 1.9], [41, 45, 1.8]],
+      labels: day(10),
+    },
+  },
+  /** A rising channel with parallel boundaries, then a break below it. */
+  channel: {
+    spec: {
+      seed: 61,
+      bars: 80,
+      path: [
+        [0, 100.8], [6, 105.1], [12, 103.4], [18, 108.1], [24, 106.4], [30, 111.1], [36, 109.4], [42, 114.1], [48, 112.4], [50, 112.0],
+        [54, 109.0], [58, 110.2], [64, 107], [70, 105.5], [79, 103],
+      ],
+      noise: 0.35,
+      wick: 0.4,
+      volume: 1_800_000,
+      volumeBoosts: [[50, 54, 1.7]],
+      labels: day(10),
+    },
+  },
+  /** A range whose upper edge is pierced on light volume, then a fall back through the range. */
+  'failed-breakout': {
+    spec: {
+      seed: 67,
+      bars: 56,
+      path: [
+        [0, 70], [6, 73.5], [12, 70.4], [18, 73.6], [24, 70.5], [30, 73.4], [33, 74.6], [35, 74.3], [38, 72.6], [44, 70.2], [48, 68.6], [55, 67.4],
+      ],
+      noise: 0.3,
+      wick: 0.35,
+      volume: 1_100_000,
+      volumeBoosts: [[32, 35, 0.6], [37, 44, 1.6]],
+      labels: day(10),
+    },
+  },
+  /** A decline that ends in a high-volume selling climax, a base, and a recovery on rising volume. */
+  'selling-climax': {
+    spec: {
+      seed: 71,
+      bars: 64,
+      path: [
+        [0, 58], [10, 55], [18, 53.5], [24, 50.5], [27, 47], [28, 47.8], [32, 49.2], [36, 48.3], [40, 49.4], [44, 48.6], [50, 51.5], [63, 55.5],
+      ],
+      noise: 0.4,
+      wick: 0.45,
+      volume: 1_400_000,
+      volumeBoosts: [[24, 26, 1.8], [29, 44, 0.65], [46, 52, 1.4]],
+      overrides: { 27: { o: 48.5, h: 48.62, l: 46.35, c: 47.95, v: 8_600_000 } },
+      labels: day(10),
+    },
+  },
+  /** Hand-drawn single candles used to teach common shapes. */
+  'candle-shapes': {
+    bars: hand(
+      [
+        [10, 10.6, 9.9, 10.5, 100], // strong up
+        [10.5, 10.6, 9.9, 10.0, 100], // strong down
+        [10.2, 10.65, 9.75, 10.21, 100], // doji
+        [10.3, 10.42, 9.5, 10.38, 100], // hammer
+        [10.1, 10.9, 10.05, 10.16, 100], // shooting star
+        [10.4, 10.45, 10.12, 10.18, 100], // engulfing: small down
+        [10.12, 10.62, 10.08, 10.58, 100], // engulfing: big up
+      ],
+    ),
+  },
+};
+
+const cache = new Map<string, Bar[]>();
+
+/** The bars of a named scenario. Throws for an unknown name, so a typo fails the build. */
+export function scenarioBars(name: string): Bar[] {
+  const hit = cache.get(name);
+  if (hit) return hit;
+  const s = SCENARIOS[name];
+  if (!s) throw new Error(`Unknown chart scenario "${name}"`);
+  const bars = 'bars' in s ? s.bars : simulateBars(s.spec);
+  cache.set(name, bars);
+  return bars;
+}

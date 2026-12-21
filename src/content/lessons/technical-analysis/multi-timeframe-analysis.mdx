@@ -1,0 +1,93 @@
+---
+title: Multi-timeframe analysis
+description: How to read the same market on a higher and a lower timeframe, using the higher one for direction and key levels and the lower one for timing, and what to do when the two disagree.
+section: technical-analysis
+level: advanced
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build a weekly view from daily bars and read trend structure on both.
+  - "Assign a job to each timeframe: context, setup and timing."
+  - Decide what to do when the higher and lower timeframes disagree.
+keyTerms: [multi-timeframe-analysis, trend, swing-high, swing-low, break-of-structure, pullback]
+related: [technical-analysis/higher-highs-and-higher-lows, technical-analysis/trend-identification, technical-analysis/trading-session-analysis]
+sources:
+  - title: "Trading Simulator How-To Guide: Chart Time Frames"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/using-the-trading-simulator/trading-sim-in-30-seconds-chart-time-frames.html
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+---
+
+The same market can be in an uptrend and a downtrend at once. A five-minute chart can show a sharp sell-off inside a day that is part of a rising week. Neither chart is wrong; they describe different stretches of time. **Multi-timeframe analysis** means looking at more than one of them on purpose, and giving each a job.
+
+## Building a higher timeframe
+
+A weekly bar is five daily bars combined: the first day's open, the highest high, the lowest low, the last day's close and the total volume. The same works for any pair: six five-minute bars make a 30-minute bar, and so on. A higher timeframe throws away detail and keeps the shape.
+
+<CandleChart
+  id="mtf-weekly"
+  scenario="uptrend-swings"
+  group={5}
+  groupLabel="Week"
+  volume
+  levels={[{ price: 57.9, label: 'Higher low 57.90', kind: 'support', from: 8, labelAt: 'end' }]}
+  markers={[{ i: 10, label: '64.25', at: 'high' }, { i: 12, label: '63.37', at: 'high' }]}
+  title="Fourteen weeks built from the daily bars"
+  desc="Fourteen weekly candles, each made from five daily bars. Price rises from about 50 in week 1 to a high of 64.25 in week 11, with rising highs and lows. The last higher low before that high is 57.90 in week 9, marked with a line. Week 13 makes a lower high of 63.37 and a long down candle, and week 14 trades down to 58.33, still above 57.90."
+/>
+
+On the weekly chart, the trend is up: swing highs and swing lows stepped higher from week 1 to the peak of 64.25 in week 11. Week 13 made a lower high, 63.37, and fell hard. But the weekly lows have not broken. The last weekly higher low is 57.90, and the lowest point since then is 58.33. On this timeframe, the structure says: an uptrend under pressure, pulling back, not yet broken.
+
+## The same weeks on the daily chart
+
+<CandleChart
+  id="mtf-daily"
+  scenario="uptrend-swings"
+  from={40}
+  to={69}
+  volume
+  levels={[{ price: 57.9, label: 'Weekly higher low 57.90', kind: 'support' }]}
+  markers={[
+    { i: 50, label: '64.25', at: 'high' },
+    { i: 55, label: '61.27', at: 'low' },
+    { i: 61, label: 'Lower high 63.37', at: 'high' },
+    { i: 65, label: 'Lower low 58.33', at: 'low' },
+  ]}
+  title="The last six weeks on the daily chart"
+  desc="Thirty daily candles, days 41 to 70. Price rises to a high of 64.25 on day 51, pulls back to 61.27 on day 56, rallies to a lower high of 63.37 on day 62, then drops on heavy volume to a lower low of 58.33 on day 66. It then moves sideways just above 58.5. A line marks the weekly higher low at 57.90."
+/>
+
+The daily chart tells a harsher story. After the high of 64.25 on day 51, the rally to 63.37 on day 62 was a lower high, and the drop that followed broke the day-56 low of 61.27 and kept going to 58.33. That is a lower high and a lower low: a [break of structure](/technical-analysis/market-structure-basics/) to the downside. The drop came on days 63 and 64 with volume nearly twice the average of the previous 20 days.
+
+So the daily chart says the trend has turned down, while the weekly chart says the uptrend is still intact, by a margin of less than half a point.
+
+## Give each timeframe a job
+
+A common way to organize this is three timeframes, each roughly four to six times the next:
+
+- **Higher timeframe (context):** which way the bigger trend runs, and where its key levels are. Here: the weekly uptrend and the 57.90 higher low.
+- **Middle timeframe (setup):** where the trade idea forms, such as a pullback to support or a breakout. Here: the daily chart.
+- **Lower timeframe (timing):** when to enter and where to place the stop, for example an hourly or five-minute chart showing price turning at the level.
+
+Read them from the top down. The higher timeframe sets the direction you prefer; the lower one only decides when.
+
+## When timeframes disagree
+
+Disagreement, like in this example, is normal, and it is information. Three reasonable responses:
+
+1. **Stand aside** until they line up. A buyer who follows the weekly trend waits for the daily chart to stop making lower lows, for instance a daily higher low above 57.90.
+2. **Trade smaller.** Taking a daily short against a weekly uptrend is trading against the bigger flow, so many traders cut size or demand a closer target.
+3. **Define the deciding level.** Here it is 57.90. A weekly close below it would break the weekly structure too, and both timeframes would agree on down. Holding above it and turning up would put them both back in an uptrend.
+
+<Callout type="warn" title="Don't shop for a timeframe">
+It is tempting to flip through charts until one agrees with the trade you already want. Choose your timeframes before you look, write down what each one says, and let the higher one win ties.
+</Callout>
+
+## Key points
+
+- Higher-timeframe bars combine lower-timeframe bars and keep the shape while dropping detail.
+- Use the higher timeframe for direction and key levels, the middle for setups and the lower for timing.
+- Disagreement between timeframes is common; it argues for patience, smaller size and a clear deciding level.
+- Pick timeframes in advance, roughly four to six times apart, and read them from the top down.

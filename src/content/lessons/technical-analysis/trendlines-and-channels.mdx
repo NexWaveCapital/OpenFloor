@@ -1,0 +1,70 @@
+---
+title: Trendlines and channels
+description: How to draw a trendline through swing points, add a parallel line to form a channel, judge how valid a line is, and read a close outside the channel as a change in the trend's character.
+section: technical-analysis
+level: intermediate
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Draw a trendline through at least two swing lows (or highs) without cutting through bars.
+  - Build a channel from a trendline and a parallel line.
+  - Judge a trendline's reliability and interpret a break.
+keyTerms: [trendline, channel, swing-high, swing-low, break-of-structure, trend]
+related: [technical-analysis/trend-identification, technical-analysis/breakouts-and-retests, technical-analysis/higher-highs-and-higher-lows]
+sources:
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+---
+
+A **trendline** is a straight line drawn through swing points that shows the slope of a trend. In an uptrend it joins rising swing lows and acts like a sloping support. In a downtrend it joins falling swing highs and acts like a sloping resistance. Add a parallel line on the other side and you have a **channel**, which frames both edges of the trend.
+
+## Drawing a trendline
+
+1. **Pick swing points, not random bars.** In an uptrend, start with two clear swing lows; in a downtrend, two swing highs.
+2. **Do not cut through prices.** The line may touch wicks, but it should not slice through the bodies of the bars between the two points. If it does, choose different points.
+3. **Look for a third touch.** Two points always make a line. A third touch that holds is what gives the line meaning, because it shows other traders reacting to the same slope.
+4. **Be consistent about wicks or bodies.** Some traders draw through the extreme wicks, others through the bodies. Either is fine; switching between them to make a line fit is not.
+
+## From a line to a channel
+
+<CandleChart
+  id="tc-channel"
+  scenario="channel"
+  volume
+  title="A rising channel and its break"
+  desc="Eighty days. Price rises between two parallel lines from about day 8 to day 50. The upper line touches the highs near days 8, 20, 33 and 43; the lower line touches the lows near days 26 and 38. Around day 51 price closes below the lower line on higher volume and then declines to about 103."
+  segments={[
+    { from: [7, 105.16], to: [50, 116.17] },
+    { from: [11, 102.07], to: [56, 113.59] },
+  ]}
+  markers={[{ i: 50, label: 'Close below', at: 'low' }]}
+  caption="Both lines rise about 0.26 per day."
+/>
+
+The lower line in the chart runs through the swing lows near days 26 and 38. The upper line is drawn parallel to it, through the highs near days 8 and 43, and it also catches the high near day 33. Inside the channel, traders who follow the trend look to buy near the lower line; the upper line shows where rallies have tended to run out of steam.
+
+## How much to trust a line
+
+- **Touches:** three or more touches make a line more widely watched.
+- **Steepness:** very steep lines break sooner. A move that is rising faster than it can sustain tends to pause, and the line is broken by sideways movement rather than a fall.
+- **Timeframe:** lines on daily and weekly charts matter more than lines on five-minute charts.
+- **Spacing:** touches spread out over time say more than several touches bunched together.
+
+## Reading a break
+
+Around day 51, price closes below the lower line on rising volume. The trend's rhythm has changed: dips are no longer being bought at the slope that worked for six weeks. A trendline break is a warning about the **pace** of the trend, not proof that the trend has reversed. Confirm it with the swing structure: here, the rally that follows peaks near 110.4, below the prior high of about 114.2, and price goes on to make lower lows.
+
+<Callout type="warn" title="Lines are drawn after the fact">
+Every trendline is subjective, and it is easy to draw a perfect line on a chart you already know the end of. Draw your lines as the chart develops, write down where they are, and judge them by how price reacts afterwards.
+</Callout>
+
+## Key points
+
+- A trendline joins swing lows in an uptrend, or swing highs in a downtrend, without cutting through bars.
+- A parallel line on the other side makes a channel that frames the trend.
+- Three or more touches, a moderate slope and a longer timeframe make a line more reliable.
+- A break changes the pace of the trend; the swing structure confirms whether it has reversed.

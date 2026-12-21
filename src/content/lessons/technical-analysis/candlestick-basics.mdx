@@ -1,0 +1,82 @@
+---
+title: Candlestick basics
+description: How to read a candlestick's body and wicks, what long bodies, dojis, hammers, shooting stars and engulfing candles describe, and why a candle means little without the place where it forms.
+section: technical-analysis
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Name the parts of a candlestick and the four prices they show.
+  - Describe what body size and wick length say about a period.
+  - Recognize dojis, hammers, shooting stars and engulfing candles.
+  - Explain why location matters more than the candle shape itself.
+keyTerms: [candlestick, wick, doji, ohlc-bar, support, resistance]
+related: [technical-analysis/chart-types, technical-analysis/price-action, technical-analysis/support-and-resistance-levels]
+sources:
+  - title: "Chart Types: candlestick, line, bar"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/chart-types-candlestick-line-bar.html
+  - title: "Technical Patterns: Reversals"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/technical-patterns-reversals.html
+---
+
+A candlestick packs a whole period's trading into one small shape. Once you can read it, a chart stops being a wiggly line and becomes a record of who was in control, period by period.
+
+## The parts of a candle
+
+<CandleAnatomy />
+
+- The **body** spans the open and the close. If the close is above the open, the period rose: an up candle. If the close is below the open, it fell: a down candle.
+- The **upper wick** runs from the top of the body to the high. The **lower wick** runs from the bottom of the body to the low. Wicks are also called shadows.
+- A candle with no visible wick opened or closed at the extreme of its range.
+
+## What size and shape describe
+
+Think of each period as a contest between buyers and sellers.
+
+- **A long body** means price travelled a long way from open to close. One side pushed hard and held its gains until the end of the period.
+- **A short body** means the period ended near where it began. Neither side made lasting progress, even if prices moved a lot in between.
+- **A long wick** shows a price that was reached and then rejected. A long upper wick means buyers pushed price up but sellers drove it back down before the close. A long lower wick means the opposite.
+
+## Common shapes
+
+<CandleChart
+  id="cb-shapes"
+  scenario="candle-shapes"
+  title="Common candlestick shapes"
+  desc="Seven candles: a long up candle, a long down candle, a doji with long wicks and a tiny body, a hammer with a small body at the top and a long lower wick, a shooting star with a small body at the bottom and a long upper wick, and a two-candle bullish engulfing pattern where a large up candle's body covers the previous small down candle's body."
+  markers={[
+    { i: 0, label: 'Long up', at: 'high' },
+    { i: 1, label: 'Long down', at: 'low' },
+    { i: 2, label: 'Doji', at: 'high' },
+    { i: 3, label: 'Hammer', at: 'low' },
+    { i: 4, label: 'Shooting star', at: 'high' },
+  ]}
+  spans={[{ from: 5, to: 6, label: 'Bullish engulfing' }]}
+  caption="Hand-drawn candles to show the shapes."
+/>
+
+- **Doji:** the open and close are almost equal, so the body is a thin line. The period ended in a draw. After a long run in one direction, a doji shows that the push has at least paused.
+- **Hammer:** a small body near the top of the range and a long lower wick, at least about twice the body. Sellers drove price down during the period, but buyers took it back. It is called a hammer when it appears after a decline.
+- **Shooting star:** the mirror image, with a small body near the bottom and a long upper wick. Buyers pushed price up and lost control by the close. It is called a shooting star when it appears after a rise.
+- **Engulfing:** a two-candle pattern in which the second body completely covers the first and points the other way. A bullish engulfing has a small down candle followed by a larger up candle; a bearish engulfing is the reverse.
+
+## Location matters more than shape
+
+A hammer in the middle of a quiet range says very little. The same hammer at a level where price has turned up several times before, after a sharp drop, describes buyers defending that level. Candles are most useful at the places covered in later lessons: [support and resistance](/technical-analysis/support-and-resistance-levels/), the edges of ranges and the ends of extended moves.
+
+<Callout type="warn" title="A candle is a description, not a prediction">
+No candle shape guarantees what happens next. Many hammers are followed by lower prices. Treat a candle as evidence about the period that just ended, and look for agreement from the trend, the level and volume before acting on it.
+</Callout>
+
+## Timeframes change the candle
+
+A daily candle contains all the smaller candles inside it. A day that shows a hammer might, on a five-minute chart, be a sharp morning sell-off followed by a steady afternoon recovery. When a candle matters to your decision, it is often worth looking at the shorter-period bars inside it to see how the shape was formed.
+
+## Key points
+
+- The body shows open to close; the wicks show the high and low.
+- Long bodies show control; long wicks show rejection; small bodies show balance.
+- Dojis, hammers, shooting stars and engulfing candles are names for common shapes, not trading signals.
+- Read a candle together with where it forms and what came before it.

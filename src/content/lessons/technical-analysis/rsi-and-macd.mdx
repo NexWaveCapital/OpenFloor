@@ -1,0 +1,100 @@
+---
+title: RSI and MACD
+description: How the RSI and MACD momentum indicators are built, what overbought, oversold and divergence mean, and why a strong trend can keep an oscillator at an extreme for weeks.
+section: technical-analysis
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Explain how RSI and MACD are calculated from closing prices.
+  - Read overbought and oversold readings in the context of the trend.
+  - Spot a momentum divergence and explain why it is a warning rather than a signal.
+keyTerms: [rsi, macd, momentum, overbought, oversold, divergence, exponential-moving-average]
+related: [technical-analysis/ema-and-sma, technical-analysis/volatility-indicators, technical-analysis/reversals]
+sources:
+  - title: "Oscillators: MACD, RSI, Stochastics"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/oscillators-macd-rsi-stochastics.html
+  - title: Understanding Moving Averages
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/understanding-moving-averages.html
+---
+
+RSI and MACD are **momentum** indicators. They do not measure where price is, but how forcefully it has been moving. Both are calculated entirely from past closing prices, so they add no new information to the chart. What they do is put a number on something you can already see, which makes it easier to compare one rally with the last.
+
+## RSI: the balance of gains and losses
+
+The **Relative Strength Index**, introduced by J. Welles Wilder in 1978, compares the size of recent up closes with the size of recent down closes, usually over 14 periods.
+
+- Average gain and average loss over the last 14 periods, smoothed so that each new period counts for one fourteenth.
+- RS = average gain ÷ average loss.
+- RSI = 100 − 100 ÷ (1 + RS).
+
+If the average gain is 0.60 and the average loss is 0.30, RS is 2 and RSI is 100 − 100 ÷ 3 = 66.7. If there were only gains, RSI would be 100; only losses, 0. A reading of 50 means gains and losses have been the same size.
+
+By convention, RSI above 70 is called **overbought** and below 30 **oversold**. The words suggest that price has gone too far and must turn, but the readings only show that recent closes have been mostly in one direction.
+
+<CandleChart
+  id="rsi-divergence"
+  scenario="momentum-divergence"
+  panel="rsi"
+  segments={[{ from: [31, 70.82], to: [63, 74.39] }, { from: [63, 74.39], to: [89, 75.2] }]}
+  markers={[{ i: 31, label: '70.82', at: 'high' }, { i: 63, label: '74.39', at: 'high' }, { i: 89, label: '75.20', at: 'high' }]}
+  title="Price makes higher highs while RSI makes lower highs"
+  desc="One hundred and ten days. Price rallies from 60 to a high of 70.82 on day 32, pulls back to about 67, rises to a higher high of 74.39 on day 64, pulls back to about 70.4 and makes a third, slightly higher high of 75.20 on day 90. It then falls to about 68 by day 110. In the RSI panel below, RSI stays above 70 from day 15 to day 34 and peaks near 85. Its peak near the second high is lower, about 80, and its peak at the third high is lower again, about 66. RSI falls below 30 from day 103 onward."
+/>
+
+The first rally shows why overbought is not a sell signal. RSI went above 70 on day 15 and stayed there for 20 trading days, through day 34, while price kept climbing from about 65 to its high of 70.82. Anyone who sold because RSI said overbought sold early and watched the rally continue. In a strong trend, RSI can stay at an extreme for weeks.
+
+## Divergence
+
+The more useful reading is **divergence**: price and momentum disagreeing.
+
+In the chart, price made three rising highs: 70.82, 74.39 and 75.20. RSI near those highs peaked at about 85, then 80, then 66. Each push higher had less force behind it than the one before. That is a bearish divergence. The mirror image, price making lower lows while RSI makes higher lows, is a bullish divergence.
+
+Notice what happened after the first divergence, at the second high on day 64. Price pulled back, but then made yet another high 26 days later. Divergence can build for a long time, through several highs, before price turns, and sometimes price never does. Treat it as a warning to tighten your plan, not as an entry. What confirms the turn is price itself: here, the close below the last swing low, near 70.4, on day 103.
+
+## MACD: two averages and their gap
+
+**MACD** (moving average convergence divergence), developed by Gerald Appel, is built from [exponential moving averages](/technical-analysis/ema-and-sma/):
+
+- MACD line = 12-period EMA − 26-period EMA.
+- Signal line = 9-period EMA of the MACD line.
+- Histogram = MACD line − signal line.
+
+When the shorter EMA pulls away above the longer one, the MACD line rises: momentum is building upward. When the two averages converge, it falls back toward zero. The MACD line crossing above zero means the 12-period EMA has crossed above the 26-period EMA, a moving-average crossover in another form.
+
+<CandleChart
+  id="macd-divergence"
+  scenario="momentum-divergence"
+  panel="macd"
+  markers={[{ i: 89, label: '75.20', at: 'high' }]}
+  title="The same chart with MACD"
+  desc="The same 110 days of prices. In the MACD panel, the MACD line peaks near 2.4 at the first high, about 1.5 at the second and about 0.8 at the third, even as price rises from high to high. The signal line follows it. The MACD line crosses below the signal line on day 94 and below zero on day 100, as price falls toward 68."
+/>
+
+MACD shows the same divergence in a different way: its peaks fell from about 2.4 to 1.5 to 0.8 while price kept making higher highs.
+
+Traders watch three MACD events:
+
+- **Signal-line crosses:** the MACD line crossing the signal line. Here it crossed below on day 66, above on day 83 and below again on day 94. These crosses come often and many of them reverse quickly, much like the [moving-average whipsaws](/technical-analysis/moving-averages-explained/) in a range.
+- **Zero-line crosses:** slower and less frequent. Here the MACD line stayed above zero through all three highs and only crossed below on day 100, ten days after the top.
+- **Divergence:** as with RSI.
+
+<Callout type="warn" title="Same prices, same lag">
+RSI and MACD are both made from closing prices, so they agree with each other most of the time. Seeing both confirm a signal is not two independent pieces of evidence; it is the same evidence twice. Their settings (14 for RSI; 12, 26 and 9 for MACD) are conventions from the 1970s, not proven optimal values.
+</Callout>
+
+## Using momentum well
+
+- Read the trend first. In an uptrend, RSI tends to hold above 40 or so on pullbacks, and overbought readings are normal. In a downtrend, the reverse.
+- Use divergence to manage risk on an existing position, such as taking partial profits or tightening a stop, rather than to bet on an immediate reversal.
+- Wait for price to confirm: a lower high, a break of a swing low or a failed breakout.
+- Compare a momentum reading only with the same market's recent history. An RSI of 65 means different things in a calm market and a volatile one.
+
+## Key points
+
+- RSI compares recent gains with losses on a 0 to 100 scale; MACD measures the gap between two EMAs.
+- Overbought and oversold describe one-directional moves, not turning points; trends can keep them there for weeks.
+- Divergence shows weakening momentum and can last through several highs before price turns.
+- Both are built from closing prices; confirm with price structure before acting.

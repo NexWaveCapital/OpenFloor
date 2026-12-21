@@ -28,7 +28,7 @@ export interface LineChartOptions {
 
 export const SERIES_CLASSES = ['lc-s1', 'lc-s2', 'lc-s3', 'lc-s4'] as const;
 
-function niceStep(range: number, target: number): number {
+export function niceStep(range: number, target: number): number {
   const raw = range / Math.max(1, target);
   const mag = 10 ** Math.floor(Math.log10(raw));
   const norm = raw / mag;

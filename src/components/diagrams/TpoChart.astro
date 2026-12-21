@@ -1,0 +1,33 @@
+---
+/**
+ * Market profile (TPO) chart built from a simulated intraday scenario: bars are grouped into
+ * periods (six 5-minute bars = 30 minutes) and lettered A, B, C...
+ */
+import { tpoProfile } from '../../lib/indicators';
+import { tpoSvg } from '../../lib/tpochart';
+import { scenarioBars } from '../../data/chart-scenarios';
+
+interface Props {
+  id: string;
+  scenario: string;
+  /** Price rows, in price units (for example 2 index points). */
+  step: number;
+  barsPerPeriod?: number;
+  title: string;
+  desc: string;
+  caption?: string;
+  digits?: number;
+}
+
+const { id, scenario, step, barsPerPeriod = 6, title, desc, caption, digits } = Astro.props;
+const bars = scenarioBars(scenario);
+const periods = [];
+for (let i = 0; i < bars.length; i += barsPerPeriod) periods.push(bars.slice(i, i + barsPerPeriod));
+const tpo = tpoProfile(periods, step);
+const svg = tpoSvg(tpo, { id, title, desc: `${desc} Simulated prices, not a real market.`, digits });
+---
+
+<figure class="chart-figure">
+  <Fragment set:html={svg} />
+  <figcaption>{caption ? `${caption} ` : ''}Simulated prices; not a real market.</figcaption>
+</figure>

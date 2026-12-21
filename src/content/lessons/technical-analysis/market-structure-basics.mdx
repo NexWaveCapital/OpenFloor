@@ -1,0 +1,77 @@
+---
+title: Market structure basics
+description: Markets alternate between trends and ranges. Learn to classify a chart by the pattern of its swing highs and lows, spot the transition from one phase to the next, and match your approach to the phase.
+section: technical-analysis
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Classify a chart as an uptrend, a downtrend or a range from its swings.
+  - Recognize the moment a trend turns into a range, or a range into a trend.
+  - Explain why trend-following and range-trading approaches suit different phases.
+keyTerms: [trend, trading-range, swing-high, swing-low, break-of-structure, sideways-market]
+related: [technical-analysis/price-action, technical-analysis/higher-highs-and-higher-lows, technical-analysis/trend-identification, foundations/bull-bear-and-sideways-markets]
+sources:
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+  - title: "Technical Patterns: Reversals"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/technical-patterns-reversals.html
+---
+
+In technical analysis, **market structure** means the shape that swing highs and swing lows make on a chart. (The [Market Foundations lesson of the same name](/foundations/market-structure/) is about something else: how exchanges and participants are organized.) Structure answers the first question you should ask of any chart: is this market trending, or going sideways?
+
+## Three states
+
+Look only at the swing highs and swing lows, and almost any stretch of chart falls into one of three states:
+
+| State | Swing highs | Swing lows | Who is in control |
+| --- | --- | --- | --- |
+| Uptrend | Each higher than the last | Each higher than the last | Buyers: they pay more on every dip |
+| Downtrend | Each lower than the last | Each lower than the last | Sellers: they accept less on every rally |
+| Range | Roughly level | Roughly level | Balance: price swings between two areas |
+
+<CandleChart
+  id="ms-phases"
+  scenario="trend-then-chop"
+  title="A trend, a range and a downtrend in one chart"
+  desc="120 days. From day 1 to about day 47 price climbs from 100 to 118 in rising swings. From about day 47 to day 100 it swings between roughly 113 and 120 with no progress. After day 100 it breaks below the range and falls to about 104."
+  spans={[
+    { from: 0, to: 46, label: 'Uptrend' },
+    { from: 47, to: 100, label: 'Range' },
+    { from: 101, to: 119, label: 'Downtrend' },
+  ]}
+  levels={[
+    { price: 120.4, label: 'Range high', kind: 'resistance', from: 47, to: 100 },
+    { price: 113.2, label: 'Range low', kind: 'support', from: 47, to: 112 },
+  ]}
+/>
+
+## Transitions are where structure matters most
+
+Markets spend long stretches in each state, and the changes between them are where many trades are won or lost.
+
+- **Trend to range.** In the chart above, the advance stops making meaningful new highs after about day 47. Pullbacks get deeper, rallies stall near the same level, and price starts swinging between two areas. The trend has not reversed; it has paused.
+- **Range to trend.** Around day 103, price closes below the range low near 113 and does not come back. That is a **break of structure**: the level that held for two months has failed, and a new set of lower highs and lower lows begins.
+
+A break of structure is not a guarantee. Ranges often poke briefly through their edges and return (a later lesson covers these failed breakouts). What makes a break more convincing is follow-through: closes beyond the level, a retest that holds from the other side, and volume that expands on the move.
+
+## Match your approach to the state
+
+Different trading approaches work in different states, which is why identifying the state comes first.
+
+- **In a trend**, traders look to join the trend on pullbacks and to hold while the structure stays intact. Buying weakness works in an uptrend because each dip has been bought before.
+- **In a range**, traders look to buy near the lower edge and sell near the upper edge, or wait for a decisive break. Buying a new high in a range often means buying the top.
+- **In a transition**, the sensible response is often to trade smaller or not at all until the new state is clear.
+
+<Callout type="warn" title="Structure depends on the timeframe">
+A range on a daily chart can contain several clear trends on an hourly chart. State the timeframe whenever you describe structure: "the daily chart is in a range; the hourly is trending down inside it."
+</Callout>
+
+## Key points
+
+- Structure is the pattern of swing highs and swing lows.
+- Rising swings mean an uptrend, falling swings a downtrend, level swings a range.
+- A break of structure, confirmed by follow-through, marks a change of state.
+- Choose trend-following or range tactics only after you have named the state.

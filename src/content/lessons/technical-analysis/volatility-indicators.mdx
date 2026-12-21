@@ -1,0 +1,93 @@
+---
+title: Volatility indicators
+description: How Bollinger Bands and the average true range measure volatility, what a squeeze is, why quiet markets tend to be followed by active ones, and how traders use volatility to size stops.
+section: technical-analysis
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain what Bollinger Bands and the average true range each measure.
+  - Recognize a volatility squeeze and the expansion that often follows it.
+  - Use the average true range to scale stops and position size to current volatility.
+keyTerms: [volatility, bollinger-bands, squeeze, average-true-range, standard-deviation, historical-volatility]
+related: [technical-analysis/rsi-and-macd, technical-analysis/breakouts-and-retests, risk-management/stop-loss-placement]
+sources:
+  - title: Bollinger Band Rules
+    publisher: John Bollinger
+    url: https://www.bollingerbands.com/bollinger-band-rules
+  - title: Average true range
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Average_true_range
+---
+
+Volatility indicators say nothing about direction. They measure how much price is moving, which matters for two practical questions: how far apart to place stops and targets, and whether the market is quiet or active right now. Volatility also tends to come in phases. Quiet periods are often followed by active ones, and active periods by quiet ones.
+
+## Bollinger Bands
+
+**Bollinger Bands**, developed by John Bollinger in the 1980s, are three lines:
+
+- **Middle band:** a 20-period simple moving average of the close.
+- **Upper and lower bands:** the middle band plus and minus two standard deviations of the last 20 closes.
+
+When closes are spread far from their average, the bands widen. When closes cluster tightly, the bands narrow. The width of the bands is a direct, visual measure of recent volatility. Twenty periods and two standard deviations are Bollinger's defaults, not magic numbers.
+
+## The average true range
+
+The **average true range** (ATR), introduced by J. Welles Wilder in 1978, measures the size of each period's range, including any gap from the previous close. The true range of a bar is the largest of:
+
+- this bar's high minus its low,
+- the distance from the previous close up to this bar's high,
+- the distance from the previous close down to this bar's low.
+
+ATR is the average of the true ranges, usually over 14 periods with Wilder's smoothing. It is expressed in price units: an ATR of 0.80 on a 50 stock means a typical day spans about 80 cents.
+
+## A squeeze and an expansion
+
+<CandleChart
+  id="vol-squeeze"
+  scenario="squeeze-expansion"
+  volume
+  indicators={['bb:20:2']}
+  panel="atr"
+  spans={[{ from: 44, to: 62, label: 'Squeeze' }]}
+  markers={[{ i: 64, label: 'First close above', at: 'low' }]}
+  title="Bollinger Bands narrow in a quiet range, then widen as price breaks out"
+  desc="Ninety days. Price swings between about 49 and 53 for the first 40 days, then trades in a narrowing range around 51 from about day 45 to day 63 on light volume, while the bands squeeze together. On day 64 volume jumps to more than four times its recent level, and on day 65 price closes above the upper band for the first time. Price then rises to about 60.6 by day 90, closing above the upper band for seven days in a row as the bands spread far apart. In the panel below, ATR falls from about 0.98 to a low of 0.77 on day 58 and rises to about 1.06 by day 70 and 1.13 by day 90."
+/>
+
+From about day 45 to day 63, price drifted in an ever narrower range around 51, and volume dried up. The bands closed in until, on day 63, they were only 1.44 apart, about 2.8% of the price. That narrowing is what Bollinger calls **the Squeeze**: volatility at a low relative to its recent past. ATR fell too, to 0.77 on day 58.
+
+The Squeeze says that a bigger move is likely to come. It does not say which way. Here, on day 64, volume jumped to about 3.3 million shares, more than four times the average of the previous 20 days, and on day 65 price closed above the upper band. It then closed above the upper band seven days in a row, through day 71.
+
+<Callout type="tip" title="A tag is not a signal">
+Bollinger's own rules say that touching or closing outside a band is not, by itself, a signal to buy or sell. Here, a trader who sold each close above the upper band as "too high" would have sold seven times into a strong rally. In a breakout, walking along the band is a sign of strength.
+</Callout>
+
+## Two views of the same expansion
+
+The two indicators reacted very differently. By day 78 the bands were about 10 points apart, about seven times their width at the squeeze. ATR rose from 0.77 to about 1.06 by day 70, an increase of less than 40%.
+
+Both are right, because they measure different things:
+
+- **Bollinger Band width** measures how spread out the closes are around their average. A steady trend, with every close higher than the last, spreads the closes far apart even if each day is ordinary in size. Direction inflates the bands.
+- **ATR** measures how big each bar is. A trend made of normal-sized days barely moves it.
+
+So wide Bollinger Bands after a trend do not necessarily mean wild daily swings, and a rising ATR means the bars themselves are getting bigger, whatever the direction.
+
+## Using volatility
+
+- **Stops:** a stop closer than about one ATR is inside the normal noise of a single bar. Many traders place stops a multiple of ATR away from entry. In this chart, two ATRs was about 1.53 during the squeeze and about 2.12 by day 70. See [stop-loss placement](/risk-management/stop-loss-placement/).
+- **Position size:** when ATR rises and stops move further away, the same dollar risk buys fewer shares or contracts. Volatility-based sizing keeps risk per trade steady as conditions change.
+- **Expectations:** after a long squeeze, prepare for a bigger move in either direction. After a burst of volatility, expect quieter conditions eventually.
+- **Context:** the same ideas show up in options as [historical volatility](/options/historical-volatility/), which annualizes the standard deviation of returns.
+
+<Callout type="note" title="About the name">
+Bollinger Bands is a registered trademark of John Bollinger. This lesson describes the published method; this site is not affiliated with or endorsed by him.
+</Callout>
+
+## Key points
+
+- Bollinger Bands surround a 20-period average with two standard deviations of closes; ATR averages the true range of each bar.
+- A squeeze, very narrow bands, marks low volatility and often comes before a bigger move in either direction.
+- Closing outside a band is not a signal by itself; in strong moves price can walk along the band.
+- ATR is a practical yardstick for stop distance and position size.

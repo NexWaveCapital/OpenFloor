@@ -73,7 +73,7 @@ describe('published lessons', () => {
   });
 
   it.each(published.map((l) => [l.id, l]))('%s uses unique chart ids', (_id, lesson) => {
-    const ids = [...lesson.body.matchAll(/<(?:PayoffChart|StrategySummary|DecayChart|HorizonChart)[\s\S]*?\bid="([^"]+)"/g)].map((m) => m[1]);
+    const ids = [...lesson.body.matchAll(/<(?:PayoffChart|StrategySummary|DecayChart|HorizonChart|CandleChart|TpoChart)[\s\S]*?\bid="([^"]+)"/g)].map((m) => m[1]);
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
