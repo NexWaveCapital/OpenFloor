@@ -1,0 +1,105 @@
+---
+title: Breakouts and reversals
+description: How to judge a stock breakout before trusting it, plan the entry and stop, and read a reversal as it develops. Uses a breakout that failed within days and a top that turned into a downtrend.
+section: stocks
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - List the conditions that make a stock breakout more or less credible.
+  - Plan a breakout trade with an entry, a stop and a clear point where the idea is wrong.
+  - Follow a reversal from the first warning to a confirmed change in structure.
+keyTerms: [breakout, false-breakout, retest, key-reversal, break-of-structure, relative-volume]
+related: [technical-analysis/breakouts-and-retests, technical-analysis/reversals, stocks/support-and-resistance, stocks/volume-analysis]
+sources:
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+  - title: "Technical Patterns: Reversals"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/technical-patterns-reversals.html
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+---
+
+[Breakouts and retests](/technical-analysis/breakouts-and-retests/) and [Reversals](/technical-analysis/reversals/) describe the patterns in general. This lesson applies them to stocks, where a breakout to a new high often draws in many buyers at once and a failure can trap all of them.
+
+## What makes a breakout credible
+
+| Factor | Stronger | Weaker |
+| --- | --- | --- |
+| The base | Several weeks long, with rising lows under the level | Short, loose and wide |
+| Breakout volume | Well above average, often twice or more | Average or below |
+| The close | Clearly beyond the level | Only an intraday poke through it |
+| The market and sector | Rising | Falling |
+| The pullback | Holds the level zone on light volume | Falls back inside the base on heavy volume |
+| The calendar | No earnings release due soon | An earnings release a few days away |
+
+The round-number example in [Support and resistance](/stocks/support-and-resistance/) scored well on most of these: three tests with rising lows, a close at 101.49 on 2.75 times average volume, and a pullback on about half the normal volume that held near 100. None of these factors guarantees anything, but each one that is missing makes a failure more likely.
+
+## A breakout that failed
+
+<CandleChart
+  id="br-failed"
+  scenario="stock-failed-breakout"
+  volume
+  from={20}
+  title="A breakout on light volume that failed within three days"
+  desc="Seventy days. The stock stalls near 38 on day 30 at 37.98 and on day 50 at 37.95, with a base low of 35.21 on day 40. On day 63 it closes at 38.26, above both highs, on below-average volume. Two days later it reaches 38.77 and closes back at 37.87. Volume rises sharply as it falls: 4.3 times average on day 67. It closes below the base low on day 75 and ends at 33.71."
+  levels={[
+    { price: 37.98, label: 'Prior highs near 38', kind: 'resistance', from: 25, to: 70, labelAt: 'end' },
+    { price: 35.21, label: 'Base low 35.21', kind: 'support', from: 35, to: 89, labelAt: 'end' },
+  ]}
+  markers={[{ i: 62, label: 'Breakout', at: 'low' }, { i: 64, label: 'Back inside', at: 'high' }]}
+/>
+
+Check it against the table:
+
+- **Volume was the first warning.** The breakout day, day 63, traded 0.79 times its 20-day average, and day 64 only 0.74 times. Nobody new was paying up.
+- **The failure came quickly.** On day 65 the stock made a new high of 38.77 and closed at 37.87, back below the old highs.
+- **Volume arrived on the way down.** Day 66 traded 2.9 times average and day 67 4.3 times, as buyers from the breakout sold.
+- **The base broke.** On day 75 the stock closed at 34.81, below the base low of 35.21. A breakout that fails often falls through the other side of the range, because everyone who bought the base is now losing.
+
+## Planning the trade
+
+A breakout plan needs three prices before you enter.
+
+1. **The entry.** Common choices are the close above the level, or a later retest of the level. Entering on the retest gives a better price and a tighter stop, but some strong breakouts never come back.
+2. **The stop.** Put it where the breakout is clearly wrong: back inside the base, a margin below the level zone. In the failed example, an entry at 38.26 with a stop at 37.70 risked 56 cents a share. The stop was hit on day 66, when the low reached 37.66.
+3. **The size.** Divide the amount you are willing to lose by the distance to the stop. See [Position sizing](/risk-management/position-sizing/).
+
+The alternative, holding on until the base low breaks, would have meant a loss of more than $3 a share instead of about 56 cents, plus slippage. The tight stop is the reason a failed breakout can be a small, planned loss.
+
+## A reversal at a top
+
+A top usually develops in stages. The first sign is a warning, not proof.
+
+<CandleChart
+  id="br-top"
+  scenario="key-reversal"
+  volume
+  from={20}
+  title="From a key reversal day to a downtrend"
+  desc="Fifty days at the end of an advance. On day 49 the stock gaps to a new high of 44.40 and closes at 41.55, below the previous day's low, on about three times average volume. It falls to a swing low of 38.96 on day 60, bounces to a lower high of 40.77 on day 64, then closes below the day-60 low on day 67 and ends at 37.59."
+  levels={[{ price: 38.96, label: 'Swing low 38.96', kind: 'support', from: 55, to: 69, labelAt: 'end' }]}
+  markers={[
+    { i: 48, label: 'Key reversal', at: 'high' },
+    { i: 59, label: 'Low', at: 'low' },
+    { i: 63, label: 'Lower high', at: 'high' },
+  ]}
+/>
+
+1. **The warning:** the key reversal on day 49, a gap to 44.40 that closed at 41.55 on about three times average volume. [Candlesticks](/stocks/candlesticks/) looks at that day in detail.
+2. **The first swing low:** 38.96 on day 60.
+3. **A lower high:** the bounce stopped at 40.77 on day 64, far below the 44.40 top.
+4. **The break of structure:** on day 67 the stock closed at 38.58, below the day-60 low. The sequence of higher highs and higher lows had become lower highs and lower lows.
+
+A trader looking to sell or short a top can act at stage 1 with a stop above the high, or wait for stage 4, accepting a worse price for more evidence. Holders of the stock face the same choice in reverse: tighten stops after the warning, or exit when the structure breaks.
+
+## Key points
+
+- Judge a breakout by its base, volume, close, market context, pullback and the calendar.
+- A breakout on below-average volume deserves suspicion; heavy volume on the way back down confirms a failure.
+- Decide the entry, the stop back inside the base and the position size before entering.
+- A top develops in stages: a warning bar, a swing low, a lower high, then a break of that low.

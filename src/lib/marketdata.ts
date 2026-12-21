@@ -108,6 +108,12 @@ export function simulateBars(spec: PathSpec): Bar[] {
     const fix = spec.overrides?.[i];
     if (fix) {
       Object.assign(bar, fix);
+      // An override that moves the open or close widens the range unless it sets the high or low itself.
+      if (fix.l == null) bar.l = Math.min(bar.l, bar.o, bar.c);
+      if (fix.h == null) bar.h = Math.max(bar.h, bar.o, bar.c);
+      if (bar.l > Math.min(bar.o, bar.c) || bar.h < Math.max(bar.o, bar.c)) {
+        throw new Error(`Override for bar ${i} leaves the open or close outside the high-low range`);
+      }
       if (fix.v != null) bar.askVol = Math.round(fix.v * (bar.c >= bar.o ? 0.56 : 0.44));
     }
     bars.push(bar);

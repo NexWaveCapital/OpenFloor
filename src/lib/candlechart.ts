@@ -151,6 +151,20 @@ export function candleSvg(bars: Bar[], o: CandleChartOptions): string {
   const padP = (hi - lo || 1) * 0.07;
   lo -= padP;
   hi += padP;
+  // Leave room for marker labels so they never run into the time axis or off the top.
+  const room = 30;
+  for (const m of o.markers ?? []) {
+    const b = bars[m.i];
+    if (!b) continue;
+    const r = hi - lo;
+    if (m.at === 'low') {
+      const need = (room * r) / priceH - (b.l - lo);
+      if (need > 0) lo -= need / (1 - room / priceH);
+    } else {
+      const need = (room * r) / priceH - (hi - b.h);
+      if (need > 0) hi += need / (1 - room / priceH);
+    }
+  }
   const y = (p: number) => top + (1 - (p - lo) / (hi - lo)) * priceH;
 
   const yStep = niceStep(hi - lo, compact ? 4 : 6);

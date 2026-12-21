@@ -1,0 +1,84 @@
+---
+title: VWAP
+description: How stock traders use the session VWAP intraday and a VWAP anchored to an earnings release over several weeks, with one day that fades below VWAP and one earnings gap that holds above its anchored VWAP.
+section: stocks
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain why VWAP matters to large stock investors and to the traders who watch them.
+  - Read a session that chops around VWAP and then trends away from it.
+  - Anchor a VWAP to an earnings release and interpret price above and below it.
+keyTerms: [vwap, anchored-vwap, earnings-release, opening-range, gap]
+related: [technical-analysis/vwap-explained, stocks/gap-trading, stocks/volume-analysis, technical-analysis/trading-session-analysis]
+sources:
+  - title: "CQG Primer: Volume-Weighted Average Price"
+    publisher: CQG
+    url: https://news.cqg.com/workspaces/2025/09/cqg-primer-volume-weighted-average-price
+  - title: Volume-weighted average price
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Volume-weighted_average_price
+  - title: How to Read an 8-K
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8
+---
+
+[VWAP explained](/technical-analysis/vwap-explained/) shows how the volume-weighted average price is calculated: every trade's price, weighted by its size, averaged from the start of the session. In stocks VWAP has an extra role. Funds that buy or sell large positions often spread their orders through the day, and their results are commonly judged against the day's VWAP. A fund that bought below VWAP did better than the average buyer that day. That gives VWAP real weight in how large orders are worked, and short-term traders watch it for the same reason.
+
+## Session VWAP: chop, then a trend
+
+<CandleChart
+  id="vw-fade"
+  scenario="gap-fade-5m"
+  indicators={['vwap']}
+  title="A session that chops around VWAP, then trends below it"
+  desc="One day of five-minute bars. The stock opens at 52.60 and swings back and forth across VWAP for the first 35 minutes. From 10:05 it closes below VWAP for the rest of the day, breaks below its opening range at 10:15, and falls to a low of 49.62 at 15:55, closing at 49.95 with VWAP at 51.33."
+  spans={[{ from: 0, to: 7, label: 'Chop' }]}
+  markers={[{ i: 9, label: 'Below opening range', at: 'low' }]}
+/>
+
+In the first 35 minutes, the closes crossed VWAP five times: below at 9:35, above at 9:40, below at 9:50, above at 10:00 and below again at 10:05. While price keeps crossing VWAP, buyers and sellers are roughly balanced and VWAP is not telling you much.
+
+From 10:05 the picture changed. No five-minute bar closed above VWAP again, and from 10:30 on no bar's high came within 44 cents of it. At 10:15 the stock closed at 52.33, below the opening range low of 52.58. For the rest of the day, anyone who bought at the average price was losing money, and VWAP acted as a ceiling. The stock closed at 49.95, with VWAP at 51.33.
+
+<Callout type="tip" title="Check what your VWAP includes">
+Most platforms start the session VWAP at the 9:30 a.m. Eastern open; some can include pre-market trades. On a day with a large gap the two lines can be far apart, so know which one you are reading and use the same one every day.
+</Callout>
+
+## Anchored VWAP from an earnings release
+
+The session VWAP resets every morning. To follow a move over several weeks, traders anchor a VWAP to an event and let it run from there. An **anchored VWAP** answers one question: what is the average price paid by everyone who bought since that event?
+
+For stocks, the most common anchor is an earnings release, because it often resets how investors value the company.
+
+<CandleChart
+  id="vw-anchored"
+  scenario="earnings-gap"
+  volume
+  from={20}
+  indicators={['avwap:40']}
+  title="A VWAP anchored to the day after an earnings release"
+  desc="Sixty days. Price ranges between about 46 and 50 until day 40, when it closes at 49.30. After an earnings release it opens day 41 at 54.20 on very heavy volume. A VWAP anchored to day 41 starts at 54.68. Price closes below it from day 43 to day 48, with a low of 52.46 on day 46, closes back above it on day 49 and stays above, rising to 60.42 by day 80 while the anchored VWAP reaches 55.94."
+  markers={[{ i: 40, label: 'Earnings gap', at: 'high' }, { i: 45, label: 'Low 52.46', at: 'low' }]}
+/>
+
+Reading it step by step:
+
+- **Day 41:** the stock opened 9.9% higher, at 54.20, on about 11.7 times average volume. The anchored VWAP for the day was 54.68.
+- **Days 43 to 48:** six closes below the anchored VWAP, with a low of 52.46 on day 46. The average buyer since the release was briefly underwater, and those buyers were being tested.
+- **The gap held.** Even the low of 52.46 stayed far above the pre-release close of 49.30, so the gap never came close to filling.
+- **Day 49:** price closed back above the anchored VWAP, at 54.72, and never closed below it again in the chart. By day 80 it was at 60.42 against an anchored VWAP of 55.94.
+
+When price holds above an anchored VWAP, the people who bought since the event are, on average, in profit and have little reason to sell in a hurry. A decisive break below it, followed by failed attempts to get back above, would have warned that the post-earnings buyers were giving up.
+
+## Choosing anchors
+
+Useful anchors for stocks include an earnings release, a breakout day, a major low or high, the first day of trading after an IPO, and the start of the year. Pick an event that changed who was buying and why. An anchor on a random day answers a question nobody is asking.
+
+## Key points
+
+- Large investors often measure their trading against VWAP, which is why stock traders watch it.
+- Repeated crosses of VWAP show balance; a move away that holds shows one side in control.
+- An anchored VWAP shows the average price paid since an event, such as an earnings release.
+- Price above an anchored VWAP means the average buyer since the event is in profit.
+- VWAP is less reliable in thinly traded stocks, where a few trades can move it.

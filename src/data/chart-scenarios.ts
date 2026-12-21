@@ -5,13 +5,34 @@
  */
 import { clockLabels, simulateBars, type Bar, type PathSpec } from '../lib/marketdata';
 
-type Scenario = { spec: PathSpec } | { bars: Bar[] };
+type Scenario = { spec: PathSpec } | { bars: Bar[] } | { derive: () => Bar[] };
 
 const day = (every: number) => (i: number) => (i % every === 0 ? `Day ${i + 1}` : undefined);
 
 /** Hand-written bars: [open, high, low, close, volume]. */
 const hand = (rows: [number, number, number, number, number][], labels?: string[]): Bar[] =>
   rows.map(([o, h, l, c, v], i) => ({ o, h, l, c, v, askVol: Math.round(v * (c >= o ? 0.56 : 0.44)), ...(labels?.[i] ? { label: labels[i] } : {}) }));
+
+/** Shared bars for the split example: about 200 a share before a 2-for-1 split on day 31, about 100 after. */
+function splitBars(adjusted: boolean): Bar[] {
+  const raw = simulateBars({
+    seed: 101,
+    bars: 60,
+    path: [[0, 92], [20, 98], [30, 101], [45, 104], [59, 109]],
+    noise: 1.1,
+    wick: 0.9,
+    volume: 4_000_000,
+    labels: day(10),
+  });
+  const SPLIT = 30;
+  return raw.map((b, i) => {
+    const pre = i < SPLIT;
+    const k = adjusted ? 1 : pre ? 2 : 1;
+    const vk = adjusted ? 1 : pre ? 0.5 : 1;
+    const r2 = (n: number) => Math.round(n * k * 100) / 100;
+    return { ...b, o: r2(b.o), h: r2(b.h), l: r2(b.l), c: r2(b.c), v: Math.round(b.v * vk), askVol: b.askVol != null ? Math.round(b.askVol * vk) : undefined };
+  });
+}
 
 export const SCENARIOS: Record<string, Scenario> = {
   /** A steady advance with pullbacks: higher highs and higher lows, then a lower low ends it. */
@@ -226,6 +247,144 @@ export const SCENARIOS: Record<string, Scenario> = {
       ],
     ),
   },
+
+  /** A stock bar series with a 2-for-1 split on day 31, as an unadjusted chart would show it. */
+  'split-unadjusted': { derive: () => splitBars(false) },
+  /** The same series adjusted for the split: earlier prices halved and volumes doubled. */
+  'split-adjusted': { derive: () => splitBars(true) },
+  /** Three stalls just under a round-number high at 100, then a breakout to new highs and a retest. */
+  'round-number': {
+    spec: {
+      seed: 61,
+      bars: 120,
+      path: [
+        [0, 84], [20, 95], [27, 99.4], [36, 93.5], [49, 99.6], [58, 95.2], [70, 99.3], [74, 97.6], [78, 101.8], [86, 105.6], [95, 101.1], [104, 104.5], [119, 109.5],
+      ],
+      noise: 0.9,
+      wick: 0.8,
+      volume: 2_000_000,
+      volumeBoosts: [[76, 80, 2.6], [90, 97, 0.6]],
+      labels: day(20),
+      overrides: { 27: { h: 99.94 }, 49: { h: 100.36 }, 70: { h: 99.88 } },
+    },
+  },
+  /** A quiet base, an earnings gap up on very heavy volume, and a trend that holds above the gap. */
+  'earnings-gap': {
+    spec: {
+      seed: 67,
+      bars: 80,
+      path: [
+        [0, 47], [12, 49.2], [22, 46.8], [32, 48.6], [39, 49.6], [40, 54.9], [44, 53.4], [52, 56.2], [58, 55.1], [79, 60.4],
+      ],
+      noise: 0.55,
+      wick: 0.5,
+      volume: 1_500_000,
+      volumeBoosts: [[40, 40, 6], [41, 43, 2.4], [0, 39, 0.85]],
+      labels: day(10),
+      overrides: { 40: { o: 54.2, h: 55.6, l: 53.55, c: 54.9 } },
+    },
+  },
+  /** An intraday gap up that holds: a busy opening range, a test of VWAP, then a trend all day. */
+  'gap-and-go-5m': {
+    spec: {
+      seed: 71,
+      bars: 78,
+      path: [
+        [0, 53.4], [3, 54], [8, 53.2], [12, 53.5], [15, 54.4], [26, 55.2], [36, 54.8], [50, 55.6], [64, 56.4], [72, 56.7], [77, 56.25],
+      ],
+      noise: 0.16,
+      wick: 0.13,
+      volume: 60_000,
+      volumeBoosts: [[0, 5, 4], [6, 17, 2], [18, 29, 1.2], [30, 56, 0.6], [66, 77, 1.5]],
+      labels: clockLabels(9 * 60 + 30, 5, 12),
+      overrides: { 0: { o: 53.4, l: 52.95 } },
+    },
+  },
+  /** An intraday gap up that fails: an early push, a slide below VWAP and the opening range, and a full fill. */
+  'gap-fade-5m': {
+    spec: {
+      seed: 73,
+      bars: 78,
+      path: [
+        [0, 52.7], [3, 53.0], [9, 52.4], [14, 52.2], [20, 51.4], [30, 51.0], [42, 50.3], [48, 49.95], [60, 50.3], [70, 49.9], [77, 49.8],
+      ],
+      noise: 0.15,
+      wick: 0.12,
+      volume: 55_000,
+      volumeBoosts: [[0, 5, 3.6], [6, 17, 1.8], [18, 29, 1.2], [30, 56, 0.7], [66, 77, 1.4]],
+      labels: clockLabels(9 * 60 + 30, 5, 12),
+      overrides: { 0: { o: 52.6 } },
+    },
+  },
+  /** A long advance, a decline through the 200-day average, a base, and a recovery: for 50/200-day crosses. */
+  'stock-long-trend': {
+    spec: {
+      seed: 79,
+      bars: 460,
+      path: [
+        [0, 52], [200, 72], [262, 81], [282, 79], [318, 70], [345, 64], [365, 66], [390, 70], [459, 84],
+      ],
+      noise: 0.9,
+      wick: 0.7,
+      volume: 3_000_000,
+      labels: day(50),
+    },
+  },
+  /** A broad index for relative-strength comparisons: rises, corrects about 9%, then recovers. */
+  'index-daily': {
+    spec: {
+      seed: 83,
+      bars: 100,
+      path: [[0, 4000], [35, 4240], [55, 3870], [70, 3960], [99, 4230]],
+      noise: 14,
+      wick: 12,
+      volume: 1_000_000,
+      labels: day(20),
+    },
+  },
+  /** A stock that holds up while the index corrects, then breaks out before it: rising relative strength. */
+  'leader-stock': {
+    spec: {
+      seed: 89,
+      bars: 100,
+      path: [[0, 40], [35, 44.5], [55, 43.4], [70, 45.2], [76, 46.6], [99, 51.5]],
+      noise: 0.35,
+      wick: 0.3,
+      volume: 2_000_000,
+      volumeBoosts: [[72, 76, 1.8]],
+      labels: day(20),
+    },
+  },
+  /** A breakout to a new high on ordinary volume that fails within days, falls back into the base and breaks it. */
+  'stock-failed-breakout': {
+    spec: {
+      seed: 103,
+      bars: 90,
+      path: [
+        [0, 30], [28, 37.4], [38, 35.6], [49, 37.5], [56, 36.3], [61, 37.6], [62, 38.3], [63, 38.5], [65, 37.3], [70, 35.9], [76, 34.6], [82, 35.2], [89, 33.6],
+      ],
+      noise: 0.3,
+      wick: 0.28,
+      volume: 1_500_000,
+      volumeBoosts: [[50, 63, 0.75], [65, 66, 2.6], [67, 76, 1.4]],
+      labels: day(10),
+      overrides: { 29: { h: 37.98 }, 49: { h: 37.95 } },
+    },
+  },
+  /** An accelerating advance that ends with a gap to a new high and a key reversal day on the heaviest volume. */
+  'key-reversal': {
+    spec: {
+      seed: 97,
+      bars: 70,
+      path: [[0, 30], [25, 34], [40, 38.5], [47, 42.6], [48, 43], [52, 40.4], [58, 39.2], [62, 40.6], [69, 37.4]],
+      noise: 0.32,
+      wick: 0.3,
+      volume: 1_200_000,
+      volumeBoosts: [[40, 47, 1.6]],
+      labels: day(10),
+      overrides: { 48: { o: 43.6, h: 44.4, l: 41.4, c: 41.55, v: 6_400_000 } },
+    },
+  },
 };
 
 const cache = new Map<string, Bar[]>();
@@ -236,7 +395,7 @@ export function scenarioBars(name: string): Bar[] {
   if (hit) return hit;
   const s = SCENARIOS[name];
   if (!s) throw new Error(`Unknown chart scenario "${name}"`);
-  const bars = 'bars' in s ? s.bars : simulateBars(s.spec);
+  const bars = 'bars' in s ? s.bars : 'derive' in s ? s.derive() : simulateBars(s.spec);
   cache.set(name, bars);
   return bars;
 }

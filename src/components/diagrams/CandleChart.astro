@@ -20,7 +20,8 @@ interface Props {
   volume?: boolean;
   /** Overlays such as "sma:20", "ema:9", "vwap", "vwap-bands", "bb:20:2". */
   indicators?: string[];
-  panel?: 'rsi' | 'macd' | 'cvd' | 'atr';
+  /** Lower panel. "rs:<scenario>" plots this chart's closes divided by another scenario's, starting at 100. */
+  panel?: 'rsi' | 'macd' | 'cvd' | 'atr' | `rs:${string}`;
   /** Show a volume profile with rows this many price units tall. */
   profile?: number;
   /** Show only bars from..to (inclusive) after computing indicators on the full series. */
@@ -54,7 +55,11 @@ for (const spec of p.indicators ?? []) {
   const n = Number(a);
   if (kind === 'sma') overlays.push({ label: `${n}-period simple moving average`, values: cut(sma(closes, n)) });
   else if (kind === 'ema') overlays.push({ label: `${n}-period exponential moving average`, values: cut(ema(closes, n)) });
-  else if (kind === 'vwap' || kind === 'vwap-bands') {
+  else if (kind === 'avwap') {
+    // VWAP anchored to bar n of the scenario: blank before it.
+    const v = vwap(all.slice(n), 1).vwap;
+    overlays.push({ label: `VWAP anchored to ${all[n]?.label ?? `bar ${n + 1}`}`, values: cut([...Array<null>(n).fill(null), ...v]) });
+  } else if (kind === 'vwap' || kind === 'vwap-bands') {
     const v = vwap(all, Number(a) || 1);
     overlays.push({ label: 'VWAP', values: cut(v.vwap) });
     if (kind === 'vwap-bands') bands.push({ label: `VWAP bands (${Number(a) || 1} standard deviation)`, upper: cut(v.upper), lower: cut(v.lower) });
@@ -72,6 +77,13 @@ else if (p.panel === 'macd') {
   panel = { title: 'MACD (12, 26, 9)', lines: [{ label: 'MACD line', values: cut(m.macd) }, { label: 'Signal line', values: cut(m.signal) }], hist: cut(m.hist), guides: [0] };
 } else if (p.panel === 'cvd') panel = { title: 'Cumulative volume delta', lines: [{ label: 'Cumulative volume delta', values: cut(cumulativeDelta(all)) }], guides: [0] };
 else if (p.panel === 'atr') panel = { title: 'ATR (14)', lines: [{ label: 'Average true range (14)', values: cut(atr(all, 14)) }] };
+else if (p.panel?.startsWith('rs:')) {
+  const base = scenarioBars(p.panel.slice(3));
+  if (base.length !== all.length) throw new Error(`${p.id}: relative-strength scenarios must have the same number of bars`);
+  const ratio = all.map((b, i) => b.c / base[i]!.c);
+  const r0 = ratio[from]!;
+  panel = { title: 'Relative strength (stock ÷ index, start = 100)', lines: [{ label: 'Relative strength line', values: cut(ratio.map((r) => (r / r0) * 100)) }] };
+} else if (p.panel) throw new Error(`${p.id}: unknown panel "${p.panel}"`);
 
 const bars = cut(all);
 let profile: SideProfile | undefined;

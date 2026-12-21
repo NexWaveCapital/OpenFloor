@@ -1,0 +1,106 @@
+---
+title: Technical analysis for stocks
+description: What changes when you read charts of individual stocks. Covers split-adjusted data, earnings and other scheduled events, the index and sector behind every stock, liquidity, and the trading session.
+section: stocks
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain why charts need split-adjusted prices and recognize an unadjusted chart.
+  - List the scheduled events and market context that move individual stocks.
+  - Check whether a stock trades enough for a chart-based plan to be practical.
+keyTerms: [adjusted-price, stock-split, earnings-release, average-daily-volume, relative-strength, extended-hours-trading]
+related: [technical-analysis/price-action, technical-analysis/chart-types, stocks/fundamental-analysis, stocks/trend-analysis]
+sources:
+  - title: Corporate Actions by Public Companies—What You Should Know
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/corporate-actions-public-companies-what-you-should-know
+  - title: How to Read an 8-K
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8
+  - title: "Extended-Hours Trading: Know the Facts"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/extended-hours-trading
+  - title: Fundamental Analysis vs Technical Analysis
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/fundamental-analysis-vs-technical-analysis.html
+---
+
+The [Technical Analysis](/technical-analysis/) track teaches chart reading that works in any market: price action, structure, levels and volume. Individual stocks add a few things of their own. Their price history is changed by corporate actions. Company news arrives on a schedule, usually while the market is closed. Most stocks are pulled along by an index and a sector. And liquidity varies enormously from one stock to the next. This lesson covers those differences, then maps the stock lessons that follow.
+
+## Use adjusted prices
+
+When a company splits its stock 2-for-1, each share becomes two shares worth half as much. The company's value does not change, but an unadjusted chart shows the price halving overnight.
+
+<CandleChart
+  id="tas-split-raw"
+  scenario="split-unadjusted"
+  type="line"
+  volume
+  title="Unadjusted prices around a 2-for-1 split"
+  desc="Sixty days of closing prices with no adjustment for a 2-for-1 split. The line rises from 184.30 on day 1 to 199.74 on day 30, drops to 101.24 on day 31 when the split takes effect, and ends at 109.20 on day 60. Daily volume roughly doubles from day 31."
+  markers={[{ i: 30, label: 'Split takes effect', at: 'low' }]}
+/>
+
+<CandleChart
+  id="tas-split-adj"
+  scenario="split-adjusted"
+  type="line"
+  volume
+  title="The same prices adjusted for the split"
+  desc="The same sixty days with prices before day 31 halved and volumes doubled. The line rises steadily from 92.15 on day 1 to 99.87 on day 30, 101.24 on day 31 and 109.20 on day 60, and volume is about the same before and after the split."
+/>
+
+The unadjusted chart suggests a loss of 40.7% from day 1 to day 60. The adjusted chart shows what a shareholder actually experienced: a gain of 18.5%. Volume needs the same correction in the other direction. Unadjusted, average daily volume was about 2.32 million shares before the split and 4.54 million after. Adjusted, the earlier average becomes 4.64 million, so trading activity barely changed.
+
+<Callout type="warn" title="Check your data after a split">
+Most charting platforms adjust for splits automatically, but free downloads, old screenshots and your own notes may not. A support level you wrote down at 120 before a 2-for-1 split is a level at 60 after it.
+</Callout>
+
+Dividends are handled differently. On the ex-dividend date a stock usually opens lower by roughly the dividend, and some data sources also scale earlier prices down to remove that drop. Over many years this can shift old prices noticeably. For levels that traders reacted to at the time, use prices adjusted for splits only. For comparing long-term returns, use a series adjusted for dividends too.
+
+## Know the calendar
+
+Stocks react to company news, and much of it arrives on a schedule. Public companies report results every quarter, and many publish them in a press release and a Form 8-K at the same time, usually before the open or after the close. The reaction then appears as a gap at the next regular-session open.
+
+Other scheduled events include ex-dividend dates, investor days, index changes, and, for some industries, regulatory decisions or trial results. Market-wide releases such as inflation data and central bank decisions move almost every stock at once. A chart setup that looks clean the day before an earnings release carries a risk the chart cannot show, so check the calendar before you plan a trade. [Gap trading](/stocks/gap-trading/) covers what happens at the open after news.
+
+## Every stock has a market behind it
+
+Much of the time, most stocks move with the broad market and with their sector. Before reading a single chart, look at the index and the sector: a breakout while the index is falling is a different bet from the same breakout in a rising market. Comparing a stock with its index, called relative strength, is covered in [Trend analysis](/stocks/trend-analysis/).
+
+## Liquidity decides what you can trade
+
+Chart patterns are more reliable in stocks that trade actively. In a thinly traded stock, a few orders can paint a candle, the spread eats into small targets, and stops can fill far from where they were placed. Before you study a chart, check:
+
+- **Average daily volume:** how many shares trade on a normal day, and the dollar value of that (price × volume).
+- **The bid-ask spread:** how much you lose just by entering and leaving. See [Bid, ask, spread and liquidity](/foundations/bid-ask-spread-and-liquidity/).
+- **The float:** the shares available to trade. Low-float stocks can move violently on small amounts of buying or selling.
+
+Many traders set a minimum average volume or dollar volume and ignore charts of stocks below it.
+
+## The session shapes the chart
+
+U.S. stocks trade in a regular session from 9:30 a.m. to 4:00 p.m. Eastern time, with extended-hours trading before and after. Extended hours have thinner liquidity and wider spreads. Whether your chart includes extended-hours trades changes the day's high and low and the intraday VWAP, so know which setting you are using. Volume is usually heaviest at the open and the close. See [Trading sessions and market hours](/foundations/trading-sessions-and-market-hours/) and [Trading session analysis](/technical-analysis/trading-session-analysis/).
+
+## The stock lessons that follow
+
+| Lesson | What it adds for stocks |
+| --- | --- |
+| [Candlesticks](/stocks/candlesticks/) | Gaps at the open, earnings-day candles, key reversal days |
+| [Support and resistance](/stocks/support-and-resistance/) | Round numbers, prior highs and 52-week highs |
+| [Trend analysis](/stocks/trend-analysis/) | Trends measured against the index |
+| [Moving averages](/stocks/moving-averages/) | The widely watched 50-day and 200-day averages |
+| [VWAP](/stocks/vwap/) | Intraday VWAP and VWAP anchored to an earnings release |
+| [Volume analysis](/stocks/volume-analysis/) | Relative volume and volume around events |
+| [Breakouts and reversals](/stocks/breakouts-and-reversals/) | A breakout through a round number and a reversal at a top |
+| [Gap trading](/stocks/gap-trading/) | Days when a gap holds and days when it fills |
+| [Day trading and swing trading](/stocks/day-trading-and-swing-trading/) | Time frames, costs, risks and rules |
+
+## Key points
+
+- Use split-adjusted prices and volumes, or a split will look like a crash and volume will look like a surge.
+- Earnings releases and other scheduled news move stocks, often as gaps at the open. Check the calendar first.
+- Read the index and sector before the stock; most stocks move with them much of the time.
+- Liquidity (average volume, spread and float) decides whether a chart-based plan is practical.
+- Know whether your chart includes extended-hours trading, because it changes highs, lows and VWAP.

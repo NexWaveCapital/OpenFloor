@@ -1,0 +1,97 @@
+---
+title: Company valuation
+description: Two ways to value a company, comparing multiples and discounting future cash flows, worked through on one fictional company, with a sensitivity table that shows how much the answer depends on the assumptions.
+section: stocks
+level: intermediate
+minutes: 12
+published: 2026-12-21
+objectives:
+  - Calculate enterprise value and the common valuation multiples.
+  - Build a simple discounted cash flow valuation and explain each step.
+  - Use a sensitivity table and a reverse valuation to see what a share price assumes.
+keyTerms: [enterprise-value, ebitda, discounted-cash-flow, free-cash-flow, pe-ratio, margin-of-safety]
+related: [stocks/p-e-and-peg-ratios, stocks/cash-flow, stocks/balance-sheets]
+sources:
+  - title: Intrinsic valuation and discounted cash flow basics (lecture notes)
+    publisher: Aswath Damodaran, NYU Stern School of Business
+    url: https://pages.stern.nyu.edu/~adamodar/pdfiles/eqnotes/basics.pdf
+  - title: "Beginners' Guide to Financial Statements"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements
+---
+
+A share price is what the market will pay today. A valuation is an estimate of what the company is worth, based on what it is expected to earn. The two can differ for long stretches, and valuation is how investors decide whether a price looks too high, too low or about right.
+
+There are two broad approaches. **Relative valuation** compares the company's price with similar companies using multiples such as P/E. **Intrinsic valuation** estimates the value of the cash the business will produce in the future. This lesson does both for Riverbend Tools, the fictional company used across these lessons: $40 a share at the end of Year 3, with 49.5 million shares outstanding.
+
+## Enterprise value
+
+Market capitalization is the value of the shares: 40 × 49.5 = $1,980 million. But someone buying the whole company would also take on its debt and get its cash. **Enterprise value** (EV) adjusts for that:
+
+EV = market capitalization + debt − cash = 1,980 + 200 − 120 = $2,060 million.
+
+EV is the value of the business itself, regardless of how it is financed. It is compared with measures that belong to all investors, lenders and shareholders alike, such as **EBITDA**: earnings before interest, taxes, depreciation and amortization. Riverbend's EBITDA is operating income plus depreciation: 134 + 32 = $166 million.
+
+## Multiples
+
+| Multiple | Calculation | Riverbend |
+| --- | --- | --- |
+| P/E (trailing) | 40 ÷ 2.00 | 20.0 |
+| P/E (forward) | 40 ÷ 2.40 estimate | 16.7 |
+| EV/EBITDA | 2,060 ÷ 166 | 12.4 |
+| Price to sales | 1,980 ÷ 1,000 | 2.0 |
+| Price to book | 1,980 ÷ 440 | 4.5 |
+| Free cash flow yield | 74.8 ÷ 1,980 | 3.8% |
+| Dividend yield | 0.40 ÷ 40 | 1.0% |
+
+A multiple means little on its own. To use it, pick a group of genuinely similar companies, find their multiples, and apply a typical one to Riverbend. Suppose three comparable tool makers traded at 16, 18 and 22 times earnings. Applying the middle value, 18, to Riverbend's $2.00 of EPS suggests about $36 a share. That is a quick sanity check, not a precise answer: no two companies have the same growth, margins and risk, and if the whole group is overvalued, so is the estimate.
+
+## Discounted cash flow
+
+A **discounted cash flow** (DCF) valuation adds up the cash a business is expected to produce, with each future dollar discounted because money later is worth less than money now and because the forecast is uncertain. It has four steps.
+
+**1. Forecast free cash flow.** Start from Year 3's [free cash flow](/stocks/cash-flow/) of $74.8 million and assume it grows 10% a year for five years.
+
+**2. Discount each year.** Use a **discount rate** of 9%, the annual return investors require for this level of risk. A dollar received in year 1 is worth 1 ÷ 1.09 = $0.917 today; in year 5, 1 ÷ 1.09⁵ = $0.650.
+
+| Forecast year | Free cash flow | Discount factor | Present value |
+| --- | --- | --- | --- |
+| 1 | 82.3 | 0.917 | 75.5 |
+| 2 | 90.5 | 0.842 | 76.2 |
+| 3 | 99.6 | 0.772 | 76.9 |
+| 4 | 109.5 | 0.708 | 77.6 |
+| 5 | 120.5 | 0.650 | 78.3 |
+| Total (before rounding) | | | 384.4 |
+
+**3. Add a terminal value.** The business does not stop after five years. Assume cash flow then grows 3% a year forever. The value at the end of year 5 of that growing stream is the next year's cash flow divided by the discount rate minus the growth rate: 120.5 × 1.03 ÷ (0.09 − 0.03) = $2,068 million. Discounted back five years: 2,068 × 0.650 = $1,344 million.
+
+**4. Get to a value per share.** Enterprise value = 384.4 + 1,344.1 = $1,728.5 million. Subtract net debt of $80 million (debt of 200 minus cash of 120) to get equity value of $1,648.5 million. Divide by 50 million diluted shares: about **$32.97 per share**.
+
+That is below the $40 share price. Before concluding anything, look at where the value came from: the terminal value is 78% of the total. Most of the answer rests on what happens after year 5, which is the hardest part to forecast.
+
+## How sensitive is the answer?
+
+Changing the two main assumptions a little changes the result a lot:
+
+| Discount rate | 8% FCF growth | 10% FCF growth | 12% FCF growth |
+| --- | --- | --- | --- |
+| 8% | $36.70 | $40.08 | $43.72 |
+| 9% | $30.20 | $32.97 | $35.94 |
+| 10% | $25.56 | $27.89 | $30.39 |
+
+Each cell is the value per share with a 3% terminal growth rate. Over this reasonable-looking range, the estimate runs from about $26 to about $44. A DCF does not produce one true value; it produces a range, and it makes you write down the assumptions behind it.
+
+## What does the price assume?
+
+You can also run the model backwards. Keeping the 9% discount rate and 3% terminal growth, a value of $40 requires free cash flow to grow about 14.5% a year for the next five years, faster than the 10% assumed above, though slower than the past two years' pace. So the market price is not obviously wrong; it is betting that strong growth continues. The useful question becomes whether that is likely, which is a question about the business, not about the model.
+
+<Callout type="warn" title="Precision is not accuracy">
+A spreadsheet can show a value to the cent, but the inputs are guesses. Many investors look for a **margin of safety**, buying only when the price is well below their estimate of value, to leave room for being wrong.
+</Callout>
+
+## Key points
+
+- Enterprise value = market capitalization + debt − cash; compare it with EBITDA or sales.
+- Multiples are quick and depend on choosing truly similar companies.
+- A DCF discounts forecast free cash flow and a terminal value; the terminal value often dominates.
+- Small changes in growth and discount rate move a DCF value a lot, so think in ranges and ask what the current price already assumes.

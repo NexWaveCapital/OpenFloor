@@ -1,0 +1,83 @@
+---
+title: Moving averages
+description: How stock traders use the 50-day and 200-day moving averages as trend filters, and what golden and death crosses add. Uses one stock over more than a year to show the lag and the whipsaws.
+section: stocks
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain why the 50-day and 200-day averages get so much attention on stocks.
+  - Use the 200-day average as a trend filter and recognize when it stops being useful.
+  - Measure how late golden and death crosses arrive, and why flat averages cause whipsaws.
+keyTerms: [moving-average, simple-moving-average, moving-average-crossover, whipsaw, trend]
+related: [technical-analysis/moving-averages-explained, technical-analysis/ema-and-sma, stocks/trend-analysis, stocks/support-and-resistance]
+sources:
+  - title: Understanding Moving Averages
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/understanding-moving-averages.html
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+---
+
+[Moving averages explained](/technical-analysis/moving-averages-explained/) covers how averages are calculated and why they lag. On stock charts two of them get special attention: the **50-day** and the **200-day** simple moving averages. They appear on most charting platforms by default, financial news reports when a stock or index crosses them, and screens list stocks above or below them. Because so many people watch them, they matter partly for that reason alone.
+
+On a weekly chart, the 10-week and 40-week averages cover about the same periods.
+
+## What each average is used for
+
+- **The 200-day average** is a long-term trend filter. Price above a rising 200-day average is the classic picture of a long-term uptrend; price below a falling one, a long-term downtrend. Some investors only buy stocks above their 200-day average.
+- **The 50-day average** tracks the intermediate trend. In strong uptrends, pullbacks often stop near it, and a decisive break below it is often the first sign that the trend is tiring.
+- **Distance from the average** measures how stretched a move is. A stock far above its 50-day average has run a long way in a short time and is more likely to pause.
+
+## One stock, more than a year
+
+<CandleChart
+  id="ma-long-trend"
+  scenario="stock-long-trend"
+  type="line"
+  from={199}
+  indicators={['sma:50', 'sma:200']}
+  title="A stock with its 50-day and 200-day averages"
+  desc="Two hundred and sixty-one days of closing prices with 50-day and 200-day simple moving averages. The stock rises to a high of 81.88 on day 267, falls below both averages, and the 50-day crosses below the 200-day on day 331 with the stock at 67.09. It bottoms at 63.00 on day 348, chops around the flat 200-day average for weeks, and the 50-day crosses back above the 200-day on day 429 with the stock at 78.16. It ends at 84.09."
+  markers={[
+    { i: 266, label: 'High 81.88', at: 'high' },
+    { i: 330, label: 'Death cross', at: 'low' },
+    { i: 347, label: 'Low 63.00', at: 'low' },
+    { i: 428, label: 'Golden cross', at: 'low' },
+  ]}
+/>
+
+### The uptrend
+
+From the start of the chart on day 200 to the high on day 267, the stock rose from 71.89 to 81.88 and its daily lows never touched the 50-day average. At the high, it was 17.6% above its 200-day average. The first closes below the 50-day came on days 280 and 282, two weeks after the high. The stock did not get back to its high until the final weeks of the chart.
+
+### The decline and the death cross
+
+The first close below the 200-day average came on day 309, at 71.75 against an average of 72.64. The stock closed back above it the next day, then fell below again on day 311 and did not close above it again until day 397.
+
+A **death cross** is the 50-day average crossing below the 200-day. It arrived on day 331, when the stock was at 67.09, already 18.1% below its high. Seventeen days later the stock made its low of 63.00. A crossover signal is built from two lagging averages, so it confirms a move long after price has shown it.
+
+### The flat average and the whipsaws
+
+Look at the 200-day average from day 280 to the end of the chart: it stays between about 70.5 and 73.3. The stock fell 23% and rose 33% around it, but the long average hardly moved, because each day it drops one old price and adds one new one.
+
+That flatness explains what happened next. Between day 397 and day 405, the stock's close crossed the 200-day average five times in nine sessions. Each cross would have been a signal for anyone trading the 200-day mechanically. When the average is flat, price is in a range relative to it, and crosses carry little information.
+
+### The golden cross
+
+The 50-day crossed back above the 200-day on day 429, a **golden cross**, with the stock at 78.16. That was 24.1% above the low. By the end of the chart the stock was at 84.09, above a rising 50-day average at 79.17 and a 200-day average at 73.32.
+
+## Using the averages without being misled
+
+- **Check the slope.** A rising or falling 200-day average tells you about the trend; a flat one tells you there is no long-term trend to follow.
+- **Treat them as zones.** Like any widely watched level, an average attracts orders near it, not exactly at it. See [Support and resistance](/stocks/support-and-resistance/).
+- **Expect crosses to be late.** Golden and death crosses summarize what already happened. They are better at describing the regime than at timing entries.
+- **Read price first.** The highs, lows and volume that make up the trend come before the averages built from them.
+
+## Key points
+
+- The 50-day and 200-day averages are watched by so many people that reactions near them are common.
+- Price above a rising 200-day average describes a long-term uptrend; a flat 200-day average describes no trend at all.
+- In the example, the death cross came 18.1% below the high and the golden cross 24.1% above the low.
+- When the average is flat, price crosses it repeatedly; five crosses in nine sessions is a typical whipsaw.
