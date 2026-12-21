@@ -1,6 +1,5 @@
 ---
 import type { Tool } from '../../data/tools';
-import Icon from '../ui/Icon.astro';
 interface Props {
   tool: Tool;
 }
@@ -8,7 +7,6 @@ const { tool } = Astro.props;
 ---
 
 <article class={`card card--link tone-${tool.tone}`}>
-  <span class="icon-tile"><Icon name={tool.icon} size={22} /></span>
   <h3><a class="card-link" href={tool.href}>{tool.title}</a></h3>
   <p>{tool.summary}</p>
   <p class="for">For {tool.markets.join(' and ').toLowerCase()} · Runs in your browser</p>

@@ -1,22 +1,21 @@
 ---
 import type { IconName } from '../ui/icons';
-import Icon from '../ui/Icon.astro';
 
 interface Props {
   title: string;
   lead: string;
-  icon: IconName;
+  /** Section icon. Accepted for callers' convenience but not drawn: the hero leads with the title. */
+  icon?: IconName;
   tone: 'stocks' | 'options' | 'futures' | 'brand';
   stats?: { value: string | number; label: string }[];
 }
-const { title, lead, icon, tone, stats = [] } = Astro.props;
+const { title, lead, tone, stats = [] } = Astro.props;
 const hasAside = Astro.slots.has('aside');
 ---
 
 <section class={`page-hero tone-${tone}`}>
   <div class:list={['container', 'hero-grid', { 'hero-grid--aside': hasAside }]}>
     <div class="hero-copy">
-      <span class="icon-tile hero-icon"><Icon name={icon} size={26} /></span>
       <h1 class="display h1">{title}</h1>
       <p class="lead">{lead}</p>
       {
@@ -48,9 +47,8 @@ const hasAside = Astro.slots.has('aside');
     position: relative;
     margin-top: var(--s-4);
     padding-block: var(--s-10) var(--s-12);
-    background:
-      radial-gradient(1200px 400px at 85% -10%, color-mix(in srgb, var(--tone) 16%, transparent), transparent 70%),
-      linear-gradient(var(--tone-soft), color-mix(in srgb, var(--tone-soft) 30%, var(--bg)));
+    background: color-mix(in srgb, var(--tone-soft) 55%, var(--bg));
+    border-top: 3px solid var(--tone);
     border-bottom: 1px solid var(--border);
   }
   .hero-grid {
@@ -62,21 +60,6 @@ const hasAside = Astro.slots.has('aside');
     display: grid;
     gap: var(--s-5);
     justify-items: start;
-  }
-  .hero-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: var(--tone);
-    color: #fff;
-  }
-  :global(:root[data-theme='dark']) .hero-icon {
-    color: var(--bg);
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .hero-icon {
-      color: var(--bg);
-    }
   }
   .lead {
     max-width: 60ch;

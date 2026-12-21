@@ -6,12 +6,12 @@ import { sections } from '../../data/sections';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const principles = [
-  { icon: 'unlock', title: 'Free, completely', text: 'Every lesson, path and tool is free. There are no memberships, subscriptions, trials or paid tiers.' },
-  { icon: 'noUser', title: 'No account required', text: 'You never need to register. Progress is kept in your own browser.' },
-  { icon: 'ban', title: 'No ads, affiliates or sponsors', text: 'We do not take broker referral fees, run advertising or publish sponsored recommendations.' },
-  { icon: 'scale', title: 'Education, not advice', text: 'We teach how markets work. We do not offer trade signals or tell anyone what to buy or sell.' },
-  { icon: 'shield', title: 'Honest about risk', text: 'No profit claims. Every strategy is shown with its maximum loss and the conditions that cause it.' },
-  { icon: 'book', title: 'Original, sourced material', text: 'Lessons are written for this site. Facts are checked against public primary sources, which each lesson lists.' },
+  { title: 'Free to use', text: 'Every lesson, path and tool is free. There are no memberships, subscriptions, trials or paid tiers.' },
+  { title: 'No account required', text: 'You never need to register. Progress is kept in your own browser.' },
+  { title: 'No ads, affiliates or sponsors', text: 'We do not take broker referral fees, run advertising or publish sponsored recommendations.' },
+  { title: 'Education, not advice', text: 'We teach how markets work. We do not offer trade signals or tell anyone what to buy or sell.' },
+  { title: 'Losses shown first', text: 'We make no profit claims. Every strategy is shown with its maximum loss and the conditions that cause it.' },
+  { title: 'Original, sourced material', text: 'Lessons are written for this site. Facts are checked against public primary sources, which each lesson lists.' },
 ] as const;
 
 const standards = [
@@ -33,7 +33,7 @@ const standards = [
 >
   <PageHero
     title={`About ${site.name}`}
-    lead="An independent trading university, free for everyone. Our aim is simple: anyone, anywhere, should be able to learn how stock, options and futures markets really work without paying for it or being sold something along the way."
+    lead="An independent trading university, free for everyone. We want anyone to be able to learn how stock, options and futures markets work without paying or being sold anything."
     icon="info"
     tone="brand"
   />
@@ -43,16 +43,13 @@ const standards = [
       <div class="section-head">
         <div>
           <h2 id="principles-title">Our principles</h2>
-          <p>These are fixed. They are why the academy exists.</p>
+          <p>The academy was set up on these principles and runs by them.</p>
         </div>
       </div>
       <div class="grid grid--3">
         {
           principles.map((p) => (
             <article class="card">
-              <span class="icon-tile">
-                <Icon name={p.icon} size={22} />
-              </span>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
             </article>
@@ -98,8 +95,8 @@ const standards = [
           <a href="/privacy/">privacy</a> for what the site stores in your browser.
         </p>
         <p>
-          Found an error in a lesson? Accuracy matters more to us than anything else on the site. The code is public at
-          <a href={site.repoUrl} rel="noopener">GitHub</a>, where corrections can be reported.
+          If you find an error in a lesson, please report it on <a href={site.repoUrl} rel="noopener">GitHub</a>, where the
+          site's code is public. Corrections are made in the open.
         </p>
       </div>
     </div>

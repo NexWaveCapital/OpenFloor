@@ -355,14 +355,13 @@ a:hover {
 }
 
 .card--link {
-  transition: border-color 0.15s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: border-color 0.15s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .card--link:hover,
 .card--link:focus-within {
   border-color: var(--border-strong);
   box-shadow: var(--shadow);
-  transform: translateY(-2px);
 }
 
 /* Makes the whole card clickable from its main link without nesting interactive elements. */
@@ -464,13 +463,9 @@ a:hover {
   --tone-soft: var(--brand-soft);
 }
 
+/* A plain icon in the section's colour. No tile or tinted backdrop behind it. */
 .icon-tile {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--tone-soft, var(--brand-soft));
+  display: inline-flex;
   color: var(--tone, var(--brand));
   flex: none;
 }

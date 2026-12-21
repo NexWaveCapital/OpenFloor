@@ -19,7 +19,6 @@ const { tool, intro } = Astro.props;
 >
   <div class={`container tool-page tone-${tool.tone}`}>
     <header class="tool-head">
-      <span class="icon-tile"><Icon name={tool.icon} size={24} /></span>
       <div>
         <h1 class="display h2">{tool.title}</h1>
         <p class="lead">{intro}</p>
@@ -46,11 +45,6 @@ const { tool, intro } = Astro.props;
   }
   .tool-head .lead {
     margin-top: var(--s-2);
-  }
-  .tool-head .icon-tile {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
   }
   .tool-note {
     display: flex;

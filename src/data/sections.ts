@@ -108,7 +108,7 @@ export const sections: Record<SectionId, Section> = {
     short: 'Risk',
     href: '/risk-management/',
     icon: 'shield',
-    summary: 'Position sizing, stops, expectancy and drawdowns: the part that keeps traders in the game.',
+    summary: 'Position sizing, stops, expectancy and how to limit drawdowns.',
     tone: 'brand',
   },
   psychology: {
@@ -117,7 +117,7 @@ export const sections: Record<SectionId, Section> = {
     short: 'Psychology',
     href: '/psychology/',
     icon: 'mind',
-    summary: 'Discipline, biases and the habits that separate a plan from an impulse.',
+    summary: 'Discipline, common biases and the habits that help you follow a trading plan.',
     tone: 'brand',
   },
   tools: {
@@ -126,7 +126,7 @@ export const sections: Record<SectionId, Section> = {
     short: 'Tools',
     href: '/tools/',
     icon: 'tools',
-    summary: 'Free calculators that run in your browser. Nothing to install, nothing to sign up for.',
+    summary: 'Free calculators that run in your browser, with nothing to install and no sign-up.',
     tone: 'brand',
   },
   learn: {

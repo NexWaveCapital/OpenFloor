@@ -1,6 +1,5 @@
 ---
 import { sections, type SectionId } from '../../data/sections';
-import Icon from '../ui/Icon.astro';
 
 interface Props {
   exclude?: SectionId;
@@ -24,9 +23,6 @@ const ids = (['foundations', 'technical-analysis', 'strategies', 'risk-managemen
       {
         ids.map((id) => (
           <article class="card card--link tone-brand">
-            <span class="icon-tile">
-              <Icon name={sections[id].icon} size={22} />
-            </span>
             <h3>
               <a class="card-link" href={sections[id].href}>
                 {sections[id].title}

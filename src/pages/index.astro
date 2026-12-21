@@ -26,17 +26,16 @@ const markets = await Promise.all(
   })),
 );
 
-const levels: { level: Level; text: string; icon: 'flag' | 'route' | 'target' }[] = [
-  { level: 'beginner', text: 'New to markets. Learn how prices, orders and the three markets work before risking money.', icon: 'flag' },
-  { level: 'intermediate', text: 'You know the basics. Read charts and volume, learn the Greeks and manage risk like a system.', icon: 'route' },
-  { level: 'advanced', text: 'You trade already. Go deeper into order flow, volatility, portfolios and tested systems.', icon: 'target' },
+const levels: { level: Level; text: string }[] = [
+  { level: 'beginner', text: 'For readers new to markets. Learn how prices, orders and the three markets work before risking money.' },
+  { level: 'intermediate', text: 'For readers who know the basics. Read charts and volume, learn the Greeks and manage risk with set rules.' },
+  { level: 'advanced', text: 'For active traders. Study order flow, volatility, portfolios and tested systems in more depth.' },
 ];
 const pathsByLevel = (level: Level) => learningPaths.filter((p) => p.level === level).slice(0, 3);
 const featuredPaths = ['start-here', 'options-from-zero', 'futures-foundations'].map(
   (id) => learningPaths.find((p) => p.id === id)!,
 );
 
-const principles = ['No sign-up', 'No paywalls', 'No trade signals', 'No affiliate links'];
 const suggestions = ['spread', 'stop order', 'tick value', 'call option', 'position sizing'];
 
 const jsonLd = {
@@ -59,11 +58,11 @@ const jsonLd = {
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="pill"><Icon name="unlock" size={16} /> A free, independent trading university</p>
+        <p class="kicker">A free, independent trading university</p>
         <h1 class="display hero-title">Learn trading. Completely free.</h1>
         <p class="hero-lead">
           Structured lessons in stock, options and futures trading, from your first order to order flow and volatility.
-          Original material, interactive tools and honest risk education, with nothing to buy.
+          Original lessons, interactive tools and clear risk education, with nothing to buy.
         </p>
         <div class="cluster hero-actions">
           <a class="btn btn--accent btn--lg" href="/learn/#beginner">Start as a beginner <Icon name="arrowRight" size={18} /></a>
@@ -74,15 +73,7 @@ const jsonLd = {
           <span>Search lessons, tools and the glossary</span>
           <kbd aria-hidden="true">/</kbd>
         </button>
-        <ul class="principles" role="list">
-          {
-            principles.map((p) => (
-              <li>
-                <Icon name="check" size={16} /> {p}
-              </li>
-            ))
-          }
-        </ul>
+        <p class="principles">No sign-up, no paywalls, no trade signals and no affiliate links.</p>
       </div>
       <div class="hero-art">
         <HeroChart />
@@ -101,14 +92,9 @@ const jsonLd = {
       </div>
       <div class="levels">
         {
-          levels.map(({ level, text, icon }) => (
+          levels.map(({ level, text }) => (
             <article class={`level level--${level}`}>
-              <div class="level-top">
-                <span class="level-icon">
-                  <Icon name={icon} size={22} />
-                </span>
-                <h3>{levelLabels[level]}</h3>
-              </div>
+              <h3>{levelLabels[level]}</h3>
               <p class="level-text">{text}</p>
               <ul role="list" class="level-paths">
                 {pathsByLevel(level).map((p) => (
@@ -134,7 +120,7 @@ const jsonLd = {
     <div class="container">
       <div class="section-head">
         <div>
-          <h2 id="markets-title">Three markets, one method</h2>
+          <h2 id="markets-title">Stocks, options and futures</h2>
           <p>
             Each academy runs from beginner to advanced. {totalTopics} topics are mapped across the whole curriculum, and new
             lessons go live as they are written and reviewed.
@@ -211,7 +197,7 @@ const jsonLd = {
       <div class="section-head">
         <div>
           <h2 id="tools-title">Interactive tools</h2>
-          <p>Calculators that run entirely in your browser. Nothing to install, no account, no data sent anywhere.</p>
+          <p>The calculators run in your browser, so there is nothing to install and nothing is sent to a server.</p>
         </div>
         <a class="btn" href="/tools/">All tools <Icon name="arrowRight" size={16} /></a>
       </div>
@@ -243,7 +229,7 @@ const jsonLd = {
     <div class="container recent-grid">
       <div>
         <h2 id="recent-title" class="display h2">Recently added</h2>
-        <p class="muted recent-intro">New lessons are published as they pass review. Every one is free, forever.</p>
+        <p class="muted recent-intro">New lessons are published here once they pass review.</p>
       </div>
       <ol class="recent" role="list">
         {
@@ -307,10 +293,7 @@ const jsonLd = {
   .hero {
     position: relative;
     color: #fff;
-    background:
-      radial-gradient(900px 480px at 92% 8%, rgb(255 255 255 / 0.13), transparent 65%),
-      radial-gradient(700px 400px at -10% 110%, rgb(242 178 26 / 0.16), transparent 60%),
-      var(--brand-band);
+    background: var(--brand-band);
     padding-block: clamp(2.5rem, 2rem + 4vw, 5rem) clamp(3rem, 2rem + 5vw, 6rem);
     overflow: hidden;
   }
@@ -324,16 +307,11 @@ const jsonLd = {
     gap: var(--s-6);
     justify-items: start;
   }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-2);
-    padding: 0.35rem 0.85rem;
-    border-radius: 99px;
-    background: rgb(255 255 255 / 0.12);
-    border: 1px solid rgb(255 255 255 / 0.22);
+  .kicker {
     font-size: var(--text-sm);
-    font-weight: 550;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.85);
   }
   .hero-title {
     font-size: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);
@@ -395,21 +373,8 @@ const jsonLd = {
     border-color: rgb(255 255 255 / 0.4);
   }
   .principles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-5);
-    list-style: none;
-    padding: 0;
     font-size: var(--text-sm);
     color: rgb(255 255 255 / 0.9);
-  }
-  .principles li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .principles :global(.icon) {
-    color: var(--accent);
   }
   .hero-art {
     min-width: 0;
@@ -428,7 +393,6 @@ const jsonLd = {
   }
   .level {
     --lv: var(--gain);
-    --lv-soft: var(--gain-soft);
     display: flex;
     flex-direction: column;
     gap: var(--s-4);
@@ -440,25 +404,9 @@ const jsonLd = {
   }
   .level--intermediate {
     --lv: var(--brand);
-    --lv-soft: var(--brand-soft);
   }
   .level--advanced {
     --lv: var(--options);
-    --lv-soft: var(--options-soft);
-  }
-  .level-top {
-    display: flex;
-    align-items: center;
-    gap: var(--s-3);
-  }
-  .level-icon {
-    display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--lv-soft);
-    color: var(--lv);
   }
   .level h3 {
     font-family: var(--font-serif);
@@ -513,18 +461,13 @@ const jsonLd = {
   }
   .market {
     padding: var(--s-8) var(--s-6) var(--s-6);
-    border-top: 5px solid var(--tone);
+    border-top: 3px solid var(--tone);
     gap: var(--s-4);
   }
   .market-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
-  .market-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
   }
   .market-count {
     font-size: var(--text-sm) !important;

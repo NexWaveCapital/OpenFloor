@@ -170,7 +170,7 @@ export const learningPaths: LearningPath[] = [
     level: 'advanced',
     icon: 'route',
     tone: 'brand',
-    summary: 'Write rules down, test them honestly and avoid fooling yourself.',
+    summary: 'Write the rules down and test them without fooling yourself.',
     steps: [
       'strategies/writing-a-trading-plan',
       'strategies/backtesting-basics',
