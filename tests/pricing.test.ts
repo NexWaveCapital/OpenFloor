@@ -114,3 +114,44 @@ describe('positionGreeks', () => {
     expect(g.value).toBeCloseTo(100 * (call(100).price - call(110).price), 8);
   });
 });
+
+describe('horizonPnl', () => {
+  const opts = { spot: 100, vol: 0.25, rate: 0.04 } as const;
+  const price = (type: 'call' | 'put', strike: number, days: number, spot = 100) =>
+    blackScholes({ type, spot, strike, years: days / 365, vol: opts.vol, rate: opts.rate }).price;
+
+  it('is zero today when premiums equal model prices', async () => {
+    const { horizonPnl } = await import('../src/lib/pricing');
+    const legs = [
+      { kind: 'call' as const, side: 'long' as const, strike: 100, premium: price('call', 100, 30), quantity: 1 },
+      { kind: 'put' as const, side: 'short' as const, strike: 95, premium: price('put', 95, 30), quantity: 2 },
+    ];
+    expect(horizonPnl(legs, 100, { elapsed: 0, days: 30, vol: 0.25, rate: 0.04 })).toBeCloseTo(0, 8);
+  });
+
+  it('matches the expiration payoff once every leg has expired', async () => {
+    const { horizonPnl } = await import('../src/lib/pricing');
+    const { payoff } = await import('../src/lib/options');
+    const legs = [
+      { kind: 'call' as const, side: 'long' as const, strike: 100, premium: 3.02, quantity: 1 },
+      { kind: 'call' as const, side: 'short' as const, strike: 105, premium: 1.17, quantity: 2 },
+      { kind: 'stock' as const, side: 'long' as const, strike: 100, premium: 0, quantity: 50 },
+    ];
+    for (const s of [90, 100, 104, 108, 120]) {
+      expect(horizonPnl(legs, s, { elapsed: 30, days: 30, vol: 0.25 })).toBeCloseTo(payoff(legs, s), 8);
+    }
+  });
+
+  it('values the longer leg of a calendar spread at the near-term expiration', async () => {
+    const { horizonPnl } = await import('../src/lib/pricing');
+    const { hasMixedExpirations } = await import('../src/lib/options');
+    const legs = [
+      { kind: 'call' as const, side: 'short' as const, strike: 100, premium: 3.02, quantity: 1, days: 30 },
+      { kind: 'call' as const, side: 'long' as const, strike: 100, premium: 4.36, quantity: 1, days: 60 },
+    ];
+    expect(hasMixedExpirations(legs)).toBe(true);
+    expect(hasMixedExpirations([legs[0], { ...legs[1], days: 30 }])).toBe(false);
+    const expected = 100 * (price('call', 100, 30, 104) - 4.36) - 100 * (4 - 3.02);
+    expect(horizonPnl(legs, 104, { elapsed: 30, days: 30, vol: 0.25, rate: 0.04 })).toBeCloseTo(expected, 8);
+  });
+});

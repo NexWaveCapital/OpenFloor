@@ -1,0 +1,93 @@
+---
+/**
+ * Profit and loss of a position at several points in time, from today to expiration, using
+ * Black-Scholes with volatility and rates held constant. Shows how time decay and the Greeks
+ * reshape a payoff before expiration, and values calendar and diagonal spreads, whose legs
+ * expire on different dates.
+ */
+import { horizonPnl } from '../../lib/pricing';
+import { money, priceRange, type Leg } from '../../lib/options';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+
+interface Props {
+  id: string;
+  legs: Leg[];
+  /** Days to expiration for legs that do not set their own. */
+  days: number;
+  /** Days from today at which to draw a curve. 0 is today. */
+  horizons: number[];
+  min?: number;
+  max?: number;
+  vol?: number;
+  rate?: number;
+  title: string;
+  caption?: string;
+}
+
+const { id, legs, days, horizons, vol = 0.25, rate = 0.04, title, caption } = Astro.props;
+const [defMin, defMax] = priceRange(legs);
+const min = Astro.props.min ?? defMin;
+const max = Astro.props.max ?? defMax;
+
+const optionDays = legs.filter((l) => l.kind !== 'stock').map((l) => l.days ?? days);
+const first = Math.min(...optionDays);
+const last = Math.max(...optionDays);
+
+const label = (h: number) => {
+  if (h >= last) return 'At expiration';
+  if (h === first && first < last) return `At the near-term expiration (day ${h})`;
+  if (h === 0) return `Today (${first} days to ${first < last ? 'the near-term expiration' : 'expiration'})`;
+  return `${first - h} days to ${first < last ? 'the near-term expiration' : 'expiration'}`;
+};
+
+const strikes = [...new Set(legs.filter((l) => l.kind !== 'stock').map((l) => l.strike))];
+const steps = 160;
+const xs = [...new Set([...Array.from({ length: steps + 1 }, (_, i) => min + ((max - min) * i) / steps), ...strikes])]
+  .filter((x) => x >= min && x <= max)
+  .sort((a, b) => a - b);
+
+const series = horizons.map((h) => ({
+  label: label(h),
+  points: xs.map((x) => [x, horizonPnl(legs, x, { elapsed: h, days, vol, rate })] as [number, number]),
+}));
+
+const probes = [min, ...strikes.filter((k) => k > min && k < max), max];
+const desc =
+  `Model profit and loss at ${Math.round(vol * 100)}% volatility, by underlying price. ` +
+  series
+    .map(
+      (s, i) =>
+        `${s.label}: ` +
+        probes.map((p) => `${money(Math.round(horizonPnl(legs, p, { elapsed: horizons[i], days, vol, rate })))} at $${p}`).join(', ') +
+        '.',
+    )
+    .join(' ');
+
+const opts = {
+  title,
+  desc,
+  xMarks: strikes,
+  yFormat: (n: number) => money(n),
+  xFormat: (n: number) => String(n),
+};
+const svg = lineSvg(series, { ...opts, id, height: 320 });
+const svgSm = lineSvg(series, { ...opts, id: `${id}-sm`, width: 400, height: 300 });
+---
+
+<figure class="chart-figure">
+  <div class="chart-lg"><Fragment set:html={svg} /></div>
+  <div class="chart-sm"><Fragment set:html={svgSm} /></div>
+  <ul class="lc-legend" aria-hidden="true">
+    {
+      series.map((s, i) => (
+        <li>
+          <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+            <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i % SERIES_CLASSES.length]}`} />
+          </svg>
+          {s.label}
+        </li>
+      ))
+    }
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

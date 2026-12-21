@@ -111,3 +111,26 @@
     display: block;
   }
 }
+
+/* Legend for line charts. The SVG's own description carries the same information for screen readers. */
+.lc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.lc-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.lc-legend svg {
+  width: 28px;
+  flex: none;
+}

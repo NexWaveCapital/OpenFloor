@@ -1,0 +1,127 @@
+---
+title: Long puts
+description: Buying a put to profit from a fall in the underlying, or to protect against one, with a loss limited to the premium. Construction, payoff, breakeven, Greeks, time decay, scenarios and a worked example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Describe when a long put fits a market view and what it risks.
+  - Calculate the maximum profit, maximum loss and breakeven of a long put.
+  - Compare a long put with selling the stock short.
+  - Explain how delta, theta and vega affect the position before expiration.
+keyTerms: [put-option, premium, breakeven, delta, theta, vega, short-position]
+related: [options/long-calls, options/protective-puts, options/bear-put-spreads, options/delta]
+tools: [/tools/option-payoff-calculator/, /tools/option-pricing-calculator/]
+sources:
+  - title: Long Put
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/long-put
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+---
+
+A long put gives you the right to sell the underlying at the strike price until expiration. It gains when the price falls, and the most you can lose is the premium. Traders use it to bet on a decline, or to protect shares they own (see [protective puts](/options/protective-puts/)).
+
+As in every strategy lesson: stock at **$100**, **30 days** to expiration, **25%** implied volatility, **4%** interest rate, no dividends, Black-Scholes premiums rounded to the cent, dollar figures per contract of 100 shares before commissions.
+
+<StrategySummary
+  id="long-puts"
+  title="Long $100 put: profit and loss at expiration"
+  legs={[{ kind: 'put', side: 'long', strike: 100, premium: 2.69, quantity: 1 }]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={80}
+  max={115}
+  caption="Original diagram. The loss is capped at the $269 premium above $100. Below the $97.31 breakeven, the put gains $100 for each $1 fall, up to $9,731 if the stock went to zero."
+/>
+
+## Market outlook
+
+**Bearish.** You expect the underlying to fall by more than the premium before expiration. A long put also works as insurance: it pays off in exactly the scenario that hurts a long stock position.
+
+## Construction
+
+Buy one put. In the example: buy the $100 strike, 30-day put for **$2.69** per share, or **$269** per contract. A put with a lower strike, such as $95 at about $0.90, is cheaper but needs a larger fall to pay off.
+
+## Maximum profit
+
+**Strike − premium**, reached if the stock falls to zero: ($100 − $2.69) × 100 = **$9,731**. In practice, the profit is large but limited, because a price cannot fall below zero.
+
+## Maximum loss
+
+**The premium paid: $269**, if the stock is at or above $100 at expiration.
+
+## Breakeven
+
+**Strike − premium = $100 − $2.69 = $97.31** at expiration, a fall of about 2.7%.
+
+## Risk profile
+
+Limited risk with a large potential reward. The model's probability of finishing below $97.31 is about **35%**. Like a long call, most losing trades lose most of the premium, and the winners pay for them.
+
+**Long put versus short stock.** Selling shares short also profits from a fall, but its loss is unlimited if the price rises, it requires borrowing shares and margin, and it can be bought in. A long put limits the loss to the premium in exchange for time decay and a breakeven below today's price.
+
+## Greeks exposure
+
+- **Delta −47:** the position behaves like being short about 47 shares for small moves.
+- **Gamma +5.55:** as the stock falls, the put's delta grows more negative, so gains accelerate.
+- **Theta −$4.21 a day:** time works against you.
+- **Vega +$11.40 per point:** rising implied volatility helps.
+
+## Volatility sensitivity
+
+Long puts are **long volatility**. With the stock at $100, a rise in implied volatility from 25% to 30% adds about $57; a fall to 20% costs about $57. Implied volatility often rises when markets fall sharply, which can help a put buyer. Put protection is usually most expensive when it feels most needed, after a sell-off has already lifted implied volatility.
+
+## Time decay
+
+<HorizonChart
+  id="long-puts-time"
+  legs={[{ kind: 'put', side: 'long', strike: 100, premium: 2.69, quantity: 1 }]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={80}
+  max={115}
+  title="Long $100 put: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. With 15 days left and the stock still at $100, the put has lost about $75 of its $269 cost."
+/>
+
+Time decay costs about $4 a day at the start and accelerates toward expiration. If the fall you expect may take time, a later expiration costs more but decays more slowly.
+
+## Expiration scenarios
+
+| Stock at expiration | Put value | Profit or loss |
+| --- | --- | --- |
+| $80 | $20.00 | +$1,731 |
+| $90 | $10.00 | +$731 |
+| $95 | $5.00 | +$231 |
+| $97.50 | $2.50 | −$19 |
+| $100 | $0 | −$269 |
+| $110 | $0 | −$269 |
+
+If the put is in the money at expiration it is normally exercised automatically, which sells 100 shares at the strike. If you do not own the shares, that creates a short stock position. Close the put before expiration unless that is what you want.
+
+## Early assignment
+
+A long put cannot be assigned; you are the holder. Exercising early gives up the put's remaining time value, so selling it is usually better. A deep in-the-money put with almost no time value left is the main case where early exercise can make sense, because the holder receives the strike price sooner. The OIC notes that American-style options can be exercised any day the market is open before expiration.
+
+## Worked example
+
+A trader expects a $100 stock to fall after a weak sales report and buys one 30-day $100 put for $2.69 ($269).
+
+- **Two weeks later, the stock is at $95.** With 15 days left, the put is worth about $5.26. Profit: about **$257**.
+- **Two weeks later, the stock is at $100.** The put is worth about $1.94. Loss so far: about **$75**.
+- **At expiration the stock is at $90.** The put is worth $10. Profit: **$731**, about 2.7 times the premium.
+
+A short sale of 100 shares at $100 would have made $1,000 at $90, but would have had no limit on its loss if the stock had risen instead.
+
+## Key takeaways
+
+- A long put is bearish with a loss limited to the premium.
+- Breakeven at expiration is the strike minus the premium.
+- Its maximum profit is large but limited, since the stock cannot fall below zero.
+- Theta is a daily cost; rising implied volatility helps.
+- It is an alternative to short selling with defined risk, and the basis of a protective put.

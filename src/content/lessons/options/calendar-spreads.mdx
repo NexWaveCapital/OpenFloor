@@ -1,0 +1,136 @@
+---
+title: Calendar spreads
+description: Selling a near-term option and buying a later one at the same strike to profit from faster time decay in the short leg. Construction, profit zone, breakevens, Greeks, volatility exposure and a worked example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Build a calendar spread and identify its maximum loss and profit zone.
+  - Explain why its payoff depends on a model and on implied volatility.
+  - Describe its Greeks, including why it is long vega but short gamma.
+  - Manage the position at the near-term expiration.
+keyTerms: [calendar-spread, theta, vega, gamma, time-decay, at-the-money, assignment]
+related: [options/diagonal-spreads, options/time-decay, options/vega, options/iron-butterflies]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: Long Call Calendar Spread (Call Horizontal)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/long-call-calendar-spread-call-horizontal
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A calendar spread sells an option with a near expiration and buys an option with the same strike and a later expiration. The near-term option loses value faster, so if the stock is still near the strike when it expires, the spread has gained. It is also called a time spread or horizontal spread.
+
+Calendar spreads differ from every strategy so far: the two options expire on **different dates**, so there is no single expiration payoff. The chart below shows the model's profit and loss **at the near-term expiration**, when the long option still has 30 days left. Assumptions as in every strategy lesson: stock at **$100**, **25%** implied volatility for both options, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position before commissions.
+
+<StrategySummary
+  id="calendar-spreads"
+  title="Call calendar: short 30-day $100 call, long 60-day $100 call"
+  legs={[
+    { kind: 'call', side: 'short', strike: 100, premium: 3.02, quantity: 1, days: 30 },
+    { kind: 'call', side: 'long', strike: 100, premium: 4.36, quantity: 1, days: 60 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={85}
+  max={115}
+  caption="Original diagram. Model profit and loss with implied volatility unchanged. At the near-term expiration, the spread makes about $168 at $100 and loses money below about $96 or above about $105. The loss can never exceed the $134 debit."
+/>
+
+## Market outlook
+
+**Neutral near the strike in the short term**, often with the expectation that implied volatility will hold or rise. A call calendar with a strike above the current price, or a put calendar below it, adds a mild directional lean.
+
+## Construction
+
+Sell a near-term option and buy a longer-term option, same type, same strike. In the example: sell the **30-day $100 call** for **$3.02** and buy the **60-day $100 call** for **$4.36**. Net debit: **$1.34** ($134).
+
+The same structure works with puts. With the same strike and expirations, a put calendar behaves almost the same way.
+
+## Maximum profit
+
+Not fixed. It depends on the value of the long option at the near-term expiration, which depends on implied volatility then. With implied volatility unchanged, the model's best result is about **$168**, with the stock exactly at $100: the short call expires worthless and the long call, with 30 days left, is worth $3.02.
+
+## Maximum loss
+
+**The net debit: $134.** Because the long option has the same strike and more time, it is always worth at least as much as the short option's obligation. The loss approaches the full debit if the stock moves far from the strike in either direction, when both options become nearly worthless or nearly pure intrinsic value.
+
+## Breakeven
+
+Two model breakevens at the near-term expiration, with implied volatility unchanged: about **$96.02** and **$104.96**. They move with implied volatility: a higher implied volatility at that point widens the profit zone and lifts the curve.
+
+## Risk profile
+
+Limited risk with a modest, peaked reward near the strike. The model gives about a **47%** chance of finishing the near-term expiration between the breakevens. Two risks are specific to calendars: a large move in either direction, and a fall in the longer-dated option's implied volatility.
+
+## Greeks exposure
+
+- **Delta +1:** neutral at entry.
+- **Gamma −1.64:** short gamma. Large moves hurt, because the short near-term option has more gamma than the long one.
+- **Theta +$1.40 a day:** time works for you: the 30-day option decays faster than the 60-day option.
+- **Vega +$4.67 per point:** long volatility, because the longer-dated option has more vega.
+
+A calendar is the rare position that is **short gamma but long vega**.
+
+## Volatility sensitivity
+
+The position gains if implied volatility rises and loses if it falls. At the near-term expiration with the stock at $100, the model result is about **$111** if implied volatility has fallen to 20%, **$168** if unchanged and **$225** if it has risen to 30%. In practice the two expirations can have different implied volatilities; a calendar bought when the near-term month is unusually expensive (for example, ahead of earnings) is a bet on that gap.
+
+## Time decay
+
+<HorizonChart
+  id="calendar-spreads-time"
+  legs={[
+    { kind: 'call', side: 'short', strike: 100, premium: 3.02, quantity: 1, days: 30 },
+    { kind: 'call', side: 'long', strike: 100, premium: 4.36, quantity: 1, days: 60 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={85}
+  max={115}
+  title="Call calendar: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. The tent near $100 rises as the near-term expiration approaches."
+/>
+
+Time decay drives the profit. The [time decay lesson](/options/time-decay/) shows why: an at-the-money option loses value fastest in its last weeks, while a 60-day option decays slowly.
+
+## Expiration scenarios
+
+At the near-term expiration (long call has 30 days left), implied volatility unchanged:
+
+| Stock price | Short call | Long call value | Profit or loss |
+| --- | --- | --- | --- |
+| $85 | $0 | about $0.03 | −$131 |
+| $90 | $0 | about $0.24 | −$110 |
+| $95 | $0 | about $1.05 | −$29 |
+| $100 | $0 | $3.02 | +$168 |
+| $105 | −$5.00 | about $6.33 | −$1 |
+| $110 | −$10.00 | about $10.62 | −$72 |
+| $115 | −$15.00 | about $15.34 | −$100 |
+
+At that point you can close both legs, sell another near-term call against the long call (rolling the calendar), or keep the long call on its own.
+
+## Early assignment
+
+The short near-term call can be assigned early if it is deep in the money or before an ex-dividend date. If assigned, you are short 100 shares while holding the long call. You can exercise the long call to cover, but that gives up its time value; buying the shares and keeping the long call is usually better. The OIC notes there is no definitive way to know when a holder will exercise.
+
+## Worked example
+
+A trader expects a $100 stock to stay quiet for a month and buys the 30/60-day $100 call calendar for $1.34.
+
+- **At the near-term expiration the stock is at $101.** The short call is worth $1 and the long call about $3.58. Profit: about **$124**.
+- **The stock rallies to $110.** Profit: about **−$72**. Both options are deep in the money and the long call has little time value left over the short call's obligation.
+- **The stock is at $100 but implied volatility has dropped to 20%.** Profit: about **$111** instead of $168.
+
+## Key takeaways
+
+- A calendar spread sells a near-term option and buys a later one at the same strike.
+- The maximum loss is the debit; the maximum profit is near the strike and depends on implied volatility.
+- It is short gamma, long vega and earns net time decay.
+- Its payoff at the near-term expiration comes from a model, not a fixed formula.
+- At the near-term expiration, close it, roll the short leg or keep the long option.

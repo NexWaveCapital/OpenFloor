@@ -1,0 +1,141 @@
+---
+title: Covered calls
+description: Owning shares and selling a call against them to collect premium, in exchange for capping the upside. Construction, payoff, breakeven, Greeks, assignment around dividends and a worked example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Build a covered call and calculate its maximum profit, maximum loss and breakeven.
+  - Explain what the premium buys and what the position gives up.
+  - Describe the position's Greeks and its response to volatility and time.
+  - Recognize when early assignment is likely and what it means.
+keyTerms: [covered-call, call-option, premium, breakeven, assignment, ex-dividend-date, theta]
+related: [options/cash-secured-puts, options/collar-strategies, options/put-call-parity, options/exercise-and-assignment]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Covered Call (Buy-Write)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/covered-call-buy-write
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A covered call combines 100 shares of stock with one short call. The call premium is income today; in return, you agree to sell the shares at the strike price if the call is exercised. The shares "cover" the obligation, so there is no unlimited risk from the call. Opening both at once is called a buy-write.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per contract of 100 shares before commissions.
+
+<StrategySummary
+  id="covered-calls"
+  title="Covered call: long 100 shares at $100, short $105 call"
+  legs={[
+    { kind: 'stock', side: 'long', strike: 100, premium: 0, quantity: 100 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={80}
+  max={120}
+  caption="Original diagram. The profit is capped at $617 above $105. Below that, the position behaves like the shares, cushioned by the $117 premium, with a breakeven at $98.83."
+/>
+
+## Market outlook
+
+**Neutral to moderately bullish.** You are happy to own the stock, do not expect a big rally before expiration, and would be content to sell at the strike. It is one of the most common ways stock owners use options to earn income on shares they hold.
+
+## Construction
+
+Own (or buy) 100 shares and sell one call. In the example: shares at **$100**, sell the 30-day **$105** call for **$1.17** ($117).
+
+- A **higher strike** collects less premium but leaves more room for the stock to rise.
+- A **strike at or below the current price** collects more premium, but the shares are more likely to be called away and the upside is capped sooner.
+
+## Maximum profit
+
+**(Strike − stock cost + premium) × 100 = ($105 − $100 + $1.17) × 100 = $617**, reached at or above $105 at expiration. Anything above $105 goes to the call buyer.
+
+## Maximum loss
+
+**(Stock cost − premium) × 100 = $9,883**, if the stock went to zero. The premium cushions a fall only by $1.17 a share. A covered call keeps almost all the downside of owning the stock.
+
+## Breakeven
+
+**Stock cost − premium = $100 − $1.17 = $98.83** at expiration.
+
+## Risk profile
+
+Limited upside, large downside, and a better-than-even chance of a small profit: the model gives about a **57%** chance of finishing above $98.83. The main risks are a sharp fall in the stock and, on the upside, the opportunity cost of selling the shares at $105 when they are trading much higher.
+
+By [put-call parity](/options/put-call-parity/), a covered call has the same payoff shape as a short put at the same strike. That is why its profile looks like a [cash-secured put](/options/cash-secured-puts/).
+
+## Greeks exposure
+
+- **Delta +72:** less than the 100 of the shares alone, because the short call offsets some of it.
+- **Gamma −4.65:** a rally reduces your delta as the call nears the money; a fall increases it.
+- **Theta +$4.27 a day:** time works for you.
+- **Vega −$9.56 per point:** a fall in implied volatility helps the short call.
+
+## Volatility sensitivity
+
+The short call makes the position **short volatility**. With the stock at $100, a rise in implied volatility from 25% to 30% lowers the position's value by about $49; a fall to 20% adds about $46. Higher implied volatility means more premium when you sell the call, but it usually reflects a larger expected move in the stock you own.
+
+## Time decay
+
+<HorizonChart
+  id="covered-calls-time"
+  legs={[
+    { kind: 'stock', side: 'long', strike: 100, premium: 0, quantity: 100 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={80}
+  max={120}
+  title="Covered call: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. As expiration nears, the curve bends toward the capped expiration payoff."
+/>
+
+Time decay is the income engine. If the stock sits still, the short call loses value each day, and the decay is fastest when the strike is close to the stock price in the final weeks.
+
+## Expiration scenarios
+
+| Stock at expiration | Shares | Short call | Total profit or loss | Shares alone |
+| --- | --- | --- | --- | --- |
+| $90 | −$1,000 | +$117 | −$883 | −$1,000 |
+| $95 | −$500 | +$117 | −$383 | −$500 |
+| $100 | $0 | +$117 | +$117 | $0 |
+| $105 | +$500 | +$117 | +$617 | +$500 |
+| $110 | +$1,000 | −$383 | +$617 | +$1,000 |
+| $120 | +$2,000 | −$1,383 | +$617 | +$2,000 |
+
+Above $105, the shares are normally called away at expiration and you receive $10,500.
+
+## Early assignment
+
+A short call can be assigned on any business day before expiration, and the OIC notes there is no definitive way to know when a holder will exercise. Assignment is most likely when:
+
+- the call is **in the money and has little time value left**, especially near expiration;
+- an **ex-dividend date** is near. The OIC explains that a call holder is entitled to the dividend if they exercise before the ex-dividend date, so holders of in-the-money calls may exercise the day before when the dividend exceeds the call's remaining time value.
+
+For a covered call, assignment simply means selling the shares at the strike: you keep the premium, and the result is the maximum profit. It can still be unwelcome if you wanted to keep the shares or if the sale creates a taxable gain.
+
+## Worked example
+
+An investor owns 100 shares bought at $100 and sells one 30-day $105 call for $1.17, collecting $117.
+
+- **Stock at $102 at expiration:** the call expires worthless. Result: $200 on the shares + $117 = **$317**, and the shares are still owned.
+- **Stock at $112:** the shares are called away at $105. Result: **$617**, against $1,200 had the investor simply held the shares.
+- **Stock at $92:** the call expires worthless. Result: −$800 + $117 = **−$683**.
+
+The premium is 1.17% of the share price for one month. It is a real return when the stock is flat, a small cushion when it falls, and a cap when it rallies.
+
+## Key takeaways
+
+- A covered call is long 100 shares plus one short call: income in exchange for capped upside.
+- Maximum profit is the strike minus the stock cost plus the premium.
+- The downside is nearly that of the stock; the premium is only a small cushion.
+- The position is short gamma and short vega, and gains from time decay.
+- Early assignment is most likely for in-the-money calls before an ex-dividend date.

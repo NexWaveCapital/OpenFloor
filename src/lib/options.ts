@@ -14,6 +14,18 @@ export interface Leg {
   premium: number;
   /** Contracts for options; shares for stock. */
   quantity: number;
+  /**
+   * Calendar days to this leg's expiration, for positions whose legs expire on different dates
+   * (calendar and diagonal spreads). Leave out when every leg shares one expiration. The
+   * expiration payoff functions here ignore it; see `horizonPnl` in pricing.ts.
+   */
+  days?: number;
+}
+
+/** True when the legs do not all expire on the same day, so a single expiration payoff does not apply. */
+export function hasMixedExpirations(legs: Leg[]): boolean {
+  const days = new Set(legs.filter((l) => l.kind !== 'stock').map((l) => l.days ?? -1));
+  return days.size > 1;
 }
 
 export const DEFAULT_MULTIPLIER = 100;

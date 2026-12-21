@@ -235,7 +235,7 @@ export interface PositionGreeks {
  * for every leg. A teaching approximation: real strikes trade at different implied volatilities.
  */
 export function positionGreeks(
-  legs: { kind: 'call' | 'put' | 'stock'; side: 'long' | 'short'; strike: number; quantity: number }[],
+  legs: { kind: 'call' | 'put' | 'stock'; side: 'long' | 'short'; strike: number; quantity: number; days?: number }[],
   input: PositionGreeksInput,
 ): PositionGreeks {
   const m = input.multiplier ?? 100;
@@ -250,7 +250,7 @@ export function positionGreeks(
       type: leg.kind,
       spot: input.spot,
       strike: leg.strike,
-      years: daysToYears(input.days),
+      years: daysToYears(leg.days ?? input.days),
       vol: input.vol,
       rate: input.rate,
       dividendYield: input.dividendYield,
@@ -261,6 +261,57 @@ export function positionGreeks(
     total.theta += k * g.theta;
     total.vega += k * g.vega;
     total.value += k * g.price;
+  }
+  return total;
+}
+
+/* ---------- Profit and loss before expiration ---------- */
+
+export interface HorizonInput {
+  /** Days from today at which to value the position (0 = today). */
+  elapsed: number;
+  /** Days to expiration for legs that do not set their own `days`. */
+  days: number;
+  vol: number;
+  rate?: number;
+  dividendYield?: number;
+  multiplier?: number;
+}
+
+/**
+ * Model profit or loss of a position if the underlying is at `spot` after `elapsed` days,
+ * with volatility and rates unchanged. Legs that have expired by then are worth their intrinsic
+ * value; the rest are valued with Black-Scholes. Premiums are the entry prices per share.
+ */
+export function horizonPnl(
+  legs: { kind: 'call' | 'put' | 'stock'; side: 'long' | 'short'; strike: number; premium: number; quantity: number; days?: number }[],
+  spot: number,
+  input: HorizonInput,
+): number {
+  const m = input.multiplier ?? 100;
+  let total = 0;
+  for (const leg of legs) {
+    const s = leg.side === 'long' ? 1 : -1;
+    if (leg.kind === 'stock') {
+      total += s * (spot - leg.strike) * leg.quantity;
+      continue;
+    }
+    const left = (leg.days ?? input.days) - input.elapsed;
+    const value =
+      left <= 0
+        ? leg.kind === 'call'
+          ? Math.max(spot - leg.strike, 0)
+          : Math.max(leg.strike - spot, 0)
+        : blackScholes({
+            type: leg.kind,
+            spot,
+            strike: leg.strike,
+            years: daysToYears(left),
+            vol: input.vol,
+            rate: input.rate,
+            dividendYield: input.dividendYield,
+          }).price;
+    total += s * (value - leg.premium) * leg.quantity * m;
   }
   return total;
 }

@@ -4,9 +4,15 @@
  * its payoff at expiration (with maximum profit, maximum loss and breakevens calculated from the
  * legs), optional position Greeks at entry, and a link that opens the same position in the
  * payoff calculator. All numbers come from the legs, so the text and the chart cannot disagree.
+ *
+ * When the legs expire on different dates (calendar and diagonal spreads) there is no single
+ * expiration payoff: the chart then shows model profit and loss at the near-term expiration and
+ * today, which needs `greeks` for the volatility and rate, and the calculator link is left out
+ * because the calculator handles one expiration only.
  */
-import { encodeLegs, money, type Leg } from '../../lib/options';
+import { encodeLegs, hasMixedExpirations, money, type Leg } from '../../lib/options';
 import { positionGreeks } from '../../lib/pricing';
+import HorizonChart from './HorizonChart.astro';
 import PayoffChart from './PayoffChart.astro';
 
 interface Props {
@@ -41,6 +47,10 @@ const deltaText = g
     (Math.abs(Math.round(g.delta)) >= 1 ? `, much like ${Math.abs(Math.round(g.delta))} shares ${g.delta >= 0 ? 'long' : 'short'}.` : '.')
   : '';
 const calcHref = `/tools/option-payoff-calculator/?legs=${encodeLegs(legs)}`;
+const mixed = hasMixedExpirations(legs);
+if (mixed && !greeks) throw new Error(`StrategySummary ${id}: legs with different expirations need the greeks prop`);
+const showDays = legs.some((l) => l.days !== undefined);
+const frontDays = Math.min(...legs.filter((l) => l.kind !== 'stock').map((l) => l.days ?? greeks?.days ?? 0));
 ---
 
 <div class="strategy-summary">
@@ -51,6 +61,7 @@ const calcHref = `/tools/option-payoff-calculator/?legs=${encodeLegs(legs)}`;
         <th scope="col">Leg</th>
         <th scope="col">Action</th>
         <th scope="col">Strike or price</th>
+        {showDays && <th scope="col">Expiration</th>}
         <th scope="col">Premium per share</th>
       </tr>
     </thead>
@@ -63,6 +74,7 @@ const calcHref = `/tools/option-payoff-calculator/?legs=${encodeLegs(legs)}`;
               {action(l)} {what(l)}
             </td>
             <td>{price(l.strike)}</td>
+            {showDays && <td>{l.kind === 'stock' ? 'None' : `${l.days ?? greeks?.days} days`}</td>}
             <td>{l.kind === 'stock' ? 'None' : `${price(l.premium)} ${l.side === 'long' ? 'paid' : 'received'}`}</td>
           </tr>
         ))
@@ -70,14 +82,31 @@ const calcHref = `/tools/option-payoff-calculator/?legs=${encodeLegs(legs)}`;
     </tbody>
   </table>
 
-  <PayoffChart id={id} legs={legs} min={min} max={max} title={title} caption={caption} />
+  {
+    mixed && greeks ? (
+      <HorizonChart
+        id={id}
+        legs={legs}
+        days={greeks.days}
+        horizons={[frontDays, 0]}
+        min={min}
+        max={max}
+        vol={greeks.vol}
+        rate={greeks.rate ?? 0}
+        title={title}
+        caption={caption}
+      />
+    ) : (
+      <PayoffChart id={id} legs={legs} min={min} max={max} title={title} caption={caption} />
+    )
+  }
 
   {
     g && greeks && (
       <table>
         <caption>
-          Position Greeks at entry (model estimate: underlying at {price(greeks.spot)}, {greeks.days} days to expiration,{' '}
-          {Math.round(greeks.vol * 100)}% volatility)
+          Position Greeks at entry (model estimate: underlying at {price(greeks.spot)}, {frontDays} days to{' '}
+          {mixed ? 'the near-term expiration' : 'expiration'}, {Math.round(greeks.vol * 100)}% volatility)
         </caption>
         <thead>
           <tr>
@@ -112,9 +141,13 @@ const calcHref = `/tools/option-payoff-calculator/?legs=${encodeLegs(legs)}`;
     )
   }
 
-  <p class="strategy-calc">
-    <a href={calcHref}>Open this position in the payoff calculator</a> to change the strikes, premiums and quantities.
-  </p>
+  {
+    !mixed && (
+      <p class="strategy-calc">
+        <a href={calcHref}>Open this position in the payoff calculator</a> to change the strikes, premiums and quantities.
+      </p>
+    )
+  }
 </div>
 
 <style>
@@ -123,6 +156,21 @@ const calcHref = `/tools/option-payoff-calculator/?legs=${encodeLegs(legs)}`;
   }
   .strategy-summary table {
     margin-block: 0 1.25em;
+  }
+  /* These tables are short enough to fit a phone screen if their text wraps, which keeps
+     the captions readable instead of scrolling them out of view. */
+  @media (max-width: 700px) {
+    .strategy-summary table {
+      display: table;
+      overflow: visible;
+    }
+    .strategy-summary thead th {
+      white-space: normal;
+    }
+    .strategy-summary th,
+    .strategy-summary td {
+      padding: 0.5rem 0.6rem;
+    }
   }
   caption {
     caption-side: top;

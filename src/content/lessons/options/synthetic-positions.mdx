@@ -1,0 +1,138 @@
+---
+title: Synthetic positions
+description: Combining calls and puts to copy the payoff of stock, or combining options with stock to copy other options. Synthetic long and short stock, the cost of carry inside them, their risks and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build synthetic long and synthetic short stock from calls and puts.
+  - Calculate the breakeven and explain the small net cost through interest rates.
+  - Describe the position's Greeks and why it has almost no gamma or vega.
+  - Compare synthetic stock with owning or shorting the shares, including assignment risk.
+keyTerms: [synthetic-position, put-call-parity, call-option, put-option, delta, risk-free-rate, assignment]
+related: [options/put-call-parity, options/covered-calls, options/protective-puts, options/rho]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Synthetic Long Stock
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/synthetic-long-stock
+  - title: Put/Call Parity
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/put-call-parity
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A synthetic position uses options, and sometimes stock, to copy the payoff of another position. The best known is **synthetic long stock**: buy a call and sell a put at the same strike and expiration. Above the strike the call gains; below it the short put loses; the combined line is straight, just like owning 100 shares. The relationship comes from [put-call parity](/options/put-call-parity/).
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position before commissions.
+
+<StrategySummary
+  id="synthetic-positions"
+  title="Synthetic long stock: long $100 call, short $100 put"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 100, premium: 2.69, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={80}
+  max={120}
+  caption="Original diagram. A straight line through the $100.33 breakeven: $100 gained or lost for each $1 move, exactly like 100 shares bought at $100.33. The loss could reach $10,033 if the stock went to zero."
+/>
+
+## Market outlook
+
+**Bullish, like owning the stock.** Traders use synthetic long stock to gain stock-like exposure without paying for the shares upfront, to replicate a position more cheaply when option prices allow, or as part of arbitrage between options and stock.
+
+## Construction
+
+Buy a call and sell a put, same strike, same expiration. In the example: buy the **$100 call** for **$3.02** and sell the **$100 put** for **$2.69**. Net debit: **$0.33** ($33).
+
+The full family, all at one strike and expiration:
+
+| Synthetic | Built from | Behaves like |
+| --- | --- | --- |
+| Long stock | Long call + short put | Owning 100 shares |
+| Short stock | Long put + short call | Shorting 100 shares |
+| Long call | Long stock + long put | A [protective put](/options/protective-puts/) |
+| Short put | Long stock + short call | A [covered call](/options/covered-calls/) |
+
+## Maximum profit
+
+**Unlimited**, as with owning shares.
+
+## Maximum loss
+
+**(Strike + net debit) × 100 = $10,033**, if the stock went to zero: the short put obliges you to buy at $100 whatever the price. The risk is the same as owning the stock.
+
+## Breakeven
+
+**Strike + net debit = $100 + $0.33 = $100.33** at expiration.
+
+## Risk profile
+
+Identical in shape to owning shares bought at $100.33. The model gives about a **49%** chance of finishing above the breakeven, close to the 50% of the shares themselves. The differences are practical: no shares are bought, the short put requires margin, there are no dividends or voting rights, and the position expires.
+
+## Greeks exposure
+
+- **Delta +100:** exactly like 100 shares.
+- **Gamma 0:** the call's and put's gammas cancel. Delta does not change as the stock moves.
+- **Theta −$1.09 a day:** this is not time decay in the usual sense. It is the cost of carry: owning $10,000 of stock would cost about $10,000 × 4% ÷ 365 ≈ $1.10 a day in interest, and the synthetic's net price includes that cost.
+- **Vega 0:** volatility changes the call and put by the same amount, so they cancel.
+
+## Volatility sensitivity
+
+**None** in the model. A rise in implied volatility increases the long call's value and the short put's liability equally. In practice, calls and puts can trade at slightly different implied volatilities, which is one reason synthetic prices drift slightly from the parity value.
+
+## Time decay
+
+<HorizonChart
+  id="synthetic-positions-time"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 100, premium: 2.69, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={80}
+  max={120}
+  title="Synthetic long stock: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. The three lines are nearly identical straight lines; the small gap is the interest cost built into the $0.33 debit."
+/>
+
+The $0.33 net debit is almost entirely interest. By put-call parity, call minus put equals the stock price minus the present value of the strike: $100 minus the value today of $100 paid in 30 days at 4%, which is about $0.33. That cost is paid away gradually, as the theta figure shows.
+
+## Expiration scenarios
+
+| Stock at expiration | Long call | Short put | Profit or loss | 100 shares bought at $100 |
+| --- | --- | --- | --- | --- |
+| $80 | $0 | −$20.00 | −$2,033 | −$2,000 |
+| $90 | $0 | −$10.00 | −$1,033 | −$1,000 |
+| $100 | $0 | $0 | −$33 | $0 |
+| $110 | $10.00 | $0 | +$967 | +$1,000 |
+| $120 | $20.00 | $0 | +$1,967 | +$2,000 |
+
+At expiration one leg is in the money (unless the stock is exactly at the strike). Either the call is exercised and you buy 100 shares at $100, or the put is assigned and you buy 100 shares at $100. Either way, you end up owning the stock unless you close the position first.
+
+## Early assignment
+
+The short put can be assigned early if it goes deep in the money, which simply converts the synthetic into real shares bought at $100. For **synthetic short stock**, the short call carries the usual dividend risk: the OIC notes that a call holder is entitled to the dividend if they exercise before the ex-dividend date.
+
+## Worked example
+
+A trader wants exposure to 100 shares of a $100 stock for one month without paying $10,000 for them. They buy the $100 call and sell the $100 put for a net $0.33.
+
+- **At expiration the stock is at $108.** The call is worth $8, the put expires. Profit: **$767**, against $800 for the shares. The $33 difference is roughly the interest the share buyer would have paid or given up.
+- **At expiration the stock is at $91.** The put is assigned: the trader must buy 100 shares at $100, now worth $9,100. Loss: **$933**, as with the shares.
+
+The synthetic needs margin for the short put, and the full loss on a decline is the same as owning the stock. It saves cash, not risk.
+
+## Key takeaways
+
+- Long call + short put at one strike and expiration = synthetic long stock; long put + short call = synthetic short stock.
+- The payoff matches the shares, shifted by a small net cost that reflects interest.
+- Delta is 100 per position; gamma and vega are close to zero.
+- The downside risk equals owning the stock, and the short option can be assigned.
+- Synthetics explain why many strategies, such as covered calls and short puts, have the same shape.

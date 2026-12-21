@@ -1,0 +1,134 @@
+---
+title: Protective puts
+description: Buying a put to insure shares you own against a large fall. What the protection costs, the worst-case loss, breakeven, Greeks, how to choose the strike and expiration, and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build a protective put and calculate its maximum loss and breakeven.
+  - Explain the trade-off between the put's strike, its cost and the protection it gives.
+  - Describe the position's Greeks and its response to volatility and time.
+  - Decide what to do with the put at expiration.
+keyTerms: [protective-put, put-option, premium, breakeven, hedge, vega, theta]
+related: [options/long-puts, options/collar-strategies, options/covered-calls, options/put-call-parity]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Protective Put (Married Put)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/protective-put-married-put
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A protective put is insurance for a stock position. You own 100 shares and buy one put. If the stock falls below the put's strike, the put gains dollar for dollar and limits the loss. If the stock rises, you keep the upside, less the cost of the put. When the shares and the put are bought at the same time, it is also called a married put.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per contract of 100 shares before commissions.
+
+<StrategySummary
+  id="protective-puts"
+  title="Protective put: long 100 shares at $100, long $95 put"
+  legs={[
+    { kind: 'stock', side: 'long', strike: 100, premium: 0, quantity: 100 },
+    { kind: 'put', side: 'long', strike: 95, premium: 0.9, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={80}
+  max={120}
+  caption="Original diagram. However far the stock falls, the loss stops at $590: the $5 gap to the strike plus the $0.90 premium. Above the $100.90 breakeven the position gains like the shares."
+/>
+
+## Market outlook
+
+**Bullish over the longer term, worried about the short term.** You want to keep the shares, for example through an earnings report or an uncertain period, but cannot accept a large loss.
+
+## Construction
+
+Own 100 shares and buy one put. In the example: shares at **$100**, buy the 30-day **$95** put for **$0.90** ($90).
+
+The strike sets the deductible:
+
+- **At the money** ($100, about $2.69): protection starts immediately but costs three times as much.
+- **Out of the money** ($95, $0.90): cheaper, but you bear the first $5 of any fall.
+- **Further out** ($90, about $0.19): protects only against a crash.
+
+## Maximum profit
+
+**Unlimited.** Above the breakeven, the position gains like the shares, reduced by the premium.
+
+## Maximum loss
+
+**(Stock cost − strike + premium) × 100 = ($100 − $95 + $0.90) × 100 = $590**, reached at or below $95 at expiration, however far the stock falls.
+
+## Breakeven
+
+**Stock cost + premium = $100 + $0.90 = $100.90** at expiration. The insurance has to be earned back before the position profits.
+
+## Risk profile
+
+Limited loss with unlimited upside, like a long call. In fact, by [put-call parity](/options/put-call-parity/), stock plus a long put has the same payoff shape as a long call at the same strike. The cost is a lower probability of profit than owning the shares alone: the model gives about **45%** for finishing above $100.90, against about 50% for finishing above $100.
+
+## Greeks exposure
+
+- **Delta +79:** less than the 100 of the shares, because the put offsets part of it. As the stock falls toward the strike, the put's delta grows and the net exposure shrinks.
+- **Gamma +4.05:** the protection strengthens as the stock falls.
+- **Theta −$3.22 a day:** the insurance loses value over time.
+- **Vega +$8.32 per point:** rising implied volatility increases the put's value.
+
+## Volatility sensitivity
+
+The put makes the position **long volatility**. With the stock at $100, a rise in implied volatility from 25% to 30% adds about $43; a fall to 20% costs about $39. Protection is cheapest when markets are calm and implied volatility is low; after a sell-off, the same put can cost much more.
+
+## Time decay
+
+<HorizonChart
+  id="protective-puts-time"
+  legs={[
+    { kind: 'stock', side: 'long', strike: 100, premium: 0, quantity: 100 },
+    { kind: 'put', side: 'long', strike: 95, premium: 0.9, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={80}
+  max={120}
+  title="Protective put: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Before expiration the floor is softer: the put has not yet reached its full intrinsic value."
+/>
+
+The put loses value each day, so protection has an ongoing cost. Rolling one-month puts every month adds up; longer-dated puts cost more upfront but less per month.
+
+## Expiration scenarios
+
+| Stock at expiration | Shares | Put | Total profit or loss |
+| --- | --- | --- | --- |
+| $80 | −$2,000 | +$1,410 | −$590 |
+| $90 | −$1,000 | +$410 | −$590 |
+| $95 | −$500 | −$90 | −$590 |
+| $100 | $0 | −$90 | −$90 |
+| $105 | +$500 | −$90 | +$410 |
+| $110 | +$1,000 | −$90 | +$910 |
+
+If the put is in the money at expiration, it is normally exercised automatically and the shares are sold at $95. If you want to keep the shares, sell the put before expiration instead and keep its value as cash.
+
+## Early assignment
+
+A protective put has no short options, so there is no assignment risk. You can exercise the put early to sell the shares at the strike, but selling the put usually captures more value while it still has time value left.
+
+## Worked example
+
+An investor holds 100 shares at $100 ahead of an earnings report and buys one 30-day $95 put for $0.90.
+
+- **The stock drops to $82 after the report.** The shares lose $1,800, the put is worth about $13, and the net loss is **$590** at expiration, instead of $1,800.
+- **The stock rises to $108.** The put expires worthless. Net gain: $800 − $90 = **$710**.
+- **The stock is unchanged at $100.** The cost of the insurance is the **$90** premium.
+
+Insurance that is never used is not wasted, but it is a cost. Over many months, regular put buying can take a meaningful share of a stock's return.
+
+## Key takeaways
+
+- A protective put caps the loss on shares at the gap to the strike plus the premium.
+- Breakeven is the stock cost plus the premium; upside remains unlimited.
+- Lower strikes are cheaper but leave a larger deductible.
+- The position is long gamma and long vega and pays time decay.
+- Stock plus a long put has the same payoff shape as a long call.

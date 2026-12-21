@@ -1,0 +1,135 @@
+---
+title: Straddles
+description: Buying a call and a put at the same strike to profit from a large move in either direction. Construction, payoff, two breakevens, Greeks, the volatility bet inside it, the short straddle and a worked example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Build a long straddle and calculate its maximum loss and breakevens.
+  - Explain why a straddle is a bet on realized volatility exceeding implied volatility.
+  - Describe its Greeks and its exposure to time decay.
+  - Describe the risks of the short straddle.
+keyTerms: [straddle, call-option, put-option, breakeven, gamma, vega, expected-move]
+related: [options/strangles, options/iron-butterflies, options/expected-move, options/volatility-crush]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Long Straddle
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/long-straddle
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A long straddle buys a call and a put with the same strike and expiration. If the stock moves far enough in either direction, one side gains more than the whole position cost. If it stays near the strike, both lose value. A straddle is a view on the size of the move, not its direction.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position (one contract per leg) before commissions.
+
+<StrategySummary
+  id="straddles"
+  title="Long straddle: long $100 call, long $100 put"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'put', side: 'long', strike: 100, premium: 2.69, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={80}
+  max={120}
+  caption="Original diagram. The maximum loss of $571 occurs at exactly $100. Below $94.29 or above $105.71 the position profits, without a limit on the upside."
+/>
+
+## Market outlook
+
+**Big move expected, direction unknown.** Typical cases are an earnings report, a court or regulatory decision, or a breakout from a long, quiet range. You also need to believe the move will be larger than what option prices already expect.
+
+## Construction
+
+Buy one call and one put at the same strike, usually at the money. In the example: the **$100 call** for **$3.02** and the **$100 put** for **$2.69**. Total debit: **$5.71** ($571).
+
+## Maximum profit
+
+**Unlimited** on the upside. On the downside, the profit is large but limited: if the stock went to zero, the put would be worth $100, a profit of $9,429.
+
+## Maximum loss
+
+**The total premium: $571**, if the stock finishes exactly at $100.
+
+## Breakeven
+
+Two breakevens at expiration:
+
+- **Lower:** strike − total premium = $100 − $5.71 = **$94.29**
+- **Upper:** strike + total premium = $100 + $5.71 = **$105.71**
+
+The stock must move more than 5.7% either way by expiration.
+
+## Risk profile
+
+Limited risk, unlimited reward and a model probability of profit of about **43%**. The straddle's price is the market's estimate of the average move: the [expected move lesson](/options/expected-move/) shows that the $5.71 straddle is about 0.8 times the one-standard-deviation move of $7.17. Buying it is a bet that the actual move will be bigger than the market expects.
+
+## Greeks exposure
+
+- **Delta +6:** close to neutral at entry; it moves quickly toward +100 or −100 as the stock moves.
+- **Gamma +11.10:** the highest of these strategies. Every move adds exposure in the direction of the move.
+- **Theta −$9.51 a day:** the cost of holding two long options.
+- **Vega +$22.80 per point:** strongly long volatility.
+
+## Volatility sensitivity
+
+**Strongly long volatility.** With the stock at $100, implied volatility rising from 25% to 30% adds about $114; falling to 20% costs about $114. That is why straddles bought just before a known event often disappoint: implied volatility is high going in and collapses after the news, as the [volatility crush lesson](/options/volatility-crush/) shows with a full example.
+
+## Time decay
+
+<HorizonChart
+  id="straddles-time"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'put', side: 'long', strike: 100, premium: 2.69, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={80}
+  max={120}
+  title="Long straddle: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Halfway through with the stock at $100, the straddle has lost about $167; a move to $95 or $105 only gets it back to about even."
+/>
+
+Time decay is the main enemy. The move has to come soon, or be large enough to outrun more than $9 a day of decay that accelerates near expiration.
+
+## Expiration scenarios
+
+| Stock at expiration | Call | Put | Profit or loss |
+| --- | --- | --- | --- |
+| $80 | $0 | $20.00 | +$1,429 |
+| $90 | $0 | $10.00 | +$429 |
+| $95 | $0 | $5.00 | −$71 |
+| $100 | $0 | $0 | −$571 |
+| $105 | $5.00 | $0 | −$71 |
+| $110 | $10.00 | $0 | +$429 |
+| $120 | $20.00 | $0 | +$1,429 |
+
+## Early assignment
+
+A long straddle has no short options, so it cannot be assigned. At expiration, whichever option is in the money will normally be exercised automatically, creating a stock position; close it beforehand if you do not want one.
+
+**The short straddle** is the mirror image: sell the call and the put, collect $571, and profit if the stock stays between $94.29 and $105.71. Its loss is unlimited on the upside, and both short options carry early assignment risk. FINRA warns that an uncovered call's potential loss is theoretically unlimited. The [iron butterfly](/options/iron-butterflies/) is the defined-risk version.
+
+## Worked example
+
+A trader expects a drug trial result within the month but has no view on whether it will succeed. Implied volatility is 25% and the trader thinks a much bigger move is likely. They buy the $100 straddle for $5.71.
+
+- **The result comes out after two weeks and the stock jumps to $110.** With 15 days left, the straddle is worth about $10.28. Profit: about **$457**.
+- **The result is delayed and the stock drifts at $100 for two weeks.** The straddle is worth about $4.04. Loss so far: about **$167**.
+- **At expiration the stock is at $103.** The call is worth $3. Loss: **$271**, despite a 3% move.
+
+## Key takeaways
+
+- A long straddle buys a call and a put at the same strike: a bet on a large move either way.
+- Maximum loss is the total premium; breakevens are the strike plus and minus that premium.
+- It is long gamma and long vega, and pays heavy time decay.
+- It profits only if the actual move exceeds what option prices already expect.
+- The short straddle has unlimited risk; the iron butterfly is its defined-risk alternative.

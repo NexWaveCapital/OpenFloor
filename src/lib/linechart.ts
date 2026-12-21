@@ -22,8 +22,8 @@ export interface LineChartOptions {
   xLabel?: string;
   yFormat?: (n: number) => string;
   xFormat?: (n: number) => string;
-  /** Force the y axis to include this value (default 0). */
-  yFloor?: number;
+  /** Dashed vertical reference lines, such as strikes. */
+  xMarks?: number[];
 }
 
 export const SERIES_CLASSES = ['lc-s1', 'lc-s2', 'lc-s3', 'lc-s4'] as const;
@@ -52,10 +52,13 @@ export function lineSvg(series: LineSeries[], o: LineChartOptions): string {
   if (!all.length) return '';
   const xMin = Math.min(...all.map((p) => p[0]));
   const xMax = Math.max(...all.map((p) => p[0]));
-  let yMin = Math.min(o.yFloor ?? 0, ...all.map((p) => p[1]));
-  let yMax = Math.max(...all.map((p) => p[1]));
+  // The y axis always includes zero, so profit-and-loss charts show their zero line.
+  let yMin = Math.min(0, ...all.map((p) => p[1]));
+  let yMax = Math.max(0, ...all.map((p) => p[1]));
   if (yMax - yMin < 1e-9) yMax = yMin + 1;
-  yMax += (yMax - yMin) * 0.08;
+  const yPad = (yMax - yMin) * 0.08;
+  yMax += yPad;
+  if (yMin < 0) yMin -= yPad;
 
   const sx = (x: number) => {
     const t = (x - xMin) / (xMax - xMin || 1);
@@ -84,7 +87,11 @@ export function lineSvg(series: LineSeries[], o: LineChartOptions): string {
 <g class="pf-ylabels">${yTicks.map((y) => `<text x="${pad.left - 8}" y="${f(sy(y))}" dy="0.32em" text-anchor="end">${yFmt(y)}</text>`).join('')}</g>
 <g class="pf-xlabels">${xTicks.map((x) => `<text x="${f(sx(x))}" y="${pad.top + h + 20}" text-anchor="middle">${xFmt(x)}</text>`).join('')}</g>
 ${o.xLabel ? `<text class="lc-axis" x="${pad.left + w / 2}" y="${height - 8}" text-anchor="middle">${esc(o.xLabel)}</text>` : ''}
-<line class="pf-zero" x1="${pad.left}" x2="${pad.left + w}" y1="${f(sy(Math.max(yMin, 0)))}" y2="${f(sy(Math.max(yMin, 0)))}"/>
+<line class="pf-zero" x1="${pad.left}" x2="${pad.left + w}" y1="${f(sy(0))}" y2="${f(sy(0))}"/>
+${(o.xMarks ?? [])
+  .filter((x) => x > xMin && x < xMax)
+  .map((x) => `<line class="pf-strike" x1="${f(sx(x))}" x2="${f(sx(x))}" y1="${pad.top}" y2="${pad.top + h}"/>`)
+  .join('')}
 ${paths}
 </svg>`;
 }

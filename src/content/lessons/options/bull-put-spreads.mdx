@@ -1,0 +1,132 @@
+---
+title: Bull put spreads
+description: Selling a put and buying a lower-strike put to collect a credit with a defined maximum loss. Construction, payoff, breakeven, Greeks, why the odds look good, assignment and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build a bull put spread and calculate its maximum profit, maximum loss and breakeven.
+  - Explain why a high probability of profit comes with a large loss relative to the gain.
+  - Describe its Greeks and its response to volatility and time.
+  - Manage the position before expiration, including early assignment.
+keyTerms: [vertical-spread, put-option, premium, breakeven, probability-of-profit, theta, assignment]
+related: [options/cash-secured-puts, options/bear-call-spreads, options/iron-condors, options/probability-of-profit]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Bull Put Spread (Credit Put Spread)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/bull-put-spread-credit-put-spread
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+---
+
+A bull put spread sells one put and buys another put with a lower strike and the same expiration. You receive a net credit. If the stock stays above the higher strike, both puts expire worthless and you keep the credit. The put you buy caps the loss if the stock falls. It is also called a credit put spread.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per contract of 100 shares before commissions.
+
+<StrategySummary
+  id="bull-put-spreads"
+  title="Bull put spread: short $95 put, long $90 put"
+  legs={[
+    { kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'put', side: 'long', strike: 90, premium: 0.19, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={82}
+  max={108}
+  caption="Original diagram. The $71 credit is kept above $95. The loss is capped at $429 below $90. The breakeven is $94.29."
+/>
+
+## Market outlook
+
+**Neutral to bullish.** You expect the stock to stay above the short strike through expiration. It does not need to rise; it only needs not to fall too far.
+
+## Construction
+
+Sell a higher-strike put and buy a lower-strike put, same expiration, same number of contracts. In the example: sell the **$95** put for **$0.90**, buy the **$90** put for **$0.19**. Net credit: **$0.71** ($71).
+
+Unlike a [cash-secured put](/options/cash-secured-puts/), the capital at risk is limited to the width minus the credit, so brokers usually require that amount, not the full strike value.
+
+## Maximum profit
+
+**The net credit: $71**, at or above $95 at expiration.
+
+## Maximum loss
+
+**(Width − net credit) × 100 = ($5 − $0.71) × 100 = $429**, at or below $90 at expiration.
+
+## Breakeven
+
+**Higher strike − net credit = $95 − $0.71 = $94.29.**
+
+## Risk profile
+
+A high chance of a small gain against a small chance of a loss six times larger. The model gives about an **80%** chance of finishing above $94.29. The [probability of profit lesson](/options/probability-of-profit/) breaks down the outcomes for this exact spread: about 77% keep the full credit and about 7% take the full loss. FINRA reminds investors that the premium received is the most an option seller can make.
+
+Under the model, the expected result of selling at fair prices is roughly zero before costs. A high win rate does not make a strategy profitable by itself; the size of the losses matters as much as how often they come.
+
+## Greeks exposure
+
+- **Delta +15:** mildly bullish, like owning about 15 shares.
+- **Gamma −2.38:** a fall increases your bullish exposure just when it hurts.
+- **Theta +$1.86 a day:** time works for you.
+- **Vega −$4.89 per point:** falling implied volatility helps.
+
+## Volatility sensitivity
+
+**Short volatility.** With the stock at $100, implied volatility rising from 25% to 30% costs about $22; falling to 20% adds about $26. A spike in implied volatility during a sell-off hurts twice: through the lower price and through the higher volatility.
+
+## Time decay
+
+<HorizonChart
+  id="bull-put-spreads-time"
+  legs={[
+    { kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'put', side: 'long', strike: 90, premium: 0.19, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={82}
+  max={108}
+  title="Bull put spread: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. With the stock at $100 halfway through, about $36 of the $71 credit has been earned."
+/>
+
+Most of the credit is earned gradually. Many traders close credit spreads early, for example once half the maximum profit is captured, to avoid holding a short-gamma position through the final days for the last few dollars.
+
+## Expiration scenarios
+
+| Stock at expiration | $95 put | $90 put | Profit or loss |
+| --- | --- | --- | --- |
+| $100 | $0 | $0 | +$71 |
+| $95 | $0 | $0 | +$71 |
+| $92.50 | −$2.50 | $0 | −$179 |
+| $90 | −$5.00 | $0 | −$429 |
+| $85 | −$10.00 | +$5.00 | −$429 |
+
+If the stock finishes between the strikes, the short put will be assigned and you will own 100 shares at $95. Close the spread before expiration if you do not want that.
+
+## Early assignment
+
+The short $95 put can be assigned early, most likely when it is deep in the money with little time value left. The OIC notes there is no definitive way to know when a holder will exercise. If assigned, you own 100 shares at $95 and still hold the $90 put, so the maximum loss does not change, but the account needs the cash or margin to carry the shares.
+
+## Worked example
+
+A trader expects a $100 stock to hold above $95 for the next month and sells the $95/$90 bull put spread for $0.71.
+
+- **Halfway through, the stock is at $100.** The spread can be bought back for about $0.35. Closing locks in about **$36**, half the maximum, with 15 days of risk removed.
+- **At expiration the stock is at $97.** Both puts expire worthless. Profit: **$71**.
+- **The stock falls to $88 by expiration.** Loss: **$429**, about as much as six full wins of $71.
+
+## Key takeaways
+
+- A bull put spread sells a put and buys a lower-strike put for a net credit.
+- Maximum profit is the credit; maximum loss is the width minus the credit.
+- A high probability of profit comes with losses much larger than the gains.
+- It is short gamma and short vega and earns time decay.
+- Many traders take profits early rather than hold into expiration.

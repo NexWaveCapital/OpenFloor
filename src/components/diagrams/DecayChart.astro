@@ -82,24 +82,3 @@ const svgSm = lineSvg(series, { ...chart, id: `${id}-sm`, width: 400, height: 30
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
-<style>
-  .lc-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-4);
-    margin: var(--s-3) 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--text-sm);
-    color: var(--ink-muted);
-  }
-  .lc-legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-2);
-  }
-  .lc-legend svg {
-    width: 28px;
-    flex: none;
-  }
-</style>

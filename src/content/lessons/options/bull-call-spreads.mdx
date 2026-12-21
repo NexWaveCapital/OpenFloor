@@ -1,0 +1,139 @@
+---
+title: Bull call spreads
+description: Buying a call and selling a higher-strike call to lower the cost of a bullish trade, in exchange for capping the profit. Construction, payoff, breakeven, Greeks, assignment risk and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build a bull call spread and calculate its maximum profit, maximum loss and breakeven.
+  - Compare it with a long call on cost, breakeven and potential.
+  - Describe how its Greeks differ from a single long option.
+  - Handle early assignment of the short call.
+keyTerms: [vertical-spread, call-option, premium, breakeven, delta, theta, assignment]
+related: [options/long-calls, options/bear-call-spreads, options/bull-put-spreads, options/bear-put-spreads]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Bull Call Spread (Debit Call Spread)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A bull call spread buys one call and sells another call with a higher strike and the same expiration. The call you sell pays for part of the call you buy. You give up gains above the higher strike, and in return the trade is cheaper and breaks even sooner. It is also called a debit call spread, and it is one kind of vertical spread.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per contract of 100 shares before commissions.
+
+<StrategySummary
+  id="bull-call-spreads"
+  title="Bull call spread: long $100 call, short $105 call"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={90}
+  max={115}
+  caption="Original diagram. The loss is limited to the $185 net debit below $100, and the profit to $315 above $105. The breakeven is $101.85."
+/>
+
+## Market outlook
+
+**Moderately bullish.** You expect a rise, but probably not beyond the upper strike, and you want a cheaper trade than a long call with a defined risk.
+
+## Construction
+
+Buy a lower-strike call and sell a higher-strike call, same expiration, same number of contracts. In the example: buy the **$100** call for **$3.02**, sell the **$105** call for **$1.17**. Net debit: **$1.85** ($185).
+
+The width between strikes sets the maximum value of the spread ($5 here). Wider spreads cost more and can earn more.
+
+## Maximum profit
+
+**(Width − net debit) × 100 = ($5 − $1.85) × 100 = $315**, at or above $105 at expiration.
+
+## Maximum loss
+
+**The net debit: $185**, at or below $100 at expiration.
+
+## Breakeven
+
+**Lower strike + net debit = $100 + $1.85 = $101.85.** Compare $103.02 for the $100 call on its own.
+
+## Risk profile
+
+Defined risk and defined reward: $185 at risk to make $315. The model gives about a **40%** chance of finishing above $101.85, compared with about 34% for the long call alone, because the breakeven is closer. The price is the capped upside: above $105 the spread earns nothing more.
+
+| Measure | Long $100 call | Bull call spread |
+| --- | --- | --- |
+| Cost | $302 | $185 |
+| Breakeven | $103.02 | $101.85 |
+| Profit at $105 | $198 | $315 |
+| Profit at $115 | $1,198 | $315 |
+
+## Greeks exposure
+
+- **Delta +26:** about half the long call's delta, because the short call offsets part of it.
+- **Gamma +0.90:** small; the two calls' gammas largely cancel.
+- **Theta −$1.03 a day:** much smaller decay than the long call alone ($5.30).
+- **Vega +$1.84 per point:** close to neutral on volatility.
+
+Spreads are a common way to take a directional view while reducing exposure to time decay and volatility.
+
+## Volatility sensitivity
+
+Nearly **neutral to volatility** at entry. With the stock at $100, implied volatility rising from 25% to 30% adds only about $8; falling to 20% costs about $11. As the stock moves, the balance changes: near the upper strike the short call dominates and the spread becomes short volatility; near the lower strike it is long volatility.
+
+## Time decay
+
+<HorizonChart
+  id="bull-call-spreads-time"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={90}
+  max={115}
+  title="Bull call spread: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Even with the stock at $110 halfway through, the spread is worth about $455 of its $500 maximum value, a profit of $270 out of a possible $315. Full value arrives only near expiration."
+/>
+
+Time hurts while the stock is below the middle of the spread and helps once it is above it. A spread that is deep in the money gains as expiration approaches, because the short call's time value disappears.
+
+## Expiration scenarios
+
+| Stock at expiration | $100 call | $105 call | Profit or loss |
+| --- | --- | --- | --- |
+| $95 | $0 | $0 | −$185 |
+| $100 | $0 | $0 | −$185 |
+| $102.50 | $2.50 | $0 | +$65 |
+| $105 | $5.00 | $0 | +$315 |
+| $110 | $10.00 | −$5.00 | +$315 |
+
+If the stock finishes between the strikes, only the long call is in the money and will be exercised automatically, leaving you with 100 shares. Close the spread before expiration to avoid that.
+
+## Early assignment
+
+The short $105 call can be assigned early, most likely when it is deep in the money with little time value, or before an ex-dividend date. The OIC notes there is no definitive way to know when a holder will exercise. If assigned, you are short 100 shares; you can exercise your $100 call to deliver them, or buy the shares and keep the long call. The spread's maximum loss is unchanged, but the account must handle a short stock position overnight.
+
+## Worked example
+
+A trader expects a $100 stock to rise modestly over the next month and buys the $100/$105 bull call spread for $1.85.
+
+- **Halfway through, the stock is at $105.** The spread is worth about $3.39. Profit if closed: about **$154**.
+- **At expiration the stock is at $108.** The spread is worth its full $5. Profit: **$315**.
+- **At expiration the stock is at $99.** Both calls expire worthless. Loss: **$185**.
+
+## Key takeaways
+
+- A bull call spread buys a call and sells a higher-strike call with the same expiration.
+- Maximum profit is the width minus the debit; maximum loss is the debit.
+- It is cheaper than a long call, breaks even sooner and caps the upside.
+- Theta and vega are much smaller than for a single long call.
+- The short call can be assigned early; close the spread before expiration if it finishes between the strikes.

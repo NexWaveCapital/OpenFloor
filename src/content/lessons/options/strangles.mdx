@@ -1,0 +1,139 @@
+---
+title: Strangles
+description: Buying an out-of-the-money call and put to profit from a large move in either direction at a lower cost than a straddle. Construction, payoff, breakevens, Greeks, the short strangle and a worked example.
+section: options
+level: intermediate
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Build a long strangle and calculate its maximum loss and breakevens.
+  - Compare a strangle with a straddle on cost, breakevens and probability.
+  - Describe its Greeks and its exposure to time decay and volatility.
+  - Describe the risks of the short strangle.
+keyTerms: [strangle, straddle, out-of-the-money, breakeven, gamma, vega, uncovered-option]
+related: [options/straddles, options/iron-condors, options/expected-move, options/volatility-crush]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Long Strangle (Long Combination)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/long-strangle-long-combination
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A long strangle buys an out-of-the-money call and an out-of-the-money put with the same expiration. Like a [straddle](/options/straddles/), it profits from a large move in either direction. Because both options are out of the money, it costs much less, but the stock has to move further before it pays.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position (one contract per leg) before commissions.
+
+<StrategySummary
+  id="strangles"
+  title="Long strangle: long $95 put, long $105 call"
+  legs={[
+    { kind: 'put', side: 'long', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 105, premium: 1.17, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={80}
+  max={120}
+  caption="Original diagram. The maximum loss of $207 applies anywhere between $95 and $105. Below $92.93 or above $107.07 the position profits."
+/>
+
+## Market outlook
+
+**Very large move expected, direction unknown**, with a preference for a lower cost over a closer breakeven. Also used as cheap protection against a shock in either direction.
+
+## Construction
+
+Buy an out-of-the-money put and an out-of-the-money call, same expiration. In the example: the **$95 put** for **$0.90** and the **$105 call** for **$1.17**. Total debit: **$2.07** ($207).
+
+## Maximum profit
+
+**Unlimited** on the upside; large but limited on the downside (the put is worth at most $95).
+
+## Maximum loss
+
+**The total premium: $207**, if the stock finishes anywhere between $95 and $105.
+
+## Breakeven
+
+- **Lower:** put strike − total premium = $95 − $2.07 = **$92.93**
+- **Upper:** call strike + total premium = $105 + $2.07 = **$107.07**
+
+## Risk profile
+
+| Measure | Straddle (100/100) | Strangle (95/105) |
+| --- | --- | --- |
+| Cost | $571 | $207 |
+| Breakevens | $94.29 and $105.71 | $92.93 and $107.07 |
+| Model probability of profit | about 43% | about 32% |
+| Profit at $90 or $110 | $429 | $293 |
+| Profit at $80 or $120 | $1,429 | $1,293 |
+
+The strangle risks about a third as much, but needs a bigger move and wins less often. For very large moves, the two make almost the same dollar profit.
+
+## Greeks exposure
+
+- **Delta +6:** close to neutral at entry.
+- **Gamma +8.70:** long gamma, though less than the straddle at entry.
+- **Theta −$7.50 a day:** high relative to the $207 cost: about 3.6% of it a day, if nothing moves.
+- **Vega +$17.88 per point:** strongly long volatility relative to its cost.
+
+## Volatility sensitivity
+
+**Long volatility.** With the stock at $100, implied volatility rising from 25% to 30% adds about $93, nearly half the cost; falling to 20% costs about $85. Out-of-the-money options are very sensitive to volatility relative to their price, so a strangle can gain from a rise in implied volatility alone, and can lose heavily from a [volatility crush](/options/volatility-crush/).
+
+## Time decay
+
+<HorizonChart
+  id="strangles-time"
+  legs={[
+    { kind: 'put', side: 'long', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 105, premium: 1.17, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={80}
+  max={120}
+  title="Long strangle: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Halfway through with the stock at $100, the strangle has lost about $120 of its $207 cost."
+/>
+
+Out-of-the-money options lose value early: more than half the strangle's cost is gone after two quiet weeks.
+
+## Expiration scenarios
+
+| Stock at expiration | Put | Call | Profit or loss |
+| --- | --- | --- | --- |
+| $85 | $10.00 | $0 | +$793 |
+| $90 | $5.00 | $0 | +$293 |
+| $92.50 | $2.50 | $0 | +$43 |
+| $95 to $105 | $0 | $0 | −$207 |
+| $107.50 | $0 | $2.50 | +$43 |
+| $110 | $0 | $5.00 | +$293 |
+| $115 | $0 | $10.00 | +$793 |
+
+## Early assignment
+
+A long strangle has no short options and cannot be assigned. Close any in-the-money leg before expiration if you do not want it exercised into a stock position.
+
+**The short strangle** sells both options for a $207 credit and profits between $92.93 and $107.07. Its upside risk is unlimited and its downside risk large, and both short options carry assignment risk. FINRA warns that an uncovered call's potential loss is theoretically unlimited. The [iron condor](/options/iron-condors/) is the defined-risk version.
+
+## Worked example
+
+A trader expects a company's long-running legal case to end in either a large settlement or a large penalty within the month, and buys the 95/105 strangle for $2.07.
+
+- **After two weeks the stock gaps to $112.** With 15 days left, the strangle is worth about $7.42. Profit: about **$535**.
+- **After two weeks nothing has happened.** The strangle is worth about $0.87. Loss so far: about **$120**.
+- **At expiration the stock is at $104.** Both options expire worthless. Loss: **$207**, despite a 4% move.
+
+## Key takeaways
+
+- A long strangle buys an out-of-the-money put and call: a cheaper bet on a large move.
+- Maximum loss is the premium; breakevens are the strikes plus and minus the total premium.
+- It costs much less than a straddle but needs a bigger move and wins less often.
+- It is long gamma and long vega, and loses value quickly if nothing happens.
+- The short strangle has unlimited risk; the iron condor is its defined-risk alternative.

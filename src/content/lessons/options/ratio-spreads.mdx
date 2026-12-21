@@ -1,0 +1,132 @@
+---
+title: Ratio spreads
+description: Buying one option and selling more at a further strike, often for a small debit. Profit peaks at the short strike, but the extra short option brings unlimited risk. Payoff, breakevens, Greeks and an example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Build a 1×2 call ratio spread and calculate its maximum profit and breakevens.
+  - Explain where its unlimited risk comes from and how it differs from a bull call spread.
+  - Describe its Greeks and its exposure to volatility and time.
+  - Recognize the margin and assignment requirements of the uncovered leg.
+keyTerms: [ratio-spread, vertical-spread, uncovered-option, breakeven, gamma, vega, options-approval-level]
+related: [options/backspreads, options/bull-call-spreads, options/covered-calls, options/option-buyers-and-sellers]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Short Ratio Call Spread
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/short-ratio-call-spread
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A ratio spread buys one option and sells a larger number of options at a strike further out of the money, all with the same expiration. The most common form is the 1×2 call ratio spread: buy one call, sell two calls at a higher strike. The OIC calls it a short ratio call spread and describes it as a bull call spread combined with a naked call. It pays best if the stock rises slowly to the short strike, but the extra short call has unlimited risk.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position before commissions.
+
+<StrategySummary
+  id="ratio-spreads"
+  title="1×2 call ratio spread: long one $100 call, short two $105 calls"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 2 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={90}
+  max={120}
+  caption="Original diagram. Below $100 the loss is the $68 debit. The profit peaks at $432 at $105. Above the $109.32 breakeven, the loss grows by $100 for each $1 rise, without limit."
+/>
+
+## Market outlook
+
+**Mildly bullish, with a target.** You expect the stock to rise to about the short strike by expiration, but not far beyond it, and you expect implied volatility to stay level or fall.
+
+## Construction
+
+Buy one lower-strike call and sell two higher-strike calls, same expiration. In the example: buy the **$100** call for **$3.02**, sell two **$105** calls for **$1.17** each ($2.34). Net debit: **$0.68** ($68). Choosing strikes closer together, or a different ratio such as 2×3, changes the cost and the risk.
+
+One of the two short calls is covered by the long call; the other is **uncovered**. That requires a high options approval level and margin for an uncovered call. See [option buyers and sellers](/options/option-buyers-and-sellers/).
+
+## Maximum profit
+
+**(Width − net debit) × 100 = ($5 − $0.68) × 100 = $432**, with the stock exactly at $105 at expiration.
+
+## Maximum loss
+
+**Unlimited** above the upper breakeven. Below $100, the loss is the **$68** debit. FINRA warns that the potential loss on an uncovered call is theoretically unlimited.
+
+## Breakeven
+
+- **Lower:** long strike + net debit = $100 + $0.68 = **$100.68**
+- **Upper:** short strike + maximum profit per share = $105 + $4.32 = **$109.32**
+
+## Risk profile
+
+A small, known risk below the long strike, a tent of profit between $100.68 and $109.32, and unlimited risk above. The model gives about a **36%** chance of finishing between the breakevens, but the profit there can be several times the debit. The real risk is a sharp rally, for example a takeover bid, which can produce losses far larger than anything the position could earn.
+
+## Greeks exposure
+
+- **Delta −2:** about neutral at entry; it turns negative as the stock rises toward and past $105.
+- **Gamma −3.76:** short gamma. Large moves up are dangerous.
+- **Theta +$3.24 a day:** time helps, because you are net short options.
+- **Vega −$7.72 per point:** short volatility.
+
+## Volatility sensitivity
+
+**Short volatility.** With the stock at $100, implied volatility rising from 25% to 30% costs about $41; falling to 20% adds about $35. A surge in implied volatility, often accompanying a sharp rally in takeover situations, adds to the damage.
+
+## Time decay
+
+<HorizonChart
+  id="ratio-spreads-time"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 2 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={90}
+  max={120}
+  title="Call ratio spread: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Halfway through, the position earns only about $50 at $105; the tent forms in the final days."
+/>
+
+The large profit at the short strike only appears close to expiration. Earlier, the position makes little, so the trade depends on timing as well as on price.
+
+## Expiration scenarios
+
+| Stock at expiration | Long $100 call | Two short $105 calls | Profit or loss |
+| --- | --- | --- | --- |
+| $95 | $0 | $0 | −$68 |
+| $100 | $0 | $0 | −$68 |
+| $102.50 | $2.50 | $0 | +$182 |
+| $105 | $5.00 | $0 | +$432 |
+| $107.50 | $7.50 | −$5.00 | +$182 |
+| $110 | $10.00 | −$10.00 | −$68 |
+| $115 | $15.00 | −$20.00 | −$568 |
+| $120 | $20.00 | −$30.00 | −$1,068 |
+
+## Early assignment
+
+The two short calls can be assigned early if they are deep in the money or before an ex-dividend date. If both are assigned, you are short 200 shares; exercising the long call covers only 100 of them. The remaining short stock carries the same unlimited risk as the uncovered call. The OIC notes there is no definitive way to know when a holder will exercise.
+
+## Worked example
+
+A trader expects a $100 stock to drift up to about $105 over a month and opens the 1×2 ratio spread for $0.68.
+
+- **At expiration the stock is at $104.** The long call is worth $4. Profit: **$332**, about five times the debit.
+- **At expiration the stock is at $98.** Everything expires worthless. Loss: **$68**.
+- **A takeover offer sends the stock to $125.** The position loses **$1,568** at expiration: $2,500 on the long call minus $4,000 on the two short calls, minus the $68 debit. Adding a further long call at a higher strike (a ratio spread with a "wing") would have capped this.
+
+## Key takeaways
+
+- A 1×2 call ratio spread buys one call and sells two calls at a higher strike.
+- Maximum profit is at the short strike; below the long strike the loss is the small debit or zero.
+- The extra short call brings unlimited risk above the upper breakeven.
+- It is short gamma and short vega, and earns time decay.
+- It requires approval and margin for uncovered calls; size it for the worst case, not the target.

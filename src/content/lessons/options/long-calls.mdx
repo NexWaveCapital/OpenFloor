@@ -1,0 +1,135 @@
+---
+title: Long calls
+description: Buying a call to profit from a rise in the underlying with a loss limited to the premium. Construction, maximum profit and loss, breakeven, Greeks, time decay, expiration scenarios and a worked example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Describe when a long call fits a market view and what it risks.
+  - Calculate the maximum loss and breakeven of a long call.
+  - Explain how delta, theta and vega shape the position before expiration.
+  - Choose between strikes and expirations with their trade-offs in mind.
+keyTerms: [call-option, premium, breakeven, delta, theta, vega, leverage]
+related: [options/long-puts, options/bull-call-spreads, options/delta, options/time-decay]
+tools: [/tools/option-payoff-calculator/, /tools/option-pricing-calculator/]
+sources:
+  - title: Long Call
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/long-call
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+  - title: "Investor Bulletin: An Introduction to Options"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/news-alerts/investor-bulletins/investor-bulletin-introduction-options
+---
+
+A long call is the simplest bullish options position: you pay a premium for the right to buy the underlying at the strike price until expiration. If the price rises far enough, the call gains; if it does not, the most you can lose is what you paid.
+
+Every strategy lesson uses the same assumptions so you can compare them: the stock is at **$100**, options have **30 days** to expiration, implied volatility is **25%**, the interest rate is **4%** and there are no dividends. Premiums are Black-Scholes values rounded to the cent. Dollar figures are per contract of 100 shares, before commissions.
+
+<StrategySummary
+  id="long-calls"
+  title="Long $100 call: profit and loss at expiration"
+  legs={[{ kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 }]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={85}
+  max={120}
+  caption="Original diagram. The loss is capped at the $302 premium below $100. Above the $103.02 breakeven, the profit grows by $100 for each $1 rise, without a limit."
+/>
+
+## Market outlook
+
+**Bullish.** You expect the underlying to rise, by enough and soon enough to beat the premium. A long call also suits a trader who wants upside exposure with a known, limited risk, or who wants to commit less cash than buying the shares.
+
+## Construction
+
+Buy one call. In the example: buy the $100 strike, 30-day call for **$3.02** per share, or **$302** for the contract.
+
+Strike choice changes the character of the trade:
+
+- **In the money** (for example $95, about $6.21): higher cost and delta, behaves more like the stock, loses less to time decay as a share of its price.
+- **At the money** ($100, $3.02): the balance used here.
+- **Out of the money** (for example $105, about $1.17): cheaper, needs a bigger move, and is more likely to expire worthless.
+
+## Maximum profit
+
+**Unlimited** in principle. Above the breakeven, the call gains $100 per contract for every $1 the stock rises. At $120 at expiration, the call is worth $20, a profit of $1,698.
+
+## Maximum loss
+
+**The premium paid: $302.** This happens if the stock is at or below the $100 strike at expiration and the call expires worthless. The SEC's investor bulletin notes that the premium is paid up front and is non-refundable.
+
+## Breakeven
+
+**Strike + premium = $100 + $3.02 = $103.02** at expiration. The stock must rise just over 3% in 30 days before the trade makes money at expiration.
+
+## Risk profile
+
+Limited risk, unlimited reward, and a probability of profit below 50%. Under the model, the chance of finishing above $103.02 is about **34%**. Most long calls that lose do so in full or close to it, while the winners can be large. That shape rewards careful position sizing: the premium is the amount at risk, so size it as a loss you can accept.
+
+## Greeks exposure
+
+- **Delta +53:** the position behaves like about 53 shares for small moves.
+- **Gamma +5.55:** delta rises as the stock rises, so gains accelerate and losses slow down.
+- **Theta −$5.30 a day:** time works against you.
+- **Vega +$11.40 per point:** rising implied volatility helps.
+
+See [delta](/options/delta/), [gamma](/options/gamma/), [theta](/options/theta/) and [vega](/options/vega/) for how each is calculated.
+
+## Volatility sensitivity
+
+Long calls are **long volatility**. With the stock unchanged at $100, a rise in implied volatility from 25% to 30% adds about $57 to the position; a fall to 20% costs about $57. Buying calls when implied volatility is unusually high, for example just before earnings, risks a [volatility crush](/options/volatility-crush/) even if the stock rises.
+
+## Time decay
+
+Time decay is the main cost of a long call. If the stock does not move, the call loses value every day, faster as expiration approaches.
+
+<HorizonChart
+  id="long-calls-time"
+  legs={[{ kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 }]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={85}
+  max={120}
+  title="Long $100 call: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Halfway to expiration, with the stock still at $100, the call has lost about $92 of its $302 cost."
+/>
+
+Buying more time costs more but lowers the daily decay as a share of the premium. A common approach is to buy an expiration well beyond the expected move and close before the final weeks.
+
+## Expiration scenarios
+
+| Stock at expiration | Call value | Profit or loss |
+| --- | --- | --- |
+| $90 | $0 | −$302 |
+| $100 | $0 | −$302 |
+| $102.50 | $2.50 | −$52 |
+| $105 | $5.00 | +$198 |
+| $110 | $10.00 | +$698 |
+| $120 | $20.00 | +$1,698 |
+
+An in-the-money call is normally exercised automatically at expiration, which turns it into 100 shares and requires the money to pay for them. If you do not want the shares, sell the call before expiration. See [exercise and assignment](/options/exercise-and-assignment/).
+
+## Early assignment
+
+A long call cannot be assigned; you are the holder. You can choose to exercise early, but it rarely makes sense, because exercising gives up the call's remaining time value. Selling the call usually captures more. The main exception is just before an ex-dividend date: the OIC notes that a call holder is entitled to the dividend if they exercise before the ex-dividend date, which can make early exercise worthwhile for a deep in-the-money call with little time value left.
+
+## Worked example
+
+A trader expects a $100 stock to rise over the next month and buys one 30-day $100 call for $3.02 ($302).
+
+- **Two weeks later, the stock is at $105.** With 15 days left and volatility unchanged, the call is worth about $5.60. Profit: about **$258**. The trader can sell and keep the gain, or hold for more.
+- **Two weeks later, the stock is still at $100.** The call is worth about $2.10. Loss so far: about **$92**, all from time decay.
+- **At expiration the stock is at $102.** The call is worth $2.00. Loss: **$102**, even though the stock rose 2%.
+
+Compare buying 100 shares for $10,000. At $105, the shares gain $500, about 5%. The call gains about $258 on $302, about 85%, but would have lost everything if the stock had stayed flat. That is the leverage of options, in both directions.
+
+## Key takeaways
+
+- A long call is bullish with a loss limited to the premium.
+- Breakeven at expiration is the strike plus the premium.
+- Delta gives stock-like exposure; theta is a daily cost; rising implied volatility helps.
+- The probability of profit is usually below 50%, with large gains on the winners.
+- Close or roll before expiration if you do not want to buy the shares.

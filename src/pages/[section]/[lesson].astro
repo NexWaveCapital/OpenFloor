@@ -4,6 +4,7 @@ import LessonCard from '../../components/learning/LessonCard.astro';
 import PayoffChart from '../../components/diagrams/PayoffChart.astro';
 import StrategySummary from '../../components/diagrams/StrategySummary.astro';
 import DecayChart from '../../components/diagrams/DecayChart.astro';
+import HorizonChart from '../../components/diagrams/HorizonChart.astro';
 import Callout from '../../components/ui/Callout.astro';
 import Example from '../../components/ui/Example.astro';
 import Icon from '../../components/ui/Icon.astro';
@@ -105,7 +106,7 @@ const jsonLd = {
         </section>
 
         <div class="prose">
-          <Content components={{ Callout, Example, PayoffChart, StrategySummary, DecayChart }} />
+          <Content components={{ Callout, Example, PayoffChart, StrategySummary, DecayChart, HorizonChart }} />
         </div>
 
         <div class="complete no-print" data-pagefind-ignore>

@@ -1,0 +1,141 @@
+---
+title: Iron condors
+description: Combining a bull put spread and a bear call spread to collect premium when you expect a stock to stay in a range. Construction, payoff, two breakevens, Greeks, management and a worked example.
+section: options
+level: intermediate
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Build an iron condor and calculate its maximum profit, maximum loss and breakevens.
+  - Relate the short strikes to the expected move.
+  - Describe the position's Greeks and why it is short volatility and gamma.
+  - Plan how to manage the position before expiration.
+keyTerms: [iron-condor, vertical-spread, premium, breakeven, expected-move, gamma, vega]
+related: [options/iron-butterflies, options/bull-put-spreads, options/bear-call-spreads, options/expected-move]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Short Condor (Iron Condor)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/strategies/all-strategies/short-condor
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+An iron condor sells an out-of-the-money put spread and an out-of-the-money call spread at the same time, on the same underlying and expiration. You collect two credits. If the stock stays between the two short strikes, all four options expire worthless and you keep the whole credit. The long options on each side cap the loss.
+
+Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position (one contract per leg) before commissions.
+
+<StrategySummary
+  id="iron-condors"
+  title="Iron condor: long $90 put, short $95 put, short $105 call, long $110 call"
+  legs={[
+    { kind: 'put', side: 'long', strike: 90, premium: 0.19, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 110, premium: 0.35, quantity: 1 },
+  ]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  min={82}
+  max={118}
+  caption="Original diagram. The $153 credit is kept between $95 and $105. Beyond $90 or $110 the loss is capped at $347. Breakevens are $93.47 and $106.53."
+/>
+
+## Market outlook
+
+**Neutral, range-bound.** You expect the stock to stay within a band until expiration, and you expect implied volatility to stay level or fall.
+
+## Construction
+
+Four legs, one contract each, same expiration:
+
+- **Bull put spread:** sell the $95 put ($0.90), buy the $90 put ($0.19). Credit $0.71.
+- **Bear call spread:** sell the $105 call ($1.17), buy the $110 call ($0.35). Credit $0.82.
+- **Total credit: $1.53** ($153).
+
+Only one side can lose at expiration, so brokers usually require margin equal to the wider spread's maximum loss, not both sides.
+
+## Maximum profit
+
+**The total credit: $153**, if the stock finishes between $95 and $105.
+
+## Maximum loss
+
+**(Width of one side − total credit) × 100 = ($5 − $1.53) × 100 = $347**, at or below $90 or at or above $110.
+
+## Breakeven
+
+Two breakevens at expiration:
+
+- **Lower:** short put strike − credit = $95 − $1.53 = **$93.47**
+- **Upper:** short call strike + credit = $105 + $1.53 = **$106.53**
+
+## Risk profile
+
+Defined risk on both sides: $347 at risk to make $153. The model gives about a **64%** chance of finishing between the breakevens.
+
+**Compare with the expected move.** For this stock, one standard deviation over 30 days is about ±$7.17. The short strikes at $95 and $105 sit **inside** that range, so the stock has a meaningful chance of testing one of them. Wider short strikes collect less and win more often; narrower ones collect more and win less often. See [expected move](/options/expected-move/).
+
+## Greeks exposure
+
+- **Delta −2:** close to neutral at entry.
+- **Gamma −4.48:** large moves in either direction hurt, and the effect grows near expiration.
+- **Theta +$3.84 a day:** time works for you while the stock stays in the range.
+- **Vega −$9.20 per point:** a fall in implied volatility helps.
+
+## Volatility sensitivity
+
+**Short volatility.** With the stock at $100, implied volatility rising from 25% to 30% costs about $41; falling to 20% adds about $51. Iron condors are often opened when implied volatility is high relative to its history, in the hope that it falls (see [IV Rank and IV Percentile](/options/iv-rank-and-iv-percentile/)). A rise in volatility from a sudden shock can produce a loss even before a short strike is reached.
+
+## Time decay
+
+<HorizonChart
+  id="iron-condors-time"
+  legs={[
+    { kind: 'put', side: 'long', strike: 90, premium: 0.19, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 110, premium: 0.35, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 15, 0]}
+  min={82}
+  max={118}
+  title="Iron condor: profit and loss over time"
+  caption="Original diagram. Model values with volatility unchanged at 25%. Halfway through with the stock at $100, about $76 of the $153 credit has been earned; at $95 or $105 the position is about flat."
+/>
+
+The flat top of the expiration payoff only forms near the end. Until then, a move toward either short strike shows a loss even inside the range. Many traders close iron condors early, for example at half the maximum profit, rather than hold through the high-gamma final days.
+
+## Expiration scenarios
+
+| Stock at expiration | Put side | Call side | Profit or loss |
+| --- | --- | --- | --- |
+| $85 | −$429 | +$82 | −$347 |
+| $92.50 | −$179 | +$82 | −$97 |
+| $95 to $105 | +$71 | +$82 | +$153 |
+| $107.50 | +$71 | −$168 | −$97 |
+| $115 | +$71 | −$418 | −$347 |
+
+## Early assignment
+
+Either short option can be assigned early if it goes deep in the money, and the short call is at risk before an ex-dividend date. The OIC notes there is no definitive way to know when a holder will exercise. Assignment does not change the maximum loss, because the long option on that side still protects you, but it leaves a stock position in the account that must be managed. Index options that are European-style cannot be assigned early, which is one reason iron condors are popular on indexes.
+
+## Worked example
+
+A trader expects a $100 stock to stay between $95 and $105 for a month and sells the 90/95/105/110 iron condor for $1.53.
+
+- **Halfway through, the stock is at $101.** The condor can be bought back for about $0.83. Closing locks in about **$70**.
+- **At expiration the stock is at $98.** All four options expire worthless. Profit: **$153**.
+- **The stock rallies to $112 by expiration.** The call spread is at its maximum loss. Net: **−$347**.
+
+## Key takeaways
+
+- An iron condor is a bull put spread plus a bear call spread for a combined credit.
+- Maximum profit is the credit; maximum loss is one side's width minus the credit.
+- Breakevens are the short strikes plus and minus the credit.
+- It is short gamma and short vega and earns time decay while the stock stays in range.
+- Place short strikes with the expected move in mind, and plan exits before expiration.
