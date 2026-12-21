@@ -316,7 +316,7 @@ build, link check). The site is in the repository on the `develop` branch; it is
 | 1 | Site name | **Decided 2026-12-20: OpenFloor Academy.** | A trademark search before the public launch is still advised (Phase 8). |
 | 2 | Lesson content license | **Decided 2026-12-21: CC BY-NC-SA 4.0.** | Applied: `LICENSE-CONTENT.md`, footer, licensing page, every lesson. |
 | 3 | Code license | **Decided 2026-12-21: MIT.** | Applied: `LICENSE`, `package.json`. |
-| 4 | Hosting and DNS | **Decided 2026-12-21: Cloudflare Pages; DNS stays at Hostinger.** | Production by a CNAME record at Hostinger; Development on the `develop.openfloor.pages.dev` branch alias. See `docs/ARCHITECTURE.md` section 7. |
+| 4 | Hosting and DNS | **Decided 2026-12-21: Cloudflare Pages; DNS stays at Hostinger.** | Production by a CNAME record at Hostinger; Development on the `develop.openfloor-54v.pages.dev` branch alias. See `docs/ARCHITECTURE.md` section 7. |
 | 5 | Address of the academy | **Decided 2026-12-21: `openfloor.nexwavecapital.net`.** | The main domain is left as it is. |
 | 6 | Development access | Public but hidden from search; or the Pages access policy, which limits previews to members of the Cloudflare account | Open until the product owner chooses. Either way the Development build is noindex. |
 

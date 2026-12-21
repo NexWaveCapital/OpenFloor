@@ -215,13 +215,13 @@ Hostinger; the site is hosted on Cloudflare Pages.
 | | Development | Production |
 | --- | --- | --- |
 | Branch | `develop` | `main` |
-| Address | `https://develop.openfloor.pages.dev` (the Pages branch alias) | `https://openfloor.nexwavecapital.net` |
-| `SITE_URL` | `https://develop.openfloor.pages.dev` | `https://openfloor.nexwavecapital.net` |
+| Address | `https://develop.openfloor-54v.pages.dev` (the Pages branch alias) | `https://openfloor.nexwavecapital.net` |
+| `SITE_URL` | `https://develop.openfloor-54v.pages.dev` | `https://openfloor.nexwavecapital.net` |
 | `DEPLOY_ENV` | `development` (noindex, robots blocks all, preview banner) | `production` |
 | Gets changes | Every push to `develop` | Only a pull request from `develop` that the product owner approves |
 
-If the Pages project name `openfloor` is taken, Cloudflare gives the project a different `*.pages.dev`
-address; use that address wherever `openfloor.pages.dev` appears here.
+The Pages project is named `openfloor` (created 2026-12-21). Cloudflare gave it the address
+`openfloor-54v.pages.dev`, because the name `openfloor.pages.dev` was already taken.
 
 **Why Pages and a `pages.dev` address for Development:** with DNS outside Cloudflare, a Pages project can
 serve its production branch on a custom subdomain through a CNAME record, but Workers custom domains and
@@ -235,12 +235,12 @@ alias. A branded Development address would need a second Pages project whose pro
    `NexWaveCapital/OpenFloor`. Project name `openfloor`, production branch `main`, build command
    `npm run build`, output directory `dist`. Node comes from `.nvmrc`.
 2. Settings → Variables and Secrets: Production `SITE_URL=https://openfloor.nexwavecapital.net`,
-   `DEPLOY_ENV=production`; Preview `SITE_URL=https://develop.openfloor.pages.dev`,
+   `DEPLOY_ENV=production`; Preview `SITE_URL=https://develop.openfloor-54v.pages.dev`,
    `DEPLOY_ENV=development`.
 3. Settings → Build → Branch control: preview branches "Custom branches", include `develop`; turn off
    automatic production deployments until the product owner approves the launch.
 4. Launch: in Pages → Custom domains, add `openfloor.nexwavecapital.net` first, then at Hostinger add a
-   CNAME record `openfloor` → `openfloor.pages.dev` (adding the CNAME first gives a 522 error).
+   CNAME record `openfloor` → `openfloor-54v.pages.dev` (adding the CNAME first gives a 522 error).
 5. Optional: Settings → General → Enable access policy, to limit Development (preview) deployments to
    members of the Cloudflare account.
 

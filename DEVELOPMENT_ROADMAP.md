@@ -20,8 +20,8 @@ sourced page; the rest of the syllabus is visible on the site as "In development
 
 Goal: a beginner can finish a complete first pass through markets, stocks, options and futures.
 
-- Hosting: Cloudflare Pages project `openfloor`, Development on `develop.openfloor.pages.dev`. Decided
-  2026-12-21 (DNS stays at Hostinger); **waiting on the product owner to create the Pages project.**
+- Hosting: Cloudflare Pages project `openfloor`, Development on `develop.openfloor-54v.pages.dev`. Decided
+  2026-12-21 (DNS stays at Hostinger); **project created 2026-12-21; Development builds from `develop`.**
 - Done: Market Foundations, all 19 topics.
 - Done: Stock Trading, Beginner, all 10 topics.
 - Done: Options Trading, Beginner, all 12 topics.
