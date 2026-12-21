@@ -83,11 +83,15 @@ In order, mapping to section 3.1 of the instructions:
 
 Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
 
-- **Colour:** cobalt brand (`--brand`) with marigold (`--accent`) as the one call-to-action accent. Each
-  market has an identity colour (stocks blue, options violet, futures amber) used for icons and borders.
-  Green and red (`--gain`, `--loss`) are reserved for profit and loss and never used for decoration.
-  Every pair is defined for light and dark with `light-dark()`; text meets WCAG AA in both (checked with
-  axe-core).
+- **Colour:** the Navy and Sky theme, chosen by the owner on 2026-12-21: navy brand (`--brand`,
+  `--brand-band`) with sky blue (`--accent`) as the one call-to-action accent. Each market has an identity
+  colour (stocks blue, options teal, futures copper) used for icons, borders and chart series. Green and
+  red (`--gain`, `--loss`) are reserved for profit and loss and never used for decoration. Every pair is
+  defined for light and dark with `light-dark()`; `tests/contrast.test.ts` reads them from `tokens.css` and
+  fails the build if any text pair drops below WCAG AA (4.5:1) or a focus ring or chart mark below 3:1.
+  The logo tile and bar follow `--logo-tile` and `--logo-bar`.
+- **Look:** flat colour fields, plain icons (no tinted icon tiles), no gradient glows, no hover lift on
+  cards, corner radii of 4 to 12 px.
 - **Themes:** follows the operating system by default; the toggle stores an explicit choice in
   `localStorage` and an inline script applies it before first paint, so there is no flash.
 - **Type:** Source Serif 4 for display headings, Inter for everything else, both self-hosted variable

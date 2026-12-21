@@ -24,46 +24,50 @@
   --leading-body: 1.65;
 
   /* Surfaces and ink */
-  --bg: light-dark(#ffffff, #0a0e18);
-  --bg-subtle: light-dark(#f4f6fb, #0f1522);
-  --surface: light-dark(#ffffff, #121a2a);
-  --surface-2: light-dark(#f8f9fc, #172034);
-  --border: light-dark(#e1e6ef, #232e45);
-  --border-strong: light-dark(#c6cfdd, #34415e);
-  --ink: light-dark(#0d1526, #e9edf5);
-  --ink-muted: light-dark(#475266, #a9b3c6);
-  --ink-subtle: light-dark(#5d677a, #8f9ab0);
+  --bg: light-dark(#ffffff, #0a111c);
+  --bg-subtle: light-dark(#f3f5f8, #0e1726);
+  --surface: light-dark(#ffffff, #111c2e);
+  --surface-2: light-dark(#f7f9fb, #16233a);
+  --border: light-dark(#dfe4ea, #22314a);
+  --border-strong: light-dark(#c2cbd6, #33476a);
+  --ink: light-dark(#0f1c2d, #e7ecf3);
+  --ink-muted: light-dark(#43505f, #a8b4c4);
+  --ink-subtle: light-dark(#56626f, #8f9bad);
 
-  /* Brand: cobalt, with marigold as the single sharp accent */
-  --brand: light-dark(#2340d0, #8da1ff);
-  --brand-strong: light-dark(#1a31a6, #b6c2ff);
-  --brand-soft: light-dark(#ebefff, #18214a);
-  --brand-band: light-dark(#1f37bd, #111a45);
-  --on-brand: #ffffff;
-  --accent: light-dark(#f2b21a, #f6c445);
-  --on-accent: #1d1503;
+  /* Brand: navy, with sky blue as the single accent (theme chosen by the owner on 2026-12-21) */
+  --brand: light-dark(#16407a, #8fb9f2);
+  --brand-strong: light-dark(#0e2d58, #b7d3fa);
+  --brand-soft: light-dark(#e8eff8, #13284a);
+  --brand-band: light-dark(#0e2748, #0d203d);
+  --on-brand: light-dark(#ffffff, #0a111c);
+  --accent: light-dark(#3d8fd6, #69b5f0);
+  --on-accent: #061526;
 
-  /* Market identity colours */
-  --stocks: light-dark(#2357e8, #7ea1ff);
-  --stocks-soft: light-dark(#e9f0ff, #142246);
-  --options: light-dark(#7136e6, #b597ff);
-  --options-soft: light-dark(#f2ecff, #251a47);
-  --futures: light-dark(#a64a09, #ffa463);
-  --futures-soft: light-dark(#fff1e6, #3a2312);
+  /* Market identity colours: stocks blue, options teal, futures copper */
+  --stocks: light-dark(#1c5fb8, #86b1f5);
+  --stocks-soft: light-dark(#e8f0fb, #14274a);
+  --options: light-dark(#0a7570, #55cdc3);
+  --options-soft: light-dark(#e3f4f2, #0f2f30);
+  --futures: light-dark(#9c4f16, #f0a46b);
+  --futures-soft: light-dark(#fbefe5, #3a2413);
 
   /* Data colours. Kept for gains, losses and charts only, never for branding. */
-  --gain: light-dark(#127a3c, #4bd583);
-  --gain-soft: light-dark(#e5f6ec, #10301f);
-  --loss: light-dark(#c01d1d, #ff7a7a);
-  --loss-soft: light-dark(#fdeaea, #3a1616);
-  --neutral-line: light-dark(#8a94a8, #5c6780);
+  --gain: light-dark(#13793d, #4fcf86);
+  --gain-soft: light-dark(#e5f5eb, #10301f);
+  --loss: light-dark(#b42318, #ff8a80);
+  --loss-soft: light-dark(#fcebea, #3a1717);
+  --neutral-line: light-dark(#8792a2, #5d6a80);
 
   /* Feedback */
-  --warn-soft: light-dark(#fff7e0, #33280c);
-  --warn-ink: light-dark(#7a5300, #f6d27a);
+  --warn-soft: light-dark(#fff6dc, #2f260c);
+  --warn-ink: light-dark(#734e00, #f3d07a);
   --info-soft: var(--brand-soft);
 
-  --focus: light-dark(#2340d0, #a8b6ff);
+  /* Logo mark: navy tile with a sky-blue bar; a lighter tile in dark mode so it stays visible. */
+  --logo-tile: light-dark(#0e2748, #2f6fc2);
+  --logo-bar: light-dark(#3d8fd6, #69b5f0);
+
+  --focus: light-dark(#1c5fb8, #9cc3f7);
 
   /* Shape and depth */
   --radius-sm: 4px;

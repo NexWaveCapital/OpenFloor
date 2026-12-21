@@ -9,11 +9,11 @@ const { size = 32 } = Astro.props;
 
 <span class="logo">
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <rect width="32" height="32" rx="8" fill="#2340d0"></rect>
+    <rect class="tile" width="32" height="32" rx="8"></rect>
     <path d="M7.5 24h17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
     <rect x="8.6" y="15.5" width="4" height="6" rx="1.2" fill="#fff"></rect>
     <rect x="14" y="11.5" width="4" height="10" rx="1.2" fill="#fff"></rect>
-    <rect x="19.4" y="7" width="4" height="14.5" rx="1.2" fill="#f2b21a"></rect>
+    <rect class="bar" x="19.4" y="7" width="4" height="14.5" rx="1.2"></rect>
   </svg>
   <span class="wordmark">{site.shortName}<span class="wordmark-sub"> Academy</span></span>
 </span>
@@ -31,6 +31,12 @@ const { size = 32 } = Astro.props;
     letter-spacing: -0.02em;
     color: var(--ink);
     white-space: nowrap;
+  }
+  .tile {
+    fill: var(--logo-tile);
+  }
+  .bar {
+    fill: var(--logo-bar);
   }
   .wordmark-sub {
     font-weight: 450;
