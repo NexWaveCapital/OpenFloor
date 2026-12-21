@@ -1,0 +1,109 @@
+---
+title: Contract specifications
+description: How to read a futures contract specification sheet field by field, using the E-mini S&P 500 and WTI crude oil as worked examples, and which details to check before your first trade.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Find and interpret each field on an exchange's contract specifications page.
+  - Compare a cash-settled index contract with a physically delivered commodity contract.
+  - Turn the specifications into a dollar risk figure for a planned trade.
+  - Build a pre-trade checklist from the specifications.
+keyTerms: [contract-specifications, point-value, tick-size, tick-value, contract-month, last-trading-day, price-limit, cash-settlement, physical-settlement]
+related: [futures/standardized-contracts, futures/tick-size, futures/expiration, futures/settlement]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+  - title: Understanding E-mini S&P 500 futures
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/lessons/product-e-mini-s-and-p.html
+  - title: Futures contract month codes
+    publisher: CME Group
+    url: https://www.cmegroup.com/month-codes.html
+---
+
+Every futures contract comes with a specification sheet published by its exchange. It is short, it is free, and it answers the questions that decide your risk: how much each tick is worth, when the contract stops trading and what happens if you are still holding it then. Reading it is the first step before trading any new contract.
+
+## The fields, one by one
+
+Exchange pages vary in layout, but they cover the same ground. Here are two very different contracts side by side, from CME Group's rulebook and fact card.
+
+| Field | E-mini S&P 500 (ES) | WTI crude oil (CL) |
+| --- | --- | --- |
+| Contract unit | $50 × the S&P 500 Index | 1,000 barrels |
+| Price quotation | Index points | U.S. dollars and cents per barrel |
+| Minimum tick | 0.25 index points = $12.50 | $0.01 per barrel = $10.00 |
+| Contract months | Quarterly: March, June, September, December | Every calendar month |
+| Trading hours | Sunday to Friday, 6:00 p.m. to 5:00 p.m. ET, with a daily break | Nearly 24 hours, Sunday evening to Friday afternoon |
+| Last trading day | Trading ends at the scheduled open of the stock market on the third Friday of the contract month | Trading ends three business days before the 25th calendar day of the month before the contract month |
+| Settlement | Cash, to a special opening quotation of the index | Physical delivery at Cushing, Oklahoma |
+
+*Check the exchange's own page before trading; exchanges announce changes to specifications in advance.*
+
+### Contract unit and price quotation
+
+The **contract unit** tells you what one contract represents. Together with the **price quotation**, it gives you the point value: for ES, one index point is worth $50; for crude oil, a $1.00 move in the price per barrel is worth $1,000 (1,000 barrels × $1). See [Point value](/futures/point-value/).
+
+### Minimum price fluctuation (tick)
+
+The **tick** is the smallest step the price can move, and the sheet usually gives its dollar value too. ES moves in 0.25-point steps worth $12.50; CL moves in one-cent steps worth $10. See [Tick size](/futures/tick-size/) and [Tick value](/futures/tick-value/).
+
+### Product code and contract months
+
+The **product code** (ES, CL) plus a **month code** and a year digit make a ticker. ESH7 is the March 2027 E-mini S&P 500; CLG7 is the February 2027 crude oil contract. The months listed tell you which contracts exist and which one will be most active. See [Expiration](/futures/expiration/).
+
+### Trading hours
+
+Many contracts trade nearly around the clock on weekdays, with a daily maintenance break. Liquidity is usually much thinner overnight than during the U.S. day session, so spreads can widen and prices can jump.
+
+### Termination of trading
+
+The **last trading day** rule tells you exactly when the contract stops trading. ES stops at the stock market's open on its final settlement day, not at the close. Crude oil stops in the month **before** the contract month, so the "February" contract stops trading in January.
+
+### Settlement method
+
+**Cash-settled** contracts end with a cash payment based on a final settlement price. **Physically delivered** contracts end with real delivery of the commodity. Individual traders almost always close or roll physically delivered contracts well before the end. See [Settlement](/futures/settlement/).
+
+### Price limits and position limits
+
+Some contracts have **price limits**, bands that pause or cap trading after a large move in one session. Stock index futures limits are tied to the stock market's circuit breakers. Contracts can also have **position limits** or accountability levels, which cap how many contracts one trader may hold. These rarely affect a small trader directly, but price limits can stop you from exiting during an extreme move.
+
+## Turn the specifications into risk
+
+<Example title="Dollar risk on a crude oil trade (hypothetical prices)">
+  You plan to buy crude oil at $72.40 with a stop at $72.00.
+
+  - Stop distance: $0.40 = 40 ticks ($0.40 ÷ $0.01).
+  - **One CL contract:** 40 ticks × $10 = **$400** at risk, before slippage and fees.
+  - **One Micro WTI (MCL) contract**, with a point value of $100 and the same $0.01 tick: 40 ticks × $1 = **$40** at risk.
+
+  The chart looks the same for both contracts. The specification sheet is what tells you the risk differs by a factor of ten.
+</Example>
+
+## A pre-trade checklist
+
+Before your first trade in any contract, write down:
+
+1. **Point value and tick value**, in dollars.
+2. **The contract month you will trade** and its ticker.
+3. **The last trading day** and, for physically delivered contracts, your broker's deadline for closing.
+4. **The settlement method.**
+5. **Trading hours**, including the daily break and holiday schedules.
+6. **Margin requirements** at your broker, both intraday and overnight.
+7. **Any price limits** that could stop trading during a sharp move.
+
+The [futures contract calculator](/tools/futures-contract-calculator/) holds the point value and tick size of common contracts and shows the tick value, notional value and dollar result of any move you enter.
+
+## Key takeaways
+
+- The exchange's specification sheet is the authoritative source for a contract's terms.
+- Contract unit and price quotation give the point value; the minimum tick gives the tick value.
+- The last trading day rule differs widely between contracts; crude oil stops in the month before its contract month.
+- Cash-settled and physically delivered contracts end very differently.
+- Turn every planned trade into dollars using the specifications before you place it.

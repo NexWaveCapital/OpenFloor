@@ -1,0 +1,106 @@
+---
+title: Leverage
+description: How futures leverage works, why notional value divided by account equity is the figure that matters, how a small market move becomes a large account move, and how traders keep leverage under control.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Distinguish the maximum leverage margin allows from the leverage you actually use.
+  - Calculate effective leverage from notional value and account equity.
+  - Show how leverage magnifies percentage gains and losses, and why losses are harder to recover.
+  - Describe practical ways to control leverage with contract size and position sizing.
+keyTerms: [leverage, notional-value, initial-margin, position-sizing, risk-per-trade, drawdown, gap]
+related: [futures/notional-value, futures/initial-and-maintenance-margin, risk-management/position-sizing, futures/what-are-futures]
+tools: [/tools/position-size-calculator/, /tools/futures-contract-calculator/]
+sources:
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: "Margin: Know What's Needed"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed
+  - title: Understanding margin changes
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/articles-and-reports/understanding-margin-changes
+---
+
+**Leverage** means controlling a position worth much more than the money you commit to it. In futures, leverage is built in: a margin deposit that is a small fraction of a contract's value gives you gains and losses on the whole of it. Leverage is the reason futures are capital-efficient, and the main reason new futures traders lose money quickly.
+
+## Two ways to measure leverage
+
+**Margin leverage** is the most the rules allow:
+
+**Margin leverage = notional value ÷ margin requirement**
+
+If one Micro E-mini S&P 500 contract controls $30,000 and margin is $2,500 (a hypothetical figure), margin leverage is 12 to 1. With a broker's lower day-trading margin it can be much higher.
+
+**Effective leverage** is what you are actually using:
+
+**Effective leverage = total notional value ÷ account equity**
+
+Effective leverage is the number that tells you how your account will react to a market move. The margin figure only tells you how far the rules would let you go.
+
+## Leverage turns small moves into large ones
+
+<Example title="A $10,000 account and a 1% move in the S&P 500 (index at 6,000)">
+  | Position | Notional value | Effective leverage | 1% move in dollars | 1% move as % of account |
+  | --- | --- | --- | --- | --- |
+  | 1 MES | $30,000 | 3× | $300 | 3% |
+  | 3 MES | $90,000 | 9× | $900 | 9% |
+  | 1 ES | $300,000 | 30× | $3,000 | 30% |
+
+  The account percentage is always the market move multiplied by the effective leverage. At 30× leverage, a move of a little over 3% would wipe out the account.
+</Example>
+
+Stock indexes have moved several percent in a single day during market stress, and individual commodities can move further. At high leverage, an ordinary bad day becomes a large loss.
+
+## Losses are harder to recover than gains
+
+Leverage magnifies gains and losses equally, but the arithmetic of recovery is not symmetrical. After a loss, you need a larger percentage gain to get back to where you started.
+
+| Account loss | Gain needed to recover |
+| --- | --- |
+| 10% | 11.1% |
+| 25% | 33.3% |
+| 50% | 100% |
+| 75% | 300% |
+
+The deeper the drawdown, the harder the climb back. High leverage makes deep drawdowns far more likely.
+
+## You can lose more than you deposit
+
+Futures positions can lose more than the money in your account. Stop orders limit losses only when the market trades through your stop price in an orderly way. When prices **gap**, for example at the Sunday evening open after weekend news or during a sudden sharp move, your stop can be filled far beyond its price. If a loss exceeds your balance, you owe the difference to your broker.
+
+<Callout type="warn" title="Leverage and gaps together">
+  A stop that was meant to lose $200 can lose $2,000 in a gap. The higher your leverage, the more likely a gap is to do serious damage to your account.
+</Callout>
+
+## Risk per trade keeps leverage in check
+
+Many traders control leverage indirectly by deciding how much of the account to risk on each trade, often around 1%, and sizing positions from that. The difference this makes over a losing streak is large.
+
+<Example title="Ten losing trades in a row">
+  - Risking **1%** of the account each time leaves 0.99 × 0.99 × … (ten times), or **90.4%** of the account.
+  - Risking **5%** each time leaves 0.95 to the tenth power, or **59.9%**.
+
+  Ten losses in a row is uncommon but entirely possible over hundreds of trades. At 1%, it is a setback; at 5%, it is a 40% drawdown that needs a 67% gain to recover.
+</Example>
+
+See [Position sizing](/risk-management/position-sizing/) for the method, and use the [position size calculator](/tools/position-size-calculator/) to apply it to a futures contract.
+
+## Practical ways to control leverage
+
+- **Start with micro contracts.** They let you trade the same markets at one-tenth of the E-mini exposure in most cases, so your position can match your account.
+- **Size from your stop, not your margin.** Decide what you will risk, then calculate contracts from the stop distance and tick value.
+- **Watch total notional value.** Add up the notional value of every open position and compare it with your equity. Positions in correlated markets, such as S&P 500 and Nasdaq-100 futures, add to the same risk.
+- **Keep a cash buffer.** Unused funds absorb losses and margin increases without forcing you out of positions.
+- **Be careful with overnight and weekend holds**, when gaps are most likely.
+
+## Key takeaways
+
+- Margin leverage is the most the rules allow; effective leverage (notional value ÷ equity) is what you actually carry.
+- An account's percentage move equals the market's move times effective leverage.
+- Losses need a larger percentage gain to recover, so deep drawdowns are especially damaging.
+- Gaps can push losses past your stop and past your deposit.
+- Micro contracts, risk-based position sizing and a cash buffer keep leverage at a level you can survive.

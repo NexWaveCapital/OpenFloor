@@ -1,0 +1,97 @@
+---
+title: Exchanges and clearing
+description: Who runs a futures market, from the exchange and the clearing house that guarantees every trade to the broker that holds your money, plus the regulators and safeguards behind them and their limits.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Describe the roles of the exchange, the clearing house, clearing firms and brokers.
+  - Explain novation and why you never depend on the trader on the other side.
+  - Outline the clearing house's layers of protection against a default.
+  - Explain how customer funds are segregated, and which protections do not apply to futures.
+keyTerms: [exchange, clearing-house, novation, futures-commission-merchant, segregated-funds, guaranty-fund, nfa, cftc, sipc]
+related: [foundations/brokers-and-clearing-houses, futures/what-are-futures, futures/mark-to-market, futures/initial-and-maintenance-margin]
+sources:
+  - title: Financial safeguards
+    publisher: CME Group
+    url: https://www.cmegroup.com/solutions/risk-management/financial-safeguards.html
+  - title: Futures Commission Merchants, segregation of customer funds
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/IndustryOversight/Intermediaries/FCMs/fcmsegregationfunds.html
+  - title: What SIPC protects
+    publisher: Securities Investor Protection Corporation
+    url: https://sipc.org/for-investors/what-sipc-protects
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+When you buy a futures contract, someone sold it to you, but you will never know who, and you never have to trust them. Several institutions stand between you and the other trader. Knowing what each one does, and what it does not do, tells you where your money actually sits and what happens if something goes wrong.
+
+## The path of a futures trade
+
+1. **You** send an order through your broker's trading platform.
+2. **Your broker** checks that you have enough margin and routes the order to the exchange. In the U.S., the firm that holds customer money for futures is a **futures commission merchant (FCM)**. Some brokers, called introducing brokers, deal with you but hold your account at an FCM.
+3. **The exchange** matches your order with an opposite order in its electronic order book.
+4. **The clearing house** steps into the trade through **clearing firms** (its members), and from then on it is the counterparty to both sides.
+
+| Role | Examples | What it does |
+| --- | --- | --- |
+| Exchange | CME, CBOT, NYMEX and COMEX (all part of CME Group), ICE Futures U.S., Cboe Futures Exchange, Eurex, Osaka Exchange | Lists contracts, writes their rules, runs the order book and publishes prices |
+| Clearing house | CME Clearing, ICE Clear, Eurex Clearing | Guarantees trades, collects margin and settles gains and losses |
+| Clearing firm | Large banks and brokerage firms that are clearing members | Stands behind its customers' positions at the clearing house |
+| Broker (FCM or introducing broker) | The firm that opens your account | Takes your orders, holds or arranges custody of your funds, and enforces margin |
+| Regulator | CFTC and NFA in the U.S.; other national regulators elsewhere | Writes and enforces rules, registers firms and polices manipulation |
+
+## Novation: the clearing house takes both sides
+
+Right after a trade is matched, the clearing house replaces the original contract with two new ones. It becomes the **seller to every buyer and the buyer to every seller**. This is called **novation**. CME Group describes its clearing house as the neutral counterparty to every trade.
+
+<Example title="Why novation matters">
+  Ana buys 1 Micro E-mini S&P 500 contract at 6,000.00. The seller is a trader using a different broker. The next day the index rises and Ana's position gains $150, while the seller's account loses $150.
+
+  - Ana is paid her $150 by the clearing house, through her clearing firm and broker.
+  - If the seller cannot pay, that is a problem for the seller's broker and clearing firm, which must cover it. Ana's position and payment are unaffected.
+  - Because every position faces the clearing house, Ana can close her trade later with any other trader, not just the original seller.
+</Example>
+
+This is why futures that trade on an exchange carry far less counterparty risk than private forward contracts.
+
+## How the clearing house protects itself
+
+A guarantee is only as good as the resources behind it. Clearing houses build several layers of protection, often called a **default waterfall**:
+
+1. **Margin.** Every position is backed by margin, and gains and losses are settled in cash at least daily. CME marks positions to market twice a day. See [Mark-to-market](/futures/mark-to-market/).
+2. **The defaulter's own resources.** If a clearing firm fails, its margin and its contribution to the guaranty fund are used first.
+3. **The clearing house's own capital.** CME Clearing contributes some of its own money next.
+4. **The guaranty fund.** All clearing members contribute to a shared fund. CME sizes its fund to cover the default of the two clearing firms that would cause the largest losses in extreme but plausible conditions, a standard known as "Cover 2."
+5. **Assessments.** If all of that runs out, surviving clearing members can be required to contribute more.
+
+These layers protect the market from a firm failing. They do **not** protect you from losses on your own trades.
+
+## Where your money sits
+
+In the U.S., the CFTC requires FCMs to keep customer funds **segregated** from the firm's own money, in accounts designated for customers. Segregated funds may only be used for customers' trading, and if an FCM goes bankrupt, customers have priority to those funds.
+
+There are limits you should know about:
+
+<Callout type="warn" title="Futures accounts are not SIPC accounts">
+  SIPC protects customers of failed securities brokers, but it states that it does not protect commodity futures contracts, unless they are held in a special portfolio margining account. Your protection in a futures account comes from segregation rules and the firm's soundness, not from an insurance fund.
+</Callout>
+
+- **Segregation has failed before**, when firms misused customer money in breach of the rules. Choose an established, well-capitalized firm.
+- **Check registration.** U.S. firms that handle customer futures accounts must be registered with the CFTC and be NFA members. You can look up a firm and its disciplinary history in NFA's BASIC database before you open an account.
+- **Outside the U.S.**, rules differ. Check that your broker is authorized by the regulator in your own country.
+
+## Exchanges set the rules of each contract
+
+The exchange does more than match orders. It writes the **contract specifications** (size, tick, months, hours and settlement), sets daily price limits where they apply, publishes daily settlement prices and runs market surveillance. When an exchange changes a contract's terms, it announces the change and its effective date in advance. The [Contract specifications](/futures/contract-specifications/) lesson shows you how to read them.
+
+## Key takeaways
+
+- An exchange lists contracts and matches orders; a clearing house guarantees and settles every trade.
+- Through novation, the clearing house becomes the buyer to every seller and the seller to every buyer, so you never depend on the other trader.
+- Margin, daily settlement, the defaulter's resources, the clearing house's capital and a shared guaranty fund stand behind the guarantee.
+- U.S. futures brokers (FCMs) must segregate customer funds, but futures are not covered by SIPC.
+- Check any broker's registration (CFTC and NFA in the U.S.) before you deposit money.

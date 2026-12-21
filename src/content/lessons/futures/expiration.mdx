@@ -1,0 +1,120 @@
+---
+title: Expiration
+description: Contract months, month codes and tickers, how to find the last trading day, what first notice day means for physically delivered contracts, and what happens if you hold a futures contract to the end.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Read futures tickers using product codes, month codes and year digits.
+  - Find the last trading day for a contract from its rules.
+  - Explain first notice day and why brokers close positions before delivery.
+  - Describe what happens at expiration to cash-settled and physically delivered contracts.
+keyTerms: [expiration, contract-month, month-code, front-month, last-trading-day, first-notice-day, cash-settlement, physical-settlement]
+related: [futures/contract-rollover, futures/settlement, futures/contract-specifications, options/expiration]
+sources:
+  - title: Futures contract month codes
+    publisher: CME Group
+    url: https://www.cmegroup.com/month-codes.html
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+  - title: CFTC staff interim report on NYMEX WTI crude oil trading on and around April 20, 2020
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/PressRoom/PressReleases/8315-20
+---
+
+Unlike a share, every futures contract has an end date. Each contract month is a separate contract with its own price, its own volume and its own last day. Knowing the calendar is part of trading futures, because trading the wrong month, or holding too long, can cost far more than a bad entry.
+
+## Contract months and month codes
+
+Exchanges list contracts for specific **contract months**, and each month has a one-letter code.
+
+| Month | Code | Month | Code |
+| --- | --- | --- | --- |
+| January | F | July | N |
+| February | G | August | Q |
+| March | H | September | U |
+| April | J | October | V |
+| May | K | November | X |
+| June | M | December | Z |
+
+A ticker combines the **product code**, the **month code** and the **year**, usually a single digit:
+
+- **ESH7**: E-mini S&P 500, March 2027.
+- **MNQM7**: Micro E-mini Nasdaq-100, June 2027.
+- **CLG7**: WTI crude oil, February 2027.
+- **GCZ7**: gold, December 2027.
+
+Some platforms use two-digit years, such as ESH27, but the meaning is the same.
+
+## Which months are listed
+
+Each contract has its own listing cycle:
+
+- **Stock index futures** such as the E-mini S&P 500 trade in a quarterly cycle: March, June, September and December (H, M, U, Z).
+- **Crude oil** lists every calendar month.
+- **Many commodities** list several months, with most trading concentrated in a few of them.
+
+The contract with the nearest expiration is the **front month**. It is usually the most actively traded until shortly before expiration, when volume moves to the next contract. See [Contract rollover](/futures/contract-rollover/).
+
+## The last trading day
+
+Every contract has a rule for its last trading day, set out in its specifications.
+
+**E-mini S&P 500:** trading ends at the scheduled open of the stock market (9:30 a.m. ET) on the **third Friday** of the contract month, and the contract is cash-settled. CME's published dates for 2027 are:
+
+| Contract | Ticker | Last trading day |
+| --- | --- | --- |
+| March 2027 | ESH7 | Friday, March 19, 2027 |
+| June 2027 | ESM7 | Friday, June 18, 2027 |
+| September 2027 | ESU7 | Friday, September 17, 2027 |
+| December 2027 | ESZ7 | Friday, December 17, 2027 |
+
+**WTI crude oil:** trading ends three business days before the 25th calendar day of the month **before** the contract month.
+
+<Example title="Applying the crude oil rule">
+  For the February 2027 contract (CLG7), look at January 2027. The 25th is a Monday and a business day. Counting back three business days gives Friday the 22nd, Thursday the 21st and **Wednesday, January 20, 2027**.
+
+  Rules like this have exceptions for holidays and weekends, so always confirm the date on the exchange's calendar or your broker's platform.
+</Example>
+
+## First notice day and delivery
+
+For **physically delivered** contracts, the end of the contract means real delivery: barrels of oil, bushels of grain, bars of metal or Treasury securities. Depending on the contract, delivery notices can begin before trading ends. The first day a seller can give notice of delivery is called the **first notice day**. After that, a trader who is long may be assigned delivery.
+
+Individual traders have no way to take delivery of 1,000 barrels of crude oil, so brokers protect themselves and their clients:
+
+- Most brokers **require retail clients to close or roll** physically delivered positions before first notice day or a set number of days before the last trading day.
+- Brokers can **close positions for you** if you are still holding at their deadline, at whatever price the market offers.
+
+Check your broker's deadlines for each contract you trade.
+
+## What happens at expiration
+
+- **Cash-settled contracts** (such as stock index futures): any position still open when trading ends is closed at the **final settlement price**. Your account is credited or debited the difference, and the position disappears. There is nothing to deliver.
+- **Physically delivered contracts** (such as crude oil, gold and grains): open positions go through the delivery process, with costs and logistics that only commercial firms are set up to handle.
+
+The [Settlement](/futures/settlement/) lesson covers both in detail.
+
+## A warning from 2020
+
+Contracts near expiration can behave in unusual ways, especially when delivery is involved. On **April 20, 2020**, the day before the May 2020 WTI crude oil contract expired, its price fell from $17.73 a barrel to settle at **−$37.63**, according to a CFTC staff report. With storage scarce, holders of long positions who could not take delivery were effectively paying others to take the contracts off their hands.
+
+<Callout type="warn" title="Know your exit date before you enter">
+  Before you open a position, write down the contract month, the last trading day and your broker's deadline. Avoid holding physically delivered contracts into their final days unless you understand delivery.
+</Callout>
+
+## Key takeaways
+
+- Each contract month is a separate contract; tickers combine product code, month code and year.
+- Stock index futures trade quarterly (H, M, U, Z); crude oil lists every month.
+- E-mini S&P 500 futures stop trading at the stock market's open on the third Friday of the contract month.
+- Physically delivered contracts carry delivery risk, and brokers close retail positions before first notice day or their own deadline.
+- Prices near expiration can behave unusually, as the negative crude oil settlement of April 2020 showed.

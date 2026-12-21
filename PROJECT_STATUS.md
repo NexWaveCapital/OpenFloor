@@ -11,8 +11,8 @@ Last updated: 2026-12-21 · Phase 2 (beginner core) in progress · Name: OpenFlo
 | Market Foundations: The economy and the markets | 6 of 6 | Done 2026-12-21 |
 | Stock Trading: Beginner | 10 of 10 | Done 2026-12-21 |
 | Options Trading: Beginner | 12 of 12 | Done 2026-12-21 |
-| Futures Trading: Beginner | 1 of 17 | Next |
-| Risk Management: Risk on every trade | 1 of 5 | Planned |
+| Futures Trading: Beginner | 17 of 17 | Done 2026-12-21 |
+| Risk Management: Risk on every trade | 1 of 5 | Next |
 
 Added on 2026-12-21: 10 Market Foundations lessons (primary and secondary markets; exchanges and market
 participants; retail and institutional traders; market makers; brokers and clearing houses; price
@@ -46,6 +46,15 @@ payoff diagrams, and 15 glossary terms (164 in total). Sources: OCC (equity opti
 disclosure document), the Options Industry Council (pricing, exercise, weeklies, open interest, penny
 increments), FINRA (assignment allocation under Rule 2360) and Cboe (SPX exercise style, settlement and
 trading hours).
+
+Also added on 2026-12-21: the 16 remaining Futures Trading beginner lessons (history of futures markets;
+exchanges and clearing; standardized contracts; futures versus stocks; futures versus options; contract
+specifications; tick size; tick value; point value; notional value; initial and maintenance margin;
+leverage; mark-to-market; expiration; settlement; contract rollover), with two original payoff diagrams and
+29 glossary terms (193 in total). Margin figures are hypothetical throughout, because exchange margins change
+with volatility. Sources: CFTC (futures history, market basics, FCM segregation, the April 2020 WTI report),
+CME Group (rulebook chapter 358, WTI fact card, month codes, equity roll dates, margin education, financial
+safeguards, product anniversaries, history), Japan Exchange Group (Dojima), SIPC and IRS Form 6781.
 
 ## Milestone report: Phase 1, Foundation
 
@@ -134,3 +143,4 @@ tracks.
 | 2026-12-21 | 6 economy lessons complete Market Foundations; glossary at 124 terms with a new Economy category. |
 | 2026-12-21 | Stock Trading beginner track complete (9 lessons); glossary at 149 terms; empty table headers fixed. |
 | 2026-12-21 | Options Trading beginner track complete (11 lessons); glossary at 164 terms. |
+| 2026-12-21 | Futures Trading beginner track complete (16 lessons); glossary at 193 terms. |

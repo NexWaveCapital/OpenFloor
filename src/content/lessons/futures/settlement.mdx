@@ -1,0 +1,97 @@
+---
+title: Settlement
+description: Daily and final settlement prices, how cash-settled contracts such as the E-mini S&P 500 settle to a special opening quotation, and how physical delivery works for contracts like crude oil and gold.
+section: futures
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Distinguish the daily settlement price from the final settlement price.
+  - Explain cash settlement using the E-mini S&P 500 as an example.
+  - Describe physical delivery and why most individual traders avoid it.
+  - Explain why a futures price converges to the underlying price at expiration.
+keyTerms: [settlement, settlement-price, final-settlement-price, special-opening-quotation, cash-settlement, physical-settlement, mark-to-market]
+related: [futures/expiration, futures/mark-to-market, futures/contract-rollover, options/american-and-european-options]
+sources:
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: Financial safeguards
+    publisher: CME Group
+    url: https://www.cmegroup.com/solutions/risk-management/financial-safeguards.html
+---
+
+"Settlement" is used in two ways in futures. **Daily settlement** happens every trading day and moves gains and losses between accounts. **Final settlement** happens once, when a contract expires, and closes out every position that is still open, either with a cash payment or with delivery of the real asset.
+
+## Daily settlement
+
+At the end of each trading day, the exchange publishes a **settlement price** for every contract month. For busy contracts it is usually calculated from trading in a short window near the end of the day; for quiet months it may be derived from more active ones. The settlement price is used to:
+
+- mark every open position to market and move variation margin, as explained in [Mark-to-market](/futures/mark-to-market/);
+- calculate margin requirements;
+- value positions on your account statement.
+
+## Final settlement
+
+When a contract reaches its last trading day, any position still open goes through **final settlement**. How that works depends on the contract's settlement method.
+
+| Feature | Cash settlement | Physical delivery |
+| --- | --- | --- |
+| What happens | A final cash payment based on a reference price | The seller delivers the asset; the buyer pays for it |
+| Examples | E-mini and Micro E-mini stock index futures; CME bitcoin futures | WTI crude oil, gold, corn, Treasury futures, currency futures |
+| What you need | Only cash in your account | Storage, transport or securities accounts, plus the full contract value |
+| Main risk for individual traders | The final price can differ sharply from the previous close | Being caught in delivery you cannot handle |
+
+## Cash settlement: the E-mini S&P 500
+
+The E-mini S&P 500 stops trading at the scheduled open of the stock market on the third Friday of the contract month. Every open position is then settled to a **special opening quotation (SOQ)** of the S&P 500 index, calculated from the **opening prices of the stocks in the index** that day.
+
+Two points catch traders out:
+
+- **The SOQ is not the previous day's close.** It reflects that morning's opening prices, so news overnight or before the open can move it a long way from Thursday's close.
+- **The SOQ is not the first index value you see on screen.** Stocks open at slightly different times, and the SOQ uses each stock's own opening price, so it can differ from the index level shown at 9:30 a.m.
+
+<Example title="Holding an E-mini into final settlement (hypothetical prices)">
+  You are long 1 E-mini S&P 500 from 6,050.00 and do not close it before trading ends on the third Friday. Thursday's settlement price was 6,080.00. Overnight news pushes the market lower, and the SOQ comes in at **6,040.00**.
+
+  - From your entry: 6,040.00 − 6,050.00 = −10 points × $50 = **−$500** overall.
+  - On the final day alone: 6,040.00 − 6,080.00 = −40 points × $50 = **−$2,000** of variation margin, taken from your account.
+
+  You had no chance to exit at a price between Thursday's close and the SOQ, because the contract stopped trading at the open.
+</Example>
+
+Most traders roll or close index futures before the final days, both to avoid this gap risk and because liquidity moves to the next contract.
+
+## Physical delivery
+
+For physically delivered contracts, final settlement means the real thing changes hands.
+
+- **WTI crude oil** is delivered at Cushing, Oklahoma, a major pipeline and storage hub. A buyer who takes delivery needs a way to receive 1,000 barrels per contract there.
+- **Metals** are typically delivered through warehouse receipts for metal held in exchange-approved depositories.
+- **Treasury futures** are settled by delivering eligible Treasury securities, and the seller chooses which eligible security to deliver.
+- **Currency futures** are settled by delivering the currencies themselves.
+
+Delivery involves costs, deadlines and paperwork designed for commercial firms. As covered in [Expiration](/futures/expiration/), brokers generally require individual traders to close or roll physically delivered positions before delivery can begin.
+
+## Why futures prices converge
+
+Before expiration, a futures price can differ from the price of the underlying asset because of interest costs, storage costs, dividends and supply and demand for later delivery. At expiration, that difference has to close:
+
+- For a **cash-settled** contract, the final settlement price is the reference value itself, so the futures price ends exactly at the index's SOQ.
+- For a **physically delivered** contract, if the futures price were well above the cash price at delivery, traders could buy the asset, sell futures and deliver for a profit. That arbitrage pulls the two prices together.
+
+This **convergence** is why hedgers can rely on futures: by expiration, the contract tracks the market it represents.
+
+## Key takeaways
+
+- Daily settlement prices mark positions to market every day; final settlement closes out every open position at expiration.
+- Cash-settled contracts end with a payment based on a reference price; physically delivered contracts end with delivery of the asset.
+- The E-mini S&P 500 settles to a special opening quotation built from each stock's opening price on the third Friday, which can be far from Thursday's close.
+- Physical delivery requires capabilities individual traders do not have, so close or roll before your broker's deadline.
+- Futures prices converge to the underlying price at expiration, which is what makes them reliable hedging tools.

@@ -1,0 +1,112 @@
+---
+title: Notional value
+description: The full market exposure behind a futures contract, how to calculate it in every market, and how to use it to compare positions, measure account leverage and size a simple portfolio hedge.
+section: futures
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate notional value for index, commodity, interest-rate and currency contracts.
+  - Use notional value to compare a futures position with a stock or fund position.
+  - Measure how much exposure an account carries relative to its equity.
+  - Calculate how many index futures would hedge a stock portfolio.
+keyTerms: [notional-value, point-value, leverage, beta, hedger]
+related: [futures/point-value, futures/leverage, futures/futures-versus-stocks, futures/initial-and-maintenance-margin]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+---
+
+When you hold one futures contract, you are exposed to the price of the whole contract, not just the margin you deposited. That full exposure is the **notional value**. It is the honest measure of position size, and the number to compare with your account balance.
+
+## The formula
+
+**Notional value = price × point value × number of contracts**
+
+For a physical commodity, that is the same as price × quantity: one crude oil contract at $70 a barrel controls 1,000 barrels × $70 = $70,000 of oil.
+
+| Contract | Illustrative price | Point value | Notional value per contract |
+| --- | --- | --- | --- |
+| Micro E-mini S&P 500 (MES) | 6,000 | $5 | $30,000 |
+| E-mini S&P 500 (ES) | 6,000 | $50 | $300,000 |
+| Micro E-mini Nasdaq-100 (MNQ) | 21,000 | $2 | $42,000 |
+| E-mini Nasdaq-100 (NQ) | 21,000 | $20 | $420,000 |
+| WTI crude oil (CL) | $70.00 | $1,000 | $70,000 |
+| Gold (GC) | $4,000.0 | $100 | $400,000 |
+| Corn (ZC) | 450 cents | $50 per cent | $22,500 |
+| 10-year Treasury note (ZN) | 110-00 | $1,000 | $110,000 |
+| Euro FX (6E) | 1.1000 | $125,000 | $137,500 |
+| Micro bitcoin (MBT) | $100,000 | $0.10 | $10,000 |
+
+*Prices are round illustrations, not quotes. Notional value changes every time the price moves.*
+
+Two of these deserve a note:
+
+- **Treasury futures** are quoted as a percentage of face value. A price of 110-00 means 110% of the $100,000 face amount, or $110,000.
+- **Euro FX** controls €125,000. At $1.10 per euro, that is $137,500.
+
+## Notional value versus margin
+
+Margin is what you deposit; notional value is what you control. The two can be very far apart.
+
+<Example title="What one E-mini really controls">
+  Buying 1 E-mini S&P 500 at 6,000 requires a margin deposit that is only a fraction of the contract's value, set by the exchange and your broker and changed as markets get calmer or more volatile. But your profit or loss tracks **$300,000** of the index.
+
+  - A 1% move in the index is 60 points × $50 = **$3,000**.
+  - That is 1% of the notional value, whatever the margin was.
+</Example>
+
+This is why the academy uses notional value, not margin, to describe how big a position is.
+
+## Measuring exposure against your account
+
+Divide total notional value by your account equity to see how much exposure you carry for each dollar you have.
+
+<Example title="Exposure in a $25,000 account (illustrative prices)">
+  | Position | Notional value | Exposure ÷ equity | 1% index move |
+  | --- | --- | --- | --- |
+  | 1 MES | $30,000 | 1.2× | $300 (1.2% of the account) |
+  | 3 MES | $90,000 | 3.6× | $900 (3.6%) |
+  | 1 ES | $300,000 | 12× | $3,000 (12%) |
+  | 2 ES | $600,000 | 24× | $6,000 (24%) |
+
+  The last two rows would be allowed by many brokers' margin rules, yet a 4% move against 2 ES would cost almost the whole account.
+</Example>
+
+The [Leverage](/futures/leverage/) lesson builds on this measure.
+
+## Comparing futures with stocks and funds
+
+Notional value lets you compare positions across instruments. One MES contract at 6,000 gives roughly the same exposure as $30,000 of an S&P 500 index fund. One CL contract at $70 has the same dollar sensitivity to oil prices as owning 1,000 barrels. If you think in notional terms, a futures position is no longer an abstract "one contract."
+
+## Using notional value to size a hedge
+
+Hedgers use notional value to decide how many contracts offset a risk they already hold.
+
+<Example title="Hedging a stock portfolio (hypothetical figures)">
+  An investor holds a $600,000 stock portfolio that tends to move 1.1 times as much as the S&P 500 (a beta of 1.1). They want to protect it against a market fall for a few weeks without selling the stocks.
+
+  - Exposure to hedge: $600,000 × 1.1 = $660,000.
+  - Notional value of one ES contract at 6,000: $300,000.
+  - Contracts: $660,000 ÷ $300,000 = 2.2. The investor **sells 2 ES**, or 22 MES for a closer match.
+
+  If the market falls 5%, the portfolio might lose about $33,000 (5.5%), while the short futures gain about $30,000 (2 ES) or $33,000 (22 MES). The hedge is never exact: beta is only an estimate, and the stocks will not track the index perfectly.
+</Example>
+
+A hedge also removes the upside: if the market rises, the futures lose about what the portfolio gains.
+
+## Key takeaways
+
+- Notional value = price × point value × contracts; it is the full exposure of a futures position.
+- Your gains and losses track notional value, not the margin you deposited.
+- Total notional value divided by account equity shows how much exposure you carry.
+- Notional value makes futures comparable with stocks, funds and physical commodities.
+- Hedgers divide the exposure they want to offset by the notional value of one contract.

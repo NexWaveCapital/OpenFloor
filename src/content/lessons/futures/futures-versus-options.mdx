@@ -1,0 +1,110 @@
+---
+title: Futures versus options
+description: Obligation versus right, straight-line versus curved payoffs, margin versus premium, and time decay, plus how options on futures combine the two.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Explain the difference between the obligation in a futures contract and the right in an option.
+  - Compare the payoff of a long futures position with a long call on the same market.
+  - Contrast margin, premium and time decay in the two instruments.
+  - Describe what an option on a futures contract delivers.
+keyTerms: [futures-contract, option, call-option, put-option, premium, theta, options-on-futures, initial-margin]
+related: [options/what-are-options, options/calls-and-puts, futures/futures-versus-stocks, futures/what-are-futures]
+tools: [/tools/option-payoff-calculator/, /tools/futures-contract-calculator/]
+sources:
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+---
+
+Futures and options are both derivatives: their value comes from an underlying asset. Both are standardized, exchange-traded and cleared. But they put very different risks on the trader, and the difference comes down to one word: **obligation**.
+
+## Obligation versus right
+
+- A **futures contract** obliges **both** sides. The buyer must buy and the seller must sell at the agreed price, or close the position before expiration.
+- An **option** gives the **buyer a right**, not an obligation, to buy (a call) or sell (a put) at the strike price. The **seller** of the option takes on the obligation, and is paid a premium for doing so.
+
+| Feature | Futures (long or short) | Option buyer | Option seller |
+| --- | --- | --- | --- |
+| Obligation | Yes, both sides | No, a right only | Yes, if assigned |
+| Money to open | Margin deposit | Pays the full premium | Receives premium, posts margin |
+| Maximum loss | Very large; unlimited for a short | The premium paid | Large; unlimited for an uncovered call |
+| Payoff shape | A straight line | A curve with a floor at the premium | A curve with a ceiling at the premium |
+| Time decay | None | Works against the buyer | Works for the seller |
+| Daily cash settlement | Gains and losses every day | Pays once, up front | Margin can change daily |
+
+## Straight line versus hockey stick
+
+A futures position gains or loses the same amount for every point the market moves, in either direction. A long option limits the loss to the premium, in exchange for a cost that must be overcome before it profits.
+
+The charts below compare a long E-mini S&P 500 futures position with a long call on the same market. Both are worth $50 per index point. The call has a 6,000 strike and costs 100 points ($5,000). Figures are hypothetical and ignore commissions.
+
+<PayoffChart
+  id="fvo-long-futures"
+  title="Long 1 E-mini S&P 500 future at 6,000"
+  legs={[{ kind: 'stock', side: 'long', strike: 6000, premium: 0, quantity: 50 }]}
+  min={5600}
+  max={6400}
+  summary={false}
+  caption="Each one-point move is worth $50, up or down. Breakeven is the 6,000 entry price. There is no premium to recover, and the loss keeps growing the further the index falls."
+/>
+
+<PayoffChart
+  id="fvo-long-call"
+  title="Long 1 call, 6,000 strike, premium 100 points"
+  legs={[{ kind: 'call', side: 'long', strike: 6000, premium: 100, quantity: 0.5 }]}
+  min={5600}
+  max={6400}
+  caption="The loss is capped at the $5,000 premium. The call breaks even at 6,100, the strike plus the premium."
+/>
+
+<Example title="Four outcomes at expiration">
+  | Index at expiration | Long futures from 6,000 | Long 6,000 call (paid 100) |
+  | --- | --- | --- |
+  | 5,800 | −200 points = **−$10,000** | Expires worthless = **−$5,000** |
+  | 6,000 | 0 | **−$5,000** |
+  | 6,100 | +100 points = **+$5,000** | Breakeven = **$0** |
+  | 6,300 | +300 points = **+$15,000** | 300 − 100 = 200 points = **+$10,000** |
+
+  The future does better when the market moves up strongly or a little; the call does better when the market falls far. You pay for the call's protection with the premium, whatever happens.
+</Example>
+
+## Margin versus premium
+
+- **Futures:** both buyer and seller post margin, a deposit that stays yours. Gains and losses are settled in cash every day.
+- **Option buyer:** pays the premium in full when buying. There is no margin call, because the most you can lose is what you paid.
+- **Option seller:** receives the premium, but must post margin because the potential loss is much larger.
+
+## Time decay
+
+A futures contract has **no time decay**. If the underlying and interest rates stay the same, the futures price drifts only slowly toward the spot price as expiration approaches.
+
+An option is made of intrinsic value plus **extrinsic (time) value**, and the time value shrinks toward zero by expiration. Every day an option buyer waits costs money if nothing happens. This decay is measured by **theta**, covered in the options track.
+
+## Options on futures
+
+Many futures markets also list **options on futures**. Instead of 100 shares, the underlying is one futures contract.
+
+- Exercising a call on a futures contract generally gives you a **long futures position** at the strike price; exercising a put gives you a **short futures position**. Some options on futures settle in cash instead, so check the contract terms.
+- The option's value per point matches the underlying future. An option on the E-mini S&P 500 is worth $50 per index point, not $100 per point like an option on 100 shares.
+- Option and futures expirations do not always fall on the same day, so read both sets of specifications.
+
+<Callout type="warn" title="Exercise means leverage">
+  Exercising or being assigned on an option on futures leaves you with a leveraged futures position that is marked to market from that day on. Make sure your account can carry it, or close the option before expiration.
+</Callout>
+
+## Key takeaways
+
+- Futures oblige both sides; options give the buyer a right and the seller an obligation.
+- A futures position has a straight-line payoff; a long option's loss is capped at the premium, at the cost of that premium.
+- Futures use margin and daily settlement; option buyers pay the full premium up front.
+- Futures have no time decay; options lose time value as expiration nears.
+- Options on futures deliver a futures position, so exercise or assignment creates a leveraged position.
