@@ -16,12 +16,13 @@ sourced page; the rest of the syllabus is visible on the site as "In development
 - Full syllabus as data; 7 starter lessons; 3 calculators; 10 learning paths; 88 glossary terms.
 - Quality gates: type check, unit tests, link checker, CI; Development builds hidden from search engines.
 
-## Phase 2: Go live on Development, beginner core (content done 2026-12-21; hosting waits on a decision)
+## Phase 2: Go live on Development, beginner core (done 2026-12-21)
 
 Goal: a beginner can finish a complete first pass through markets, stocks, options and futures.
 
 - Hosting: Cloudflare Pages, DNS at Hostinger (decided 2026-12-21). Development builds from `develop` in the
-  `openfloor-dev` project at `dev.openfloor.nexwavecapital.net`; Production project `openfloor` waits for launch.
+  `openfloor-dev` project at `dev.openfloor.nexwavecapital.net`. First Production release approved and
+  published 2026-12-21 at `openfloor.nexwavecapital.net` (project `openfloor`).
 - Done: Market Foundations, all 19 topics.
 - Done: Stock Trading, Beginner, all 10 topics.
 - Done: Options Trading, Beginner, all 12 topics.
@@ -74,7 +75,8 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Legal review of disclaimers and positioning; trademark search on the chosen name.
 - Full accessibility audit (keyboard, screen reader, contrast) and performance budget.
 - Decision on privacy-respecting, cookieless analytics (or none).
-- Production on `openfloor.nexwavecapital.net` after the owner's approval.
+- Production has run at `openfloor.nexwavecapital.net` since 2026-12-21 (first release, owner-approved); this phase
+  finishes the checks above before the academy is promoted.
 
 ## Phase 9: Global reach
 

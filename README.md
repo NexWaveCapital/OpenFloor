@@ -34,7 +34,7 @@ npm run dev        # http://localhost:4321
 | | Development | Production |
 | --- | --- | --- |
 | Branch | `develop` | `main` |
-| Address | `dev.openfloor.nexwavecapital.net` | `openfloor.nexwavecapital.net` (at launch) |
+| Address | `dev.openfloor.nexwavecapital.net` | `openfloor.nexwavecapital.net` |
 | `DEPLOY_ENV` | `development` | `production` |
 
 Features go to `develop` through pull requests. `main` changes only by a pull request from `develop` that the

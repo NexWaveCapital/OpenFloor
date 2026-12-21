@@ -36,7 +36,7 @@ jobs:
       - name: Build (Production settings)
         run: npm run build
         env:
-          SITE_URL: https://nexwavecapital.net
+          SITE_URL: https://openfloor.nexwavecapital.net
           DEPLOY_ENV: production
       - name: Internal links
         run: npm run check:links

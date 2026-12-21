@@ -1,6 +1,22 @@
 # Project status
 
-Last updated: 2026-12-21 · Phase 4 (technical analysis, Stocks and Futures Intermediate) complete; Phase 5 next · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-21 · Phase 4 complete and released to Production; Phase 5 next · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 1 (2026-12-21)
+
+The product owner approved the first Production release on 2026-12-21: the Phase 1 to 4 work (157 lessons
+across 157 of 259 syllabus topics, 328 glossary terms, 787 tests) moved from `develop` to `main` by pull
+request.
+
+| | Development | Production |
+| --- | --- | --- |
+| Address | `https://dev.openfloor.nexwavecapital.net` | `https://openfloor.nexwavecapital.net` |
+| Cloudflare Pages project | `openfloor-dev` (builds `develop`) | `openfloor` (builds `main`) |
+| Pages address | `https://openfloor-dev.pages.dev` | `https://openfloor-54v.pages.dev` |
+| Hostinger record | CNAME `dev.openfloor` → `openfloor-dev.pages.dev` | CNAME `openfloor` → `openfloor-54v.pages.dev` |
+
+From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
+A trademark search on the name before wider promotion is still advised (Phase 8).
 
 ## Milestone report: Phase 4, technical analysis and futures market structure (complete 2026-12-21)
 
