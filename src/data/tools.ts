@@ -28,6 +28,14 @@ export const tools: Tool[] = [
     markets: ['Options'],
   },
   {
+    title: 'Option pricing and Greeks calculator',
+    href: '/tools/option-pricing-calculator/',
+    summary: 'Price a call or put with the Black-Scholes model and see its delta, gamma, theta, vega and rho.',
+    icon: 'scale',
+    tone: 'options',
+    markets: ['Options'],
+  },
+  {
     title: 'Futures contract calculator',
     href: '/tools/futures-contract-calculator/',
     summary: 'Ticks, points, dollar P&L and notional value for common futures contracts.',
