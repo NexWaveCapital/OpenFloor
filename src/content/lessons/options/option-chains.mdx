@@ -1,0 +1,92 @@
+---
+title: Option chains
+description: How to read an option chain, the table of every strike and expiration for an underlying, what each column means, how to spot liquid contracts, and how to turn a row into a well-priced order.
+section: options
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Navigate an option chain by expiration, strike and type.
+  - Explain the bid, ask, last, volume and open interest columns.
+  - Calculate the mid price and the spread as a percentage of the option's price.
+  - Use the chain to choose a liquid contract and price a limit order.
+keyTerms: [option-chain, bid, ask, mid-price, volume, open-interest, implied-volatility, delta, in-the-money]
+related: [options/bid-ask-and-open-interest, options/strike-price, options/expiration, options/itm-atm-and-otm]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: General Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/general-information
+  - title: "Open Interest: Why It Matters"
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/news/open-interest-why-it-matters
+  - title: Order Types
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/stocks/order-types
+---
+
+An **option chain** (or options board) lists every option available on an underlying: each expiration, each strike, calls and puts, with their prices and activity. It is where every options trade starts. Chains look dense at first, but they follow a simple layout, and a few columns tell you most of what you need.
+
+## The layout
+
+Most platforms show one expiration at a time, chosen from a row of dates or tabs. Within it:
+
+- **Strikes** run down the middle, lowest at the top.
+- **Calls** are on the left, **puts** on the right. (Some platforms show calls above puts instead.)
+- **In-the-money** options are usually shaded: calls with strikes below the stock price, puts with strikes above it.
+
+Here is a simplified chain for stock XYZ at **$100.00**, 30 days to expiration. All numbers are hypothetical.
+
+| Call bid | Call ask | Call vol | Call OI | **Strike** | Put bid | Put ask | Put vol | Put OI |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 10.90 | 11.30 | 42 | 1,850 | **90** | 0.80 | 0.86 | 310 | 6,420 |
+| 6.30 | 6.50 | 215 | 4,120 | **95** | 1.30 | 1.36 | 1,180 | 9,870 |
+| 3.05 | 3.15 | 2,940 | 12,300 | **100** | 2.95 | 3.05 | 2,410 | 10,950 |
+| 1.17 | 1.23 | 3,310 | 15,600 | **105** | 6.05 | 6.30 | 160 | 2,240 |
+| 0.38 | 0.42 | 1,720 | 11,040 | **110** | 10.20 | 10.60 | 25 | 640 |
+
+## The columns
+
+- **Bid:** the highest price someone is currently willing to pay. If you sell at the market, you receive about this.
+- **Ask:** the lowest price someone is currently willing to sell at. If you buy at the market, you pay about this.
+- **Last:** the price of the most recent trade, which may be minutes or hours old in a quiet contract. Do not rely on it to price an order.
+- **Volume:** contracts traded so far today.
+- **Open interest (OI):** contracts still open from previous days. The Options Industry Council (OIC) notes that OCC calculates it after the day's trades are cleared, so it updates once a day.
+- **Implied volatility (IV)** and **delta** are shown on many platforms. They are covered in the intermediate track.
+
+The [bid, ask and open interest lesson](/options/bid-ask-and-open-interest/) goes deeper into the last two concepts.
+
+## Reading the example
+
+<Example title="What the chain tells you">
+  - **The 105 call** is out of the money, bid $1.17 and offered at $1.23. Its mid price is (1.17 + 1.23) ÷ 2 = **$1.20**. The spread is $0.06, or 5% of the mid: reasonably tight. Volume of 3,310 and open interest of 15,600 show it is actively traded.
+  - **The 110 put** is in the money by $10. It is bid $10.20 and offered at $10.60, a $0.40 spread. With only 25 contracts traded today and 640 open, it is much less liquid. Expect to give up more of that spread to get filled.
+  - **The 95 put** has more open interest than the 95 call. That shows where positions sit, not which way the market will go. OIC notes that open interest indicates neither a bullish nor a bearish outlook: every open contract has both a buyer and a seller.
+</Example>
+
+### A quick check on consistency
+
+Calls and puts on the same strike and expiration are linked. For the at-the-money 100 strike here, the call and put trade at similar prices. For other strikes, the gap between call and put prices is close to the gap between the stock price and the strike: the 95 call (mid $6.40) minus the 95 put (mid $1.33) is about $5.07, close to $100 − $95 = $5. That relationship, called put-call parity, is covered in the intermediate track. A chain where it is badly out of line usually means stale quotes, an adjusted contract, or an upcoming dividend.
+
+## From a row to an order
+
+1. **Pick the expiration** that gives your idea enough time.
+2. **Pick the strike** that matches your target and risk budget, as in the [strike price lesson](/options/strike-price/).
+3. **Check liquidity:** a spread that is small relative to the price, plus meaningful volume or open interest.
+4. **Use a limit order.** Start at or near the mid price. If it does not fill, move it a cent or two toward the ask (when buying) or the bid (when selling), rather than sending a market order.
+
+<Example title="Pricing the order">
+  You want one 105 call. Bid $1.17, ask $1.23. A market order would likely pay $1.23. You place a limit order at $1.20. If it fills, you saved $3 versus the ask on a $120 position, 2.5%. If it does not fill within a minute or two, you might raise it to $1.21.
+</Example>
+
+<Callout type="warn" title="Wide spreads are a cost you pay twice">
+  On a contract bid $0.80 and offered at $1.20, the spread is 40% of the mid price. Buy at the ask and you would need the bid to rise 50%, from $0.80 to $1.20, just to sell at your entry price. Avoid contracts like that unless you have a strong reason.
+</Callout>
+
+## Key takeaways
+
+- An option chain lists every strike and expiration, with calls on one side and puts on the other.
+- Bid and ask are what you can sell and buy at now; last can be stale.
+- Volume counts today's trades; open interest counts contracts still open and updates once a day.
+- Liquid contracts have tight spreads relative to their price and meaningful volume or open interest.
+- Price option orders with limit orders near the mid, not market orders.

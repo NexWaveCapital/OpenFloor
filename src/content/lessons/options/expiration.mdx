@@ -1,0 +1,105 @@
+---
+title: Expiration
+description: Monthly, weekly and daily expirations, what happens step by step on expiration day, automatic exercise of in-the-money options, pin risk, and how to choose an expiration date for a trade.
+section: options
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Describe monthly, weekly and daily expiration cycles.
+  - Walk through what happens to an option on expiration day and after the close.
+  - Explain exercise by exception and why you should still give instructions.
+  - Explain pin risk and after-hours risk for short options.
+  - Weigh cost against time when choosing an expiration.
+keyTerms: [expiration, weekly-options, exercise-by-exception, pin-risk, theta, extrinsic-value, assignment]
+related: [options/premium, options/intrinsic-and-extrinsic-value, options/exercise-and-assignment, options/american-and-european-options]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Equity Options Product Specifications
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications
+  - title: Weekly Options (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/weekly-options
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+  - title: S&P 500 Index Options
+    publisher: Cboe Global Markets
+    url: https://www.cboe.com/tradable-products/sp-500/spx-options
+---
+
+Every option has a deadline. After the **expiration date** the contract no longer exists: it has either been exercised, been closed, or expired worthless. That deadline is why options lose value with time, why they can be so cheap, and why expiration day needs careful handling.
+
+## Expiration cycles
+
+Options on the same underlying are listed with many expiration dates at once:
+
+- **Monthly (standard) options.** OCC's specifications state that monthly equity options expire on the **third Friday** of the expiration month.
+- **Weekly options.** For many popular stocks, ETFs and indexes, exchanges also list weekly options. According to the Options Industry Council (OIC), they are listed on a Thursday and in most cases expire the following Friday, and exchanges can list up to five consecutive weekly expirations for selected securities. Weeklies are not listed for the week of a standard monthly expiration.
+- **Daily expirations.** Some index products offer even more frequent expirations; Cboe, for example, lists standard, weekly and daily expirations for options on the S&P 500 index. Options traded on their final day are often called **zero days to expiration (0DTE)**.
+- **Longer-dated options**, with expirations a year or more away, are also listed for many large stocks and ETFs.
+
+When an expiration falls on an exchange holiday, the schedule shifts, typically to the previous business day.
+
+## Expiration day, step by step
+
+For a standard U.S. equity option expiring on a Friday:
+
+1. **Trading.** The option trades during regular hours, 9:30 a.m. to 4:00 p.m. ET, for the last time. Some broad-based index and ETF options trade until 4:15 p.m. ET.
+2. **The close.** After trading ends, the option is either in the money or out of the money based on the underlying's price.
+3. **Exercise decisions.** Holders can still submit exercise instructions after the close. OIC notes that the exchanges' cut-off for exercise notices is 4:30 p.m. Central Time (5:30 p.m. ET), and most brokers set an earlier cut-off for their customers.
+4. **Exercise by exception.** Expiring options that are **$0.01 or more in the money** are generally exercised automatically by OCC unless the holder's firm instructs otherwise.
+5. **Assignment.** Exercises are assigned to sellers, and the resulting stock trades settle on the next business day.
+
+<Callout type="warn" title="Automatic is not guaranteed">
+  OIC warns that exercise by exception is an administrative procedure, not a promise. Give your broker explicit instructions, or close the position before the end of trading, if you want a particular outcome. Your broker may also close positions on its own if you lack the cash or margin to exercise.
+</Callout>
+
+## The two expiration-day risks for sellers
+
+### Pin risk
+
+When the stock closes very near the strike, a seller cannot be sure whether the option will be exercised. That uncertainty is **pin risk**.
+
+<Example title="Pinned at the strike">
+  You are short one 50 call. XYZ closes at exactly $50.02 on expiration Friday. By exception, the call would be exercised, and you would be assigned and become short 100 shares. But the holder could choose not to exercise, and you will not know for certain until the weekend or Monday morning. If XYZ opens at $53 on Monday and you were assigned, you are short 100 shares with an immediate $300 loss that you never chose to take.
+</Example>
+
+### After-hours moves
+
+Underlying shares can keep trading after the 4:00 p.m. close, and holders can decide whether to exercise using news that arrives after the option stopped trading. An option that closed slightly out of the money can be exercised if the stock jumps after hours. Short-option sellers can protect themselves by buying back short options that are near the money before the close on expiration day.
+
+## Time and value
+
+An option's premium has two parts: intrinsic value and time value. OIC notes that as expiration approaches, time value erodes for both calls and puts, most noticeably for at-the-money options. In the final days, that decay can be rapid.
+
+<Example title="The same strike, different expirations">
+  XYZ is at $100. Hypothetical prices for the 100 call:
+
+  | Expiration | Premium | Premium per day of life |
+  | --- | --- | --- |
+  | 7 days | $1.45 | about $0.21 |
+  | 30 days | $3.10 | about $0.10 |
+  | 90 days | $5.40 | about $0.06 |
+
+  The 90-day option costs more in total, but much less per day of time you are buying. The 7-day option is cheap in dollars but will lose its value quickly if XYZ does not move soon.
+</Example>
+
+## Choosing an expiration
+
+- **Give the trade time to work.** Pick an expiration comfortably beyond the date you expect the move, so a delay does not sink the trade.
+- **Know the calendar.** Earnings releases and other scheduled events before expiration can move the stock and the option's price sharply.
+- **Shorter is not cheaper per day.** Very short-dated options cost little, but most of their value can disappear within hours. They demand precise timing.
+- **Plan your exit before expiration day.** Most traders close options before the last day to avoid exercise, assignment and pin risk.
+
+## Key takeaways
+
+- Monthly equity options expire on the third Friday; many products also have weekly and, for some indexes, daily expirations.
+- On expiration day, options stop trading at the close; holders have until their broker's cut-off to give exercise instructions.
+- Options $0.01 or more in the money are generally exercised automatically, but you should still give instructions.
+- Sellers face pin risk and after-hours risk; closing near-the-money short options before expiration avoids both.
+- Time value decays as expiration approaches, fastest for at-the-money options near the end.

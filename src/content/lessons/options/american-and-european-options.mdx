@@ -1,0 +1,91 @@
+---
+title: American and European options
+description: The difference between American-style and European-style exercise, which products use each, how cash settlement and AM or PM settlement work for index options, and what the style means for traders and sellers.
+section: options
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Define American-style and European-style exercise.
+  - Identify which common products use each style and settlement method.
+  - Explain AM and PM settlement for index options and the risk of the settlement price.
+  - Explain why the exercise style matters most to option sellers.
+keyTerms: [american-style-option, european-style-option, cash-settlement, physical-settlement, early-assignment, expiration]
+related: [options/exercise-and-assignment, options/expiration, options/what-are-options, options/option-chains]
+sources:
+  - title: S&P 500 Index Options
+    publisher: Cboe Global Markets
+    url: https://www.cboe.com/tradable-products/sp-500/spx-options
+  - title: S&P 500 Index Options Product Specification
+    publisher: Cboe Global Markets
+    url: https://www.cboe.com/tradable_products/sp_500/spx_options/specifications/
+  - title: Equity Options Product Specifications
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications
+  - title: Weekly Options (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/weekly-options
+---
+
+The names have nothing to do with geography. **American-style** and **European-style** describe *when* an option can be exercised. Both styles trade in the United States, and the difference matters most to anyone who sells options.
+
+## The two styles
+
+- **American-style:** the holder can exercise on any business day up to and including the expiration date. OCC's specifications describe standard U.S. equity options this way.
+- **European-style:** the holder can exercise only at expiration. Cboe describes its S&P 500 index (SPX) options as exercisable only at expiration, which, in its words, eliminates early assignment risk.
+
+## Which products use which
+
+| Product | Exercise style | Settlement |
+| --- | --- | --- |
+| Options on individual U.S. stocks | American | Physical: 100 shares per contract |
+| Options on ETFs | American | Physical: ETF shares |
+| Weekly stock and ETF options | American | Physical |
+| Many broad-based index options, such as SPX | European | Cash |
+
+The Options Industry Council notes that weekly options on stocks and ETFs are physically settled and American-style, while index weeklies vary by product and are mostly cash settled. Always check the specifications of the exact product you trade, because similar-sounding products can differ.
+
+## Cash settlement
+
+When a cash-settled option is exercised, no shares change hands. The holder receives, and the writer pays, the difference between the strike and the official settlement value, times the multiplier.
+
+<Example title="A cash-settled index call">
+  You hold one index call with a strike of 6,000 and a $100 multiplier. The settlement value at expiration is 6,045.
+
+  - Cash received: (6,045 − 6,000) × $100 = **$4,500**.
+  - If the settlement value were 5,990, the call would expire worthless and no cash would change hands.
+</Example>
+
+Cash settlement is convenient for index products, where delivering hundreds of different stocks would be impractical.
+
+## AM and PM settlement
+
+Index options also differ in **when** the settlement value is calculated:
+
+- **PM-settled** options use a value based on closing prices on the expiration day. They usually trade right up to the close of that day. Cboe states that SPX Weeklys (SPXW) stop trading at 4:00 p.m. ET on their expiration day.
+- **AM-settled** options use a value calculated from opening prices on the expiration day. Their last trading day is usually the previous business day. Cboe states that trading in standard SPX options ordinarily ceases on the business day, usually a Thursday, before the expiration day's settlement value is calculated.
+
+<Callout type="warn" title="The overnight gap in AM settlement">
+  With AM-settled options, the last trade happens the afternoon before the settlement value is set. News overnight, or unusual opening prices, can move the settlement value well away from where the option last traded, and you cannot trade out of the position in between. Know which settlement your contract uses before holding it into expiration.
+</Callout>
+
+Cboe offers both AM- and PM-settled versions of S&P 500 options, as well as standard, weekly and daily expirations, so the same underlying index can come with very different expiration mechanics.
+
+## Why style matters, mostly to sellers
+
+**For buyers**, the difference is small in practice. Most buyers close options by selling them rather than exercising, and selling captures extrinsic value that early exercise would throw away. An American-style option is worth at least as much as an otherwise identical European one, because it offers everything the European option does plus the right to exercise early.
+
+**For sellers**, the difference can be large:
+
+- An American-style short option can be **assigned early**, at any time, especially when deep in the money or before an ex-dividend date. A spread can be broken overnight.
+- A European-style short option can be assigned only at expiration, which removes that uncertainty during the life of the trade.
+
+Cash-settled European options also avoid the risk of ending up with an unwanted stock position after assignment. That is one reason many traders who sell index options prefer cash-settled European products.
+
+## Key takeaways
+
+- American-style options can be exercised any business day through expiration; European-style only at expiration.
+- U.S. stock and ETF options are American-style and physically settled; many broad index options such as SPX are European-style and cash-settled.
+- Cash settlement pays the difference between strike and settlement value times the multiplier.
+- AM-settled options stop trading the day before their settlement value is set from opening prices; PM-settled options trade through the expiration day.
+- The style matters most for sellers, who face early assignment only with American-style options.

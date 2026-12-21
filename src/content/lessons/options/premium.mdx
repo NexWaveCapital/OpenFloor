@@ -1,0 +1,96 @@
+---
+title: Premium
+description: How option premiums are quoted and paid, the six factors that set them, and how to think about a premium as the price of a bet, with worked examples of costs, quoting increments and breakevens.
+section: options
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Convert a quoted premium into the cost of a contract.
+  - List the six factors that affect an option's premium and the direction of each effect.
+  - Explain what the premium means for the buyer's and seller's maximum outcomes.
+  - Account for spreads, commissions and fees in the true cost of a trade.
+keyTerms: [premium, contract-multiplier, intrinsic-value, extrinsic-value, implied-volatility, spread, breakeven]
+related: [options/intrinsic-and-extrinsic-value, options/bid-ask-and-open-interest, options/expiration, options/strike-price]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+  - title: Options Basics
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-basics
+  - title: General Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/general-information
+  - title: Equity Options Product Specifications
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications
+---
+
+The **premium** is the price of an option. The buyer pays it and the seller receives it, up front, when the trade is made. It is the most visible number in options trading and the one beginners misread most often, usually by forgetting the multiplier.
+
+## Quoting and paying
+
+Premiums are quoted **per share**, in dollars. OCC's specifications describe equity option premiums as quoted in points, where one point equals $100, because a standard contract covers 100 shares.
+
+<Example title="From quote to cost">
+  - A premium of **$2.35** costs 2.35 × 100 = **$235** per contract.
+  - Five contracts at $2.35 cost **$1,175**.
+  - A premium of **$0.08** costs **$8** per contract: cheap, but still a real amount at risk.
+</Example>
+
+### Price increments
+
+Option prices move in minimum steps. Under the program that began as a pilot in 2007, many heavily traded options are quoted in **$0.01** steps when priced below $3 and **$0.05** steps above. Other options trade in wider steps. The step size sets the narrowest possible bid-ask spread.
+
+## What the premium means for each side
+
+- **Buyer:** the premium is the **maximum loss** on a long option. It is also the hurdle the option must clear to make money at expiration, which is why it appears in the breakeven (strike + premium for a call, strike − premium for a put).
+- **Seller:** the premium is the **maximum gain** on a short option. The seller keeps all of it only if the option expires worthless or is bought back for nothing.
+
+## The six things that set the premium
+
+The Options Industry Council (OIC) lists six factors. The first four do most of the work.
+
+| Factor | Effect on calls | Effect on puts |
+| --- | --- | --- |
+| Underlying price rises | Up | Down |
+| Strike further in the money | Up | Up |
+| More time to expiration | Usually up | Usually up |
+| Higher implied volatility | Up | Up |
+| Higher interest rates | Small rise | Small fall |
+| Larger expected dividends | Small fall | Small rise |
+
+- **Underlying price and strike** decide how much the option is worth if exercised now, its **intrinsic value**.
+- **Time and volatility** decide how much extra buyers will pay for the chance of a bigger move before expiration, its **extrinsic (time) value**. OIC notes that higher volatility raises premiums for both calls and puts, most noticeably for at-the-money options.
+- **Interest rates and dividends** reflect the cost of carrying the shares and have small effects for most short-dated equity options.
+
+The [intrinsic and extrinsic value lesson](/options/intrinsic-and-extrinsic-value/) splits the premium into those two parts.
+
+<Example title="Why the same option gets pricier before earnings">
+  XYZ trades at $100 a week before an earnings release. The market expects a big move either way, so the 100 call costs $4.20. The day after the release, XYZ is still at $100 but the uncertainty is gone, and the same call trades at $2.60. Nothing about the strike or the stock price changed; implied volatility fell. Buyers who paid for that uncertainty lost 38% overnight.
+</Example>
+
+## The full cost of a trade
+
+The premium is not the only cost:
+
+- **The bid-ask spread.** You usually buy near the ask and sell near the bid. On an option bid at $2.30 and offered at $2.40, crossing the spread both ways costs $0.10 per share, or $10 per contract, about 4% of the premium.
+- **Commissions and fees.** Brokers may charge per contract, and regulatory and exchange fees apply. These add up quickly when you trade many contracts.
+
+<Example title="Breakeven after costs">
+  You buy a 105 call for $2.40 (the ask) and pay $0.65 per contract in commission and fees. Your cost is $240.65, so at expiration you need XYZ above 105 + 2.4065 ≈ **$107.41** to break even, and slightly higher if you sell before expiration and pay commission again.
+</Example>
+
+<Callout title="Think of the premium as the price of a probability">
+  A premium is what the market charges for a particular chance of a particular payoff. Low premiums are not bargains and high premiums are not rip-offs by themselves; they reflect how likely, and how large, a payoff the market expects. Your edge, if any, comes from disagreeing with that price for good reasons.
+</Callout>
+
+## Key takeaways
+
+- Premiums are quoted per share; multiply by 100 for a standard contract.
+- For buyers the premium is the maximum loss; for sellers it is the maximum gain.
+- The premium depends on the underlying price, strike, time, implied volatility, interest rates and dividends.
+- Premium = intrinsic value + extrinsic value; time and volatility drive the extrinsic part.
+- Count spreads, commissions and fees in your breakeven.

@@ -10,8 +10,8 @@ Last updated: 2026-12-21 · Phase 2 (beginner core) in progress · Name: OpenFlo
 | Market Foundations: Orders, prices and liquidity | 7 of 7 | Done 2026-12-21 |
 | Market Foundations: The economy and the markets | 6 of 6 | Done 2026-12-21 |
 | Stock Trading: Beginner | 10 of 10 | Done 2026-12-21 |
-| Options Trading: Beginner | 1 of 12 | Next |
-| Futures Trading: Beginner | 1 of 17 | Planned |
+| Options Trading: Beginner | 12 of 12 | Done 2026-12-21 |
+| Futures Trading: Beginner | 1 of 17 | Next |
 | Risk Management: Risk on every trade | 1 of 5 | Planned |
 
 Added on 2026-12-21: 10 Market Foundations lessons (primary and secondary markets; exchanges and market
@@ -38,6 +38,14 @@ and its $25,000 minimum from June 4, 2026 (firms may transition through October 
 Investor.gov bulletins (IPOs, SPACs, ETFs, Regulation SHO, order types, ex-dividend dates, extended hours,
 microcap risk, listing standards), FINRA (corporate actions, order types, non-traditional ETFs, intraday
 margin), the IRS (capital gains holding periods) and S&P Dow Jones Indices (index weighting).
+
+Also added on 2026-12-21: the 11 remaining Options Trading beginner lessons (calls and puts; option buyers and
+sellers; strike price; expiration; premium; intrinsic and extrinsic value; ITM, ATM and OTM; exercise and
+assignment; American and European options; option chains; bid, ask and open interest), with four original
+payoff diagrams, and 15 glossary terms (164 in total). Sources: OCC (equity option specifications, the options
+disclosure document), the Options Industry Council (pricing, exercise, weeklies, open interest, penny
+increments), FINRA (assignment allocation under Rule 2360) and Cboe (SPX exercise style, settlement and
+trading hours).
 
 ## Milestone report: Phase 1, Foundation
 
@@ -125,3 +133,4 @@ tracks.
 | 2026-12-21 | 10 Market Foundations lessons, 12 glossary terms; hubs list lessons in syllabus order. |
 | 2026-12-21 | 6 economy lessons complete Market Foundations; glossary at 124 terms with a new Economy category. |
 | 2026-12-21 | Stock Trading beginner track complete (9 lessons); glossary at 149 terms; empty table headers fixed. |
+| 2026-12-21 | Options Trading beginner track complete (11 lessons); glossary at 164 terms. |

@@ -1,0 +1,96 @@
+---
+title: ITM, ATM and OTM
+description: What in the money, at the money and out of the money mean for calls and puts, how moneyness changes an option's behavior, cost and odds, and why it decides what happens at expiration.
+section: options
+level: beginner
+minutes: 8
+published: 2026-12-21
+objectives:
+  - Classify any call or put as in, at or out of the money.
+  - Explain how moneyness affects an option's cost, sensitivity to the stock and chance of expiring worthless.
+  - Explain how moneyness at the close on expiration day decides exercise by exception.
+keyTerms: [in-the-money, at-the-money, out-of-the-money, intrinsic-value, extrinsic-value, delta, exercise-by-exception]
+related: [options/intrinsic-and-extrinsic-value, options/strike-price, options/expiration, options/option-chains]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+  - title: Option Price Behavior (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/option-price-behavior
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+---
+
+Traders describe where an option's strike sits relative to the current price with three short labels: **in the money (ITM)**, **at the money (ATM)** and **out of the money (OTM)**. Together they are called **moneyness**. These labels are shorthand for how an option will behave, what it costs and what happens to it at expiration.
+
+## The definitions
+
+| Moneyness | Call | Put |
+| --- | --- | --- |
+| **In the money** | Stock price above the strike | Stock price below the strike |
+| **At the money** | Stock price at (or very near) the strike | Stock price at (or very near) the strike |
+| **Out of the money** | Stock price below the strike | Stock price above the strike |
+
+The Options Industry Council notes that any option with at least $0.01 of intrinsic value is technically in the money. In practice, traders call the strike closest to the current price "at the money" and those just beside it "near the money".
+
+<Example title="One stock, many labels">
+  XYZ trades at **$100**.
+
+  - 90 call: **ITM** by $10. 90 put: **OTM**.
+  - 100 call and 100 put: both **ATM**.
+  - 110 call: **OTM**. 110 put: **ITM** by $10.
+
+  For any strike, the call and the put sit on opposite sides: when one is in the money, the other is out of the money.
+</Example>
+
+Moneyness changes constantly. A call that is OTM this morning can be ITM by the afternoon if the stock rallies.
+
+## How moneyness changes behavior
+
+| Feature | Deep ITM | ATM | Far OTM |
+| --- | --- | --- | --- |
+| Premium | Highest | Moderate | Lowest |
+| Made of | Mostly intrinsic value | All extrinsic value | All extrinsic value |
+| Moves with the stock | Almost one-for-one | About half as much | Very little, at first |
+| Chance of expiring worthless | Low | About even | High |
+| Percentage swings in the option's price | Smallest | Large | Largest |
+
+The third row is captured by the Greek **delta**. OIC notes that a deep in-the-money option can have a delta close to 1.00 (or −1.00 for puts) and move very close to one-for-one with the stock. At-the-money options typically have deltas near 0.50 in size, and far out-of-the-money options deltas near zero. The intermediate track covers delta in depth.
+
+<Example title="The same $2 move, three calls">
+  XYZ rises from $100 to $102 the next day. Approximate changes in three calls:
+
+  - 85 call (deep ITM), delta about 0.95: from $15.30 to about $17.20, **+12%**.
+  - 100 call (ATM), delta about 0.52: from $3.10 to about $4.15, **+34%**.
+  - 115 call (far OTM), delta about 0.08: from $0.15 to about $0.30, **+100%**.
+
+  The far OTM call doubled, but it gained only $15 per contract; the deep ITM call gained $190.
+</Example>
+
+## Moneyness at expiration
+
+At expiration, moneyness decides everything:
+
+- **OTM options** expire worthless. Buyers lose the premium; sellers keep it.
+- **ITM options** are worth their intrinsic value, and those **$0.01 or more in the money** are generally exercised automatically under OCC's exercise-by-exception procedure, unless instructions are given otherwise.
+- **ATM options** at the close are the hardest case for sellers, who may or may not be assigned. The [expiration lesson](/options/expiration/) explains this pin risk.
+
+<Callout type="warn" title="Automatic exercise can surprise you">
+  A long call that finishes just $0.05 in the money will usually be exercised, buying 100 shares per contract. If you do not have the cash or margin for the shares, or do not want them, close the option before the end of trading on expiration day, or tell your broker not to exercise.
+</Callout>
+
+## Which moneyness to trade?
+
+- **ITM options** suit traders who want stock-like exposure with less capital and a defined maximum loss.
+- **ATM options** respond strongly to the stock and to volatility, and have the most time value to gain or lose.
+- **OTM options** are cheap, high-risk bets on large moves, or premium-collection opportunities for sellers who accept the tail risk.
+
+## Key takeaways
+
+- Calls are ITM when the stock is above the strike; puts are ITM when it is below.
+- ATM options have the most extrinsic value; deep ITM options are mostly intrinsic value.
+- Deep ITM options move almost one-for-one with the stock; far OTM options move little in dollars but a lot in percentage terms.
+- At expiration, OTM options expire worthless and options $0.01 or more ITM are generally exercised automatically.

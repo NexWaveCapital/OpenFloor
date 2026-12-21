@@ -1,0 +1,105 @@
+---
+title: Intrinsic and extrinsic value
+description: How every option premium splits into intrinsic value and extrinsic (time) value, how to calculate each for calls and puts, where extrinsic value is largest, and why selling an option usually beats exercising it early.
+section: options
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Calculate intrinsic and extrinsic value for any call or put.
+  - Explain why at-the-money options carry the most extrinsic value.
+  - Describe how extrinsic value disappears by expiration.
+  - Explain why exercising early usually throws away extrinsic value.
+keyTerms: [intrinsic-value, extrinsic-value, premium, in-the-money, at-the-money, out-of-the-money, theta, exercise]
+related: [options/premium, options/itm-atm-and-otm, options/expiration, options/exercise-and-assignment]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+Every option premium can be split into two parts. **Intrinsic value** is what the option would be worth if exercised right now. **Extrinsic value**, also called time value, is everything the market pays on top of that for the chance of something better before expiration. Knowing which part you are paying for tells you what has to happen for the trade to work.
+
+## The formulas
+
+> **Call intrinsic value** = stock price − strike, if positive; otherwise 0
+>
+> **Put intrinsic value** = strike − stock price, if positive; otherwise 0
+>
+> **Extrinsic value** = premium − intrinsic value
+
+Only in-the-money options have intrinsic value. Out-of-the-money and at-the-money options are made entirely of extrinsic value. Intrinsic value can never be negative.
+
+<Example title="Splitting four premiums">
+  XYZ trades at **$100**.
+
+  | Option | Premium | Intrinsic | Extrinsic |
+  | --- | --- | --- | --- |
+  | 90 call | $11.20 | 100 − 90 = $10.00 | $1.20 |
+  | 100 call | $3.10 | $0.00 | $3.10 |
+  | 110 call | $0.40 | $0.00 | $0.40 |
+  | 110 put | $10.70 | 110 − 100 = $10.00 | $0.70 |
+
+  The 90 call is mostly intrinsic value: it behaves much like owning the stock. The 100 and 110 calls are pure extrinsic value: they are bets that XYZ will move before expiration.
+</Example>
+
+## What extrinsic value pays for
+
+Extrinsic value is the price of possibility. It is larger when:
+
+- **There is more time left**, because the stock has longer to move.
+- **Implied volatility is higher**, because larger moves are expected.
+- **The option is near the money**, because that is where the outcome is most uncertain.
+
+### Why at-the-money options carry the most
+
+An at-the-money option could end up worth a lot or nothing, so its value is all uncertainty. A deep in-the-money option is very likely to finish in the money, so most of its value is already intrinsic. A far out-of-the-money option is unlikely to finish in the money at all, so the market pays little for it. Plotting extrinsic value against strike gives a hump that peaks near the current price.
+
+## Extrinsic value always reaches zero
+
+At expiration there is no time left, so every option is worth exactly its intrinsic value. All the extrinsic value that existed earlier has gone, a process called **time decay**. The Options Industry Council notes that time value erodes as expiration approaches for both calls and puts, most noticeably for at-the-money options.
+
+<Example title="Paying for time that runs out">
+  You buy the 100 call for $3.10 with XYZ at $100. Thirty days later, at expiration, XYZ is at $102.
+
+  - Intrinsic value is now $2.00; extrinsic value is $0.
+  - The call is worth $2.00. You lose $1.10 per share, **$110** per contract, even though the stock rose.
+
+  The stock had to rise above $103.10, strike plus the whole premium, just to break even. The extrinsic value you paid was the cost of waiting.
+</Example>
+
+The speed of time decay is measured by the Greek **theta**, covered in the intermediate track.
+
+## Why selling usually beats exercising early
+
+An American-style option can be exercised before expiration, but exercising captures only the intrinsic value. OIC puts it plainly: when an option holder exercises early, they forfeit any time value priced into the option.
+
+<Example title="Exercise or sell?">
+  Two weeks before expiration, XYZ is at $112. Your 100 call trades at $12.80: $12.00 intrinsic plus $0.80 extrinsic.
+
+  - **Exercise:** buy 100 shares at $100 and sell them at $112. Gain: **$1,200**.
+  - **Sell the call:** receive **$1,280**.
+
+  Selling keeps the extra $80 of extrinsic value, and avoids two stock commissions and the need for $10,000 to buy the shares.
+</Example>
+
+There are exceptions, notably exercising a call just before an ex-dividend date to collect a dividend that is larger than the remaining extrinsic value. The [exercise and assignment lesson](/options/exercise-and-assignment/) covers them.
+
+<Callout title="What a quote of 'below intrinsic' means">
+  Occasionally an option is quoted with a bid slightly below its intrinsic value, especially deep in the money with wide spreads. That is usually a liquidity cost, not free money: by the time you buy the option and sell the stock, spreads and fees typically absorb the difference.
+</Callout>
+
+## Key takeaways
+
+- Intrinsic value = what the option is worth if exercised now; only in-the-money options have it.
+- Extrinsic value = premium − intrinsic value; it pays for time, volatility and uncertainty.
+- Extrinsic value is largest near the money and falls to zero at expiration.
+- A long option can lose money even if the stock moves the right way, if the move is too small to cover the extrinsic value paid.
+- Selling an option before expiration usually captures more than exercising it early.

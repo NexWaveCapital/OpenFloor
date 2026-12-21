@@ -1,0 +1,108 @@
+---
+title: Bid, ask and open interest
+description: Why option spreads are wider than stock spreads, how to measure what they cost you, how volume and open interest differ, how open interest changes with each trade, and what it can and cannot tell you.
+section: options
+level: beginner
+minutes: 9
+published: 2026-12-21
+objectives:
+  - Explain why option bid-ask spreads tend to be wider than stock spreads.
+  - Measure a spread in dollars and as a percentage of the option's price.
+  - Explain how opening and closing trades change open interest.
+  - Tell volume and open interest apart and use both to judge liquidity.
+  - Avoid reading open interest as a directional signal.
+keyTerms: [bid, ask, spread, mid-price, open-interest, volume, liquidity, opening-and-closing-transactions]
+related: [options/option-chains, foundations/bid-ask-spread-and-liquidity, foundations/market-makers, options/premium]
+sources:
+  - title: "Open Interest: Why It Matters"
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/news/open-interest-why-it-matters
+  - title: General Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/general-information
+  - title: What Is OCC?
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/About-OCC
+---
+
+The [bid, ask and liquidity lesson](/foundations/bid-ask-spread-and-liquidity/) explains quotes for any market. Options add two twists. Their spreads are often much wider relative to their price, and they have a statistic stocks do not: **open interest**, the count of contracts still open. Both shape what an options trade really costs and how easily you can get out.
+
+## Why option spreads are wider
+
+A single stock might have a few dozen listed options at any time; a popular one can have thousands, across many strikes and expirations. Trading interest is spread thinly across all of them. Market makers quote most of these contracts and must hedge what they trade, usually with the underlying stock, which costs money and carries risk. They widen spreads when:
+
+- **The contract trades rarely**, such as far-away strikes or distant expirations.
+- **The underlying is volatile** or about to report news, which makes hedging riskier.
+- **The underlying itself has a wide spread**, which makes hedging more expensive.
+- **The option's price is high in dollars**, as for deep in-the-money options, where spreads are larger in cents even if small in percent.
+
+Minimum price increments matter too. The Options Industry Council (OIC) explains that the penny program, which began in 2007, allows $0.01 increments for many active options priced below $3, with $0.05 increments above. Options outside such programs trade in wider steps.
+
+## Measuring the cost
+
+Two numbers matter:
+
+- **Spread in dollars:** ask − bid, times 100 for a standard contract.
+- **Spread as a percentage of the mid price:** (ask − bid) ÷ mid. This is the better comparison across options.
+
+<Example title="Same spread, very different cost">
+  | Option | Bid | Ask | Mid | Spread | Spread ÷ mid |
+  | --- | --- | --- | --- | --- | --- |
+  | Deep ITM call | $15.10 | $15.40 | $15.25 | $0.30 | 2.0% |
+  | ATM call | $3.05 | $3.15 | $3.10 | $0.10 | 3.2% |
+  | Far OTM call | $0.10 | $0.15 | $0.125 | $0.05 | 40% |
+
+  The far OTM call has the smallest spread in dollars and by far the largest in percent. If you buy at $0.15 and immediately need to sell at $0.10, you lose a third of your money before the stock moves at all.
+</Example>
+
+Trade at or near the mid with limit orders, and favor contracts whose spread is a small fraction of the price.
+
+## Volume and open interest
+
+These two columns are often confused.
+
+- **Volume** counts contracts traded today. It resets every session.
+- **Open interest** counts contracts that are still open: not yet closed, exercised or assigned. OIC describes it as the cumulative number of contracts still open, and notes that OCC is responsible for calculating it once the day's trades have been cleared.
+
+### How open interest changes
+
+Every trade has a buyer and a seller, and each is either opening or closing a position.
+
+| Buyer | Seller | Change in open interest |
+| --- | --- | --- |
+| Opening (buy to open) | Opening (sell to open) | Rises by the number of contracts |
+| Closing (buy to close) | Closing (sell to close) | Falls by the number of contracts |
+| Opening | Closing | Unchanged: the position passes from one trader to another |
+| Closing | Opening | Unchanged |
+
+<Example title="Tracking open interest">
+  A new strike is listed with open interest of 0.
+
+  1. Trader A buys to open 10 calls; Trader B sells to open them. Open interest: **10**.
+  2. Trader A sells to close 10 calls to Trader C, who buys to open. Open interest stays **10**: C now holds what A held.
+  3. Trader C sells to close 10; Trader B buys to close 10. Open interest: **0**.
+
+  Volume over those trades was 30 contracts, but open interest ended where it began. That is why volume can be far larger than the change in open interest.
+</Example>
+
+## What open interest can tell you
+
+- **Liquidity.** Contracts with substantial open interest usually have more participants and tighter markets, and it is easier to exit later. OIC calls open interest an indicator of market depth and participation.
+- **Where positions are concentrated.** Large open interest at a strike shows that many contracts there are still live. It can matter around expiration, when many of those positions are closed, exercised or assigned.
+- **Whether new money is arriving.** Rising open interest alongside heavy volume suggests new positions are being opened; falling open interest suggests positions are being closed.
+
+### What it cannot tell you
+
+Open interest does not say who is bullish or bearish. Every open contract has a long holder and a short writer. OIC states plainly that open interest indicates neither a bullish nor a bearish outlook. A large open interest in puts could be speculators betting on a fall, investors hedging shares they own, or sellers collecting premium; the number alone cannot distinguish them.
+
+<Callout title="A practical liquidity checklist">
+  Before trading an option, check that the spread is a small fraction of the mid price, that the contract has traded today or has meaningful open interest, and that nearby strikes are similarly liquid in case you need to adjust. If not, consider a nearer expiration or a strike closer to the money.
+</Callout>
+
+## Key takeaways
+
+- Option spreads are often wide relative to price because interest is spread across many contracts and market makers must hedge.
+- Compare spreads as a percentage of the mid price; cheap options can have very expensive spreads.
+- Volume counts today's trades; open interest counts contracts still open and is updated once a day after clearing.
+- Open interest rises when both sides open, falls when both close and is unchanged when a position passes between traders.
+- Open interest measures participation and liquidity, not direction.

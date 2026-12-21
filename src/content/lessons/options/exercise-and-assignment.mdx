@@ -1,0 +1,95 @@
+---
+title: Exercise and assignment
+description: How an option holder exercises, how OCC and brokers assign sellers, what each side ends up holding, when early assignment is most likely, and how cash-settled options differ.
+section: options
+level: beginner
+minutes: 11
+published: 2026-12-21
+objectives:
+  - Describe the steps from an exercise instruction to an assignment notice.
+  - Work out the stock and cash positions that result from exercise or assignment of calls and puts.
+  - Explain how OCC and brokers choose which sellers are assigned.
+  - Identify when early assignment is most likely, including around ex-dividend dates.
+  - Contrast physically settled and cash-settled options.
+keyTerms: [exercise, assignment, early-assignment, exercise-by-exception, physical-settlement, cash-settlement, ex-dividend-date, extrinsic-value]
+related: [options/option-buyers-and-sellers, options/american-and-european-options, options/expiration, stocks/dividends]
+sources:
+  - title: Options Exercise (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/options-exercise
+  - title: Options Allocation of Exercise Assignment Notices
+    publisher: FINRA
+    url: https://www.finra.org/filing-reporting/regulatory-filing-systems/options-allocation-exercise-assignment-notices
+  - title: Equity Options Product Specifications
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+**Exercise** is the option holder using their right. **Assignment** is the seller being told they must meet their obligation. Most options are closed by trading before this happens, but every options trader needs to know the mechanics, because assignment can turn an option position into a stock position overnight.
+
+## From exercise to assignment
+
+1. **The holder instructs their broker to exercise.** For American-style equity options, this can happen on any business day before expiration, up to the broker's cut-off. The Options Industry Council (OIC) notes that the exchanges' cut-off for exercise notices on expiration day is 5:30 p.m. ET, and most brokers set an earlier one.
+2. **The broker passes the exercise to OCC**, the clearing house for U.S. listed options.
+3. **OCC assigns it at random.** OIC explains that OCC randomly assigns exercise notices to its clearing members (brokerage firms), which in turn assign their customers.
+4. **The broker picks a customer.** Under FINRA Rule 2360, firms allocate assignments on a first-in, first-out basis, by random selection, or by another equally random method approved by FINRA. Ask your broker which it uses.
+5. **Settlement.** For equity options, OCC's specifications state that shares are delivered on the next business day (T+1).
+
+Assignment notices are typically delivered before the next trading day opens, so you often find out the morning after.
+
+## What each side ends up holding
+
+| Event | Holder gets | Writer gets |
+| --- | --- | --- |
+| Call exercised | Buys 100 shares at the strike | Sells 100 shares at the strike (short shares if not owned) |
+| Put exercised | Sells 100 shares at the strike (short shares if not owned) | Buys 100 shares at the strike |
+
+<Example title="Assigned on a short put">
+  You sold one 95 put on XYZ for $2.00. XYZ falls to $90 and you are assigned. You must buy 100 shares at $95, paying **$9,500**, for stock now worth $9,000.
+
+  Your position: long 100 XYZ with an effective cost of $95 − $2 = **$93** per share. You are $300 behind at today's price, exactly what the short put was losing just before assignment. Assignment did not create a new loss; it turned the option loss into a stock position.
+</Example>
+
+<Example title="Assigned on an uncovered short call">
+  You sold one 50 call without owning the stock. XYZ jumps to $58 and you are assigned. You must deliver 100 shares at $50, so your broker sells shares you do not own: you are now **short 100 shares** at $50 in a stock trading at $58, with all the risks of a short stock position.
+</Example>
+
+## When is early assignment likely?
+
+American-style options can be assigned at any time, but holders rarely exercise early, because exercising forfeits any remaining time value. OIC puts it plainly: an early exercise gives up the time value priced into the option. Early assignment becomes more likely when:
+
+- **The option is deep in the money** and has almost no extrinsic value left.
+- **Expiration is near**, so little time value remains.
+- **A dividend is coming.** A call holder who exercises before the ex-dividend date receives the dividend. If the dividend is larger than the call's remaining extrinsic value, exercising the day before the ex-date can pay. OIC notes that an assigned call writer must deliver the stock and also owes the dividend, and that the writer may not learn of the assignment until after the ex-dividend date.
+- **Deep in-the-money puts**, especially when interest rates are higher, because the holder may prefer to receive the cash from selling the shares now rather than later.
+
+<Example title="Dividend risk on a short call">
+  You are short a 40 call on a stock trading at $46, with $0.05 of extrinsic value left. The stock goes ex-dividend tomorrow with a $0.50 dividend. A holder who exercises today receives the shares, and the dividend, for $40, so exercising is worth more than holding the call. Expect to be assigned. If you want to avoid that, buy the call back today.
+</Example>
+
+## Physical versus cash settlement
+
+- **Physically settled** options, such as standard U.S. stock and ETF options, deliver the actual shares on exercise.
+- **Cash-settled** options, such as many index options, pay the difference between the strike and the settlement value in cash. No shares change hands. Many cash-settled index options are also European-style, so they cannot be exercised or assigned before expiration. The [American and European options lesson](/options/american-and-european-options/) covers this.
+
+## Practical rules
+
+- **Know your account can handle it.** If one of your long options is exercised automatically at expiration, you need cash or margin for 100 shares per contract. If you are assigned on a short option, you need the shares or the cash.
+- **Close what you do not want exercised.** Selling a long option, or buying back a short one, before expiration avoids surprises.
+- **Watch ex-dividend dates** on any short call that is in the money.
+- **Read the assignment notice carefully** and decide promptly what to do with the resulting stock position.
+
+<Callout type="warn" title="Spreads can be broken by assignment">
+  If you hold a spread and the short leg is assigned early, you are left with a stock position plus the long leg. The long option still limits your risk, but you may need margin for the stock until you close or exercise. The strategy lessons cover how to handle this for each spread.
+</Callout>
+
+## Key takeaways
+
+- Holders exercise; OCC randomly assigns clearing firms; firms assign customers by FIFO or a random method.
+- Exercise and assignment turn option positions into stock positions, settled the next business day for equity options.
+- Early assignment is most likely for deep in-the-money options near expiration and for short calls before an ex-dividend date.
+- Cash-settled options pay cash instead of delivering shares; many are European-style.
+- Close positions you do not want exercised or assigned, and make sure your account can handle the outcome.

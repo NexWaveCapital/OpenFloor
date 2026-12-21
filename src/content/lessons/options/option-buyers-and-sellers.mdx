@@ -1,0 +1,114 @@
+---
+title: Option buyers and sellers
+description: Rights versus obligations, the four kinds of option order from buy to open to buy to close, how collateral and approval levels work for sellers, and the trade-off between winning often and winning big.
+section: options
+level: beginner
+minutes: 10
+published: 2026-12-21
+objectives:
+  - Contrast the rights of an option buyer with the obligations of an option seller.
+  - Use buy-to-open, sell-to-close, sell-to-open and buy-to-close correctly.
+  - Explain covered, cash-secured and uncovered short options and why brokers treat them differently.
+  - Describe the role of the clearing house between buyer and seller.
+  - Explain the trade-off between how often a position wins and how much it can lose.
+keyTerms: [option, premium, opening-and-closing-transactions, uncovered-option, assignment, clearing-house, options-approval-level]
+related: [options/calls-and-puts, options/exercise-and-assignment, options/premium, foundations/brokers-and-clearing-houses]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: General Information (FAQ)
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/referencelibrary/faq/general-information
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+  - title: What Is OCC?
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/About-OCC
+  - title: Options
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/options
+---
+
+Every option trade has two sides. The **buyer** (or holder) pays a premium for a right. The **seller** (or writer) receives that premium and takes on an obligation. Neither side is the "smart money" by default. They are making different bets with very different risk profiles, and you need to know which side you are on before you place an order.
+
+## Rights and obligations
+
+| Feature | Buyer (holder) | Seller (writer) |
+| --- | --- | --- |
+| Pays or receives | Pays the premium | Receives the premium |
+| Has | The right to exercise | The obligation to fulfil the contract if assigned |
+| Call | Right to buy at the strike | Must sell at the strike if assigned |
+| Put | Right to sell at the strike | Must buy at the strike if assigned |
+| Maximum loss | The premium paid | Up to unlimited (uncovered call) or strike minus premium (put) |
+| Decides when to exercise | Yes | No: the seller is assigned |
+
+The buyer controls the timing. The seller waits and responds. That is why selling an option is often described as taking on risk in exchange for being paid up front.
+
+## Four ways to place an option order
+
+Because you can be long or short an option, every order says whether it opens or closes a position. The Options Industry Council (OIC) defines an opening transaction as one that creates or increases a position, and a closing transaction as one that reduces or eliminates it.
+
+| Order | What it does | Example |
+| --- | --- | --- |
+| **Buy to open** | Opens or adds to a long position | Buy 1 call you did not own |
+| **Sell to close** | Reduces or exits a long position | Sell that call back before expiration |
+| **Sell to open** | Opens or adds to a short position | Write 1 put you did not hold |
+| **Buy to close** | Reduces or exits a short position | Buy that put back to end the obligation |
+
+<Example title="A round trip on each side">
+  **Buyer:** you buy to open one 105 call at $2.50 ($250). Two weeks later the call trades at $4.10 and you sell to close for $410. Profit: **$160**.
+
+  **Seller:** you sell to open one 95 put at $2.00, receiving $200. Three weeks later the put trades at $0.40 and you buy to close for $40. Profit: **$160**. You no longer have any obligation to buy the stock.
+</Example>
+
+Most option positions are closed this way, by trading the option itself, rather than by exercise.
+
+## Who is really on the other side?
+
+You almost never know who sold you an option, and you do not need to. Once a trade is matched, **The Options Clearing Corporation (OCC)**, the clearing house for U.S. listed options, becomes the buyer to every seller and the seller to every buyer. If you exercise, OCC assigns the exercise to a seller, and it guarantees that the contract is fulfilled. Sellers must post margin with their brokers, and brokers with OCC, so that the obligations can be met.
+
+The other side of a trade is often a market maker, who quotes both bids and asks and hedges the position, rather than someone with an opposite view.
+
+## Collateral: covered, cash-secured and uncovered
+
+The seller's obligation must be backed. How it is backed defines the risk:
+
+- **Covered call:** you sell a call while owning the 100 shares. If assigned, you deliver shares you already hold.
+- **Cash-secured put:** you sell a put while holding enough cash to buy the shares at the strike. If assigned, the cash pays for them.
+- **Uncovered (naked) options:** you sell without holding the shares or the full cash. Your broker requires margin instead, and can raise that requirement or close your position if the market moves against you.
+
+<Example title="How much is at stake">
+  You sell one 95 put for $2.00.
+
+  - **Cash-secured:** you set aside $9,500. The most you can lose is $9,300, if the stock goes to zero, and you will never be forced out by a margin call.
+  - **Uncovered:** your broker may require only a fraction of that as margin. The maximum loss is still $9,300, but now it can exceed the money committed, and a sharp drop can trigger a margin call.
+</Example>
+
+## Approval levels
+
+U.S. brokers must give customers the options disclosure document, *Characteristics and Risks of Standardized Options*, and approve their accounts for options trading. Brokers typically use approval levels: buying calls and puts and writing covered calls at the lower levels, spreads in the middle, and uncovered selling at the highest level, which requires more experience and capital. The exact levels and requirements vary by broker.
+
+## Winning often versus winning big
+
+Buyers and sellers face a basic trade-off.
+
+- **Out-of-the-money option buyers** lose the whole premium whenever the option expires worthless, which can happen often. When they win, the gain can be several times the premium.
+- **Option sellers** keep the premium whenever the option expires worthless, so they may win more often, but each loss can be many times the premium collected.
+
+<Example title="Same expectancy, different feel">
+  Imagine a seller who collects $100 on each trade, keeps it 9 times out of 10, and loses $900 on the tenth. Over ten trades: 9 × $100 − $900 = **$0**. A buyer on the other side loses $100 nine times and makes $900 once: also $0. One feels like steady income interrupted by a shock; the other feels like constant small losses with an occasional windfall.
+</Example>
+
+A high win rate does not mean a strategy is profitable, and a low one does not mean it is losing. What matters is the average result over many trades, after costs, which is covered in the risk management academy under expectancy.
+
+<Callout type="warn" title="Selling is not a beginner's shortcut to income">
+  Strategies that sell options can look like reliable income until a large move erases months of premium. If you sell options, define the maximum loss of every position before you open it, and size it so that loss is affordable.
+</Callout>
+
+## Key takeaways
+
+- Buyers pay for rights and control exercise; sellers are paid to take on obligations and are assigned.
+- Every order is buy to open, sell to close, sell to open or buy to close.
+- OCC stands between buyers and sellers of U.S. listed options and guarantees performance.
+- Covered and cash-secured sales are backed by shares or cash; uncovered sales rely on margin and carry the most risk.
+- Win rate and payoff size trade off; judge a strategy by its average result after costs.
