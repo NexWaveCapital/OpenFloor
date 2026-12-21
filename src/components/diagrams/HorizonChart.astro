@@ -5,8 +5,8 @@
  * reshape a payoff before expiration, and values calendar and diagonal spreads, whose legs
  * expire on different dates.
  */
-import { horizonPnl } from '../../lib/pricing';
-import { money, priceRange, type Leg } from '../../lib/options';
+import { money, type Leg } from '../../lib/options';
+import { horizonSeries } from '../../lib/horizon';
 import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
 
 interface Props {
@@ -25,43 +25,7 @@ interface Props {
 }
 
 const { id, legs, days, horizons, vol = 0.25, rate = 0.04, title, caption } = Astro.props;
-const [defMin, defMax] = priceRange(legs);
-const min = Astro.props.min ?? defMin;
-const max = Astro.props.max ?? defMax;
-
-const optionDays = legs.filter((l) => l.kind !== 'stock').map((l) => l.days ?? days);
-const first = Math.min(...optionDays);
-const last = Math.max(...optionDays);
-
-const label = (h: number) => {
-  if (h >= last) return 'At expiration';
-  if (h === first && first < last) return `At the near-term expiration (day ${h})`;
-  if (h === 0) return `Today (${first} days to ${first < last ? 'the near-term expiration' : 'expiration'})`;
-  return `${first - h} days to ${first < last ? 'the near-term expiration' : 'expiration'}`;
-};
-
-const strikes = [...new Set(legs.filter((l) => l.kind !== 'stock').map((l) => l.strike))];
-const steps = 160;
-const xs = [...new Set([...Array.from({ length: steps + 1 }, (_, i) => min + ((max - min) * i) / steps), ...strikes])]
-  .filter((x) => x >= min && x <= max)
-  .sort((a, b) => a - b);
-
-const series = horizons.map((h) => ({
-  label: label(h),
-  points: xs.map((x) => [x, horizonPnl(legs, x, { elapsed: h, days, vol, rate })] as [number, number]),
-}));
-
-const probes = [min, ...strikes.filter((k) => k > min && k < max), max];
-const desc =
-  `Model profit and loss at ${Math.round(vol * 100)}% volatility, by underlying price. ` +
-  series
-    .map(
-      (s, i) =>
-        `${s.label}: ` +
-        probes.map((p) => `${money(Math.round(horizonPnl(legs, p, { elapsed: horizons[i], days, vol, rate })))} at $${p}`).join(', ') +
-        '.',
-    )
-    .join(' ');
+const { series, desc, strikes } = horizonSeries(legs, { days, horizons, vol, rate, min: Astro.props.min, max: Astro.props.max });
 
 const opts = {
   title,

@@ -22,7 +22,7 @@ export const tools: Tool[] = [
   {
     title: 'Option payoff calculator',
     href: '/tools/option-payoff-calculator/',
-    summary: 'Build a position of up to six legs and see its profit and loss at expiration.',
+    summary: 'Build a position of up to six legs and see its profit and loss at expiration and on earlier days.',
     icon: 'options',
     tone: 'options',
     markets: ['Options'],

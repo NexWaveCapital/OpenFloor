@@ -2,7 +2,9 @@
 import Icon from '../../components/ui/Icon.astro';
 import { tools } from '../../data/tools';
 import ToolLayout from '../../layouts/ToolLayout.astro';
-import { describe, payoffSvg, priceRange, type Leg } from '../../lib/options';
+import { describe, money, payoffSvg, priceRange, type Leg } from '../../lib/options';
+import { defaultHorizons, horizonSeries } from '../../lib/horizon';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
 
 const tool = tools.find((t) => t.href === '/tools/option-payoff-calculator/')!;
 const presets = [
@@ -25,11 +27,27 @@ const defaultLegs: Leg[] = [{ side: 'long', kind: 'call', strike: 105, premium: 
 const [defMin, defMax] = priceRange(defaultLegs);
 const defaultChart = payoffSvg(defaultLegs, { min: defMin, max: defMax, id: 'calc', width: 640, height: 380 });
 const initial = describe(defaultLegs);
+const timeDefaults = { days: 30, vol: 25, rate: 4 };
+const defaultTime = horizonSeries(defaultLegs, {
+  days: timeDefaults.days,
+  horizons: defaultHorizons(timeDefaults.days),
+  vol: timeDefaults.vol / 100,
+  rate: timeDefaults.rate / 100,
+});
+const timeChartOpts = {
+  title: 'Profit and loss before expiration',
+  desc: defaultTime.desc,
+  xMarks: defaultTime.strikes,
+  yFormat: (n: number) => money(n),
+};
+const defaultTimeChart =
+  `<div class="chart-lg">${lineSvg(defaultTime.series, { ...timeChartOpts, id: 'calc-time', height: 320 })}</div>` +
+  `<div class="chart-sm">${lineSvg(defaultTime.series, { ...timeChartOpts, id: 'calc-time-sm', width: 400, height: 300 })}</div>`;
 ---
 
 <ToolLayout
   tool={tool}
-  intro="Start from a common strategy or build your own with up to six legs of calls, puts and stock. The chart shows profit and loss at expiration, with maximum profit, maximum loss and breakevens."
+  intro="Start from a common strategy or build your own with up to six legs of calls, puts and stock. The first chart shows profit and loss at expiration, with maximum profit, maximum loss and breakevens; the second estimates it on earlier days."
 >
   <div class="calc">
     <section class="calc-panel" aria-labelledby="op-build-title">
@@ -135,6 +153,48 @@ const initial = describe(defaultLegs);
         </div>
       </section>
     </div>
+
+    <section class="calc-panel" aria-labelledby="op-time-title" data-pagefind-ignore>
+      <h2 id="op-time-title">Before expiration</h2>
+      <p class="small muted time-intro">
+        Profit and loss if the price moved to each level today, halfway to expiration, or at expiration, with volatility
+        and rates unchanged. Option values come from the Black-Scholes model, so real prices will differ.
+      </p>
+      <form class="time-fields" data-time-form novalidate>
+        <div class="field">
+          <label for="op-days">Days to expiration</label>
+          <input id="op-days" class="input" name="days" type="number" inputmode="numeric" min="1" max="730" step="1" value={timeDefaults.days} />
+        </div>
+        <div class="field">
+          <label for="op-vol">Volatility (% a year)</label>
+          <input id="op-vol" class="input" name="vol" type="number" inputmode="decimal" min="0" step="any" value={timeDefaults.vol} />
+        </div>
+        <div class="field">
+          <label for="op-rate">Interest rate (%)</label>
+          <input id="op-rate" class="input" name="rate" type="number" inputmode="decimal" step="any" value={timeDefaults.rate} />
+        </div>
+      </form>
+      <p class="calc-error" role="alert" data-time-error hidden></p>
+      <figure class="chart-figure time-figure" data-time-figure>
+        <div data-time-chart set:html={defaultTimeChart} />
+        <ul class="lc-legend" aria-hidden="true" data-time-legend>
+          {
+            defaultTime.series.map((series, i) => (
+              <li>
+                <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+                  <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i % SERIES_CLASSES.length]}`} />
+                </svg>
+                {series.label}
+              </li>
+            ))
+          }
+        </ul>
+      </figure>
+      <p class="small muted time-intro" data-time-note>
+        The curves use model prices. If the premiums above differ from what the model would charge, every curve before
+        expiration shifts up or down by that difference.
+      </p>
+    </section>
   </div>
 
   <section slot="after" class="section section--subtle" aria-labelledby="how-title">
@@ -146,9 +206,10 @@ const initial = describe(defaultLegs);
         premium received), times 100 shares per contract.
       </p>
       <p>
-        Before expiration, options also carry time value, so a position’s profit or loss on any earlier day will differ
-        from this chart. The Greeks lessons in the <a href="/options/#intermediate">options intermediate track</a> explain
-        how. Start with <a href="/options/what-are-options/">What are options?</a> if calls and puts are new to you.
+        Before expiration, options also carry time value, so a position’s profit or loss on any earlier day differs from
+        the expiration chart. The “Before expiration” chart estimates it with the Black-Scholes model, holding volatility
+        and rates still; in real markets both move. The lessons on <a href="/options/time-decay/">time decay</a> and the
+        <a href="/options/#intermediate">Greeks</a> explain the gap. Start with <a href="/options/what-are-options/">What are options?</a> if calls and puts are new to you.
       </p>
     </div>
   </section>
@@ -259,6 +320,20 @@ const initial = describe(defaultLegs);
     aspect-ratio: 5 / 3;
     max-height: 380px;
   }
+  .time-intro {
+    max-width: 70ch;
+    margin-bottom: var(--s-4);
+  }
+  .time-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--s-3) var(--s-4);
+    margin-bottom: var(--s-4);
+    max-width: 640px;
+  }
+  .time-figure {
+    max-width: 760px;
+  }
   .table-title {
     font-size: 1rem;
     margin: var(--s-5) 0 var(--s-3);
@@ -266,7 +341,9 @@ const initial = describe(defaultLegs);
 </style>
 
 <script>
-  import { decodeLegs, describe, payoffSvg, priceRange, type Leg, type LegKind, type Side } from '../../lib/options';
+  import { decodeLegs, describe, money, payoffSvg, priceRange, type Leg, type LegKind, type Side } from '../../lib/options';
+  import { defaultHorizons, horizonSeries } from '../../lib/horizon';
+  import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
 
   const L = (side: Side, kind: LegKind, strike: number, premium: number, quantity = 1): Leg => ({ side, kind, strike, premium, quantity });
   const PRESETS: Record<string, Leg[]> = {
@@ -291,6 +368,14 @@ const initial = describe(defaultLegs);
   const scenarios = document.querySelector<HTMLElement>('[data-scenarios]')!;
   const error = document.querySelector<HTMLElement>('[data-error]')!;
   const out = (k: string) => document.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+  const timeForm = document.querySelector<HTMLFormElement>('[data-time-form]')!;
+  const timeField = (name: string) => timeForm.elements.namedItem(name) as HTMLInputElement;
+  const timeError = document.querySelector<HTMLElement>('[data-time-error]')!;
+  const timeFigure = document.querySelector<HTMLElement>('[data-time-figure]')!;
+  const timeChart = document.querySelector<HTMLElement>('[data-time-chart]')!;
+  const timeLegend = document.querySelector<HTMLElement>('[data-time-legend]')!;
+  const timeNote = document.querySelector<HTMLElement>('[data-time-note]')!;
+  const TIME_NOTE = timeNote.textContent ?? '';
   let rowId = 0;
 
   function select(name: string, options: [string, string][], value: string, label: string) {
@@ -421,11 +506,50 @@ const initial = describe(defaultLegs);
       }),
     );
 
+    const time = updateTime(legs);
+
     try {
-      localStorage.setItem(KEY, JSON.stringify({ preset: presetSelect.value, legs }));
+      localStorage.setItem(KEY, JSON.stringify({ preset: presetSelect.value, legs, time }));
     } catch {
       /* ignore */
     }
+  }
+
+  /** Draws the before-expiration curves; returns the inputs to save, or null if they are invalid. */
+  function updateTime(legs: Leg[]) {
+    const num = (v: string) => (v.trim() === '' ? NaN : Number(v));
+    const t = { days: num(timeField('days').value), vol: num(timeField('vol').value), rate: num(timeField('rate').value) };
+    const invalid = {
+      days: !(t.days >= 1) || t.days > 730 || !Number.isInteger(t.days),
+      vol: !(t.vol > 0) || t.vol > 500,
+      rate: !Number.isFinite(t.rate) || Math.abs(t.rate) > 50,
+    };
+    for (const [k, bad] of Object.entries(invalid)) timeField(k).setAttribute('aria-invalid', String(bad));
+    if (Object.values(invalid).some(Boolean)) {
+      timeError.hidden = false;
+      timeError.textContent = 'Check the highlighted fields: days a whole number from 1 to 730, volatility above 0 and up to 500%.';
+      return null;
+    }
+    timeError.hidden = true;
+    const hasOptions = legs.some((l) => l.kind !== 'stock');
+    timeFigure.hidden = !hasOptions;
+    timeNote.textContent = hasOptions ? TIME_NOTE : 'Add an option leg to see how time and volatility change the position.';
+    if (!hasOptions) return t;
+
+    const r = horizonSeries(legs, { days: t.days, horizons: defaultHorizons(t.days), vol: t.vol / 100, rate: t.rate / 100 });
+    const opts = { title: 'Profit and loss before expiration', desc: r.desc, xMarks: r.strikes, yFormat: (n: number) => money(n) };
+    timeChart.innerHTML =
+      `<div class="chart-lg">${lineSvg(r.series, { ...opts, id: 'calc-time', height: 320 })}</div>` +
+      `<div class="chart-sm">${lineSvg(r.series, { ...opts, id: 'calc-time-sm', width: 400, height: 300 })}</div>`;
+    timeLegend.replaceChildren(
+      ...r.series.map((series, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg"><line x1="1" x2="27" y1="4" y2="4" class="lc-line ${SERIES_CLASSES[i % SERIES_CLASSES.length]}" /></svg>`;
+        li.append(series.label);
+        return li;
+      }),
+    );
+    return t;
   }
 
   function load(legs: Leg[]) {
@@ -446,6 +570,9 @@ const initial = describe(defaultLegs);
     presetSelect.value = 'custom';
     update();
   });
+
+  timeForm.addEventListener('input', update);
+  timeForm.addEventListener('submit', (event) => event.preventDefault());
 
   addButton.addEventListener('click', () => {
     if (tbody.children.length >= MAX_LEGS) return;
@@ -482,6 +609,12 @@ const initial = describe(defaultLegs);
   }
   if (!restored) try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    const time = saved?.time;
+    if (time && typeof time === 'object') {
+      for (const k of ['days', 'vol', 'rate'] as const) {
+        if (typeof time[k] === 'number' && Number.isFinite(time[k])) timeField(k).value = String(time[k]);
+      }
+    }
     if (saved && Array.isArray(saved.legs) && saved.legs.length && saved.legs.every(isLeg)) {
       presetSelect.value = typeof saved.preset === 'string' && (PRESETS[saved.preset] || saved.preset === 'custom') ? saved.preset : 'custom';
       load(saved.legs);
