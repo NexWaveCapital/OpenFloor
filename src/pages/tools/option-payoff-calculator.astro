@@ -266,7 +266,7 @@ const initial = describe(defaultLegs);
 </style>
 
 <script>
-  import { describe, payoffSvg, priceRange, type Leg, type LegKind, type Side } from '../../lib/options';
+  import { decodeLegs, describe, payoffSvg, priceRange, type Leg, type LegKind, type Side } from '../../lib/options';
 
   const L = (side: Side, kind: LegKind, strike: number, premium: number, quantity = 1): Leg => ({ side, kind, strike, premium, quantity });
   const PRESETS: Record<string, Leg[]> = {
@@ -473,7 +473,14 @@ const initial = describe(defaultLegs);
   }
 
   let restored = false;
-  try {
+  // A lesson can open a position here with ?legs=long-call-100-2.5-1,short-call-110-1-1
+  const shared = decodeLegs(new URLSearchParams(window.location.search).get('legs') ?? '');
+  if (shared) {
+    presetSelect.value = 'custom';
+    load(shared);
+    restored = true;
+  }
+  if (!restored) try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     if (saved && Array.isArray(saved.legs) && saved.legs.length && saved.legs.every(isLeg)) {
       presetSelect.value = typeof saved.preset === 'string' && (PRESETS[saved.preset] || saved.preset === 'custom') ? saved.preset : 'custom';

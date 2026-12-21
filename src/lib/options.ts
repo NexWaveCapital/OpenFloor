@@ -261,3 +261,28 @@ export function describe(legs: Leg[], multiplier = DEFAULT_MULTIPLIER): PayoffDe
     }),
   };
 }
+
+/* ---------- Sharing a position in a URL ---------- */
+
+/**
+ * Encodes legs for the payoff calculator's `legs` query parameter, for example
+ * "long-call-100-2.5-1,short-call-110-1-1" (side-kind-strike-premium-quantity).
+ */
+export function encodeLegs(legs: Leg[]): string {
+  return legs.map((l) => [l.side, l.kind, l.strike, l.premium, l.quantity].join('-')).join(',');
+}
+
+/** Parses the `legs` query parameter. Returns null if any part is invalid or there are more than six legs. */
+export function decodeLegs(value: string): Leg[] | null {
+  const parts = value.split(',').filter(Boolean);
+  if (parts.length === 0 || parts.length > 6) return null;
+  const legs: Leg[] = [];
+  for (const part of parts) {
+    const m = /^(long|short)-(call|put|stock)-([\d.]+)-([\d.]+)-([\d.]+)$/.exec(part.trim());
+    if (!m) return null;
+    const [strike, premium, quantity] = [Number(m[3]), Number(m[4]), Number(m[5])];
+    if (![strike, premium, quantity].every(Number.isFinite) || strike <= 0 || quantity <= 0) return null;
+    legs.push({ side: m[1] as Side, kind: m[2] as LegKind, strike, premium, quantity });
+  }
+  return legs;
+}

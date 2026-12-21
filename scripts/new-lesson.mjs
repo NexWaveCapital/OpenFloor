@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { curricula, slugify } = await import(path.join(root, 'src/data/curriculum.ts'));
+const { STRATEGY_HEADINGS } = await import(path.join(root, 'src/data/strategy-template.ts'));
 
 const [section, query] = process.argv.slice(2);
 const sections = Object.keys(curricula);
@@ -52,6 +53,40 @@ if (existsSync(file)) fail(`${path.relative(root, file)} already exists.`);
 const today = new Date().toISOString().slice(0, 10);
 const yamlString = (s) => (/[:#'"]/.test(s) ? `"${s.replace(/"/g, '\\"')}"` : s);
 
+const isStrategy = section === 'options' && track.id === 'strategies';
+
+const genericBody = `Open with two or three sentences on why this topic matters to a trader.
+
+## First idea
+
+Explain one idea at a time, in plain language.
+
+<Example title="A worked example (hypothetical figures)">
+  Show the arithmetic step by step and label invented numbers as hypothetical.
+</Example>
+
+## Key takeaways
+
+- One line per idea the reader should remember.
+`;
+
+// Strategy lessons must cover the twelve points of the project brief, in this order.
+const strategyBody = `Open with two or three sentences: what the strategy is and when traders use it.
+
+<StrategySummary
+  id="${topic.slug}"
+  title="${topic.title}: profit and loss at expiration"
+  legs={[{ kind: 'call', side: 'long', strike: 100, premium: 2.5, quantity: 1 }]}
+  greeks={{ spot: 100, days: 30, vol: 0.25, rate: 0.04 }}
+  caption="State the result in words: maximum profit, maximum loss and breakeven."
+/>
+
+${STRATEGY_HEADINGS.map((h) => `## ${h}\n\nWrite this section.\n`).join('\n')}
+## Key takeaways
+
+- One line per idea the reader should remember.
+`;
+
 const template = `---
 title: ${yamlString(topic.title)}
 description: One or two sentences, at most 220 characters, saying what the reader will learn.
@@ -71,20 +106,7 @@ sources:
     url: https://example.org/replace-this-source
 ---
 
-Open with two or three sentences on why this topic matters to a trader.
-
-## First idea
-
-Explain one idea at a time, in plain language.
-
-<Example title="A worked example (hypothetical figures)">
-  Show the arithmetic step by step and label invented numbers as hypothetical.
-</Example>
-
-## Key takeaways
-
-- One line per idea the reader should remember.
-`;
+${isStrategy ? strategyBody : genericBody}`;
 
 await mkdir(path.dirname(file), { recursive: true });
 await writeFile(file, template);

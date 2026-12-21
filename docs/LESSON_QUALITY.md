@@ -64,12 +64,22 @@ Drafts are never published.
 - [ ] Links have descriptive text (never "click here").
 - [ ] Run the accessibility check (axe) on the page in light and dark themes: no violations.
 
-## Options strategies (Phase 3)
+## Options strategies
 
-Every strategy lesson must cover all 12 points from the project brief: market outlook,
-construction, maximum profit, maximum loss, breakeven, risk profile, Greeks exposure, volatility
-sensitivity, time decay, expiration scenarios, early assignment, and practical numerical examples,
-with an original payoff diagram.
+Every strategy lesson covers the 12 points from the project brief as `##` sections, in this order:
+Market outlook, Construction, Maximum profit, Maximum loss, Breakeven, Risk profile, Greeks
+exposure, Volatility sensitivity, Time decay, Expiration scenarios, Early assignment, Worked
+example. **(automated: `src/data/strategy-template.ts` and the content tests)**
+
+- [ ] The lesson opens with a `<StrategySummary>` block. It builds the construction table, the
+      payoff chart, maximum profit, maximum loss and breakevens from the legs, so the numbers in the
+      text must match it. **(presence automated)**
+- [ ] Pass `greeks={{ spot, days, vol, rate }}` so the block shows position Greeks at entry, and
+      describe the same signs in "Greeks exposure".
+- [ ] "Worked example" walks through at least three expiration prices, including a loss, with
+      commissions noted where they matter.
+- [ ] "Early assignment" covers dividends and deep in-the-money short legs where they apply, and
+      says plainly when the risk does not apply (for example, a position with no short options).
 
 ## Before publishing
 

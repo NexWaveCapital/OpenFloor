@@ -85,3 +85,23 @@ describe('summary text', () => {
     expect(d.breakevens).toBe('$91.50 and $108.50');
   });
 });
+
+describe('encodeLegs and decodeLegs', () => {
+  it('round-trips a position', async () => {
+    const { encodeLegs, decodeLegs } = await import('../src/lib/options');
+    const legs = [
+      { side: 'long' as const, kind: 'call' as const, strike: 100, premium: 2.5, quantity: 1 },
+      { side: 'short' as const, kind: 'call' as const, strike: 110, premium: 0.75, quantity: 2 },
+    ];
+    expect(encodeLegs(legs)).toBe('long-call-100-2.5-1,short-call-110-0.75-2');
+    expect(decodeLegs(encodeLegs(legs))).toEqual(legs);
+  });
+
+  it('rejects malformed or oversized input', async () => {
+    const { decodeLegs } = await import('../src/lib/options');
+    expect(decodeLegs('long-call-abc-1-1')).toBeNull();
+    expect(decodeLegs('long-call-100-1-0')).toBeNull();
+    expect(decodeLegs(Array(7).fill('long-put-90-1-1').join(','))).toBeNull();
+    expect(decodeLegs('')).toBeNull();
+  });
+});

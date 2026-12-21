@@ -96,3 +96,21 @@ describe('expected move and probability', () => {
     expect(probabilityAbove(100, 120, 0, 0.2)).toBe(0);
   });
 });
+
+describe('positionGreeks', () => {
+  it('nets the Greeks of a spread and counts stock as delta only', async () => {
+    const { positionGreeks } = await import('../src/lib/pricing');
+    const call = (strike: number) => blackScholes({ type: 'call', spot: 100, strike, years: 30 / 365, vol: 0.25, rate: 0.04 });
+    const g = positionGreeks(
+      [
+        { kind: 'call', side: 'long', strike: 100, quantity: 1 },
+        { kind: 'call', side: 'short', strike: 110, quantity: 1 },
+        { kind: 'stock', side: 'short', strike: 100, quantity: 20 },
+      ],
+      { spot: 100, days: 30, vol: 0.25, rate: 0.04 },
+    );
+    expect(g.delta).toBeCloseTo(100 * (call(100).delta - call(110).delta) - 20, 8);
+    expect(g.theta).toBeCloseTo(100 * (call(100).theta - call(110).theta), 8);
+    expect(g.value).toBeCloseTo(100 * (call(100).price - call(110).price), 8);
+  });
+});

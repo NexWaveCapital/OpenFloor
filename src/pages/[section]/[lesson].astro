@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import LessonCard from '../../components/learning/LessonCard.astro';
 import PayoffChart from '../../components/diagrams/PayoffChart.astro';
+import StrategySummary from '../../components/diagrams/StrategySummary.astro';
 import Callout from '../../components/ui/Callout.astro';
 import Example from '../../components/ui/Example.astro';
 import Icon from '../../components/ui/Icon.astro';
@@ -103,7 +104,7 @@ const jsonLd = {
         </section>
 
         <div class="prose">
-          <Content components={{ Callout, Example, PayoffChart }} />
+          <Content components={{ Callout, Example, PayoffChart, StrategySummary }} />
         </div>
 
         <div class="complete no-print" data-pagefind-ignore>

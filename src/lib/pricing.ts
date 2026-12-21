@@ -203,3 +203,64 @@ export function probabilityAbove(
   const d2 = (Math.log(spot / level) + (rate - dividendYield - (vol * vol) / 2) * years) / (vol * Math.sqrt(years));
   return normCdf(d2);
 }
+
+/* ---------- Position Greeks ---------- */
+
+export interface PositionGreeksInput {
+  spot: number;
+  /** Calendar days to expiration for every option leg. */
+  days: number;
+  vol: number;
+  rate?: number;
+  dividendYield?: number;
+  /** Shares per option contract. */
+  multiplier?: number;
+}
+
+export interface PositionGreeks {
+  /** Share-equivalent delta: the dollar change for a $1 rise in the underlying. */
+  delta: number;
+  /** Change in share-equivalent delta for a $1 rise. */
+  gamma: number;
+  /** Dollars per calendar day. */
+  theta: number;
+  /** Dollars per 1 point of volatility. */
+  vega: number;
+  /** Current model value of the option legs (positive = worth that much to you). */
+  value: number;
+}
+
+/**
+ * Net Greeks of a position of option and stock legs, using Black-Scholes with one volatility
+ * for every leg. A teaching approximation: real strikes trade at different implied volatilities.
+ */
+export function positionGreeks(
+  legs: { kind: 'call' | 'put' | 'stock'; side: 'long' | 'short'; strike: number; quantity: number }[],
+  input: PositionGreeksInput,
+): PositionGreeks {
+  const m = input.multiplier ?? 100;
+  const total: PositionGreeks = { delta: 0, gamma: 0, theta: 0, vega: 0, value: 0 };
+  for (const leg of legs) {
+    const s = leg.side === 'long' ? 1 : -1;
+    if (leg.kind === 'stock') {
+      total.delta += s * leg.quantity;
+      continue;
+    }
+    const g = blackScholes({
+      type: leg.kind,
+      spot: input.spot,
+      strike: leg.strike,
+      years: daysToYears(input.days),
+      vol: input.vol,
+      rate: input.rate,
+      dividendYield: input.dividendYield,
+    });
+    const k = s * leg.quantity * m;
+    total.delta += k * g.delta;
+    total.gamma += k * g.gamma;
+    total.theta += k * g.theta;
+    total.vega += k * g.vega;
+    total.value += k * g.price;
+  }
+  return total;
+}

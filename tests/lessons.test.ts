@@ -6,7 +6,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { curricula } from '../src/data/curriculum';
 import { glossary } from '../src/data/glossary';
+import { STRATEGY_HEADINGS } from '../src/data/strategy-template';
 
 const lessonsDir = path.resolve(__dirname, '../src/content/lessons');
 
@@ -55,7 +57,7 @@ describe('published lessons', () => {
 
   it.each(published.map((l) => [l.id, l]))('%s has no scaffold placeholder text', (_id, lesson) => {
     const text = lesson.frontmatter + lesson.body;
-    expect(text).not.toMatch(/replace-this-source|Write each objective as|One or two sentences, at most 220/);
+    expect(text).not.toMatch(/replace-this-source|Write each objective as|One or two sentences, at most 220|Write this section\.|State the result in words/);
     expect(text).not.toMatch(/\bTODO\b|\bTBD\b|lorem ipsum/i);
   });
 
@@ -71,8 +73,32 @@ describe('published lessons', () => {
   });
 
   it.each(published.map((l) => [l.id, l]))('%s uses unique chart ids', (_id, lesson) => {
-    const ids = [...lesson.body.matchAll(/<PayoffChart[\s\S]*?\bid="([^"]+)"/g)].map((m) => m[1]);
+    const ids = [...lesson.body.matchAll(/<(?:PayoffChart|StrategySummary)[\s\S]*?\bid="([^"]+)"/g)].map((m) => m[1]);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+const strategySlugs = new Set(
+  curricula.options.tracks.find((t) => t.id === 'strategies')!.topics.map((t) => `options/${t.slug}`),
+);
+const strategies = published.filter((l) => strategySlugs.has(l.id));
+
+describe('options strategy lessons', () => {
+  it('know which topics are strategies', () => {
+    expect(strategySlugs.size).toBe(19);
+  });
+
+  // The project brief requires every strategy to cover the same twelve points, in this order.
+  it.each(strategies.map((l) => [l.id, l]))('%s covers all twelve points in order', (_id, lesson) => {
+    const headings = [...lesson.body.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.trim());
+    const positions = STRATEGY_HEADINGS.map((h) => headings.indexOf(h));
+    const missing = STRATEGY_HEADINGS.filter((_, i) => positions[i] === -1);
+    expect(missing, `${lesson.id} is missing sections`).toEqual([]);
+    expect([...positions].sort((a, b) => a - b), `${lesson.id} has the sections out of order`).toEqual(positions);
+  });
+
+  it.each(strategies.map((l) => [l.id, l]))('%s shows a strategy summary with a payoff chart', (_id, lesson) => {
+    expect(lesson.body).toMatch(/<StrategySummary[\s\S]*?legs=/);
   });
 });
 
