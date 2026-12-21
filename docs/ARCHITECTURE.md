@@ -98,7 +98,11 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
   callouts (note, tip, warning, example), tables with horizontal scroll on small screens, form fields,
   result tiles, icons (original SVG set in `src/components/ui/icons.ts`).
 - **Charts:** original SVG only. Payoff diagrams are generated from the same maths the calculator uses
-  (`src/lib/options.ts`), so a lesson diagram and the tool can never disagree.
+  (`src/lib/options.ts`), so a lesson diagram and the tool can never disagree. Model values (Black-Scholes
+  prices, Greeks, curves before expiration, expected move) come from `src/lib/pricing.ts`, and line charts
+  from `src/lib/linechart.ts`; `src/lib/horizon.ts`, `src/lib/decay.ts` and `src/lib/movechart.ts` are
+  shared by lesson diagrams and tools. Each chart is drawn twice, a full version and a compact one for
+  phones, so labels stay readable at 390 px.
 - **Motion:** short transitions only, all disabled under `prefers-reduced-motion`.
 
 ## 5. Folder structure
@@ -157,7 +161,11 @@ There is no database and none is needed for Phase 1–3. Content is files in Git
 4. Run `npm run qa`. The topic now links from its hub, paths, search and "Recently added".
 
 Every options strategy lesson must cover the 12 points in section 3.4 of the instructions; the Options hub
-states that standard publicly.
+states that standard publicly. `npm run new-lesson -- options "<strategy>"` scaffolds the 12 headings from
+`src/data/strategy-template.ts`, and `tests/lessons.test.ts` fails the build if a strategy lesson is missing
+one, has them out of order, or lacks a `<StrategySummary>` (which computes maximum profit, maximum loss,
+breakevens and the position's Greeks from the legs, and links to the payoff calculator except for calendar
+and diagonal spreads, whose legs expire on different dates).
 
 ### When a database might be needed
 

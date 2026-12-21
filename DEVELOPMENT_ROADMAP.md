@@ -32,16 +32,17 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done: monthly external source check (`npm run check:sources`, `.github/workflows/source-links.yml`).
   GitHub runs scheduled workflows only from the default branch, so it starts once this reaches `main`.
 
-## Phase 3: Options strategies and Greeks (next)
+## Phase 3: Options strategies and Greeks (done, 2026-12-21)
 
-- A strategy page template that enforces the 12 required points (outlook, construction, max profit,
+- Done: a strategy page template that enforces the 12 required points (outlook, construction, max profit,
   max loss, breakeven, risk profile, Greeks, volatility, time decay, expiration scenarios, early
-  assignment, worked numbers), each with its own payoff chart and "open in calculator" link.
-- All 19 strategies; Options Intermediate (15 topics: Greeks, volatility, pricing).
-- New free tools, all in the browser: option pricing and Greeks (Black-Scholes), expected move,
-  time-decay explorer, payoff curve before expiration.
+  assignment, worked numbers), with a computed summary, payoff chart, curves before expiration and an
+  "open in calculator" link.
+- Done: all 19 strategies and Options Intermediate (15 topics: Greeks, volatility, pricing).
+- Done: new free tools, all in the browser: option pricing and Greeks (Black-Scholes), expected move,
+  time-decay explorer, and profit and loss before expiration in the payoff calculator.
 
-## Phase 4: Technical analysis and futures market structure
+## Phase 4: Technical analysis and futures market structure (next)
 
 - Original chart components drawn from simulated data: candlesticks, trendlines, volume profile,
   market profile (TPO), DOM ladder, time and sales, footprint illustrations.

@@ -1,6 +1,74 @@
 # Project status
 
-Last updated: 2026-12-21 · Phase 2 beginner content complete; Phase 3 next · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-21 · Phase 3 (options strategies, Greeks and tools) complete; Phase 4 next · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Milestone report: Phase 3, options strategies, Greeks and tools (complete 2026-12-21)
+
+### 1. What was completed
+
+- **34 new options lessons; 97 lessons live** (from 63). Options Trading now has 46 of its 58 syllabus topics:
+  Beginner 12 of 12, Intermediate 15 of 15, Strategies 19 of 19. Options Advanced (12) is Phase 6.
+- **Options Intermediate:** delta, gamma, theta, vega, rho, implied volatility, historical volatility,
+  IV Rank and IV Percentile, time decay, volatility crush, put-call parity, probability of profit,
+  expected move, option pricing models, and liquidity and spreads in options.
+- **All 19 strategies**, each covering the 12 required points in order: outlook, construction, maximum
+  profit, maximum loss, breakeven, risk profile, Greeks, volatility, time decay, expiration scenarios,
+  early assignment and worked numbers. Every page opens with a computed summary (legs, maximum profit and
+  loss, breakevens, net premium and the position's Greeks), an original payoff chart, a chart of profit
+  and loss today, midway and at expiration, and a link that opens the position in the payoff calculator.
+- **One consistent worked example:** every lesson prices its options with Black-Scholes from the same
+  hypothetical stock ($100, 25% volatility, 4% rate, 30 days), so figures can be compared across pages.
+  Every number in the text was recomputed from the site's own pricing code before publishing.
+- **Tools: 6** (from 3). New: option pricing and Greeks calculator, expected move calculator (with a
+  straddle reading), time decay explorer, and a "before expiration" chart in the option payoff
+  calculator. All run in the browser, need no account, and keep inputs in `localStorage` only.
+- **Glossary: 229 terms** (from 197), each linked to the lesson that teaches it.
+- **Charts readable on phones:** every chart is now drawn in a full and a compact version.
+- Sources (checked 2026-12-21): the Options Industry Council strategy and education pages, the OCC
+  (Characteristics and Risks of Standardized Options, exercise and assignment), FINRA, Investor.gov, Cboe
+  and nobelprize.org (the history of Black-Scholes).
+
+### 2. Files created or modified
+
+- `src/content/lessons/options/**`: 34 new lessons.
+- `src/lib/pricing.ts` (Black-Scholes, Greeks, implied volatility solver, position Greeks, profit and loss
+  before expiration, expected move), `src/lib/linechart.ts`, `src/lib/horizon.ts`, `src/lib/decay.ts`,
+  `src/lib/movechart.ts`, `src/lib/options.ts` (legs with their own expiration).
+- `src/components/diagrams/`: `StrategySummary`, `HorizonChart`, `DecayChart` (new), `PayoffChart`
+  (compact version for phones).
+- `src/data/strategy-template.ts` (the 12 headings), `src/data/tools.ts`, `src/data/glossary.ts`.
+- `src/pages/tools/`: `option-pricing-calculator`, `expected-move-calculator`, `time-decay-explorer` (new),
+  `option-payoff-calculator` (before-expiration chart).
+- `tests/`: `pricing`, `options`, `lessons` (12-point check), `decay` and `horizon` tests.
+- `scripts/new-lesson.mjs` (scaffolds the 12 headings for strategies), `docs/LESSON_QUALITY.md`,
+  `docs/ARCHITECTURE.md`, `DEVELOPMENT_ROADMAP.md`, `PROJECT_STATUS.md`, `src/styles/charts.css`.
+
+### 3. What is functional
+
+- All 97 lessons render with objectives, key terms, sources, related lessons and tool links, and appear in
+  hubs, learning paths, search and "Recently added".
+- `npm run qa` passes: 0 type errors, 473 unit and content tests, 122 pages built, 15,768 internal links
+  resolve. A strategy lesson that skips or reorders one of the 12 points fails the build.
+- Accessibility checks (axe, light and dark) report no violations on all 34 new lessons and the tool
+  pages, and no page scrolls sideways at phone width.
+- CI is green on `develop` for every Phase 3 commit.
+
+### 4. What remains
+
+- Hosting: the Development site (`dev.nexwavecapital.net`) still waits on the hosting and DNS decisions.
+- 162 of 259 syllabus topics remain. Next: Technical Analysis (23), Stocks Intermediate (17) and Futures
+  Intermediate (20), with original chart components (candlesticks, volume profile, market profile, DOM).
+- Options Advanced (12 topics, such as skew, portfolio Greeks and gamma exposure) is scheduled for Phase 6.
+
+### 5. Issues requiring your decision
+
+Unchanged (see the Phase 1 table below): content license, code license, hosting and DNS, what lives at
+`nexwavecapital.net` today, and whether Development sits behind Cloudflare Access. Nothing new.
+
+### 6. Next task
+
+Phase 4: original chart components drawn from simulated data, then the Technical Analysis track (price
+action and volume first, indicators after), then Stocks and Futures Intermediate.
 
 ## Phase 2 progress (beginner core)
 
@@ -201,3 +269,8 @@ tracks.
 | 2026-12-21 | Futures Trading beginner track complete (16 lessons); glossary at 193 terms. |
 | 2026-12-21 | Risk Management per-trade track complete (4 lessons); glossary at 197 terms; Phase 2 beginner core done. |
 | 2026-12-21 | Lesson quality checklist, content tests, `new-lesson` scaffold and monthly source-link check. |
+| 2026-12-21 | Black-Scholes pricing library and option pricing and Greeks calculator. |
+| 2026-12-21 | Options strategy template enforcing the 12 required points. |
+| 2026-12-21 | Options Intermediate track complete (15 lessons); glossary at 216 terms. |
+| 2026-12-21 | All 19 options strategy lessons; glossary at 229 terms. |
+| 2026-12-21 | Expected move calculator, time decay explorer, before-expiration chart in the payoff calculator; Phase 3 done. |
