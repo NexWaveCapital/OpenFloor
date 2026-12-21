@@ -42,14 +42,15 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done: new free tools, all in the browser: option pricing and Greeks (Black-Scholes), expected move,
   time-decay explorer, and profit and loss before expiration in the payoff calculator.
 
-## Phase 4: Technical analysis and futures market structure (next)
+## Phase 4: Technical analysis and futures market structure (done, 2026-12-21)
 
-- Original chart components drawn from simulated data: candlesticks, trendlines, volume profile,
-  market profile (TPO), DOM ladder, time and sales, footprint illustrations.
-- Technical Analysis: all 23 topics, price action and volume before indicators.
-- Stocks Intermediate (17) and Futures Intermediate (20).
+- Done: original chart components drawn from simulated data: candlestick, OHLC and line charts with
+  indicators and annotations, volume profile, market profile (TPO), DOM ladder, time and sales, footprint
+  charts and futures curves.
+- Done: Technical Analysis, all 23 topics, price action and volume before indicators.
+- Done: Stocks Intermediate (17) and Futures Intermediate (20).
 
-## Phase 5: Strategies, psychology and practice
+## Phase 5: Strategies, psychology and practice (next)
 
 - Trading Strategies (17), Trading Psychology (16), Risk Management account-level and beyond-the-stop (11).
 - Self-check quizzes at the end of lessons, scored in the browser, no accounts.

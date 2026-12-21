@@ -1,6 +1,75 @@
 # Project status
 
-Last updated: 2026-12-21 · Phase 3 (options strategies, Greeks and tools) complete; Phase 4 next · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-21 · Phase 4 (technical analysis, Stocks and Futures Intermediate) complete; Phase 5 next · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Milestone report: Phase 4, technical analysis and futures market structure (complete 2026-12-21)
+
+### 1. What was completed
+
+- **60 new lessons; 157 lessons live** (from 97), covering 157 of the 259 syllabus topics.
+  - **Technical Analysis: 23 of 23.** Price action, market structure and volume come first; moving
+    averages, VWAP, Fibonacci, RSI, MACD and volatility indicators follow as supporting tools.
+  - **Stocks Intermediate: 17 of 17.** Fundamentals (statements, EPS, P/E and PEG, balance sheets, cash
+    flow, valuation) use one fictional company whose statements tie; the technical lessons use stock
+    charts, gaps, earnings moves and limit up-limit down rules.
+  - **Futures Intermediate: 20 of 20.** Order types, market depth, the DOM, time and sales, volume, open
+    interest, bid and ask volume, delta, cumulative volume delta, footprint charts, volume profile, VWAP,
+    market profile, value area, point of control, initial balance, opening range, Globex and regular
+    hours, contango and backwardation, basis and spreads.
+- **Original chart components, all built from simulated data:** candlestick, OHLC and line charts with
+  volume, indicator panels and annotations; market profile (TPO); candle anatomy; financial statements; a
+  DOM ladder; a time-and-sales tape; footprint charts with diagonal imbalances; futures curves. Every chart
+  is labelled as simulated, and every number quoted in a lesson is computed from the chart's own data.
+- **Glossary: 328 terms** (from 229).
+- **Design:** the "remove AI traces" cleanup and the Navy and Sky colour theme you picked are applied, and a
+  contrast test now checks every colour pair in light and dark mode.
+- Sources (checked 2026-12-21): CME Group (order types, matching algorithms, trading hours, volume and open
+  interest, roll dates, equity index daily and final settlement, WTI fact card), CFTC (Commitments of
+  Traders, the first Dodd-Frank spoofing case, futures basics), SEC, Investor.gov and FINRA (filings,
+  earnings, limit up-limit down, day trading), and CME education pages on technical analysis.
+
+### 2. Files created or modified
+
+- `src/content/lessons/technical-analysis/**` (23), `src/content/lessons/stocks/**` (17 new),
+  `src/content/lessons/futures/**` (20 new).
+- `src/lib/`: `marketdata.ts`, `indicators.ts`, `candlechart.ts`, `tpochart.ts`, `fundamentals.ts`,
+  `orderflow.ts`, `futures.ts` (new); `linechart.ts` (optional zero baseline).
+- `src/data/`: `chart-scenarios.ts`, `example-company.ts`, `orderflow.ts`, `forward-curves.ts` (new);
+  `glossary.ts`.
+- `src/components/diagrams/`: `CandleChart`, `TpoChart`, `CandleAnatomy`, `FinancialStatement`,
+  `DomLadder`, `TimeAndSales`, `FootprintChart`, `ForwardCurve` (new).
+- `tests/`: `indicators`, `chart-scenarios`, `fundamentals`, `orderflow`, `contrast` (new).
+- `src/styles/charts.css`, `src/styles/tokens.css`, `docs/ARCHITECTURE.md` (charts and simulated data),
+  `DEVELOPMENT_ROADMAP.md`, `PROJECT_STATUS.md`.
+
+### 3. What is functional
+
+- All 157 lessons render with objectives, key terms, sources and related lessons, and appear in hubs,
+  learning paths, search and "Recently added". Charts have full and compact versions for phones, and text
+  descriptions for screen readers.
+- `npm run qa` passes: 0 type errors, 787 unit and content tests, 182 pages built, 23,795 internal links
+  resolve. A chart scenario with an impossible bar, or an order book or footprint that does not add up,
+  fails the build.
+- Accessibility checks (axe) report no violations on the new futures pages and the glossary; no page
+  scrolls sideways at phone width (wide tables scroll inside their own frame).
+- CI is green on `develop` for every Phase 4 commit (latest: `879ced4`).
+
+### 4. What remains
+
+- Hosting: the Development site (`dev.nexwavecapital.net`) still waits on the hosting and DNS decisions.
+- 102 of 259 syllabus topics remain: Trading Strategies (17), Trading Psychology (16), Risk Management
+  account-level topics (11), and the advanced tracks (Stocks 13, Options 12, Futures Instruments 13,
+  Futures Advanced 20).
+
+### 5. Issues requiring your decision
+
+No new decisions. Still open (see the Phase 1 table below): hosting and DNS, what lives at
+`nexwavecapital.net` today, and whether Development sits behind Cloudflare Access.
+
+### 6. Next task
+
+Phase 5: Trading Strategies, Trading Psychology and the remaining Risk Management topics, plus
+self-check quizzes scored in the browser.
 
 ## Milestone report: Phase 3, options strategies, Greeks and tools (complete 2026-12-21)
 
