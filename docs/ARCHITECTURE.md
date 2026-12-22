@@ -135,6 +135,8 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
     │   ├── chart-scenarios.ts    Seeded, simulated price series used by every price chart
     │   ├── example-company.ts    "Riverbend Tools", the fictional company in the fundamentals lessons
     │   ├── orderflow.ts    Simulated order books, a trade tape and footprint bars
+    │   ├── *-futures.ts    Scenarios, rules, books and charts for the advanced futures lessons, spread into the files above
+    │   ├── futures-testing.ts  Seeded examples for the quantitative, spread and backtesting lessons
     │   ├── forward-curves.ts     Hypothetical futures curves (contango and backwardation)
     │   ├── strategy-rules.ts     Example trading rules, run on the simulated charts
     │   ├── testing-examples.ts   Backtest, overfitting and account examples quoted in lessons
@@ -219,7 +221,8 @@ computed from the same data, so text and chart cannot disagree.
   (`src/lib/simulator.ts`). `<DataChart name="…">` draws named results from `src/data/data-charts.ts`.
 - **Tests:** `tests/strategy-rules.test.ts` and `tests/testing-examples.test.ts` pin the strategy and risk
   figures the lessons quote; `tests/chart-scenarios.test.ts` rejects any invalid bar; `tests/indicators.test.ts`,
-  `tests/orderflow.test.ts` and `tests/fundamentals.test.ts` pin the figures the lessons quote.
+  `tests/orderflow.test.ts`, `tests/futures-instruments.test.ts`, `tests/futures-advanced.test.ts` and
+  `tests/fundamentals.test.ts` pin the figures the lessons quote.
 
 To add a chart, add a scenario (or reuse one), compute the figures you plan to quote with the library
 functions, and only then write the text.
