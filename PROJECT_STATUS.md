@@ -1,6 +1,13 @@
 # Project status
 
-Last updated: 2026-12-22 · Phase 5 complete; Phase 6 (advanced tracks) in progress · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-22 · Phase 5 complete and released to Production; Phase 6 (advanced tracks) in progress · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 2 (2026-12-22)
+
+Phase 5, approved by the product owner on 2026-12-22, moved from `develop` (9f2be7c) to `main` by pull
+request 2 (a2b4109): 44 lessons, quizzes on all 201 lessons, three practice tools and the progress file.
+After the deployment every page of `https://openfloor.nexwavecapital.net` loaded, and the quiz, the drawdown
+simulator and search were tried on the live site.
 
 ## Production release 1 (2026-12-21)
 
