@@ -23,7 +23,8 @@ export function tpoSvg(p: TpoProfile, o: TpoChartOptions): string {
   const ibW = 30;
   const top = 26;
   const gridX = labelW + ibW;
-  const W = gridX + maxLetters * cellW + 100;
+  // Tall, narrow profiles keep the width of a ten-letter one, so the heading fits and letters stay the same size.
+  const W = gridX + Math.max(maxLetters, 10) * cellW + 100;
   const H = top + rows.length * rowH + 12;
   const digits = o.digits ?? (rows.every((r) => Number.isInteger(r.price)) ? 0 : 2);
   const yOf = (price: number) => top + rows.findIndex((r) => r.price === price) * rowH;

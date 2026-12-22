@@ -341,10 +341,12 @@ export function candleSvg(bars: Bar[], o: CandleChartOptions): string {
       // No reference lines: label a few round values so the panel has a scale.
       const pStep = niceStep(pHi - pLo, 3);
       const pDigits = Math.max(0, -Math.floor(Math.log10(pStep) + 1e-9));
+      // Thousands are written as "20k", so contract counts fit beside the panel on a phone.
+      const label = (v: number) => (pStep >= 1000 && Math.abs(v) > 1e-9 ? `${v < 0 ? '−' : ''}${Math.abs(v) / 1000}k` : v.toFixed(pDigits));
       const grid: string[] = [];
       for (let v = Math.ceil(pLo / pStep) * pStep; v <= pHi + 1e-9; v += pStep) {
         grid.push(`<line x1="${left}" x2="${plotR}" y1="${f(py(v))}" y2="${f(py(v))}"/>`);
-        parts.push(`<text x="${W - axisW + 6}" y="${f(py(v))}" dy="0.32em" class="cc-axis-text">${v.toFixed(pDigits)}</text>`);
+        parts.push(`<text x="${W - axisW + 6}" y="${f(py(v))}" dy="0.32em" class="cc-axis-text">${label(v)}</text>`);
       }
       parts.push(`<g class="pf-grid">${grid.join('')}</g>`);
     }

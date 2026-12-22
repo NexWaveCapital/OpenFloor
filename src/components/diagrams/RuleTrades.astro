@@ -19,8 +19,11 @@ interface Props {
 const { rule, scenario, caption, unit = 'Day', digits = 2 } = Astro.props;
 const bars = scenarioBars(scenario);
 const trades = ruleTrades(rule, scenario);
-const clock = (i: number) => {
-  const m = 9 * 60 + 30 + i * 5;
+/** Bars in one regular session of 5-minute bars; the clock starts again with each session. */
+const SESSION = 78;
+const clock = (i: number, close = false) => {
+  const k = close ? ((i - 1) % SESSION) + 1 : i % SESSION;
+  const m = 9 * 60 + 30 + k * 5;
   return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 };
 const when = (i: number) => (unit === 'time' ? clock(i) : `${unit} ${i + 1}`);
@@ -29,7 +32,7 @@ const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).
 const why = { stop: 'Stop', target: 'Target', rule: 'Exit rule', end: unit === 'time' ? 'Session close' : 'Chart ends' };
 const total = totalR(trades);
 const stats = trades.length > 1 ? tradeStats(trades.map((t) => t.r)) : null;
-const exitAt = (t: (typeof trades)[number]) => (t.reason === 'end' && unit === 'time' ? clock(bars.length) : when(t.exit));
+const exitAt = (t: (typeof trades)[number]) => (t.reason === 'end' && unit === 'time' ? clock(bars.length, true) : when(t.exit));
 ---
 
 <figure class="rule-trades">

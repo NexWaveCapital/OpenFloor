@@ -9,7 +9,7 @@ import TrackList from '../../components/learning/TrackList.astro';
 import Callout from '../../components/ui/Callout.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { curricula } from '../../data/curriculum';
-import { contractsChecked, futuresContracts, tickValue } from '../../data/futures-contracts';
+import { contractsChecked, formatTick, futuresContracts, tickValue } from '../../data/futures-contracts';
 import { learningPaths } from '../../data/paths';
 import { sections } from '../../data/sections';
 import { tools } from '../../data/tools';
@@ -23,9 +23,11 @@ const tool = tools.find((t) => t.href === '/tools/futures-contract-calculator/')
 const paths = learningPaths.filter((p) => ['futures-foundations', 'order-flow'].includes(p.id));
 
 const usd = (n: number) =>
-  '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 3 });
-const tick = (c: (typeof futuresContracts)[number]) =>
-  c.symbol === 'ZN' ? '1/64 (½ of 1/32)' : c.symbol === 'ZB' ? '1/32' : String(c.tickSize);
+  '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 4 });
+const tick = (c: (typeof futuresContracts)[number]) => c.tickText ?? formatTick(c);
+/** Contracts shown on this page; the calculator lists all of them. */
+const FEATURED = ['ES', 'MES', 'NQ', 'MNQ', 'YM', 'MYM', 'RTY', 'M2K', 'ZN', 'ZB', '6E', 'CL', 'MCL', 'NG', 'GC', 'MGC', 'SI', 'HG', 'ZC', 'ZS', 'BTC', 'MBT'];
+const featured = futuresContracts.filter((c) => FEATURED.includes(c.symbol));
 const ladder = [1, 4, 10, 20].map((points) => ({ points, ticks: points * 4, dollars: points * 5 }));
 ---
 
@@ -102,11 +104,12 @@ const ladder = [1, 4, 10, 20].map((points) => ({ points, ticks: points * 4, doll
           <h2 id="math-title">Contract math at a glance</h2>
           <p>
             Tick value is point value times tick size: the dollars gained or lost per contract for the smallest possible
-            move. Margin is left out on purpose because it changes often and differs by broker.
+            move. Margin is left out on purpose because it changes often and differs by broker. The{' '}
+            <a href="/tools/futures-contract-calculator/">futures contract calculator</a> lists all {futuresContracts.length} contracts.
           </p>
         </div>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Contract specifications">
         <table class="table">
           <caption class="visually-hidden">Point value, tick size and tick value of common futures contracts</caption>
           <thead>
@@ -122,7 +125,7 @@ const ladder = [1, 4, 10, 20].map((points) => ({ points, ticks: points * 4, doll
           </thead>
           <tbody>
             {
-              futuresContracts.map((c) => (
+              featured.map((c) => (
                 <tr>
                   <th scope="row">
                     <span class="sym">{c.symbol}</span>
@@ -130,6 +133,7 @@ const ladder = [1, 4, 10, 20].map((points) => ({ points, ticks: points * 4, doll
                   <td>
                     {c.name}
                     {c.micro && <span class="badge micro">Micro</span>}
+                    {c.nano && <span class="badge micro">Nano</span>}
                   </td>
                   <td>{c.group}</td>
                   <td>{c.exchange}</td>
