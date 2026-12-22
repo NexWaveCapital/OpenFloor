@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-22 · Phases 1 to 5 and the futures part of Phase 6 released to Production; advanced stocks and options next · Name: OpenFloor Academy (decided 2026-12-20)
 
+## Production release 4 (2026-12-22)
+
+Link previews, approved by the product owner on 2026-12-22, moved from `develop` (f9ef155) to `main` by pull
+request 4 (eb2f80a). A shared link now shows a picture with the logo, where it used to show a bare link. No
+lessons, quizzes or tools changed.
+
 ## Production release 3 (2026-12-22)
 
 Phase 6a, approved by the product owner on 2026-12-22, moved from `develop` (cd801ab) to `main` by pull
