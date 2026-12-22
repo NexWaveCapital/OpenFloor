@@ -18,9 +18,9 @@ const levels: { level: Level; intro: string }[] = [
 
 const howTo = [
   { icon: 'route', title: 'Follow a path', text: 'Each path is a short, ordered sequence. Live lessons are links; the rest show what is coming.' },
-  { icon: 'checkCircle', title: 'Mark lessons complete', text: 'Use the button at the end of each lesson. Progress appears here and on every syllabus.' },
-  { icon: 'tools', title: 'Practice with the tools', text: 'Calculators turn each lesson’s arithmetic into something you can try with your own numbers.' },
-  { icon: 'noUser', title: 'No account, ever', text: 'Progress lives in this browser only. Clearing site data or switching devices starts afresh.' },
+  { icon: 'tools', title: 'Practice with the tools', text: 'Calculators and templates let you try each lesson’s arithmetic with your own numbers.' },
+  { icon: 'checkCircle', title: 'Check yourself', text: 'Every lesson ends with a short quiz and a button to mark it complete. Both count toward the progress shown here.' },
+  { icon: 'noUser', title: 'No account, ever', text: 'Progress lives in this browser only. Save it to a file to move it to another device or keep a copy.' },
 ] as const;
 ---
 
@@ -48,10 +48,16 @@ const howTo = [
     </Fragment>
     <div slot="aside" class="card progress-card">
       <p class="pc-title">Your progress on this device</p>
-      <p class="pc-big"><span class="num" data-progress-total>0</span> <span class="small muted">lessons completed</span></p>
+      <p class="pc-big"><span class="num" data-progress-total>0</span> <span class="small muted" data-one="lesson completed">lessons completed</span></p>
+      <p class="pc-quiz"><strong data-quiz-total>0</strong> <span data-one="quiz taken">quizzes taken</span></p>
       <p class="small muted">Saved in this browser only. Nothing is sent to a server.</p>
-      <button type="button" class="btn btn--sm" data-reset-progress>Reset progress</button>
-      <p class="small" role="status" aria-live="polite" data-reset-status></p>
+      <div class="pc-actions">
+        <button type="button" class="btn btn--sm" data-export-progress>Save to a file</button>
+        <button type="button" class="btn btn--sm" data-import-progress>Load a file</button>
+        <button type="button" class="btn btn--sm" data-reset-progress>Reset progress</button>
+      </div>
+      <input type="file" accept=".json,application/json" data-import-file aria-label="Progress file" hidden />
+      <p class="small" role="status" aria-live="polite" data-progress-status></p>
     </div>
   </PageHero>
 
@@ -115,6 +121,14 @@ const howTo = [
     line-height: 1;
     color: var(--brand);
   }
+  .pc-quiz {
+    color: var(--ink-muted);
+  }
+  .pc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
   .how {
     list-style: none;
     padding: 0;
@@ -138,12 +152,60 @@ const howTo = [
 </style>
 
 <script>
-  import { applyProgress, clearProgress } from '../../scripts/progress';
-  const button = document.querySelector<HTMLButtonElement>('[data-reset-progress]');
-  const status = document.querySelector<HTMLElement>('[data-reset-status]');
-  button?.addEventListener('click', () => {
+  import {
+    applyProgress,
+    clearProgress,
+    getProgress,
+    mergeProgress,
+    progressFile,
+    readProgressFile,
+    setProgress,
+  } from '../../scripts/progress';
+
+  const status = document.querySelector<HTMLElement>('[data-progress-status]')!;
+  const picker = document.querySelector<HTMLInputElement>('[data-import-file]')!;
+  const on = (name: string, fn: () => void) => document.querySelector(`[data-${name}]`)?.addEventListener('click', fn);
+  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+  on('export-progress', () => {
+    const progress = getProgress();
+    const quizzes = Object.keys(progress.quizzes).length;
+    if (!progress.completed.length && !quizzes) {
+      status.textContent = 'There is no progress to save yet.';
+      return;
+    }
+    const now = new Date();
+    const url = URL.createObjectURL(new Blob([progressFile(progress, now)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `openfloor-progress-${now.toISOString().slice(0, 10)}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = `Saved ${count(progress.completed.length, 'lesson', 'lessons')} and ${count(quizzes, 'quiz score', 'quiz scores')} to a file.`;
+  });
+
+  on('import-progress', () => picker.click());
+  picker.addEventListener('change', async () => {
+    const file = picker.files?.[0];
+    picker.value = '';
+    if (!file) return;
+    const loaded = file.size < 1_000_000 ? readProgressFile(await file.text().catch(() => '')) : null;
+    if (!loaded) {
+      status.textContent = 'That file is not a progress file from this site. Nothing was changed.';
+      return;
+    }
+    const merged = mergeProgress(getProgress(), loaded);
+    if (!setProgress(merged)) {
+      status.textContent = 'This browser does not allow saving, so the file could not be loaded.';
+      return;
+    }
+    applyProgress();
+    status.textContent = `Loaded. You now have ${count(merged.completed.length, 'completed lesson', 'completed lessons')} and ${count(Object.keys(merged.quizzes).length, 'quiz score', 'quiz scores')}.`;
+  });
+
+  on('reset-progress', () => {
     clearProgress();
     applyProgress();
-    if (status) status.textContent = 'Progress cleared.';
+    status.textContent = 'Progress cleared.';
   });
 </script>

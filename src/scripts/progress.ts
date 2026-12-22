@@ -116,6 +116,15 @@ export function setProgress(p: Progress): boolean {
   return write(KEY, p.completed) && write(QUIZ_KEY, p.quizzes);
 }
 
+/** Writes a count and, when the word after it has a singular in data-one, picks the right form. */
+function showCount(el: HTMLElement, n: number) {
+  el.textContent = String(n);
+  const word = el.nextElementSibling as HTMLElement | null;
+  if (!word?.dataset.one) return;
+  word.dataset.many ??= word.textContent ?? '';
+  word.textContent = n === 1 ? word.dataset.one : word.dataset.many;
+}
+
 /** Marks completed lessons anywhere on the page. */
 export function applyProgress(root: ParentNode = document) {
   const done = getCompleted();
@@ -127,12 +136,10 @@ export function applyProgress(root: ParentNode = document) {
     const n = ids.filter((id) => done.has(id)).length;
     el.textContent = n > 0 ? ` · ${n} completed` : '';
   });
-  root.querySelectorAll<HTMLElement>('[data-progress-total]').forEach((el) => {
-    el.textContent = String(done.size);
-  });
+  root.querySelectorAll<HTMLElement>('[data-progress-total]').forEach((el) => showCount(el, done.size));
   const quizTotal = root.querySelectorAll<HTMLElement>('[data-quiz-total]');
   if (quizTotal.length) {
     const n = Object.keys(getQuizScores()).length;
-    quizTotal.forEach((el) => (el.textContent = String(n)));
+    quizTotal.forEach((el) => showCount(el, n));
   }
 }

@@ -478,6 +478,15 @@ const jsonLd = {
 <script>
   import { applyProgress, getCompleted, setCompleted } from '../../scripts/progress';
 
+  // Wide tables scroll sideways on phones; make those reachable with the keyboard.
+  const focusableTables = () =>
+    document.querySelectorAll<HTMLTableElement>('.prose table').forEach((t) => {
+      if (t.scrollWidth > t.clientWidth && getComputedStyle(t).overflowX === 'auto') t.tabIndex = 0;
+      else t.removeAttribute('tabindex');
+    });
+  focusableTables();
+  window.addEventListener('resize', focusableTables);
+
   const button = document.querySelector<HTMLButtonElement>('[data-complete]');
   if (button) {
     const id = button.dataset.complete!;

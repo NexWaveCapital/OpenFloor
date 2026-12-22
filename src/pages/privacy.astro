@@ -3,22 +3,24 @@ import { site } from '../config/site';
 import DocLayout from '../layouts/DocLayout.astro';
 ---
 
-<DocLayout title="Privacy" description={`What ${site.name} stores and what it does not.`} updated="December 20, 2026">
+<DocLayout title="Privacy" description={`What ${site.name} stores and what it does not.`} updated="December 22, 2026">
   <p>
     {site.name} is designed to collect as little as possible. There are no accounts, no sign-up forms, no advertising and
     no analytics or tracking scripts.
   </p>
   <h2>What the site stores in your browser</h2>
   <p>
-    Two things are saved in your own browser using local storage. They never leave your device and we cannot see them:
+    A few things are saved in your own browser using local storage. They never leave your device and we cannot see them:
   </p>
   <ul>
     <li><strong>Theme</strong>: whether you chose the light or dark theme.</li>
-    <li><strong>Lesson progress</strong>: the lessons you marked as complete.</li>
+    <li><strong>Lesson progress</strong>: the lessons you marked as complete and your best quiz scores.</li>
+    <li><strong>Tool settings</strong>: the last numbers you typed into a calculator, and any rules you add to the checklist.</li>
   </ul>
   <p>
-    You can remove them at any time by clearing this site’s data in your browser, or by using “Reset progress” in the
-    Learning Center. The site sets no cookies.
+    You can remove all of them at any time by clearing this site’s data in your browser. “Reset progress” in the Learning
+    Center removes lesson progress and quiz scores. “Save to a file” there puts a copy of your progress in a file on your own
+    device, and “Load a file” reads it back; the file is never sent to us. The site sets no cookies.
   </p>
   <h2>Calculators and search</h2>
   <p>
