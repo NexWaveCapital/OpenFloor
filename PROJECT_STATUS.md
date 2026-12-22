@@ -1,6 +1,13 @@
 # Project status
 
-Last updated: 2026-12-22 · Phases 1 to 5 released to Production; Phase 6 (advanced tracks): futures complete, stocks and options next · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-22 · Phases 1 to 5 and the futures part of Phase 6 released to Production; advanced stocks and options next · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 3 (2026-12-22)
+
+Phase 6a, approved by the product owner on 2026-12-22, moved from `develop` (cd801ab) to `main` by pull
+request 3 (d7f8c3d): 33 futures lessons with quizzes, 47 contracts in the reference table and 31 glossary
+terms. After the deployment every page of `https://openfloor.nexwavecapital.net` loaded, and a quiz, the
+futures contract calculator and search were tried on the live site.
 
 ## Production release 2 (2026-12-22)
 
