@@ -1,0 +1,118 @@
+---
+title: Energy futures
+description: How crude oil, natural gas, gasoline and heating oil futures work, which reports move them, why winter gas costs more, and what the day oil went negative teaches about expiration.
+section: futures
+level: beginner
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Compare the size, tick and settlement of the main energy contracts.
+  - Name the weekly reports and events that move oil and gas.
+  - Read a seasonal natural gas curve and calculate a refining margin.
+  - Explain why crude oil traded below zero in April 2020 and how to avoid that situation.
+keyTerms: [physical-settlement, last-trading-day, crack-spread, contango, backwardation, tick-value, front-month]
+related: [futures/contango-and-backwardation, futures/contract-specifications, futures/spread-trading, futures/expiration]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/files/WTI-Fact-Card.pdf
+  - title: "NYMEX Rulebook, Chapter 220: Henry Hub Natural Gas Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/NYMEX/2/220.pdf
+  - title: Weekly Petroleum Status Report release schedule
+    publisher: U.S. Energy Information Administration
+    url: https://www.eia.gov/petroleum/supply/weekly/schedule.php
+  - title: Weekly Natural Gas Storage Report schedule
+    publisher: U.S. Energy Information Administration
+    url: https://ir.eia.gov/ngs/schedule.html
+  - title: Low liquidity and limited available storage pushed WTI crude oil futures prices below zero
+    publisher: U.S. Energy Information Administration
+    url: https://www.eia.gov/TodayinEnergy/detail.php?id=43495
+---
+
+**Energy futures** set the reference price for much of the world's oil, fuel and gas. Producers, refiners, airlines and power companies use them to plan. Traders are drawn to them because they move a lot. Both groups have to respect the same fact: most of these contracts end in delivery of a real commodity at a real place.
+
+## The contracts
+
+<ContractTable
+  symbols={['CL', 'MCL', 'NG', 'RB', 'HO']}
+  prices={{ CL: 70, MCL: 70, NG: 3.2, RB: 2.1, HO: 2.3 }}
+  caption="Main NYMEX energy futures"
+/>
+
+- **WTI crude oil (CL)** is U.S. light crude delivered at Cushing, Oklahoma, a hub of pipelines and storage tanks. Brent crude, the main international benchmark, trades on another exchange.
+- **Natural gas (NG)** is delivered at Henry Hub in Louisiana, where many pipelines meet.
+- **Gasoline (RB) and heating oil (HO)** are refined products delivered at New York Harbor. HO's specification is an ultra-low-sulfur diesel, so it also serves as a price for diesel.
+
+Unlike stock index futures, energy contracts expire **every month**. Crude oil stops trading three business days before the 25th of the month before the contract month. Natural gas stops three business days before the first day of the contract month. The product contracts stop on the last business day of the month before.
+
+## What a move is worth
+
+<Example title="Risk in natural gas and crude oil (hypothetical prices)">
+  **Natural gas.** You buy 1 NG at 3.200 with a stop at 3.120.
+  - 0.080 ÷ 0.001 = 80 ticks × $10 = **$800** at risk.
+
+  **Crude oil.** You buy 1 CL at 70.00 with a stop at 69.40.
+  - 0.60 ÷ 0.01 = 60 ticks × $10 = **$600** at risk. With MCL, it is $60.
+</Example>
+
+Energy prices are more volatile than stock indexes. Suppose crude oil has a yearly volatility of 35%. A typical day is then about 2.2%, which is $1.54 a barrel at $70, or roughly **$1,540** per CL contract. Natural gas is often far more volatile than that.
+
+## What moves oil
+
+- **Weekly U.S. inventories.** The Energy Information Administration (EIA) publishes its petroleum report on Wednesdays at 10:30 a.m. Eastern, later in weeks with a Monday holiday. Traders compare the change in stocks with what they expected.
+- **Producer decisions.** A group of oil-exporting countries known as OPEC+ sets output targets at scheduled meetings.
+- **Conflict and accidents** in producing regions and along shipping routes.
+- **Demand**, which follows economic growth, driving and flying.
+- **The U.S. dollar.** Oil is priced in dollars, so a stronger dollar makes it more expensive for other buyers.
+
+## What moves natural gas
+
+Weather matters most. Cold winters raise heating demand, and hot summers raise the demand for electricity to run air conditioning. A change in the ten-day forecast can move the price several percent. The EIA's storage report, on Thursdays at 10:30 a.m. Eastern, shows how much gas went into or came out of underground storage.
+
+Because gas is stored in summer and used in winter, contract months are priced differently.
+
+<ForwardCurve
+  id="gas-curve"
+  curves={['gas-seasonal']}
+  title="A seasonal natural gas curve"
+  caption="Dollars per million British thermal units for twelve contract months."
+/>
+
+In this example January trades at $4.30 and April at $3.00. That does not mean gas is expected to rally 43%. It means gas delivered in January is worth more than gas delivered in April. A chart that joins the contracts together without adjusting for this shows jumps that nobody could have earned. [Backtesting and statistical validation](/futures/backtesting-and-statistical-validation/) deals with that problem.
+
+## From crude to products
+
+A refinery buys crude oil and sells gasoline and diesel. Its margin can be traded as a **crack spread**. The common 3-2-1 version assumes that three barrels of crude yield two of gasoline and one of diesel. A barrel is 42 gallons.
+
+<Example title="A 3-2-1 crack spread (hypothetical prices)">
+  Crude $70.00 a barrel, gasoline $2.10 a gallon, heating oil $2.30 a gallon.
+
+  - Two barrels of gasoline: 2 × 42 × $2.10 = $176.40.
+  - One barrel of heating oil: 42 × $2.30 = $96.60.
+  - Three barrels of crude: 3 × $70.00 = $210.00.
+  - Margin: ($176.40 + $96.60 − $210.00) ÷ 3 = **$21.00 a barrel**.
+</Example>
+
+## The day oil traded below zero
+
+On April 20, 2020, the May crude oil contract had one day of trading left. Demand had collapsed in the pandemic, and tanks at Cushing were filling up. Anyone still holding a long position faced taking delivery of 1,000 barrels per contract with nowhere to put them. Many sellers met few buyers, and the price went through zero to a low of **−$40.32** a barrel. Holders were paying others to take the oil.
+
+Contracts for later months stayed positive throughout. The lessons are practical:
+
+- **Do not hold the expiring month.** Move to the next contract while it is still liquid, usually well over a week before the last trading day.
+- **Know your broker's deadline.** Brokers may close positions for customers who cannot take delivery, at whatever price is available.
+- **A price of zero is not a floor** for a physically delivered contract. A long position can lose more than its full notional value.
+
+<Callout type="warn" title="Report days">
+  In the seconds around 10:30 a.m. on a report day, spreads widen and price can jump past resting orders. If you trade energy, put the release times in your calendar and decide in advance whether you will hold a position through them.
+</Callout>
+
+## Key points
+
+- CL is 1,000 barrels and NG is 10,000 MMBtu; both have a $10 tick. MCL is a tenth of CL and settles in cash.
+- Oil reacts to inventories, producer decisions and growth; gas reacts most to weather and storage.
+- Natural gas months are priced by season, so the curve is not a forecast of a trend.
+- The crack spread expresses a refiner's margin.
+- Energy contracts expire monthly and mostly end in delivery. Leave the expiring month early.

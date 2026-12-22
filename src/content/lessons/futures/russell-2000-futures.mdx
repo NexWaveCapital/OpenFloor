@@ -1,0 +1,106 @@
+---
+title: Russell 2000 futures
+description: What the Russell 2000 says about smaller U.S. companies, how RTY, M2K and N2K are priced, why small caps react differently to interest rates, and how the index is rebuilt twice a year.
+section: futures
+level: beginner
+minutes: 8
+published: 2026-12-22
+objectives:
+  - Describe what the Russell 2000 holds and how it is maintained.
+  - Explain why smaller companies can react differently from large ones to rates and the U.S. economy.
+  - Price a trade in RTY, M2K or N2K, including its 0.10-point tick.
+  - Use the relationship between RTY and ES as background information.
+keyTerms: [cap-weighted-index, reconstitution, e-mini, micro-contract, float, intermarket-spread]
+related: [futures/equity-index-futures, futures/s-and-p-500-futures, futures/micro-contracts, futures/spread-trading]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: Russell U.S. Indexes methodology overview
+    publisher: FTSE Russell
+    url: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-russell-us-indexes-methodology-overview-cut-sheet.pdf
+  - title: FTSE Russell announces December 2026 Russell U.S. Indexes reconstitution schedule
+    publisher: LSEG
+    url: https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-announces-december-2026-russell-us-indexes-reconstitution-schedule
+  - title: "CME Rulebook, Chapter 393: E-mini Russell 2000 Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/III/300/393.pdf
+  - title: How American is your U.S. equity portfolio?
+    publisher: FTSE Russell
+    url: https://www.lseg.com/en/insights/ftse-russell/how-american-is-your-us-equity-portfolio
+  - title: "Small-cap stocks poised to benefit from Fed's easing cycle"
+    publisher: FTSE Russell
+    url: https://www.lseg.com/en/insights/ftse-russell/small-cap-stocks-poised-to-benefit-from-feds-easing-cycle
+---
+
+The S&P 500, the Nasdaq-100 and the Dow all follow large companies. **Russell 2000 futures** follow the smaller ones. They are the standard way to trade or hedge U.S. small-cap stocks in a single contract.
+
+## The index
+
+FTSE Russell ranks U.S. companies by market value. The largest 3,000 form the Russell 3000. The top 1,000 of those are the Russell 1000, and the rest are the **Russell 2000**. Each company is weighted by the market value of the shares available to trade.
+
+No committee judges whether a company belongs. The rules are mechanical, based mainly on size.
+
+Two features follow from the design:
+
+- **It is spread out.** With about 2,000 members, no single company dominates it as the largest companies dominate the Nasdaq-100.
+- **Winners leave.** A small company that grows large moves up to the Russell 1000 at the next rebuild, and shrinking companies move down.
+
+### Rebuilding the index
+
+The ranking is redone from scratch at each **reconstitution**. For many years that happened once a year, in June. From 2026 it happens twice, in June and December. Funds that track the index have to buy the additions and sell the deletions at close to the same moment, so trading volume at the close that day is very heavy in the affected stocks. FTSE Russell publishes the dates in advance.
+
+## The contracts
+
+<ContractTable
+  symbols={['RTY', 'M2K', 'N2K']}
+  prices={{ RTY: 2300, M2K: 2300, N2K: 2300 }}
+  caption="Russell 2000 futures"
+/>
+
+RTY's tick is **0.10 index points**, not 0.25, and it is worth $5. Ten ticks make one point. The contracts have the usual quarterly cycle and cash settlement. They traded on another exchange for several years and returned to CME in July 2017, so older price histories may carry a different symbol.
+
+<Example title="An RTY trade in ticks and dollars (hypothetical prices)">
+  You buy 2 M2K at 2,304.50 with a stop at 2,296.50.
+
+  - Stop distance: 8.00 points = 80 ticks.
+  - Risk: 80 ticks × $0.50 × 2 = **$80**.
+  - Price rises to 2,318.00 and you sell: 13.5 points = 135 ticks × $0.50 × 2 = **$135** before fees.
+
+  With the full-size RTY, the same trade would have risked $800 and made $1,350.
+</Example>
+
+## Why small companies behave differently
+
+**They earn more of their money at home.** In September 2023, FTSE Russell estimated that about 20% of Russell 2000 companies' revenue came from outside the United States, compared with about 39% for the Russell 1000. News about the U.S. economy, tariffs or the dollar can therefore affect the two groups in different ways.
+
+**They feel interest rates sooner.** Smaller companies tend to have more floating-rate loans than large ones. When short-term rates change, their interest bills change with them. Large companies have often locked in fixed rates for years.
+
+**Fewer of them make a steady profit.** Many smaller companies are young or in unproven businesses, so investors' willingness to take risk matters more to their share prices.
+
+These are tendencies over long periods. On any single day, small caps can do the opposite of what each of them suggests.
+
+## Reading RTY against ES
+
+Traders often watch whether small caps are leading or lagging. A simple measure divides one price by the other.
+
+<Example title="Relative strength in one step (hypothetical closes)">
+  - Monday: RTY 2,300 ÷ ES 6,000 = 0.3833.
+  - Friday: RTY 2,346 ÷ ES 6,030 = 0.3891.
+
+  RTY rose 2.0% and ES rose 0.5%, so the ratio rose about **1.5%**. Small caps led that week.
+</Example>
+
+A rising ratio is usually read as a sign that investors are willing to take more risk, or that they expect lower rates. A rally in ES with a falling ratio means that fewer, larger companies are doing the work. Neither reading is a trade signal by itself.
+
+## Practical differences
+
+- **Depth is thinner** than in ES or NQ. Larger orders move price more, and overnight spreads can widen.
+- **It can swing more** than the S&P 500. A percentage stop that suits ES may be too tight.
+- **Hedging fit.** If your stocks are mostly small companies, RTY or M2K will match them better than ES. The remaining mismatch is called basis risk, covered in [Hedging with futures](/futures/hedging-with-futures/).
+
+## Key points
+
+- The Russell 2000 holds the smaller 2,000 or so companies in the Russell 3000, chosen by size rules rather than a committee.
+- It is rebuilt twice a year from 2026, in June and December.
+- RTY is $50 a point with a 0.10-point tick worth $5; M2K is a tenth of that and N2K a hundredth.
+- Small companies tend to rely more on the U.S. economy and on floating-rate borrowing.
+- Comparing RTY with ES shows whether small or large companies are leading.

@@ -1,0 +1,110 @@
+---
+title: Nasdaq-100 futures
+description: What the Nasdaq-100 holds, why a few very large companies drive it, how NQ, MNQ and NNQ are priced, and why the same number of contracts carries more risk than in S&P 500 futures.
+section: futures
+level: beginner
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Describe how the Nasdaq-100 is built and what it leaves out.
+  - Calculate the effect of one large company's move on the index and on a futures position.
+  - Compare typical daily dollar moves in NQ and ES.
+  - Adjust position size for the Nasdaq-100's larger swings.
+keyTerms: [e-mini, micro-contract, cap-weighted-index, notional-value, volatility, earnings-release]
+related: [futures/equity-index-futures, futures/s-and-p-500-futures, futures/micro-contracts, foundations/volume-and-volatility]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+sources:
+  - title: Nasdaq-100 Index methodology (effective May 1, 2026)
+    publisher: Nasdaq
+    url: https://indexes.nasdaqomx.com/docs/Methodology_NDX_Effective_May_1_2026.pdf
+  - title: "CME Rulebook, Chapter 359: E-mini Nasdaq-100 Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/359/359.pdf
+  - title: Historical first trade dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/media-room/historical-first-trade-dates.html
+  - title: E-nano Equity Index futures FAQ
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/faqs/faq-e-nano-equity-index-futures.html
+---
+
+**Nasdaq-100 futures** follow 100 of the largest non-financial companies listed on the Nasdaq stock exchange. Traders call the main contract "NQ". It attracts day traders because it moves a lot, and it catches many of them out for the same reason.
+
+## What is in the index
+
+- **Who can join.** Companies listed on Nasdaq, from any country, except financial companies such as banks. Large companies listed on the New York Stock Exchange are not in it.
+- **How they are weighted.** By market value, with rules that cap the share of the largest companies.
+- **When it changes.** Weights are adjusted each quarter, and membership is reviewed every December. Large newly listed companies can be added sooner.
+
+The result leans heavily toward technology and other fast-growing businesses. A small number of companies make up a large part of the index, so it is less spread out than "100 companies" suggests.
+
+## The contracts
+
+<ContractTable
+  symbols={['NQ', 'MNQ', 'NNQ']}
+  prices={{ NQ: 21000, MNQ: 21000, NNQ: 21000 }}
+  caption="Nasdaq-100 futures"
+/>
+
+The E-mini began trading on June 21, 1999. All three contracts expire quarterly on the third Friday, at a special opening quotation of the index.
+
+NQ's point value is $20 against $50 for ES, which can make it look like the smaller contract. It is the other way round. At these prices, one NQ controls $420,000 and one ES controls $300,000.
+
+## One company can move the whole index
+
+<Example title="A large company falls 5% (hypothetical weight)">
+  Suppose the index is at 21,000 and one company makes up 14% of it. After a poor earnings report, its shares fall 5% and nothing else moves.
+
+  - Effect on the index: 14% × 5% = **0.7%**.
+  - In points: 21,000 × 0.7% = **147 points**.
+  - Per contract: 147 × $20 = **$2,940** for NQ, $294 for MNQ and $29.40 for NNQ.
+</Example>
+
+Most large companies report after 4:00 p.m. or before 9:30 a.m. Eastern. The stock market is closed, but the futures are open until 5:00 p.m. and again from 6:00 p.m., so NQ can jump within seconds of a release. During earnings season, check which of the largest companies report before you hold NQ overnight.
+
+## It moves more than the S&P 500
+
+Growth companies' share prices depend heavily on profits expected far in the future. Changes in interest rates and in optimism move them more than they move, say, a utility. The Nasdaq-100 is usually more volatile than the S&P 500 as a result.
+
+The table turns an assumed yearly volatility into a typical day. Dividing by the square root of 252 trading days gives the daily figure.
+
+| Contract | Assumed yearly volatility | Typical day | In points | Dollars per contract |
+| --- | --- | --- | --- | --- |
+| ES at 6,000 | 16% | 1.01% | 60.5 | $3,024 |
+| NQ at 21,000 | 22% | 1.39% | 291.0 | $5,821 |
+
+*Hypothetical volatility and prices.*
+
+With these inputs, one NQ swings about **1.9 times** as many dollars in a day as one ES. The 1.4 times larger notional value explains part of it, and the higher volatility explains the rest. If you are used to trading two MES, one MNQ is roughly the same daily risk.
+
+## Sizing an NQ trade
+
+<Example title="A trade planned in points, sized in dollars (hypothetical)">
+  A $15,000 account risks 1% per trade, **$150**. On a five-minute chart, the trader wants to buy at 21,040 with a stop below the last swing low, at 20,995.
+
+  - Stop distance: 45 points = 180 ticks.
+  - **NQ:** 45 × $20 = $900. Far over the limit.
+  - **MNQ:** 45 × $2 = $90. One contract fits; two would risk $180.
+  - **NNQ:** 45 × $0.20 = $9. Sixteen contracts risk $144.
+
+  The trader buys 1 MNQ and risks $90, or 0.6% of the account, plus fees and slippage.
+</Example>
+
+A 45-point stop sounds wide to someone used to ES. As a percentage it is 0.21% of the index, about the same as a 13-point stop in ES. Think in percentages when you move between the two.
+
+## Reading it alongside other markets
+
+- **Interest rates.** A sharp rise in Treasury yields often weighs on NQ more than on ES or YM. [Treasury futures](/futures/treasury-futures/) covers how yields and bond prices relate.
+- **Relative strength.** When NQ rises faster than ES, traders say growth is leading. When ES holds up while NQ falls, money is often moving toward other sectors.
+- **The two are not independent.** The largest Nasdaq companies are also among the largest in the S&P 500. Being long both is more of the same bet.
+
+<Callout type="warn" title="Speed is a risk of its own">
+  In a fast market, NQ can cross several points between two trades. Market and stop orders can fill noticeably worse than the price you saw. Include slippage in your plan, and be careful around 8:30 a.m. reports, 10:00 a.m. reports and interest rate decisions.
+</Callout>
+
+## Key points
+
+- The Nasdaq-100 holds 100 large non-financial companies listed on Nasdaq, weighted by market value with caps.
+- A few very large companies drive much of its movement, so their earnings matter to every NQ position.
+- NQ is $20 a point, MNQ $2 and NNQ $0.20.
+- One NQ usually swings many more dollars a day than one ES, so size it by risk, not by habit.

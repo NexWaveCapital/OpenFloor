@@ -1,0 +1,110 @@
+---
+title: E-mini contracts
+description: Where the E-mini came from, how its size compares with the contracts before and after it, how to read a quote and price a trade in ES, NQ, YM and RTY, and when an E-mini is too large for an account.
+section: futures
+level: beginner
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Describe why the E-mini was created and how it changed futures trading.
+  - Calculate the result of an E-mini trade in ticks, points and dollars.
+  - Compare the E-mini with the micro and nano versions of the same index.
+  - Decide whether an E-mini fits a given account and stop distance.
+keyTerms: [e-mini, tick-value, point-value, notional-value, globex, rollover]
+related: [futures/micro-contracts, futures/equity-index-futures, futures/tick-value, risk-management/position-sizing]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+sources:
+  - title: The origins of the E-mini S&P 500
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/articles-and-reports/the-origins-of-the-e-mini-sp-500.html
+  - title: Conclusion of standard S&P 500 futures and options trading (FAQ)
+    publisher: CME Group
+    url: https://cmegroup.com/education/articles-and-reports/faq-conclusion-of-standard-sp-500-futures-and-options-trading.html
+  - title: Historical first trade dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/media-room/historical-first-trade-dates.html
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+---
+
+**E-mini** contracts are the standard way that professionals trade U.S. stock indexes. The "E" stands for electronic and the "mini" for smaller than the contract that came before. The name is a little out of date: at today's index levels, one E-mini is a large position for most individuals.
+
+## Where the E-mini came from
+
+S&P 500 futures began trading on April 21, 1982, in an open-outcry pit in Chicago. The contract was worth $500 for every index point. By the late 1990s, one contract represented roughly half a million dollars of stock, and margin deposits were above $25,000. That was out of reach for most individuals.
+
+On September 9, 1997, CME launched a smaller version that traded only on its electronic system, Globex. It changed two things at once: the size, and who could take part. Anyone with an account and a screen could see the same prices as the professionals. On its first day it traded a little over 7,000 contracts. Three years later it was trading about 80,000 a day.
+
+The electronic contract eventually replaced the original. The full-size S&P 500 contract stopped trading on September 17, 2021, and open positions were converted at a rate of five E-minis for each large contract.
+
+## The E-mini index family
+
+<ContractTable
+  symbols={['ES', 'NQ', 'YM', 'RTY']}
+  settlement={false}
+  caption="E-mini stock index futures"
+/>
+
+All four settle in cash, expire quarterly on the third Friday, and trade from Sunday evening to Friday afternoon with a one-hour break each day. YM belongs to the Chicago Board of Trade and the others to CME, but they trade on the same platform.
+
+## Reading a quote and pricing a trade
+
+ES moves in steps of 0.25 index points. A quote might show a bid of 6,000.00 and an offer of 6,000.25: one tick apart, which is $12.50 per contract.
+
+<Example title="One ES trade from entry to exit (hypothetical prices)">
+  You buy 1 ES at 6,000.25 with a stop at 5,995.25 and a target at 6,008.25.
+
+  - **Risk:** 6,000.25 − 5,995.25 = 5.00 points = 20 ticks × $12.50 = **$250**.
+  - **Target:** 6,008.25 − 6,000.25 = 8.00 points = 32 ticks × $12.50 = **$400**.
+  - **Fees:** suppose $5 for the round trip.
+
+  If the target is reached, the result is $400 − $5 = $395. If the stop is hit and fills one tick worse than planned, the loss is $250 + $12.50 + $5 = **$267.50**.
+</Example>
+
+The same chart distance means different money in each contract. Five points in NQ is 20 ticks × $5 = $100, but NQ often travels far more points in a day, so a 5-point stop there would be hit by ordinary noise. Set the stop from the chart first, then work out the dollars.
+
+## How big is one contract?
+
+| Version | Point value | Contract value with the index at 6,000 | One tick |
+| --- | --- | --- | --- |
+| E-mini (ES) | $50 | $300,000 | $12.50 |
+| Micro E-mini (MES) | $5 | $30,000 | $1.25 |
+| E-nano (NES) | $0.50 | $3,000 | $0.25 |
+
+One E-mini equals ten Micro E-minis or a hundred E-nanos. When people say "the E-mini", they usually mean ES. Related products use the same scheme for the other three indexes.
+
+## Does an E-mini fit your account?
+
+Margin tells you whether a broker will let you open the position. It does not tell you whether you should. Two better checks:
+
+<Example title="Two checks for a $25,000 account (hypothetical prices)">
+  **Exposure.** One ES at 6,000 controls $300,000, which is 12 times the account. A 2% fall in the index is 120 points × $50 = $6,000, or 24% of the account.
+
+  **Risk per trade.** Risking 1% of the account allows a $250 loss. With ES, $250 is 5 points. If the chart calls for a 12-point stop, one ES would risk $600, or 2.4%. The trade does not fit.
+
+  Two MES with the same 12-point stop would risk $120, about 0.5%, and four would risk $240.
+</Example>
+
+If the stop your chart needs does not fit your risk limit with one E-mini, the answer is a smaller contract, not a tighter stop. [Micro contracts](/futures/micro-contracts/) exist for exactly this. [Position sizing](/risk-management/position-sizing/) covers the method.
+
+## What the E-mini does well
+
+- **Liquidity.** ES in particular usually has a one-tick spread and hundreds of contracts waiting at each price during regular hours.
+- **Cost.** Fees per dollar of exposure are lower than for ten micros, because fees are charged per contract.
+- **Hours.** It trades through the night, when U.S. stock exchanges are closed or thin.
+- **Selling short** is as simple as buying. There are no shares to borrow.
+
+## Common mistakes
+
+- **Mixing up symbols.** ES and MES track the same index at the same price. Selecting the wrong one changes your risk by a factor of ten. Read the order ticket before you send it.
+- **Holding the wrong month.** Volume moves to the next quarter about a week before expiration. A chart that suddenly looks empty is often an old contract.
+- **Holding overnight on day-trading margin.** Brokers may allow a small deposit during the day and require the full amount before the session ends.
+- **Counting points instead of dollars.** A "10-point day" is $500 in ES, $200 in NQ and $50 in YM.
+
+## Key points
+
+- The E-mini S&P 500 launched in September 1997 as a smaller, fully electronic contract, and replaced the original in 2021.
+- ES, NQ, YM and RTY each have their own point value and tick, so the same number of points means different money.
+- One E-mini equals ten micros of the same index.
+- Judge an E-mini by notional value and by the dollars at risk to your stop, not by the margin deposit.

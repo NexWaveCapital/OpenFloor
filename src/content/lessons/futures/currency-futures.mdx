@@ -1,0 +1,128 @@
+---
+title: Currency futures
+description: How currency futures are quoted in dollars per unit of foreign currency, how to price moves in the euro and yen, why futures differ from the spot rate, and how an importer uses them to fix a cost.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Read currency futures quotes and convert them to the way spot rates are usually shown.
+  - Calculate the dollar result of a move in the euro and the yen contracts.
+  - Explain why the futures price differs from the spot exchange rate.
+  - Follow a simple hedge of a future payment in euros.
+keyTerms: [currency-risk, physical-settlement, basis, hedger, central-bank, tick-value]
+related: [foundations/central-bank-policy, foundations/global-financial-markets, futures/hedging-with-futures, futures/basis-and-spreads]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: FX product guide
+    publisher: CME Group
+    url: https://www.cmegroup.com/markets/fx/fx-product-guide.html
+  - title: "CME Rulebook, Chapter 261: Euro/U.S. Dollar Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/III/250/261/261.pdf
+  - title: "Global FX trading hits $9.6 trillion per day in April 2025"
+    publisher: Bank for International Settlements
+    url: https://www.bis.org/media-releases/20250930-global-fx-trading-hits-96-trillion-day-april-2025-and-otc-interest-rate-derivatives-surge-79
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+**Currency futures** fix an exchange rate today for a date in the future. CME launched them in May 1972, as the postwar system of fixed exchange rates was breaking down, and they were the first widely traded financial futures. Before that, futures meant grain, livestock and metals.
+
+Most currency trading does not happen on an exchange. The Bank for International Settlements measured **$9.6 trillion a day** of foreign exchange trading in April 2025, nearly all of it directly between banks, dealers and their customers. Futures are a small part of that, with one clear advantage: a central market where everyone sees the same prices, with a [clearing house](/futures/exchanges-and-clearing/) behind each trade.
+
+## The contracts
+
+<ContractTable
+  symbols={['6E', 'M6E', '6J', '6B', '6A', '6C']}
+  prices={{ '6E': 1.1, M6E: 1.1, '6J': 0.0067, '6B': 1.3, '6A': 0.65, '6C': 0.72 }}
+  settlement={false}
+  caption="Main currency futures against the U.S. dollar"
+/>
+
+They follow the March, June, September and December cycle and settle by **delivery** of the currency on the third Wednesday of the contract month. Trading stops two business days earlier, and almost everyone closes or rolls before then.
+
+## Every price is in U.S. dollars
+
+All of these contracts are quoted the same way: **U.S. dollars per one unit of the foreign currency**. If the price rises, the foreign currency has gained against the dollar.
+
+The spot market does not follow one rule. The euro and pound are quoted in dollars, as in the futures, but the yen and the Canadian dollar are usually shown the other way round, as units of foreign currency per dollar. To compare, divide 1 by the quote.
+
+<Example title="From dollar-yen to the yen future">
+  Spot dollar-yen rises from 150.00 to 152.00. The **dollar** has strengthened, so the yen has weakened.
+
+  - 1 ÷ 150.00 = 0.0066667, near a futures price of 0.0066665.
+  - 1 ÷ 152.00 = 0.0065789, near a futures price of 0.0065790.
+  - Change: −0.0000875, or 175 ticks of 0.0000005.
+  - One 6J contract: 175 × $6.25 = **$1,093.75**, lost by the buyer and gained by the seller.
+
+  The spot chart went up and the futures chart went down, on the same news.
+</Example>
+
+Forgetting this is one of the most common mistakes in currency futures. Before every trade, say in words which currency you expect to rise.
+
+## Pricing a move
+
+For the euro, one tick is 0.00005 dollars on 125,000 euros, or $6.25. A move from 1.1000 to 1.1040, often called 40 pips, is 80 ticks, or **$500** per 6E contract and $50 per M6E.
+
+Currency prices move less in percentage terms than shares do on a normal day, which makes them look calm. The contracts are large to compensate: at 1.10, one 6E controls $137,500 worth of euros. A 1% move is $1,375.
+
+## Why the futures price is not the spot rate
+
+Money in one currency can earn a different interest rate from money in another. The futures price adjusts so that nobody can earn a free profit from the difference. The currency with the **lower** interest rate trades at a higher futures price than spot, and the other way round.
+
+<Example title="Futures price from two interest rates (hypothetical)">
+  Spot euro 1.1000, 90 days, dollar rate 4%, euro rate 2%, using a 360-day year.
+
+  - Dollars grow by 4% × 90 ÷ 360 = 1.0%. Euros grow by 0.5%.
+  - Futures price: 1.1000 × 1.010 ÷ 1.005 = **1.1055**.
+  - The 0.0055 difference is about **$684** on 125,000 euros.
+</Example>
+
+Someone who buys at 1.1055 loses that amount if spot does not move by expiration. It is the cost of holding the currency that pays less interest. It also means that the futures price is not a forecast of where the euro is going.
+
+## A business hedge
+
+<Example title="An importer fixes the cost of a payment (hypothetical)">
+  A U.S. importer owes **€250,000** in three months. The futures trade at 1.1055. The importer buys two 6E contracts, which cover exactly €250,000.
+
+  | Rate at payment | Cost of the euros | Futures result | Net cost |
+  | --- | --- | --- | --- |
+  | 1.1500 | $287,500 | +$11,125 | $276,375 |
+  | 1.0500 | $262,500 | −$13,875 | $276,375 |
+
+  Either way the euros cost $276,375, or 1.1055 each.
+</Example>
+
+In the second row, the importer would have paid less without the hedge. A hedge removes the good surprise along with the bad one. The aim was a known cost, and it achieved that.
+
+## What moves currencies
+
+- **Interest rates, and expected changes in them.** Money tends to flow toward currencies that pay more. A surprise from a central bank can move a rate within seconds.
+- **Inflation and growth**, because they shape what central banks will do.
+- **Trade and investment flows.** Oil and metals prices matter for currencies such as the Canadian and Australian dollars.
+- **Demand for safety.** In a crisis, traders often move into the U.S. dollar and sometimes the yen.
+- **Politics and government action**, including elections, tariffs and direct intervention in the market.
+
+Every currency trade involves two economies. Good news for the euro area may not lift the euro if the news from the United States is better.
+
+## Futures compared with retail spot trading
+
+| Feature | Currency futures | Off-exchange retail spot |
+| --- | --- | --- |
+| Where it trades | On an exchange, with one central order book | With a dealer, who is usually on the other side of your trade |
+| Prices and volume | Visible to everyone | Vary by dealer; no market-wide volume |
+| Size | Fixed contracts, including micros | Flexible |
+| Cost | Commission plus the spread | Often only the spread, which the dealer sets |
+| Holding for weeks | Interest difference is built into the price; roll quarterly | Interest is paid or charged each day |
+
+The CFTC repeatedly warns the public about fraud in off-exchange currency trading. Whatever you use, check the firm's registration first.
+
+## Key points
+
+- CME currency futures are quoted in U.S. dollars per unit of foreign currency.
+- Dollar-yen and dollar-Canada spot charts run in the opposite direction from the futures.
+- The gap between spot and futures comes from the difference in interest rates.
+- One 6E or 6J tick is $6.25. Check notional value, because the contracts are large.
+- A hedge fixes a rate; it gives up favorable moves as well as unfavorable ones.

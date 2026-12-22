@@ -1,0 +1,137 @@
+---
+title: Treasury futures
+description: How to read Treasury futures prices in 32nds, why prices fall when yields rise, how sensitive each contract is to rates, and what traders need to know about delivery and conversion factors.
+section: futures
+level: beginner
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Convert a Treasury futures quote in 32nds into a decimal price and a dollar value.
+  - Explain why bond prices and yields move in opposite directions, and why longer maturities move more.
+  - Compare the main contracts by maturity and by dollars per basis point.
+  - Describe conversion factors, the cheapest-to-deliver security and why most traders roll before delivery.
+keyTerms: [bond-yield, basis-point, dv01, conversion-factor, cheapest-to-deliver, physical-settlement, tick-value]
+related: [foundations/the-federal-reserve-and-interest-rates, futures/settlement, futures/contract-rollover, futures/spread-trading]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: The basics of U.S. Treasury futures
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/interest-rates/basics-of-us-treasury-futures.html
+  - title: Understand Treasuries contract specifications
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/introduction-to-treasuries/understand-treasuries-contract-specifications
+  - title: Calculating U.S. Treasury futures conversion factors
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/2024/calculating-us-treasury-futures-conversion-factors.html
+  - title: Micro Treasury futures versus Yield futures
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/2024/micro-treasury-futures-vs-yield-futures.html
+---
+
+**Treasury futures** are contracts on U.S. government notes and bonds. Banks, pension funds and governments use them to manage interest rate risk, and their prices are watched by traders in every other market, because interest rates affect the value of almost everything.
+
+They look unfamiliar at first. Prices are quoted in fractions, and the contracts end in delivery of an actual bond. Both become routine with a little practice.
+
+## The contracts
+
+<ContractTable
+  symbols={['ZT', 'ZF', 'ZN', 'TN', 'ZB', 'UB']}
+  caption="Main U.S. Treasury futures"
+/>
+
+Each contract covers a range of maturities that can be delivered. The name is only a rough guide.
+
+| Contract | Time to maturity of securities that can be delivered |
+| --- | --- |
+| 2-Year (ZT) | 1 year 9 months to 2 years |
+| 5-Year (ZF) | At least 4 years 2 months |
+| 10-Year (ZN) | 6.5 to 8 years |
+| Ultra 10-Year (TN) | 9 years 5 months to 10 years |
+| Bond (ZB) | 15 to 25 years |
+| Ultra Bond (UB) | 25 years or more |
+
+The "10-year" contract, ZN, usually behaves like a note with about seven years left. If you want something closest to a new 10-year note, that is the Ultra 10-Year.
+
+## Reading a price in 32nds
+
+Prices are a percentage of face value. The digits after the hyphen are **32nds of a point**, and a third digit is a fraction of a 32nd: 2 means a quarter, 5 a half and 7 three quarters. The 2-year contract goes down to eighths.
+
+<Example title="Reading and trading ZN (hypothetical prices)">
+  A quote of **110-16** means 110 and 16/32, or 110.50. A quote of **110-165** means 110 and 16.5/32, or 110.515625.
+
+  You buy one ZN at 110-16 and sell it at 110-245.
+
+  - Gain: 24.5 − 16 = 8.5 thirty-seconds.
+  - ZN's tick is half of a 32nd, so that is 17 ticks.
+  - 17 × $15.625 = **$265.63** before fees.
+
+  A full point is 32 thirty-seconds, or 64 ticks, worth $1,000 on a $100,000 contract.
+</Example>
+
+## Prices and yields move in opposite directions
+
+A bond pays fixed interest. If new bonds start paying more, an existing bond with a lower rate is worth less, so its price falls until its yield matches the market. When yields fall, existing bonds become more valuable.
+
+<DataChart
+  id="bond-price-yield"
+  name="bond-price-yield"
+  title="Price of three bonds at different yields"
+  desc="Prices per 100 of face value for bonds with a 4 percent coupon, at yields from 2 to 6 percent. All three are worth 100 at a 4 percent yield. At 5 percent the 2-year is worth 98.12, the 10-year 92.21 and the 30-year 84.55. At 3 percent they are worth 101.93, 108.58 and 119.69."
+  caption="Each bond pays a 4% coupon, so each is worth 100 when yields are 4%."
+/>
+
+If yields rise from 4% to 5%, the 2-year bond falls to 98.12, the 10-year to 92.21 and the 30-year to 84.55. The longer the bond, the more years of below-market interest its price has to make up for. This sensitivity is called **duration**.
+
+So a trader who expects yields to fall **buys** Treasury futures, and one who expects yields to rise **sells** them.
+
+## Dollars per basis point
+
+Yields are discussed in **basis points** (hundredths of a percentage point), while futures move in 32nds. The link is **DV01**: the dollar change in a position when yields move by one basis point.
+
+| Contract | Example security (4% coupon at a 4% yield) | Face value | Approximate DV01 |
+| --- | --- | --- | --- |
+| ZT | 2 years left | $200,000 | $38 |
+| ZF | 4.5 years left | $100,000 | $41 |
+| ZN | 7 years left | $100,000 | $61 |
+| TN | 9.5 years left | $100,000 | $78 |
+| ZB | 17 years left | $100,000 | $122 |
+| UB | 27 years left | $100,000 | $164 |
+
+*Calculated for the bonds described, to show the pattern. A real contract's figure depends on the security most likely to be delivered and changes with yields.*
+
+One UB carries about four times as much interest rate risk as one ZF, although both cover $100,000 of bonds. Compare Treasury contracts by DV01, not by face value.
+
+## Delivery, conversion factors and the cheapest bond
+
+These contracts settle by **delivery**. The seller chooses which eligible security to deliver and when during the delivery period. Since a bond with a higher coupon is worth more, the exchange publishes a **conversion factor** for each one: roughly the price of $1 of that bond at a 6% yield.
+
+<Example title="What the buyer would pay at delivery (hypothetical)">
+  The futures settle at 110-16, and the seller delivers a 4% note with seven years left. Its conversion factor is 0.8870.
+
+  - Principal: 110.50% × $100,000 × 0.8870 = **$98,013.50**.
+  - Plus the interest the note has earned since its last coupon payment.
+</Example>
+
+Conversion factors do not make all bonds equally attractive to deliver. One of them is usually the **cheapest to deliver**, and the futures price follows that security most closely.
+
+Most traders never go near this process. Volume moves to the next quarterly contract (March, June, September, December) in the last days of the month **before** the contract month, because delivery can begin at the start of the contract month. Check your broker's deadline. Many close positions in deliverable contracts early.
+
+## What moves Treasury futures
+
+- **Expectations for the Federal Reserve.** Short maturities such as ZT follow the expected path of the policy rate closely.
+- **Inflation reports.** Higher inflation erodes fixed payments, so yields tend to rise and prices to fall.
+- **Jobs and growth data**, for what they imply about both of the above.
+- **Government borrowing.** The Treasury auctions new debt on a published schedule. Weak demand at an auction can push yields up within minutes.
+- **Demand for safety.** In a financial scare, investors often buy Treasuries, and prices rise while shares fall. It does not always happen. In 2022, bonds and shares fell together as inflation and rates rose.
+
+## Simpler ways to trade yields
+
+CME also lists **Yield futures**, including contracts on the 10-year and 30-year. They are quoted directly in yield and settle in cash. Each basis point is worth $10, and the price goes **up** when yields go up. That makes them the opposite of Treasury futures: if you expect yields to rise, you buy a yield future or sell a Treasury future. **Micro Treasury** contracts, one tenth of the standard size, are also available for some maturities.
+
+## Key points
+
+- Treasury futures are quoted as a percentage of face value, in points and 32nds.
+- Prices fall when yields rise, and longer maturities move more.
+- Compare contracts by DV01, the dollars gained or lost per basis point.
+- Delivery uses conversion factors, and the futures price follows the cheapest security to deliver.
+- Close or roll before the contract month begins unless you intend to deal with delivery.

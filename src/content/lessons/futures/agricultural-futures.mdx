@@ -1,0 +1,124 @@
+---
+title: Agricultural futures
+description: How corn, soybean and wheat futures are quoted, how the crop calendar shapes prices, which government reports matter, and what daily price limits mean when a market locks.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Read a grain quote in cents and eighths and turn a move into dollars.
+  - Explain the difference between old-crop and new-crop contract months.
+  - Name the main crop reports and the times of year when prices are most sensitive.
+  - Describe daily price limits and the risk of a locked market.
+keyTerms: [new-crop, price-limit, first-notice-day, hedger, physical-settlement, basis, contract-month]
+related: [futures/hedging-with-futures, futures/contango-and-backwardation, futures/spread-trading, futures/history-of-futures-markets]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: Grain and oilseed futures and options fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/agricultural/files/grain-and-oilseed-futures-options-fact-card.pdf
+  - title: Micro Agricultural futures FAQ
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/faqs/faq-micro-agriculture-futures.html
+  - title: World Agricultural Supply and Demand Estimates (WASDE)
+    publisher: U.S. Department of Agriculture
+    url: https://www.usda.gov/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report
+  - title: Prospective Plantings
+    publisher: U.S. Department of Agriculture
+    url: https://esmis.nal.usda.gov/publication/prospective-plantings
+  - title: Price limits
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/price-limits.html
+---
+
+Futures began with farming. **Agricultural futures** let a farmer fix a price for a crop still in the ground and let a miller or feed company fix a cost months ahead. The first contracts traded in Chicago in the 19th century, and grain futures still trade there today.
+
+This lesson concentrates on corn, soybeans and wheat. Livestock futures (cattle and hogs) also trade at CME Group. Coffee, sugar, cocoa and cotton futures trade mainly on another exchange.
+
+## The contracts
+
+<ContractTable
+  symbols={['ZC', 'MZC', 'ZS', 'ZW', 'ZM', 'ZL']}
+  prices={{ ZC: 450, MZC: 450, ZS: 1050, ZW: 560, ZM: 300, ZL: 48 }}
+  caption="Main CBOT grain and oilseed futures"
+/>
+
+A bushel is a unit of volume with a standard weight: 56 pounds of corn, or 60 pounds of wheat or soybeans. Soybeans are crushed into **meal**, used mainly as animal feed, and **oil**, used in food and fuel. Each has its own contract.
+
+## Reading a quote
+
+Grains are quoted in **cents per bushel**, with fractions in eighths of a cent. A quote of 452'2 means 452 and 2/8 cents, or $4.5225 a bushel. The minimum move is a quarter of a cent, so the last digit is 0, 2, 4 or 6.
+
+<Example title="A move in corn (hypothetical prices)">
+  You sell 1 ZC at 462'0 and buy it back at 448'4.
+
+  - Move: 462.00 − 448.50 = 13.50 cents.
+  - In dollars: 13.50 × $50 = **$675** before fees. In micro corn (MZC), it is $67.50.
+</Example>
+
+The point value is $50 because one cent on 5,000 bushels is $50.
+
+## The crop calendar
+
+Manufactured goods come off the line all year. Crops arrive once. In the United States, corn and soybeans are planted in spring and harvested in autumn. Winter wheat is planted in autumn and harvested the following summer. South America's seasons run opposite, so weather in Brazil and Argentina matters during the northern winter.
+
+Prices tend to be most sensitive when the crop is most vulnerable: pollination in July for corn, and pod filling in August for soybeans. A dry forecast in those weeks can move prices sharply, and rain can reverse the move just as fast.
+
+### Old crop and new crop
+
+Contract months fall on either side of the harvest. **Old-crop** months are supplied from last autumn's harvest, and **new-crop** months from the next one. For corn, December is the first full new-crop contract.
+
+<ForwardCurve
+  id="corn-curve"
+  curves={['corn-old-new']}
+  title="Corn prices by contract month when old stocks are tight"
+  caption="Cents per bushel. The step down after July is the change from old crop to new crop."
+/>
+
+Here the July contract trades at 471 cents and December at 440. Stocks from the last harvest are running low, so grain available now is worth more. The next harvest is expected to bring relief. If you buy December corn, you are trading the crop still being grown, not the grain in the bins.
+
+## Reports that move prices
+
+- **WASDE**, the U.S. Department of Agriculture's monthly estimate of world supply and demand, released at 12:00 noon Eastern. Its forecast of **ending stocks**, what will be left at the end of the season, gets the most attention.
+- **Prospective Plantings**, at the end of March: what farmers say they will plant.
+- **Acreage**, at the end of June: what they did plant.
+- **Crop Progress**, on Mondays during the growing season: the condition of crops in the fields.
+- **Export sales**, each week.
+
+Prices react to the difference between a report and what traders expected, not to whether the number is high or low by itself.
+
+## Trading hours
+
+Grains do not trade around the clock. The electronic session runs from Sunday to Friday, 8:00 p.m. to 8:45 a.m. Eastern, and the day session from Monday to Friday, 9:30 a.m. to 2:20 p.m. Eastern. The break in the morning means that a stop order cannot fill until trading resumes.
+
+## Daily price limits
+
+Grain futures have a **daily limit**: a maximum rise or fall from the previous settlement price. The exchange resets the amounts twice a year, in May and November, and they can expand after a limit move.
+
+When news is bad enough, price can reach the limit and stay there. The market is then **locked**: there are sellers at the limit price and no buyers, so nothing trades.
+
+<Example title="A locked market (hypothetical limit of 30 cents)">
+  You are long 1 ZC from 455 with a stop at 445. After a report, corn drops straight to its limit at 425 and locks, with nothing traded on the way down.
+
+  - Your stop was triggered but could not fill.
+  - The next day the market opens another 12 cents lower, at 413, and you get out.
+  - Loss: (455 − 413) × $50 = **$2,100**, against a planned $500.
+</Example>
+
+Locked markets are uncommon and usually follow a major report or a sudden change in weather or trade policy. They are the reason to keep positions small ahead of such events.
+
+## Delivery
+
+Standard grain contracts end in delivery. **First notice day**, the first day a buyer can be assigned a delivery, falls on the last business day of the month before the contract month. Buyers should be out before then. Micro grain contracts settle in cash.
+
+## Who trades them
+
+Farmers and grain elevators sell futures to protect the price of grain they own or are growing. Food companies, feed users and exporters buy to protect their costs. Funds and individual speculators take the other side of whatever is left. [Hedging with futures](/futures/hedging-with-futures/) follows a corn farmer through a season.
+
+## Key points
+
+- Corn, soybeans and wheat are 5,000 bushels per contract, quoted in cents and eighths. One cent is $50.
+- Prices follow the crop year: old-crop and new-crop months can trade at very different levels.
+- Government reports are scheduled, and prices react to surprises in them.
+- Daily limits can lock a market, and a stop order cannot fill while it is locked.
+- Leave deliverable contracts before first notice day.

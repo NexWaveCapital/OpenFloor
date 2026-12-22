@@ -1,0 +1,119 @@
+---
+title: Cryptocurrency futures
+description: How regulated bitcoin and ether futures work, how they differ from owning coins and from offshore perpetual contracts, and why position size matters even more in a market this volatile.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Compare standard and micro bitcoin and ether contracts.
+  - Explain cash settlement to a reference rate and what it means for the holder.
+  - Size a position using daily volatility instead of margin.
+  - Distinguish regulated futures from holding coins and from offshore perpetual contracts.
+keyTerms: [reference-rate, cash-settlement, micro-contract, volatility, notional-value, basis, cftc]
+related: [futures/settlement, futures/leverage, futures/micro-contracts, risk-management/position-sizing]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+sources:
+  - title: "CME Rulebook, Chapter 350: Bitcoin Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/350.pdf
+  - title: Cryptocurrency futures FAQ
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/faqs/frequently-asked-questions-cryptocurrency-futures.html
+  - title: Bitcoin Reference Rate methodology
+    publisher: CME Group and CF Benchmarks
+    url: https://cmegroup.com/trading/files/bitcoin-reference-rate-methodology.pdf
+  - title: 24/7 cryptocurrency trading
+    publisher: CME Group
+    url: https://cmegroup.com/markets/cryptocurrencies/24-7-crypto-trading.html
+  - title: Understand the risks of virtual currency trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html
+---
+
+**Cryptocurrency futures** track the price of bitcoin, ether and a few other digital assets. The ones covered here trade on a regulated U.S. exchange and settle in cash. You never hold a coin, need a wallet, or receive one at expiration. You take on the price movement, which is large.
+
+## The contracts
+
+<ContractTable
+  symbols={['BTC', 'MBT', 'ETH', 'MET']}
+  prices={{ BTC: 100000, MBT: 100000, ETH: 4000, MET: 4000 }}
+  caption="CME bitcoin and ether futures"
+/>
+
+The micro contracts are not one tenth of the standard ones. Micro Bitcoin is **one fiftieth** (0.1 against 5 bitcoin), and Micro Ether is **one five-hundredth** (0.1 against 50 ether). CME also lists contracts on other digital assets, including Solana and XRP.
+
+Contracts are listed for every month. Trading in the expiring month ends on its last Friday at 4:00 p.m. London time.
+
+## What they settle to
+
+Bitcoin trades on many platforms at slightly different prices. To settle fairly, the exchange uses the **CME CF Bitcoin Reference Rate**, calculated once a day from trades on several large spot platforms during the hour up to 4:00 p.m. London time. Spreading the calculation over an hour and several platforms makes it harder for one large trade to distort it. Ether has its own rate, built the same way.
+
+At expiration, the difference between the last settlement price and this rate is paid in dollars.
+
+## Volatility decides the size
+
+<Example title="A typical day in MBT and in MES (hypothetical volatility)">
+  Divide yearly volatility by the square root of 252 to estimate a typical day.
+
+  | Contract | Contract value | Yearly volatility | Typical day | Dollars |
+  | --- | --- | --- | --- | --- |
+  | MBT at 100,000 | $10,000 | 50% | 3.15% | $315 |
+  | MES at 6,000 | $30,000 | 16% | 1.01% | $302 |
+
+  MBT is a third of the size of MES and moves by about the same number of dollars.
+</Example>
+
+One full-size BTC contract at that volatility would move about **$15,750** on a typical day. Days several times larger than typical are part of this market's history.
+
+<Example title="Sizing by risk (hypothetical prices)">
+  A $12,000 account risks 1%, or $120. The trader wants to buy bitcoin futures at 100,000 with a stop at 97,500.
+
+  - Risk per MBT: 2,500 × 0.1 = **$250**.
+  - The trade does not fit. The choices are to skip it or to wait for an entry closer to the stop.
+
+  Moving the stop to 98,800 to bring the risk down to $120 would put it only 1.2% away, well inside a normal day's range.
+</Example>
+
+## Round-the-clock trading
+
+CME's bitcoin and ether futures have traded **24 hours a day, seven days a week** since May 29, 2026, with short maintenance breaks. Before that, they closed on Friday afternoon and reopened on Sunday evening while the coins kept trading, and prices often jumped at the reopening. Older charts are full of these weekend gaps.
+
+Longer hours do not mean even liquidity. Weekend volume is lower, spreads are wider, and a position can move against you at any hour. Trades made at the weekend belong to the next business day.
+
+## Futures, coins and perpetuals
+
+| Feature | Regulated futures | Coins bought outright | Offshore perpetual contracts |
+| --- | --- | --- | --- |
+| What you hold | A cash-settled contract | The coin | A contract with a platform |
+| Expiration | Monthly | None | None; a funding fee passes between long and short holders |
+| Oversight | Exchange and brokers regulated by the CFTC | Depends on the platform and country | Often little or none |
+| Leverage | Set by the exchange and broker | None if paid in full | Often extremely high |
+| Main extra risks | Margin calls, rolling costs | Theft, lost keys, platform failure | Automatic liquidation, platform failure |
+
+The leverage advertised by some offshore platforms means that a 1% move can wipe out a position. That is about a third of the typical day in the example above. Many of these platforms are not allowed to serve customers in the United States.
+
+## The gap between futures and spot
+
+Futures usually trade above the spot price when traders are optimistic and willing to pay for leverage, and closer to it, or below, when they are not. At expiration the gap closes. If you buy a contract at 101,000 while spot is 100,000 and spot does not move, you lose the $1,000 difference per coin, or $100 per MBT.
+
+Some funds buy coins and sell futures to collect that gap. It is one of the reasons for the large short positions reported by professional traders, and those positions are not bets on a fall.
+
+## Risks to take seriously
+
+- **Large, fast moves**, often without a clear cause.
+- **Sentiment.** There are no earnings, dividends or harvests to anchor a value. Estimates of what a coin is worth vary enormously.
+- **Fraud.** The CFTC warns about schemes that promise guaranteed returns, about impersonators, and about platforms that disappear with deposits. Regulated futures avoid some of these problems, though not the price risk.
+- **Changing rules.** Tax and regulatory treatment differ by country and are still developing.
+
+<Callout type="warn" title="Margin is high for a reason">
+  Exchanges set larger margin deposits for crypto futures than for stock index futures, as a share of contract value, because prices can move so far in one day. Treat the deposit as a warning about risk, and size the position from your stop.
+</Callout>
+
+## Key points
+
+- Regulated crypto futures settle in dollars to a published reference rate. You never hold a coin.
+- MBT is 0.1 bitcoin and MET is 0.1 ether. The standard contracts are 50 and 500 times larger.
+- Size by volatility: a contract worth $10,000 can move as much in dollars as a stock index contract worth $30,000.
+- CME's contracts trade all week, but weekend liquidity is thin.
+- Offshore perpetual contracts are a different product with much weaker protection.

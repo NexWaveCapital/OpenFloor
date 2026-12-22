@@ -1,0 +1,118 @@
+---
+title: Micro contracts
+description: How micro and nano futures cut contract size to a tenth or a hundredth, what they make possible for small accounts, where their costs are higher, and why the leverage has not gone away.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Compare E-mini, Micro E-mini and E-nano contracts on the same index.
+  - Size a trade in micros so that the stop fits a fixed dollar risk.
+  - Weigh the higher cost per dollar of exposure against the finer control over size.
+  - Check for differences in tick size and settlement between a micro and its larger version.
+keyTerms: [micro-contract, notional-value, tick-value, position-sizing, risk-per-trade, slippage]
+related: [futures/e-mini-contracts, futures/leverage, risk-management/position-sizing, risk-management/risk-per-trade]
+tools: [/tools/position-size-calculator/, /tools/futures-contract-calculator/]
+sources:
+  - title: Micro E-mini Equity Index futures FAQ
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/faqs/frequently-asked-questions-micro-e-mini-equity-index-futures.html
+  - title: E-nano Equity Index futures FAQ
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/faqs/faq-e-nano-equity-index-futures.html
+  - title: Micro Agricultural futures FAQ
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/faqs/faq-micro-agriculture-futures.html
+  - title: Micro WTI Crude Oil futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/energy/files/micro-wti-crude-oil-futures-fact-card.pdf
+---
+
+A **micro contract** is a futures contract at one tenth of the usual size. The Micro E-mini index futures launched on May 6, 2019, and micros now exist for oil, metals, currencies, grains and crypto. In August 2026 CME went one step smaller with **E-nano** index futures, at one tenth of a micro.
+
+The market, the hours and the price chart are the same. What changes is how many dollars each tick is worth.
+
+## Three sizes of the same index
+
+<ContractTable
+  symbols={['ES', 'MES', 'NES', 'NQ', 'MNQ', 'NNQ']}
+  prices={{ ES: 6000, MES: 6000, NES: 6000, NQ: 21000, MNQ: 21000, NNQ: 21000 }}
+  settlement={false}
+  caption="E-mini, Micro E-mini and E-nano contracts on two indexes"
+/>
+
+The Dow (YM, MYM, NDOW) and the Russell 2000 (RTY, M2K, N2K) follow the same pattern.
+
+## What small size makes possible
+
+The main benefit is that your position can match your plan. Futures come in whole contracts, so with large contracts a small account often has only two choices: too much risk, or no trade.
+
+<Example title="One stop, three contract sizes">
+  A $10,000 account risks 1% per trade, or **$100**. The chart calls for a stop 12 points away on the S&P 500.
+
+  | Contract | Risk per contract | Contracts that fit $100 | Amount at risk |
+  | --- | --- | --- | --- |
+  | ES | 12 × $50 = $600 | 0 | None: the trade does not fit |
+  | MES | 12 × $5 = $60 | 1 | $60 |
+  | NES | 12 × $0.50 = $6 | 16 | $96 |
+</Example>
+
+With MES, the trader rounds down to one contract and risks $60 of the $100 allowed. With NES, the size can be set almost exactly. The stop stays where the chart says it belongs in every case.
+
+Small contracts also allow:
+
+- **Partial exits.** A trader with three MES can take one off at a first target and keep two. One ES cannot be split.
+- **Gradual scaling.** You can grow from one contract to two as an account grows, instead of jumping from nothing to $300,000 of exposure.
+- **Practice with real consequences.** Paper trading teaches order entry. A very small live position also teaches how you behave when money is involved.
+- **Closer hedges.** A $45,000 portfolio cannot be hedged with an E-mini, but it is close to one and a half MES.
+
+## Where micros cost more
+
+Fees are charged per contract, and a micro's fee is usually more than one tenth of an E-mini's.
+
+<Example title="Fees as a share of risk (hypothetical fees)">
+  Suppose a round trip costs $4.50 for one ES and $1.30 for one MES, all fees included. Both trades use a 12-point stop.
+
+  - **ES:** $4.50 ÷ $600 at risk = **0.75%** of the risk.
+  - **MES:** $1.30 ÷ $60 at risk = **2.2%** of the risk.
+  - Ten MES, the same exposure as one ES, cost $13.00.
+</Example>
+
+For a trade that lasts days, the difference is small. For someone taking many trades a day for a few ticks each, it can decide whether the results are positive. [Scalping](/futures/scalping/) works through that case.
+
+The **spread** can cost more too. MES has the same 0.25-point tick as ES. The E-nano S&P 500 has a **0.50-point** tick, so its tightest possible spread is twice as wide in index points, even though it is only $0.25 per contract.
+
+## Check the fine print
+
+A micro is usually a scaled-down copy, but not always. Three differences to look for:
+
+<ContractTable
+  symbols={['CL', 'MCL', 'GC', 'MGC', 'HG', 'MHG', '6E', 'M6E', 'ZC', 'MZC']}
+  caption="Micro contracts beside their larger versions"
+/>
+
+- **Settlement.** Standard crude oil, copper and corn end in delivery. Their micros settle in cash. Micro gold still ends in delivery.
+- **Tick size.** The micro euro and micro corn contracts move in steps twice as large as the standard contracts.
+- **Last trading day.** Micro WTI stops trading one day before the standard contract.
+
+Read the specification sheet of the exact contract you trade, as [Contract specifications](/futures/contract-specifications/) describes.
+
+## Micros and E-minis together
+
+Ten MES and one ES have the same exposure, but they are separate contracts. If you are long one ES and short ten MES, your profit and loss cancels out, yet you still hold two positions until they are closed. CME allows firms to offset them at the 10-to-1 ratio on request, through your broker's clearing firm. Do not assume it happens automatically.
+
+## Small contract, same leverage
+
+A micro is less money per tick. It is not less leveraged. One MES at 6,000 controls $30,000 of stock exposure. In a $3,000 account that is ten times the account, exactly as one ES would be in a $30,000 account.
+
+<Callout type="warn" title="The usual mistake">
+  The low deposit makes it easy to buy "just a few more". Ten micros are one E-mini. Decide the number of contracts from the stop and your risk limit, and stop there.
+</Callout>
+
+## Key points
+
+- Micro E-minis are one tenth of an E-mini, and E-nanos are one tenth of a micro.
+- Smaller contracts let the position fit your risk limit without moving the stop.
+- Fees take a larger share of each trade, which matters most for frequent traders.
+- Some micros differ from the larger contract in tick size, settlement or last trading day.
+- Leverage depends on total notional value and your account, not on the label "micro".

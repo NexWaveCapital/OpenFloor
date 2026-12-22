@@ -1,0 +1,124 @@
+---
+title: Metals futures
+description: How gold, silver and copper futures are sized and priced, why gold behaves like money and copper like industry, and how futures compare with owning the metal.
+section: futures
+level: beginner
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Compare standard, micro and one-ounce gold contracts and their silver and copper equivalents.
+  - Explain the different forces behind gold, silver and copper prices.
+  - Calculate the risk of a metals trade and the financing cost built into a futures price.
+  - Weigh futures against holding the metal itself.
+keyTerms: [physical-settlement, micro-contract, real-interest-rate, cost-of-carry, contango, notional-value]
+related: [futures/contract-specifications, futures/contango-and-backwardation, futures/micro-contracts, foundations/asset-class-correlations]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: "COMEX Rulebook, Chapter 113: Gold Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/COMEX/1a/113.pdf
+  - title: "COMEX Rulebook, Chapter 111: Copper Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/COMEX/1a/111.pdf
+  - title: 1-Ounce Gold futures fact card
+    publisher: CME Group
+    url: https://www.cmegroup.com/markets/metals/files/1-ounce-gold-fact-card.pdf
+  - title: Gold Demand Trends
+    publisher: World Gold Council
+    url: https://www.gold.org/goldhub/research/gold-demand-trends
+  - title: Mineral Commodity Summaries 2026
+    publisher: U.S. Geological Survey
+    url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf
+---
+
+**Metals futures** fall into two families. Gold and silver are **precious metals**, held partly as a store of value. Copper and aluminum are **industrial metals**, bought to be used. They share an exchange and a chart style, but they respond to different news.
+
+## The contracts
+
+<ContractTable
+  symbols={['GC', 'MGC', '1OZ', 'SI', 'SIL', 'SIC', 'HG', 'MHG']}
+  prices={{ GC: 4000, MGC: 4000, '1OZ': 4000, SI: 48, SIL: 48, SIC: 48, HG: 4.8, MHG: 4.8 }}
+  caption="Main COMEX metals futures"
+/>
+
+Weights are in **troy ounces**, which are about 10% heavier than ordinary ounces. Delivered gold must be at least 99.5% pure and silver at least 99.9%.
+
+Settlement differs within each family. Standard gold and silver and their micros end in delivery. The one-ounce gold, 100-ounce silver and micro copper contracts settle in cash.
+
+Contracts exist for many months, but trading concentrates in a few. In gold these are February, April, June, August, October and December. In silver and copper they are March, May, July, September and December. Trade the month where the volume is.
+
+## What moves gold
+
+Gold pays no interest. When you hold it, you give up the return you could have earned on cash or bonds. That makes **real interest rates**, meaning interest rates after inflation, one of its main influences. When they fall, gold becomes more attractive in comparison, and when they rise it becomes less so.
+
+Other influences:
+
+- **The U.S. dollar.** Gold is priced in dollars, so a weaker dollar tends to go with a higher gold price.
+- **Fear.** Wars, bank failures and doubts about government finances bring buyers.
+- **Central banks**, which hold gold in their reserves and have been large buyers in recent years.
+- **Jewelry and technology demand**, which respond to the price more than they set it from day to day.
+
+None of these is reliable by itself. There have been long periods when gold and real rates rose together.
+
+## Silver sits between the two families
+
+Silver is bought as a cheaper form of precious metal, but a large part of the demand is industrial, including electronics and solar panels. It often follows gold's direction with larger swings.
+
+Traders watch the **gold-silver ratio**: the price of gold divided by the price of silver. At the prices in the table, 4,000 ÷ 48 = 83. A high ratio means silver is cheap compared with gold's recent history. It can stay that way for years.
+
+## Copper follows industry
+
+Copper goes into wiring, motors, buildings and vehicles, so its price reflects expectations for construction and manufacturing. China uses more than any other country, so its economic data and policy matter a great deal. Mine strikes, accidents and falling ore quality affect supply. Inventories held in exchange warehouses show how tight the market is.
+
+Because it responds to growth, copper often moves with share prices. Gold often does not. Holding both is less of a duplicate bet than holding gold and silver.
+
+## Pricing a trade
+
+<Example title="A gold trade in three sizes (hypothetical prices)">
+  You buy at 4,000.0 with a stop at 3,985.0, a distance of $15.
+
+  | Contract | Ounces | Risk to the stop | Contract value |
+  | --- | --- | --- | --- |
+  | GC | 100 | $1,500 | $400,000 |
+  | MGC | 10 | $150 | $40,000 |
+  | 1OZ | 1 | $15 | $4,000 |
+</Example>
+
+Suppose gold's yearly volatility is 16%. A typical day is about 1%, or $40 an ounce. That is $4,000 per GC and $400 per MGC, so a $15 stop would be reached by ordinary movement on most days. A swing trader would need a wider stop, and therefore a smaller contract.
+
+## The cost built into the price
+
+Gold is cheap to store, so the difference between contract months is mostly **interest**. A dealer who sells gold for delivery later has money tied up in the metal until then.
+
+<Example title="Financing cost over 60 days (hypothetical 4% rate)">
+  - Spot gold: $4,000.
+  - Interest: $4,000 × 4% × 60 ÷ 360 = $26.67.
+  - Futures price: about **$4,026.67**.
+
+  If gold stays at $4,000, the holder of a futures contract loses that $26.67 an ounce over the 60 days, or $2,667 per GC.
+</Example>
+
+This is **contango** caused by interest rates. For anyone holding a long position for months, it is a steady cost.
+
+## Futures or the metal?
+
+| Feature | Futures | Coins, bars or a fully backed fund |
+| --- | --- | --- |
+| Money needed | Margin deposit, with daily gains and losses | Full price |
+| Ongoing cost | Interest built into the price, plus rolling | Storage and insurance, or a yearly fee |
+| Forced exit | Possible if margin runs short | None |
+| Selling short | Simple | Difficult |
+| Price gap when buying and selling | Small | Often several percent for coins |
+
+Someone who wants gold as a long-term holding is usually better served without leverage. Futures suit hedgers, such as miners and jewelers, and traders with short horizons.
+
+## Trading hours
+
+Metals trade from Sunday evening to Friday afternoon with a daily one-hour break. In 2026, CME moved the one-ounce gold and 100-ounce silver contracts to round-the-clock trading, seven days a week, with short maintenance breaks. Weekend trading is thin, so expect wider spreads.
+
+## Key points
+
+- GC is 100 ounces, MGC 10 and 1OZ one. A $1 move is worth $100, $10 and $1.
+- Gold responds to real interest rates, the dollar and fear; copper responds to industry and China; silver has some of both.
+- Interest is built into the futures price, which is a cost for long positions held for months.
+- Standard contracts end in delivery, and some of the small ones settle in cash.
