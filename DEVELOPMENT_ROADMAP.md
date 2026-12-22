@@ -51,13 +51,15 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done: Technical Analysis, all 23 topics, price action and volume before indicators.
 - Done: Stocks Intermediate (17) and Futures Intermediate (20).
 
-## Phase 5: Strategies, psychology and practice (next)
+## Phase 5: Strategies, psychology and practice (done, 2026-12-22)
 
-- Trading Strategies (17), Trading Psychology (16), Risk Management account-level and beyond-the-stop (11).
-- Self-check quizzes at the end of lessons, scored in the browser, no accounts.
-- Trading journal template and pre-trade checklist (downloadable, printable).
-- Drawdown and risk-of-ruin simulator.
-- Progress export and import as a file, so learners can move devices without an account.
+- Done: Trading Strategies (17), Trading Psychology (16), Risk Management account-level and
+  beyond-the-stop (11). All 16 Risk Management topics are now live.
+- Done: self-check quizzes at the end of every lesson, scored in the browser, no accounts.
+- Done: trading journal template (spreadsheet file and printable sheet) and pre-trade checklist
+  (interactive and printable).
+- Done: drawdown and risk-of-ruin simulator.
+- Done: progress export and import as a file, so learners can move devices without an account.
 
 ## Phase 6: Advanced tracks
 
