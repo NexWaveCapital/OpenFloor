@@ -117,8 +117,9 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
 ```
 .
 ├── astro.config.mjs        Site URL, integrations, DEPLOY_ENV schema
-├── public/                 Copied as-is: favicon, _headers (security and cache headers)
-├── scripts/check-links.mjs Fails the build check if any internal link or #anchor is broken
+├── public/                 Copied as-is: icons, link preview picture, _headers (security and cache headers)
+├── scripts/check-links.mjs Fails the build check if any internal link, #anchor or link preview is broken
+├── scripts/share-image/    Source of the link preview picture and phone icon, and the script that draws them
 ├── tests/                  Vitest unit tests for calculator maths
 ├── docs/                   ASSESSMENT.md, ARCHITECTURE.md
 └── src/

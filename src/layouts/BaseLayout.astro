@@ -44,6 +44,7 @@ const {
 
 const fullTitle = isHome ? `${site.name}: ${site.tagline}` : `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const shareImage = new URL(site.shareImage.path, Astro.site ?? Astro.url).href;
 // Only the Production build may be indexed by search engines.
 const isProduction = DEPLOY_ENV === 'production';
 ---
@@ -58,6 +59,7 @@ const isProduction = DEPLOY_ENV === 'production';
     <link rel="canonical" href={canonical} />
     {(noIndex || !isProduction) && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a111c" media="(prefers-color-scheme: dark)" />
@@ -67,7 +69,12 @@ const isProduction = DEPLOY_ENV === 'production';
     <meta property="og:title" content={isHome ? fullTitle : title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content={site.shareImage.type} />
+    <meta property="og:image:width" content={String(site.shareImage.width)} />
+    <meta property="og:image:height" content={String(site.shareImage.height)} />
+    <meta property="og:image:alt" content={site.shareImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="license" href={site.contentLicense.url} />
     <script is:inline>

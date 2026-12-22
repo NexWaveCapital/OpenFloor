@@ -26,6 +26,17 @@ export const site = {
     name: 'MIT License',
     url: 'https://github.com/NexWaveCapital/OpenFloor/blob/develop/LICENSE',
   },
+  /**
+   * Picture shown with a shared link (Messages, WhatsApp, LinkedIn and others). Drawn by
+   * scripts/share-image/render.mjs. Apps cache it, so use a new file name when it changes.
+   */
+  shareImage: {
+    path: '/share/openfloor-academy.png',
+    type: 'image/png',
+    width: 1200,
+    height: 630,
+    alt: 'OpenFloor Academy logo above a candlestick chart. Free stock, options and futures lessons.',
+  },
   locale: 'en-US',
 } as const;
 
