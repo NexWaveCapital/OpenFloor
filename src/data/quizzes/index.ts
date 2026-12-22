@@ -6,6 +6,7 @@ import type { CurriculumSectionId } from '../sections';
 import { arrange, type QuizItem, type QuizQuestion } from '../../lib/quiz';
 import { foundations } from './foundations';
 import { futures } from './futures';
+import { futuresMarkets } from './futures-markets';
 import { options } from './options';
 import { psychology } from './psychology';
 import { riskManagement } from './risk-management';
@@ -16,7 +17,7 @@ import { technicalAnalysis } from './technical-analysis';
 export const quizzes: Record<CurriculumSectionId, Record<string, QuizItem[]>> = {
   stocks,
   options,
-  futures,
+  futures: { ...futures, ...futuresMarkets },
   foundations,
   'technical-analysis': technicalAnalysis,
   strategies,
