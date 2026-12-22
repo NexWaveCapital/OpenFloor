@@ -16,9 +16,9 @@ describe('quizzes', () => {
     expect(entries.filter((e) => !isPublished(e.id)).map((e) => e.id)).toEqual([]);
   });
 
-  it('cover every lesson of a section once that section has quizzes', () => {
+  it('cover every published lesson', () => {
     const missing = Object.entries(quizzes)
-      .filter(([section, bySlug]) => Object.keys(bySlug).length && existsSync(path.join(lessonsDir, section)))
+      .filter(([section]) => existsSync(path.join(lessonsDir, section)))
       .flatMap(([section, bySlug]) => readdirSync(path.join(lessonsDir, section)).map((f) => f.replace(/\.mdx$/, '')).filter((slug) => !bySlug[slug] && isPublished(`${section}/${slug}`)).map((slug) => `${section}/${slug}`));
     expect(missing).toEqual([]);
   });
