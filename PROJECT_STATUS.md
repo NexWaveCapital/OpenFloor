@@ -1,6 +1,13 @@
 # Project status
 
-Last updated: 2026-12-22 · Phases 1 to 5 and 6a released to Production; Phase 6b (advanced stocks and options) complete on Development, all 259 syllabus topics have a lesson · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-22 · Phases 1 to 6 lessons released to Production: all 259 syllabus topics have a lesson; video and podcast library next · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 5 (2026-12-22)
+
+Phase 6b, approved by the product owner on 2026-12-22, moved from `develop` (4faa4a9) to `main` by pull
+request 5 (7c0d0ad): 13 advanced stock lessons and 12 advanced options lessons with quizzes, 32 glossary terms
+and a stock portfolio path. This completes the written syllabus. After the deployment every page of
+`https://openfloor.nexwavecapital.net` loaded, and a quiz and search were tried on the live site.
 
 ## Production release 4 (2026-12-22)
 
