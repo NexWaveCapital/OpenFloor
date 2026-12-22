@@ -130,6 +130,11 @@
   gap: var(--s-2);
 }
 
+/* Lesson text spaces list items apart, which would push every entry after the first one down. */
+.prose .lc-legend li {
+  margin-top: 0;
+}
+
 .lc-legend svg {
   width: 28px;
   flex: none;

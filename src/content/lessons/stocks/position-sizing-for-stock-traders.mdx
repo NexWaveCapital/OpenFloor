@@ -1,0 +1,124 @@
+---
+title: Position sizing for stock traders
+description: One formula is not enough for stocks. Size a position with four limits at once, risk to the stop, share of the account, liquidity and overnight gaps, and let the smallest number win.
+section: stocks
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Calculate a share count from risk to the stop, account weight, liquidity and gap risk.
+  - Identify which limit is binding for different kinds of stocks.
+  - Adjust size to volatility so that positions swing by similar amounts.
+  - Add to a position without raising the amount at risk.
+keyTerms: [position-sizing, risk-per-trade, average-true-range, average-daily-volume, overnight-risk, gap]
+related: [risk-management/position-sizing, risk-management/gap-and-overnight-risk, risk-management/slippage-and-liquidity-risk, stocks/portfolio-construction]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: "Concentration Risk: Know When Too Many Eggs Are in One Basket"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/concentration-risk
+  - title: Stop, Stop-Limit, and Trailing Stop Orders
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15
+---
+
+The basic rule is well known: decide how much you are willing to lose, divide by the distance to the stop, and buy that many shares. [Position sizing](/risk-management/position-sizing/) covers it in detail.
+
+For stocks, that rule has three gaps. A tight stop can tell you to put your whole account into one company. A thinly traded stock may not let you out at your stop. And a stock can open far below your stop after news overnight. This lesson adds a limit for each.
+
+## Four limits, one answer
+
+| Limit | Question | Shares allowed |
+| --- | --- | --- |
+| **Risk** | How much do I lose at my stop? | account × risk % ÷ (entry − stop) |
+| **Weight** | How much of my money is in one company? | account × maximum weight ÷ price |
+| **Liquidity** | Can I get out in a normal day? | average daily volume × maximum share |
+| **Gap** | What if it opens far below my stop? | account × maximum gap loss ÷ (price × gap size) |
+
+Calculate all four and take the **smallest**.
+
+## The same account, four stocks
+
+The account is $50,000. The rules: risk 1% ($500) to the stop, put at most 15% ($7,500) in one stock, hold at most 1% of a day's average volume, and lose at most 2% ($1,000) in a bad overnight gap.
+
+| Input or limit | A: large company | B: volatile growth stock | C: small, thinly traded | D: biotech before a trial result |
+| --- | --- | --- | --- | --- |
+| Entry | $80.00 | $40.00 | $6.00 | $25.00 |
+| Stop | $76.00 | $34.00 | $5.40 | $23.00 |
+| Average daily volume | 3,000,000 | 900,000 | 40,000 | 600,000 |
+| Bad gap to plan for | 12% | 25% | 30% | 60% |
+| **Risk limit** | 125 | **83** | 833 | 250 |
+| **Weight limit** | **93** | 187 | 1,250 | 300 |
+| **Liquidity limit** | 30,000 | 9,000 | **400** | 6,000 |
+| **Gap limit** | 104 | 100 | 555 | **66** |
+| **Shares to buy** | **93** | **83** | **400** | **66** |
+| Position value | $7,440 | $3,320 | $2,400 | $1,650 |
+
+Each stock is held back by a different limit.
+
+- **A** has a tight stop. The risk rule alone would allow $10,000 in one name.
+- **B** is the textbook case, where the distance to the stop decides.
+- **C** looks cheap, and the risk rule allows 833 shares. That is 2% of a whole day's trading. On a bad day the few buyers disappear, and a stop order would fill well below $5.40.
+- **D** has a sensible-looking stop at $23. If the trial fails, the stock may open at $10, and the stop does nothing for you. With 250 shares, the loss would be $3,750 instead of $500. With 66 shares it is $990.
+
+<Callout type="warn" title="A stop is an instruction, not a price guarantee">
+A stop order becomes a market order when it triggers. If the stock opens below your stop, you get the opening price. A stop-limit order avoids a bad fill by risking no fill at all.
+</Callout>
+
+## Choosing a gap size
+
+Look at the stock's own history. For a large company on an ordinary night, 10% to 15% covers most bad surprises. Over an earnings report, look at the last eight reactions and take one worse than the worst. For a company waiting on a court ruling or a drug trial, assume more than half.
+
+The easiest way to pass this limit is to avoid holding through the event.
+
+## Volatility: the same dollars, very different rides
+
+Two stocks both cost $50. One moves about $1 a day and the other $3, measured by [average true range](/glossary/#average-true-range) (ATR). A stop closer than normal daily noise will be hit by noise, so set it at a multiple of ATR and let the size follow.
+
+<Example title="Stops at two ATRs, $500 of risk">
+| Item | Quiet stock | Wild stock |
+| --- | --- | --- |
+| ATR | $1.00 | $3.00 |
+| Stop distance, 2 × ATR | $2.00 | $6.00 |
+| Risk limit | 250 shares | 83 shares |
+| Weight limit, $7,500 | 150 shares | 150 shares |
+| **Buy** | **150 shares** | **83 shares** |
+
+</Example>
+
+The wild stock gets a smaller position. On an ordinary day, 150 × $1 = $150 and 83 × $3 = $249, much closer than if you had bought $7,500 of each.
+
+When a stock's ATR doubles during a holding period, the position has become twice as large in terms of risk, although the share count is the same. Some traders trim when that happens.
+
+## Adding to a position
+
+Adding to a winner can leave the total risk unchanged if the stop moves up at the same time.
+
+<Example title="Two steps instead of one">
+**Step 1.** Buy 60 shares at $50 with a stop at $46. Risk: 60 × $4 = $240.
+
+**Step 2.** The stock breaks out to $53. Buy 60 more and raise the stop on all 120 shares to $49.50. The average cost is $51.50. Risk: 120 × $2 = **$240**.
+
+The position doubled and the amount at risk stayed the same.
+
+</Example>
+
+The trade-off is a higher average price and a closer stop, so a normal pullback is more likely to take you out.
+
+Adding to a **loser** without a plan does the opposite. Suppose you buy 125 shares at $50 with a stop at $46, a risk of $500. The stock falls to $47. You buy another 125 and move the stop to $43. The average cost is $48.50 and the risk is 250 × $5.50 = **$1,375**, nearly three times the original limit. If you want to build a position in steps as the price falls, plan every step and the final stop before the first purchase, and size the whole plan at 1%.
+
+## Before you send the order
+
+1. Pick the stop from the chart, not from the size you would like.
+2. Check the calendar for earnings, dividends and known events.
+3. Work out the four limits.
+4. Take the smallest and round down.
+5. Check the total: open risk across all positions, and how many of them share a sector. See [portfolio heat](/risk-management/portfolio-heat/).
+
+## Key points
+
+- Size a stock position by four limits: risk to the stop, weight, liquidity and gap. The smallest wins.
+- Tight stops hit the weight limit, thin stocks the liquidity limit, and event stocks the gap limit.
+- Stops do not protect you from an overnight gap. Size does.
+- Set stops by volatility, and let volatile stocks have fewer shares.
+- Add only with a plan that keeps the total risk within your limit.

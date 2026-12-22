@@ -1,0 +1,129 @@
+---
+title: Hedging with options
+description: Protect a $240,000 stock portfolio with index puts, a put spread or a collar. Compare what each costs and pays, see why constant protection is expensive, and check it against simply owning less.
+section: options
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - Work out how many index options cover a portfolio.
+  - Compare a put, a put spread and a collar at several market moves.
+  - Explain the deductible, the premium and the gap in cover of each.
+  - Weigh option hedges against holding less stock.
+keyTerms: [hedge, protective-put, collar, beta, premium, basis-risk]
+related: [stocks/hedging-a-stock-portfolio, options/protective-puts, options/collar-strategies, risk-management/tail-risk]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: "Pathetic Protection: The Elusive Benefits of Protective Puts (Israelov)"
+    publisher: AQR Capital Management
+    url: https://www.aqr.com/insights/research/white-papers/pathetic-protection-the-elusive-benefits-of-protective-puts
+  - title: How to Right-Size Hedges via Beta Weighting with XSP Options
+    publisher: Cboe
+    url: https://www.cboe.com/insights/posts/how-to-right-size-hedges-via-beta-weighting-with-xsp-options/
+  - title: S&P 500 Index Options Specifications
+    publisher: Cboe
+    url: https://www.cboe.com/tradable_products/sp_500/spx_options/specifications/
+---
+
+[Futures](/stocks/hedging-a-stock-portfolio/) remove losses and gains alike. An option hedge has a different shape: it pays when the market falls below a level, and it leaves the upside to you. For that you pay a premium, like insurance. The questions are the same as with insurance too: how much is covered, what is the deductible, and is it worth the price?
+
+## Sizing the hedge
+
+Our portfolio is worth $240,000 and has a beta of 1.1. It behaves like 240,000 × 1.1 = **$264,000** of the index.
+
+Smaller index options, such as those on the Mini-S&P 500 Index, make sizing easier. With that index at 600 and a multiplier of $100, one contract covers $60,000.
+
+264,000 ÷ 60,000 = 4.4, so we use **4 contracts**. The last 10% stays uncovered.
+
+Index options of this kind are settled in cash and cannot be exercised early. Options on index **funds** are settled in shares and can be.
+
+## Three hedges
+
+The options have 90 days left. The puts carry a higher implied volatility than the calls, as [skew](/options/skew-and-term-structure/) usually has it. Prices are hypothetical.
+
+| Hedge | Position, 4 contracts each | Cost | Share of portfolio |
+| --- | --- | --- | --- |
+| **Put** | Buy the 570 put at $10.48 | $4,192 | 1.7% |
+| **Put spread** | Buy the 570 put, sell the 510 put at $3.88 | $2,640 | 1.1% |
+| **Collar** | Buy the 570 put, sell the 645 call at $3.59 | $2,756 | 1.1% |
+
+The 570 strike is 5% below the market. That first 5% is your deductible.
+
+Now the result of stocks plus hedge at expiration, if the portfolio follows its beta exactly:
+
+| Index move | No hedge | Put | Put spread | Collar |
+| --- | --- | --- | --- | --- |
+| −20% | −$52,800 | −$20,992 | −$31,440 | −$19,556 |
+| −15% | −$39,600 | −$19,792 | −$18,240 | −$18,356 |
+| −10% | −$26,400 | −$18,592 | −$17,040 | −$17,156 |
+| −5% | −$13,200 | −$17,392 | −$15,840 | −$15,956 |
+| 0% | $0 | −$4,192 | −$2,640 | −$2,756 |
+| +5% | +$13,200 | +$9,008 | +$10,560 | +$10,444 |
+| +10% | +$26,400 | +$22,208 | +$23,760 | +$17,644 |
+
+<DataChart
+  id="ho-compare"
+  name="portfolio-protection"
+  title="A $240,000 portfolio with and without option hedges"
+  desc="Without a hedge the line falls steadily to a loss of about 66,000 dollars at an index move of minus 25 percent. The put and the collar flatten out near a loss of 20,000 dollars. The put spread flattens between minus 5 and minus 15 percent and then falls again. Above plus 7.5 percent the collar stops gaining."
+/>
+
+Read it row by row.
+
+- **At −5% every hedge makes things worse.** The market fell and the puts expired worthless. You carry the loss and the premium. People are often surprised by this.
+- **At −10% the help is modest.** The put saves $7,808 of $26,400.
+- **At −20% it is large.** The put saves $31,808. The spread stops helping below 510, which is 15% down, so it fails in the case people fear most.
+- **At +10% the collar costs $8,756.** The gain it gave away above 645 is $6,000 of that, and the premium is the rest.
+
+Even with the put, a 20% fall costs $21,000. The deductible, the premium and the uncovered 10% add up.
+
+## The price of always being insured
+
+One quarter of protection cost 1.7% of the portfolio. Repeated four times a year, that is about **7% a year** before anything is paid back. Stocks have returned roughly that much in many long periods.
+
+We simulated 1,000 ten-year paths for an index with mostly calm quarters and an occasional crash, and compared three investors.
+
+| Investor | Return per year | Average largest drawdown |
+| --- | --- | --- |
+| Holds the index | 8.1% | 28.9% |
+| Holds the index and buys a 5% out-of-the-money put every quarter | 5.0% | 23.3% |
+| Holds 70% in the index and 30% in Treasury bills at 4% | 7.1% | 19.4% |
+
+The last investor has a higher return than the put buyer **and** a smaller drawdown. How can puts do so little? A decline spread over several quarters renews the deductible each time. You lose 5%, buy a new put at a lower strike, and lose the next 5%.
+
+Roni Israelov of AQR found the same with real S&P 500 options: over the period he studied, holding less stock usually reduced drawdowns more effectively than buying puts. AQR manages money and has its own strategies to sell, but the arithmetic is easy to check. The simulation depends on its assumptions. With cheaper puts or more frequent crashes, the puts would do better.
+
+## When options are the right tool
+
+- **A known period.** You need the money in three months, or you cannot sell until a date.
+- **A single stock with a large gain** where selling means a large tax bill now. See [collar strategies](/options/collar-strategies/) and ask a tax professional.
+- **An event risk you cannot size away,** such as a court ruling on a company that makes up much of your wealth.
+- **When protection is cheap.** Implied volatility is low after long calm stretches, when few people want it. After a 10% fall many do, and the price is much higher.
+- **When you would otherwise panic.** If a floor keeps you from selling everything at the bottom, it may be worth more than the numbers say.
+
+## Choosing strike and time
+
+| Choice | Effect |
+| --- | --- |
+| Strike closer to the market | Smaller deductible, much higher premium |
+| Strike further away | Cheap, and helps only in a crash |
+| More time | Higher cost in total, lower cost per day, less exposed to timing |
+| Selling a lower put | Cuts the cost and removes cover in the worst case |
+| Selling a call | Cuts the cost and caps your gain |
+
+Decide in advance what you will do with a hedge that has gained. After a 12% fall, the put is worth a lot. If you keep it, the next rebound takes that value away. Many hedgers sell half, or roll to a lower strike and take some money out.
+
+## What can still go wrong
+
+- **Your stocks are not the index.** If they fall 20% while the index falls 6%, index puts pay almost nothing.
+- **The hedge expires first.** The crash that comes a week later is not covered.
+- **Spreads.** Far out-of-the-money puts can have spreads of 10% or more of their price.
+- **Early assignment on the short leg** if you use options on a fund or a stock rather than cash-settled index options.
+
+## Key points
+
+- Contracts needed = portfolio value × beta ÷ (index × multiplier).
+- Compare hedges at several moves. Small declines are the worst case for a put buyer.
+- Put spreads and collars are cheaper because they give something up: crash cover or upside.
+- Buying puts all the time is expensive. Holding less stock often does the job better.
+- Options suit limited periods and specific risks. Know your exit before you buy.

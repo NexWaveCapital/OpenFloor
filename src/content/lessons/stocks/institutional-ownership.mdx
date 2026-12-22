@@ -1,0 +1,110 @@
+---
+title: Institutional ownership
+description: Who owns a stock, where the filings come from, how old they are, and what they leave out. Read Forms 13F, 13D, 13G and 4, and work out how much of a company's float large holders control.
+section: stocks
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Tell Forms 13F, 13D, 13G and 4 apart, including who files each and how quickly.
+  - Calculate institutional ownership as a share of the company and of its float.
+  - Estimate how long a large holder would need to sell a position.
+  - List what a 13F report leaves out and why it is a poor buy signal.
+keyTerms: [institutional-investor, form-13f, schedule-13d-13g, insider-transaction, float, average-daily-volume]
+related: [foundations/retail-and-institutional-traders, stocks/market-capitalization, stocks/volume-analysis, futures/institutional-participation]
+sources:
+  - title: Frequently Asked Questions About Form 13F
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f
+  - title: "Fact Sheet: Modernization of Beneficial Ownership Reporting"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/33-11253-fact-sheet.pdf
+  - title: "Investor Bulletin: Insider Transactions and Forms 3, 4, and 5"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-69
+  - title: "Institutional Investors Drive Up Large-Cap Prices (summary of work by Gompers and Metrick)"
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/digest/feb99/institutional-investors-drive-large-cap-prices
+---
+
+Most of the shares in large U.S. companies belong to institutions: mutual funds, index funds, pension funds, insurers and hedge funds. Paul Gompers and Andrew Metrick measured the change. Large institutions held 26.8% of the market in 1980 and 51.5% by the end of 1996, and the share has stayed high since.
+
+Their orders are large enough to move prices, so traders like to know what they own. In the United States much of that is public. The skill is in reading the filings for what they are: a partial list, published late.
+
+## Four filings
+
+| Filing | Who files | What it shows | How soon |
+| --- | --- | --- | --- |
+| **Form 13F** | Managers with investment discretion over at least $100 million of listed U.S. stocks and similar securities | Long positions at the end of the quarter | Within 45 days after the quarter ends |
+| **Schedule 13D** | Anyone who passes 5% of a company's shares and may want to influence it | Size, purpose and source of the money | Within 5 business days |
+| **Schedule 13G** | Holders above 5% who are passive, such as index funds | A shorter version | 5 business days for passive investors; 45 days after the quarter ends for many institutions |
+| **Forms 3, 4 and 5** | Insiders: officers, directors and owners of more than 10% | Their own purchases and sales | Form 4 within 2 business days of the trade |
+
+All of them are free on the SEC's EDGAR system. A new 13D often moves the stock, because it tells the market that a large owner may push for a sale, a new board or a different strategy.
+
+## Measuring ownership
+
+Riverbend Tools, the fictional company from the [fundamentals lessons](/stocks/fundamental-analysis/), has 49.5 million shares outstanding.
+
+<Example title="Who owns Riverbend">
+Founders and managers hold 8.9 million shares and rarely sell. The rest is the [float](/glossary/#float): 49.5 − 8.9 = **40.6 million** shares.
+
+Adding up every 13F for the quarter gives 31.7 million shares held by institutions.
+
+| Measure | Calculation | Result |
+| --- | --- | --- |
+| Institutional share of the company | 31.7 ÷ 49.5 | 64.0% |
+| Institutional share of the float | 31.7 ÷ 40.6 | 78.1% |
+| Change from last quarter's 30.2 million | 1.5 ÷ 30.2 | +5.0% |
+| The increase as a share of the quarter's trading | 1.5 million ÷ (450,000 a day × 63 days) | 5.3% |
+
+</Example>
+
+The last row keeps the change in proportion. Institutions added 1.5 million shares, which sounds like heavy buying, and yet it was about a twentieth of the shares that changed hands in those three months.
+
+Published figures above 100% of the float do occur. When shares are lent to a [short seller](/stocks/long-and-short-positions/) and sold to a new buyer, both the lender and the buyer can report them.
+
+## How long would it take to leave?
+
+High ownership cuts both ways. Institutions that own most of the float are also the people who can sell it.
+
+<Example title="Days to exit">
+The largest holder has 2.97 million shares, which is 6.0% of the company. Riverbend trades 450,000 shares a day. If the holder sells no more than 15% of each day's volume, that is 67,500 shares a day.
+
+2,970,000 ÷ 67,500 = **44 trading days**, or about two months of steady selling.
+
+</Example>
+
+Nobody announces such a program while it is running. What you may see is a stock that keeps failing to rise on good news, or [volume](/stocks/volume-analysis/) that stays heavy while the price drifts down. Both have other explanations, so treat them as questions.
+
+## What a 13F does not tell you
+
+- **It is old.** A report for the third quarter shows holdings on September 30 and is due by mid-November. A purchase made on July 1 can reach you 136 days later, and the shares may be gone by then.
+- **It shows only the long side.** Short positions and written options are not reported. A fund may show a large stake in one company as half of a pair trade, or as the hedge for something else.
+- **It is a snapshot.** Shares bought and sold within the quarter never appear.
+- **It does not say why.** Index funds buy because money came in, or because the company joined an index. They have no opinion about Riverbend.
+- **Some of it is held back.** Managers can ask the SEC to treat certain positions as confidential for a time.
+
+<Callout type="warn" title="Copying a famous investor">
+Copying a 13F means buying at today's price something another person bought months ago, without knowing their hedge, their time horizon or whether they still hold it. If the idea depends on their name, you will also not know when to sell.
+</Callout>
+
+## Insider trades
+
+A Form 4 is far fresher than a 13F. Read the transaction code before drawing a conclusion. Insiders sell to pay taxes, buy houses and spread their risk, and many sales follow a plan set months earlier. Shares that arrive as pay are not a purchase. An insider who buys in the open market with their own money has fewer possible motives, which is why researchers pay more attention to purchases, though plenty of them lose money too.
+
+## A sensible use
+
+1. **Check the structure.** How large is the float, and how much of it do a few holders control? A stock with three owners of 8% each can move sharply when one of them leaves.
+2. **Look at the direction over several quarters.** Slow accumulation by many funds says more than one new name.
+3. **Separate index funds from active funds.** A change among active managers involved a decision.
+4. **Read any 13D in full.** The purpose section says what the holder wants.
+5. **Then return to the business and the price.** Ownership describes who is in the stock. It does not value it.
+
+## Key points
+
+- Form 13F lists the long positions of large managers up to 45 days after the quarter ends.
+- Schedule 13D or 13G is triggered at 5% of a company. A 13D signals possible influence.
+- Compare institutional holdings with the float as well as with all shares outstanding.
+- Divide a large position by a realistic share of daily volume to see how long an exit takes.
+- 13F reports leave out shorts, written options, intra-quarter trades and reasons.

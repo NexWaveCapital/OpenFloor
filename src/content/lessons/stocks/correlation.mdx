@@ -1,0 +1,140 @@
+---
+title: Correlation
+description: Read a correlation matrix, see why stocks become more alike when the market gets rough, and learn how many holdings it takes before extra names stop lowering risk.
+section: stocks
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Read a correlation matrix and use R-squared to split a stock's risk into two parts.
+  - Explain why correlations rise when the whole market becomes more volatile.
+  - Calculate how far diversification can lower the volatility of a stock portfolio.
+  - Avoid the common errors in measuring correlation.
+keyTerms: [correlation, beta, idiosyncratic-risk, diversification, standard-deviation]
+related: [risk-management/correlation-risk, foundations/asset-class-correlations, stocks/portfolio-construction, stocks/relative-strength]
+sources:
+  - title: "Individual Stocks Have Become More Volatile (summary of Campbell, Lettau, Malkiel and Xu)"
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/digest/jun00/individual-stocks-have-become-more-volatile
+  - title: "Average correlation and stock market returns (Pollet and Wilson, Journal of Financial Economics, 2010)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/eee/jfinec/v96y2010i3p364-380.html
+  - title: "Asymmetric Correlations of Equity Portfolios (Ang and Chen, Journal of Financial Economics, 2002)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/eee/jfinec/v63y2002i3p443-494.html
+---
+
+Any two U.S. stocks share something: the same economy, the same interest rates, many of the same owners. That shared part is why your whole list can turn red on a morning when none of the companies has news.
+
+[Asset-class correlations](/foundations/asset-class-correlations/) explains how the number is calculated, and [correlation risk](/risk-management/correlation-risk/) uses it to limit groups of trades. This lesson looks at stocks in particular: where their correlation comes from, why it moves, and what it does to a portfolio.
+
+## A correlation matrix
+
+We simulated one year of daily returns for nine stocks in three industries. The table shows some of the 36 pairs. Each cell is the correlation of one stock with another.
+
+| Calm market | Bank A | Bank B | Software A | Software B | Utility A |
+| --- | --- | --- | --- | --- | --- |
+| **Bank A** | 1.00 | 0.42 | 0.23 | 0.22 | 0.24 |
+| **Bank B** | 0.42 | 1.00 | 0.33 | 0.30 | 0.25 |
+| **Software A** | 0.23 | 0.33 | 1.00 | 0.53 | 0.22 |
+| **Software B** | 0.22 | 0.30 | 0.53 | 1.00 | 0.18 |
+| **Utility A** | 0.24 | 0.25 | 0.22 | 0.18 | 1.00 |
+
+Read across a row. The diagonal is always 1, and the table is the same on both sides of it. Stocks in the same industry have the higher numbers.
+
+Now we change one thing. The market's own volatility goes from 12% a year to 40%. The companies stay as they were: same industries, same betas, same company news.
+
+| Average correlation | Calm: market at 12% | Rough: market at 40% |
+| --- | --- | --- |
+| Within an industry | 0.53 | 0.84 |
+| Between industries | 0.24 | 0.73 |
+| All 36 pairs | 0.31 | 0.76 |
+
+A bank and a utility that had little to do with each other now move together most days.
+
+## Why it happens
+
+Split a stock's daily move into two parts:
+
+- the **market part**, equal to its [beta](/glossary/#beta) times the move of the market, which every stock shares
+- the **stock's own part**, from company and industry news, also called idiosyncratic risk
+
+When the market barely moves, the own part dominates and stocks look unrelated. When the market swings 3% a day, the shared part drowns out everything else. For two stocks with a beta of 1 and no industry in common:
+
+**Correlation = market variance ÷ (market variance + own variance)**
+
+<DataChart
+  id="co-market"
+  name="correlation-market-vol"
+  title="Correlation of two stocks as the market becomes more volatile"
+  desc="Three rising curves. For stocks with 25 percent volatility of their own, the correlation is about 0.19 when the market's volatility is 12 percent, 0.39 at 20 percent and 0.72 at 40 percent. Stocks with less volatility of their own have higher correlations throughout."
+/>
+
+<Example title="Two stocks with 25% volatility of their own">
+| Market volatility | Calculation | Correlation |
+| --- | --- | --- |
+| 12% | 0.0144 ÷ (0.0144 + 0.0625) | 0.19 |
+| 20% | 0.0400 ÷ (0.0400 + 0.0625) | 0.39 |
+| 40% | 0.1600 ÷ (0.1600 + 0.0625) | 0.72 |
+
+</Example>
+
+This matters for planning. A correlation measured in a quiet year is a forecast for quiet years. Part of the rise in a crash is this arithmetic, and Andrew Ang and Joseph Chen found that falling markets raise correlations by more than such a simple model predicts.
+
+## R-squared: how much is the market?
+
+Square a stock's correlation with the index and you get **R-squared**, the share of its variance that comes from the market.
+
+| Correlation with the index | R-squared | Own risk |
+| --- | --- | --- |
+| 0.3 | 9% | 91% |
+| 0.6 | 36% | 64% |
+| 0.8 | 64% | 36% |
+| 0.95 | 90% | 10% |
+
+A stock at 0.6 owes about a third of its variance to the market and two thirds to itself. A diversified fund at 0.95 is almost all market. This split decides what you can do about the risk: own risk shrinks when you hold more stocks, and market risk needs a [hedge](/stocks/hedging-a-stock-portfolio/) or a smaller position.
+
+## How many stocks are enough?
+
+Take stocks that each have 35% volatility and hold equal amounts.
+
+<DataChart
+  id="co-limit"
+  name="diversification-limit"
+  title="Volatility of a portfolio as names are added"
+  desc="Three falling curves that flatten out. With a correlation of 0.6, volatility falls from 35 percent to about 27 percent and stops. With 0.3 it flattens near 20 percent, and with 0.1 near 12 percent."
+/>
+
+| Number of stocks | Correlation 0.1 | Correlation 0.3 | Correlation 0.6 |
+| --- | --- | --- | --- |
+| 1 | 35.0% | 35.0% | 35.0% |
+| 5 | 18.5% | 23.2% | 28.9% |
+| 20 | 13.3% | 20.3% | 27.6% |
+| 50 | 12.0% | 19.6% | 27.3% |
+| Limit | 11.1% | 19.2% | 27.1% |
+
+The limit is **volatility × √correlation**. At a correlation of 0.3, twenty stocks get you within about one point of it. At 0.6, even fifty stocks remove less than a quarter of the volatility. A fund of fifty technology companies is a technology bet.
+
+Low volatility is only one goal. With few holdings you also run the risk of missing the small number of stocks that produce most of the market's long-run gain, and of one failure doing lasting damage. That argues for more names than the volatility curve alone.
+
+The right count changes over time. John Campbell and co-authors found that from 1962 to 1997 the volatility of single companies more than doubled while the average correlation between stocks fell, so investors needed more stocks to reach the same diversification.
+
+## Mistakes in measuring it
+
+- **Correlating prices instead of returns.** Any two stocks that rose over a decade have highly correlated prices. Use daily or weekly percentage changes.
+- **Mixing trading hours.** A stock in Tokyo and one in New York look unrelated day by day because they trade at different times. Weekly returns fix most of it.
+- **Too little data.** With 60 days, a true correlation of 0.3 can easily measure 0.05 or 0.5.
+- **Reading size into it.** A correlation of 0.9 does not say that both stocks move by the same amount. Beta answers that.
+- **Taking zero as safety.** Zero means no *linear* link on ordinary days. It says little about a crash.
+
+<Callout type="tip" title="A stress version of your matrix">
+Before trusting a diversification figure, recalculate it with every correlation between your stocks set to 0.8. If you can live with that number, you can live with the portfolio.
+</Callout>
+
+## Key points
+
+- Correlation between stocks comes mainly from the market and the industry they share.
+- When market volatility rises, correlations rise even if no company has changed.
+- R-squared is the share of a stock's variance that comes from the market.
+- Adding stocks lowers volatility only down to volatility × √correlation.
+- Use returns, matching hours and enough data, and plan with a higher number than you measured.

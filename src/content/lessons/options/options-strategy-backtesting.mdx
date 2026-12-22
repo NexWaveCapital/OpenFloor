@@ -1,0 +1,148 @@
+---
+title: Options strategy backtesting
+description: Testing an options strategy on past data is harder than testing stocks. See how a calm period, midpoint fills and a lucky start date change the result of one put-selling rule, and how to test more fairly.
+section: options
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - List the data an options backtest needs and where free data falls short.
+  - Show how the test period changes the result of an option-selling rule.
+  - Measure the effect of fill assumptions and entry dates.
+  - Compare an options strategy with a fair benchmark.
+keyTerms: [backtesting, look-ahead-bias, cash-secured-put, drawdown, benchmark, bid]
+related: [strategies/backtesting-basics, stocks/backtesting, options/cash-secured-puts, options/risk-and-reward-modeling]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: Cboe S&P 500 PutWrite Indices Methodology
+    publisher: Cboe
+    url: https://cdn.cboe.com/resources/indices/governance/Cboe_SP_500_PutWrite_Indices_Methodology.pdf
+  - title: "Understanding Index Option Returns (Broadie, Chernov and Johannes)"
+    publisher: Columbia Business School
+    url: https://business.columbia.edu/faculty/research/understanding-index-option-returns-0
+  - title: Retail Trading in Options and the Rise of the Big Three Wholesalers (Bryzgalova, Pavlova and Sikorskaya)
+    publisher: London Business School
+    url: https://www.london.edu/faculty-and-research/academic-research/r/retail-trading-in-options-and-the-rise-of-the-big-three-wholesalers
+---
+
+A video shows a strategy that sells puts every month. The equity line rises like a staircase, with 92% winners. The test may contain no error at all and still mislead you. This lesson runs one rule through several tests and shows how far apart the answers are.
+
+[Backtesting basics](/strategies/backtesting-basics/) and [backtesting stocks](/stocks/backtesting/) cover the general traps. Options add their own.
+
+## Why options are harder
+
+| Aspect | Stock test | Options test |
+| --- | --- | --- |
+| Instruments per day | One | Hundreds of strikes and expirations |
+| Price | Last trade is usually close to fair | Last trade may be hours old. You need the bid and ask |
+| Spread | Often 0.01% to 0.1% | Often 1% to 10% of the option's price |
+| Life | Unlimited | Expires, so there is no long price history of one contract |
+| Hidden inputs | Few | Implied volatility, dividends, interest rate, settlement rules |
+
+End-of-day files with bid, ask and implied volatility exist and mostly cost money. Without them, people **model** old option prices from the stock's volatility. That can teach you how a strategy behaves. It cannot prove that it made money, since the most important input, what options really cost at the time, was made up.
+
+This lesson does exactly that, and says so: the index and all option prices below are simulated.
+
+## The rule
+
+- Every 21 trading days, sell one [cash-secured put](/options/cash-secured-puts/) 4% below the index.
+- Hold it to expiration and settle in cash. Keep the full strike in Treasury bills at 4%.
+- The option is priced at a volatility a few points **above** what the index has been realizing. That gives the seller an advantage on average, as index options have shown.
+
+The index runs for ten years: five quiet ones, then a more nervous stretch with a fall of about 26% in one month during year eight.
+
+## Test 1: which years?
+
+<DataChart
+  id="ob-puts"
+  name="put-selling"
+  title="Selling a put every month against holding the index"
+  desc="Growth of 100,000 dollars over ten years. The put seller rises smoothly to about 148,000 dollars after five years, drops from about 182,000 to 147,000 in year eight and ends near 196,000. The index rises to about 305,000 dollars, falls to about 184,000 and ends near 230,000 dollars."
+/>
+
+| Measure | First 5 years only | All 10 years |
+| --- | --- | --- |
+| Return per year | 8.2% | 6.9% |
+| Winning months | 92% | 87% |
+| Worst month | −4.4% | −11.8% |
+| Largest drawdown | 4.1% | 19.4% |
+| Return per unit of risk (Sharpe ratio) | 1.56 | 0.51 |
+
+Someone who tested the first five years would report a Sharpe ratio of 1.56 and a drawdown of 4%. All of it is true. A put seller's losses come in crashes, so a test without a crash measures only the income and leaves out the cost.
+
+**Ask of any options test: does it contain a crash?** For U.S. stock indexes that means 1987 if you can get it, 2008, February 2018, March 2020 and 2022. If it starts in 2012 and ends in 2019, you are looking at the left column.
+
+## Test 2: which benchmark?
+
+In these ten years the index returned 8.7% a year and the put seller 6.9%. In the quiet half, the gap was larger: 15.4% against 8.2%.
+
+The put seller's drawdown was half as deep, 19.4% against 39.9%. So the comparison is not one-sided. The fair question is whether the rule beats a simple mix with the **same** risk, for example half in the index and half in Treasury bills. Many option-income strategies are close to that mix, with more work and more costs.
+
+Cboe publishes an index of such a rule on the S&P 500: it sells at-the-money puts monthly and holds Treasury bills. It is a useful reality check for your own test. It assumes no commissions, spreads beyond its rules, or taxes, and you cannot invest in an index itself.
+
+## Test 3: which fill?
+
+So far we sold at the theoretical price. In reality you sell at the bid or somewhere above it.
+
+| Price lost on each sale | Return per year | Sharpe ratio |
+| --- | --- | --- |
+| None: filled at the theoretical price | 6.9% | 0.51 |
+| 10% of the option's price | 6.1% | 0.36 |
+| 20% of the option's price | 5.2% | 0.21 |
+
+A put sold for $1.00 with a market of $0.90 at $1.10 costs 10% if you sell at the bid. That is normal outside the most active contracts. Research on U.S. weekly options found average quoted spreads of more than 12%.
+
+Of the return above the 4% that Treasury bills pay, a 20% price loss takes away more than half. Test with the bid when you sell and the ask when you buy. If the strategy only works at the midpoint, it does not work.
+
+## Test 4: which day?
+
+The rule sells every 21 days. We started on day 1. What if we had started a few days later? Same rule, same market:
+
+| First sale on day | Return per year | Worst month |
+| --- | --- | --- |
+| 1 | 6.9% | −11.8% |
+| 5 | 5.5% | −24.1% |
+| 11 | 4.9% | −26.2% |
+| 21 | 8.3% | −10.7% |
+
+The result runs from 4.9% to 8.3% a year, and the worst month from −11% to −26%. The only difference is how much of the crash fell into one option's life. The version you happen to test is one draw out of 21.
+
+To deal with it, test **all** starting days and report the average, or split the money over several expirations, both in the test and in real trading.
+
+## Sample size is smaller than it looks
+
+Ten years of monthly trades are 120 results. Because losses arrive in clusters, the strategy's fate was decided by one or two events. If you sell puts on ten stocks, you do not have 1,200 independent results either, since all ten lose in the same week.
+
+Broadie, Chernov and Johannes made this point about real index options. Returns from selling out-of-the-money puts look huge over the available history, and they are still not statistically different from what a standard model would produce, because a few crashes more or less change everything.
+
+## Changing the strike
+
+| Strike | Winning months | Return per year | Largest drawdown |
+| --- | --- | --- | --- |
+| At the money | 73% | 10.3% | 25.7% |
+| 4% below | 87% | 6.9% | 19.4% |
+| 8% below | 98% | 4.3% | 14.3% |
+
+The highest win rate comes with the lowest return: 4.3% is barely more than Treasury bills pay, with a drawdown of 14%. Win rate is a poor way to rank option strategies.
+
+Do not take the first row as advice to sell at-the-money puts. In a different simulated decade the order changes. If you try 20 strikes and 10 exit rules and keep the best, you will find something that fits this decade and no other. See [overfitting](/strategies/overfitting-and-curve-fitting/).
+
+## A fairer test
+
+1. **Real quotes** with bid and ask. If you must model prices, say so and test several volatility assumptions.
+2. **Sell at the bid, buy at the ask,** and include commissions on every leg.
+3. **Filter bad data.** Drop quotes with no bid, crossed prices or impossible values.
+4. **Choose contracts with what was known that day.** Picking "the 30-delta put" needs that morning's delta, not the closing one.
+5. **Handle expiration correctly.** Assignment, settlement type, dividends.
+6. **Include at least one crash** and show results with and without it.
+7. **Try all start days** and report the spread of results.
+8. **Compare with stock and cash at the same risk.**
+9. **Keep a period untouched** for a final check, then trade the smallest size for some months and compare fills.
+
+## Key points
+
+- An options backtest needs bid and ask prices. Modeled prices show behavior and prove nothing about profit.
+- A test of an option seller without a crash shows the income and hides the cost.
+- Fills matter: losing 20% of the price took away more than half of the return above cash.
+- Start dates alone moved the result from 4.9% to 8.3% a year here.
+- Judge by drawdown and against a mix with the same risk. Win rate says little.

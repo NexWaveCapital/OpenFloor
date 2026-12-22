@@ -1,0 +1,131 @@
+---
+title: Gamma exposure
+description: How a gamma exposure figure is calculated from open interest, strike by strike, what the "zero gamma" level means, and why one hidden assumption can turn the answer upside down.
+section: options
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Calculate gamma exposure for one strike from open interest.
+  - Explain how dealer hedging could calm or amplify a move.
+  - Find the zero-gamma level and describe what changes there in theory.
+  - Name the assumptions behind published gamma figures.
+keyTerms: [gamma-exposure, gamma, open-interest, delta-hedging, market-maker]
+related: [options/gamma, options/dealer-positioning-concepts, options/bid-ask-and-open-interest, futures/equity-index-futures]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: "Does Option Trading Have a Pervasive Impact on Underlying Stock Prices? (Ni, Pearson, Poteshman and White, Review of Financial Studies, 2021)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/oup/rfinst/v34y2021i4p1952-1986..html
+  - title: Gamma Fragility (Barbon and Buraschi)
+    publisher: Andrea Barbon
+    url: https://abarbon.com/papers/gamma-fragility
+  - title: "Volatility Insights: Evaluating the Market Impact of SPX 0DTE Options"
+    publisher: Cboe
+    url: https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options
+---
+
+"Dealers are short gamma below 5,900." You will see statements like this every morning on financial social media. They come from a calculation called **gamma exposure**, often shortened to GEX. This lesson does the calculation in full, so that you can judge how much to trust it.
+
+## The idea
+
+A [market maker](/glossary/#market-maker) who buys or sells options does not want to bet on direction. The firm hedges with the underlying, and it adjusts the hedge as [delta](/options/delta/) changes. How fast delta changes is [gamma](/options/gamma/).
+
+- A dealer who **owns** options is long gamma. When the market rises, the delta of the position rises too, so the dealer **sells** to get back to neutral. When it falls, the dealer **buys**. This works against the move.
+- A dealer who is **short** options is short gamma. The dealer has to **buy** after a rise and **sell** after a fall. This goes along with the move.
+
+If the total position of all dealers were known, you could estimate how much they must trade for each 1% move. That estimate is gamma exposure.
+
+## The calculation
+
+For one strike:
+
+**GEX = gamma × open interest × 100 × index² × 1%**
+
+Gamma is the change in delta for one point. Multiplying by the contract size and open interest gives index units per point. Multiplying by the index level and by 1% of it turns that into dollars traded per 1% move.
+
+<Example title="One strike">
+The index is at 6,000. The 6,100 strike has 10 days left, a gamma of 0.00229 and 7,500 calls open.
+
+0.00229 × 7,500 × 100 × 6,000 × 60 = about **$618 million** for each 1% move.
+
+</Example>
+
+Do that for every strike. Then comes the step that matters most: deciding the **sign**. Open interest tells you how many contracts exist. It does not tell you who owns them.
+
+The usual assumption is that customers **sell calls**, as covered calls, and **buy puts** for protection. Then dealers are long the calls (plus) and short the puts (minus).
+
+| Strike | Calls open | Puts open | Calls, dealers long | Puts, dealers short | Net per 1% |
+| --- | --- | --- | --- | --- | --- |
+| 5,700 | 300 | 5,200 | +$7M | −$121M | −$114M |
+| 5,800 | 600 | 6,500 | +$24M | −$264M | −$240M |
+| 5,900 | 1,500 | 6,000 | +$100M | −$402M | −$301M |
+| 6,000 | 4,300 | 4,500 | +$393M | −$411M | −$18M |
+| 6,100 | 7,500 | 1,500 | +$618M | −$124M | +$494M |
+| 6,200 | 6,700 | 600 | +$263M | −$24M | +$239M |
+| 6,300 | 4,000 | 200 | +$39M | −$2M | +$37M |
+| **Total** | | | | | **+$97M** |
+
+This is a small hypothetical chain. A real one has hundreds of strikes and many expirations. (Figures are rounded separately, so sums can differ by $1M.)
+
+## Zero gamma
+
+Gamma is largest near the strike, so the total changes when the index moves. We recalculated the same chain at other index levels:
+
+<DataChart
+  id="gx-level"
+  name="gamma-by-level"
+  title="Total gamma exposure at different index levels"
+  desc="A curve that is negative below about 5,989 and positive above it. It reaches about minus 0.9 billion dollars near 5,800 and about plus 1.3 billion dollars near 6,200. The current index level of 6,000 is just above the crossing point."
+/>
+
+The total crosses zero at about **5,989**. Commentators call this the zero-gamma level or gamma flip. In theory, dealers calm the market above it and amplify moves below it.
+
+At 6,000 the index sits 11 points above the level. A move of 0.2% changes the story from "stable" to "fragile". That alone should make you careful with a headline that names one number.
+
+## Change one assumption
+
+Now suppose the customers in this chain had **bought** the calls, because they were chasing a rally. Dealers are then short the calls as well as the puts. Nothing in the open interest changes.
+
+| Assumption | Total per 1% move | Zero-gamma level |
+| --- | --- | --- |
+| Dealers long calls, short puts | **+$97M** | 5,989 |
+| Dealers short calls, short puts | **−$2,791M** | None |
+
+The same data now says that dealers are heavily short gamma at every level. Both versions use the same formula and the same open interest. The difference is a guess about who holds what.
+
+Better data exists. Exchanges sell files that split volume by type of trader and by opening or closing trade, and some providers use them. Free charts usually use the simple rule. If a provider does not say which method it uses, assume the simple one.
+
+## Other weak points
+
+- **Open interest is a day old.** It is updated overnight. Options that open and expire on the same day hardly appear in it, although they are a large part of S&P 500 option volume.
+- **Dealers hedge in other ways.** They offset options with other options, and hold positions across expirations and across related products.
+- **Not everybody hedges at once.** The calculation gives what would be needed if all dealers rebalanced fully after each 1%.
+- **The size of the market matters.** $97 million is a small amount next to the hundreds of billions that trade in S&P 500 futures, funds and stocks each day.
+
+## What the research says
+
+The mechanism is real. Sophie Ni, Neil Pearson, Allen Poteshman and Joshua White used data that identifies who holds the options, and found that stocks move less when hedgers are long gamma and more when they are short. Andrea Barbon and Andrea Buraschi reported that the effect is strongest in the **least liquid** stocks, where hedging is large compared with normal trading.
+
+For the S&P 500 the case is weaker. Cboe, which runs the exchange for these options and has an interest in the answer, studied same-day options in 2023. It estimated that market makers' net gamma would lead to hedging of $170 million to $670 million for a 1% move, between 0.04% and 0.17% of the daily liquidity in S&P 500 futures.
+
+So a gamma chart describes a force that exists, with a size and a sign that are uncertain, in a market where many larger forces act at the same time.
+
+## If you use it anyway
+
+1. Find out the sign assumption and whether 0DTE options are included.
+2. Treat it as a possible explanation for how volatile a day may be. It does not forecast direction.
+3. Test it. Write down the figure each morning for three months and compare it with the day's range. See whether it adds anything to yesterday's range or to the VIX.
+4. Never let it replace a stop.
+
+<Callout type="warn" title="Precise numbers, uncertain meaning">
+A level such as "5,989.4" looks exact because the arithmetic is exact. The input that decides its meaning, who is long and who is short, was assumed.
+</Callout>
+
+## Key points
+
+- Gamma exposure estimates how many dollars dealers must trade for a 1% move.
+- Dealers who are long gamma trade against the move. Dealers who are short gamma trade with it.
+- GEX = gamma × open interest × 100 × index² × 1%, with a sign for each side.
+- The sign is an assumption in most public charts, and changing it can reverse the result.
+- Research supports the effect most clearly in illiquid stocks. In the S&P 500 the measured amounts are small next to total trading.

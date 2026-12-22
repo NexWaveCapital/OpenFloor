@@ -1,0 +1,133 @@
+---
+title: Sector rotation
+description: Money moves between groups of stocks as growth, rates and prices change. Rank the 11 sectors by strength, test a rotation rule in two simulated markets, and see why the textbook business-cycle map is hard to trade.
+section: stocks
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Name the 11 GICS sectors and explain how a company is assigned to one.
+  - Rank sectors by relative strength over a set period.
+  - Explain what must be true of a market for a rotation rule to work.
+  - Describe why rotation based on the business cycle is difficult in real time.
+keyTerms: [sector, sector-rotation, relative-strength, momentum, turnover, benchmark]
+related: [stocks/relative-strength, stocks/etfs-and-index-funds, strategies/momentum-trading, foundations/economic-indicators]
+sources:
+  - title: Global Industry Classification Standard (GICS) Methodology
+    publisher: MSCI and S&P Dow Jones Indices
+    url: https://www.msci.com/indexes/documents/methodology/0_MSCI_Global_Industry_Classification_Standard_GICS_Methodology_20240801.pdf
+  - title: "Do Industries Explain Momentum? (Moskowitz and Grinblatt, Journal of Finance, 1999)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/bla/jfinan/v54y1999i4p1249-1290.html
+  - title: "The myth of business cycle sector rotation (Molchanov and Stangl)"
+    publisher: Massey University
+    url: https://mro.massey.ac.nz/items/ccadcb8d-2658-456b-9aab-4ba840fba845
+  - title: Business Cycle Dating Committee Announcements
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/research/business-cycle-dating/business-cycle-dating-committee-announcements
+---
+
+On a day when the index is flat, energy stocks may be up 2% and technology down 1%. Over months such differences add up, and holding the right group can matter more than picking the right company in the wrong one. **Sector rotation** is the attempt to be in the stronger groups as leadership changes.
+
+## The 11 sectors
+
+Most of the market uses the Global Industry Classification Standard, or GICS. It puts each company in one of 11 sectors, 25 industry groups, 74 industries and 163 sub-industries, mainly by where its revenue comes from.
+
+| Often called cyclical | Often called defensive | Harder to place |
+| --- | --- | --- |
+| Consumer Discretionary | Consumer Staples | Communication Services |
+| Industrials | Health Care | Energy |
+| Materials | Utilities | Real Estate |
+| Financials | | |
+| Information Technology | | |
+
+**Cyclical** companies sell things people delay in a slowdown: cars, machines, holidays. **Defensive** companies sell what people keep buying: food, medicine, power. The labels are habits of the market. A technology company with steady subscriptions can be calmer than a drug maker waiting for a trial result.
+
+Funds exist for every sector, which makes them easy to trade as a group. Look inside before you buy one. In a fund weighted by company size, two or three giants can be a third or more of the total.
+
+## Two ways to rotate
+
+**By the business cycle.** The textbook picture says that financials and consumer stocks lead early in a recovery, technology and industrials in the middle, energy late, and staples and utilities in a recession.
+
+**By relative strength.** Ignore the story, rank the sectors by recent performance, hold the strongest few, and repeat each month.
+
+## The trouble with the cycle map
+
+The first problem is timing. You need to know which phase you are in, and even the experts find out later. The committee that dates U.S. recessions announced on December 1, 2008 that one had started in December 2007. It announced in September 2010 that it had ended in June 2009.
+
+The second problem is that the pattern is weak. Alexander Molchanov and Jeffrey Stangl tested the map on decades of data and found no systematic sector performance by phase. Even an investor who somehow timed each phase perfectly would have earned at best a modest gain, and most of it disappears after costs and small timing errors.
+
+That does not make the economy irrelevant to sectors. Rate rises do hurt indebted property companies, and oil prices do drive energy earnings. It means that a fixed calendar of "what leads next" has little support.
+
+## Testing rotation by strength
+
+The strength version has better evidence. Tobias Moskowitz and Mark Grinblatt found that industries that did well over the past months tended to keep doing well, and that this explained much of the [momentum](/strategies/momentum-trading/) seen in single stocks.
+
+A rule like this depends on one thing: **persistence**. Past leaders must tend to stay leaders for a while. To see how much depends on it, we built two simulated markets with eight sectors each and ran the same rule in both.
+
+**The rule:** at each month end, rank the sectors by their return over the past six months, hold the top two in equal amounts, and pay 0.1% on each purchase and each sale.
+
+In the first market, a sector's lead tends to last. We put that in on purpose.
+
+<DataChart
+  id="sr-persist"
+  name="rotation-persistent"
+  title="Rotation when leadership lasts"
+  desc="Growth of ten thousand dollars over 14.5 years in a simulated market where strong sectors tend to stay strong. The rotation rule ends near 33,500 dollars and the equal mix of all eight sectors near 15,900 dollars."
+/>
+
+In the second, each month is a fresh draw. Nothing about last month carries over.
+
+<DataChart
+  id="sr-random"
+  name="rotation-random"
+  title="The same rule when leadership is random"
+  desc="Growth of ten thousand dollars over 14.5 years in a simulated market without persistence. The equal mix ends near 19,700 dollars and the rotation rule near 13,900 dollars."
+/>
+
+| Market | Rotation, per year | Equal mix, per year | Rotation beat the mix in |
+| --- | --- | --- | --- |
+| Leadership lasts | 8.7% | 3.3% | 99 of 100 simulated markets |
+| Leadership is random | 2.3% | 4.8% | 15 of 100 simulated markets |
+
+Without persistence the rule loses for two reasons. It trades: about four full changes of the portfolio a year here, at 0.2% each. And two sectors swing more than eight, which drags on compound growth.
+
+Look at the first chart again. The rule was no higher in year 10 than in year 4, in a market designed to suit it. The largest drawdown was 33%. Someone who started in year 4 would have had good reason to give up just before it paid.
+
+Real markets sit somewhere between these two, and they move between them without notice.
+
+## Building a ranking
+
+<Example title="Six sectors ranked">
+Hypothetical returns over the past six months, with the index at +5%.
+
+| Sector | Six-month return | Minus the index | Rank |
+| --- | --- | --- | --- |
+| Industrials | +14% | +9 points | 1 |
+| Financials | +11% | +6 points | 2 |
+| Technology | +7% | +2 points | 3 |
+| Health Care | +2% | −3 points | 4 |
+| Utilities | −1% | −6 points | 5 |
+| Energy | −6% | −11 points | 6 |
+
+The rule buys industrials and financials. A discretionary trader might use the same table differently: look for long setups in the top two groups and avoid longs in the bottom two.
+
+</Example>
+
+Three choices need to be fixed in advance: how far back to measure, how many sectors to hold, and how often to change. Six months, two or three sectors and monthly are common. If your result depends on using seven months instead of six, you have found noise. [Overfitting and curve fitting](/strategies/overfitting-and-curve-fitting/) shows how to check.
+
+## Using sectors without rotating
+
+Even if you never run a rotation rule, sectors are useful context:
+
+- **Separate the stock from the group.** A software stock up 3% on a day when software is up 3% has done nothing special.
+- **Count your exposure.** Six holdings in one sector behave like one large position. See [correlation](/stocks/correlation/).
+- **Read the mix.** When utilities and staples lead a rising index, investors are paying for safety. It is worth knowing, though it has been a poor timing tool alone.
+
+## Key points
+
+- GICS sorts companies into 11 sectors by their main source of revenue.
+- Business-cycle maps are hard to use because phases are identified late and the pattern is weak.
+- Ranking by relative strength works only while leadership persists.
+- The same rule gained in one simulated market and lagged in the other. Its long flat stretch came even in the good one.
+- Decide on the look-back, number of holdings and schedule before testing, and include costs.

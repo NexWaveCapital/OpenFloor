@@ -1,0 +1,126 @@
+---
+title: Relative strength
+description: Compare a stock with the market to find leaders and laggards, then check whether the lead is more than high beta. Relative strength lines, beta-adjusted returns and percentile rankings, with worked examples.
+section: stocks
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Build and read a relative strength line against an index.
+  - Separate the part of a stock's lead that beta explains from the rest.
+  - Rank a list of stocks by percentile over a fixed period.
+  - Describe the evidence for momentum and the way it fails.
+keyTerms: [relative-strength, beta, momentum, benchmark, idiosyncratic-risk]
+related: [stocks/trend-analysis, stocks/sector-rotation, stocks/market-breadth, strategies/momentum-trading]
+sources:
+  - title: "Returns to Buying Winners and Selling Losers (Jegadeesh and Titman, Journal of Finance, 1993)"
+    publisher: EconPapers/RePEc
+    url: https://econpapers.repec.org/RePEc:bla:jfinan:v:48:y:1993:i:1:p:65-91
+  - title: "Momentum Crashes (Daniel and Moskowitz)"
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/papers/w20439
+---
+
+A stock is up 9% this quarter. Whether that is good depends on the market. If the index gained 12%, the stock lagged.
+
+**Relative strength** compares a stock with a [benchmark](/glossary/#benchmark), usually the index or its sector. [Trend analysis](/stocks/trend-analysis/) introduced the relative strength line. This lesson asks a harder question: is a strong stock really a leader, or does it only exaggerate the market?
+
+<Callout type="note" title="Not the RSI">
+The Relative Strength Index is an oscillator that compares a stock with its own past. See [RSI and MACD](/technical-analysis/rsi-and-macd/). The two share a name and nothing else.
+</Callout>
+
+## The relative strength line
+
+Divide the stock's price by the index and plot the result. Scale both to 100 at the start so that the line is easy to read.
+
+**Relative strength = (stock now ÷ stock at start) ÷ (index now ÷ index at start) × 100**
+
+The line rises when the stock beats the index, including on days when both fall. A stock that drops 2% while the index drops 5% has a rising line.
+
+## Two stocks, one trap
+
+Here are two simulated stocks over 126 trading days, about six months. The index rises for 84 days and then falls.
+
+<DataChart
+  id="rs-lines"
+  name="relative-strength-lines"
+  title="Relative strength lines of two stocks"
+  desc="Both lines start at 100. The leader's line reaches 119 when the index peaks on day 84 and ends at 123. The amplifier's line reaches 112 at the peak and falls back to 101 by day 126."
+/>
+
+| Price change | Days 1 to 84 | Days 85 to 126 | Whole period |
+| --- | --- | --- | --- |
+| Index | +8.8% | −12.7% | −5.0% |
+| Amplifier | +22.0% | −21.1% | −3.7% |
+| Leader | +29.9% | −10.3% | +16.5% |
+
+At day 84 both stocks look like leaders. Both had beaten the index by a wide margin, and a simple ranking would list them together. Six weeks later one had given back almost its entire lead.
+
+The difference was **[beta](/glossary/#beta)**. The amplifier moved about 1.8 times as much as the index each day, in both directions. It had no strength of its own. In a rising market that looks like leadership, and in a falling market it is the reverse.
+
+## Taking beta out
+
+Subtract what beta alone would have produced:
+
+**Excess return = stock return − beta × index return**
+
+<Example title="Who really led up to day 84?">
+The measured betas are 1.76 for the amplifier and 0.78 for the leader. The index gained 8.8%.
+
+| Stock | Return | Explained by beta | Left over |
+| --- | --- | --- | --- |
+| Amplifier | +22.0% | 1.76 × 8.8% = 15.5% | +6.5 points |
+| Leader | +29.9% | 0.78 × 8.8% = 6.9% | +23.0 points |
+
+Most of the amplifier's gain came from the market. Most of the leader's did not.
+
+</Example>
+
+The amplifier still shows 6.5 points left over. In this simulation we know it was given no advantage, so that remainder is luck plus compounding. Real leftovers contain luck too, and with six months of data you cannot tell how much.
+
+A quick test without a calculator: look at what a stock did on the index's **worst** days. High-beta stocks fall hard on them. A stock with buyers of its own holds up.
+
+## Ranking a list
+
+To compare many stocks, rank them. A **percentile rank** of 90 means the stock beat 90% of the list.
+
+1. Choose the list: an index, or stocks above a minimum price and volume.
+2. Choose the period. Studies often use 6 or 12 months and skip the most recent month, because very recent winners tend to give a little back.
+3. Calculate each stock's return and sort.
+4. Mark the top tenth or fifth as candidates.
+
+<Example title="Percentile rank">
+Out of 500 stocks, one has a six-month return higher than 460 others. Its rank is 460 ÷ 500 = **92**.
+
+The number says nothing about the size of the gain. In a bad market a stock that lost 3% can rank 92.
+
+</Example>
+
+Some published ratings weight recent months more heavily or use their own formula, so ranks from two services will not match.
+
+## What the evidence says
+
+Narasimhan Jegadeesh and Sheridan Titman found in 1993 that U.S. stocks that had done best over the past 3 to 12 months went on to beat the past losers over the next 3 to 12 months. Part of the gain faded over the following two years. Later studies found similar patterns in many markets.
+
+The strategy has a violent weakness. Kent Daniel and Tobias Moskowitz studied its crashes. From March to May 2009, as the market rebounded, the past losers gained 163% and the past winners only 8%. Anyone long the winners and short the losers lost badly. Of the 15 worst months for momentum, 14 came after the market had fallen over the previous two years.
+
+So the pattern has been real on average, it comes with long bad stretches, and the risk peaks when a beaten-down market turns. [Momentum trading](/strategies/momentum-trading/) covers rules for trading it.
+
+## Using it
+
+| Situation | What relative strength adds |
+| --- | --- |
+| Two stocks give the same setup | Take the one with the stronger line, adjusted for beta |
+| The index is correcting | Watch which stocks refuse to fall. Some of them lead the next advance |
+| Your long stock lags for weeks | The idea may be wrong even if the price has not hit your stop |
+| Looking for shorts | Weak stocks in weak sectors, keeping [squeeze](/glossary/#short-squeeze) risk in mind |
+
+Compare with the sector as well as the index. A stock can beat the market only because its whole group did.
+
+## Key points
+
+- A relative strength line is the stock divided by the index. It can rise while the stock falls.
+- High beta looks like leadership in a rising market and turns against you in a falling one.
+- Excess return subtracts beta × index return. The rest is skill, news and luck mixed together.
+- Percentile ranks compare stocks within a list and hide the size of the move.
+- Momentum has long evidence behind it and suffers sudden crashes when weak markets rebound.

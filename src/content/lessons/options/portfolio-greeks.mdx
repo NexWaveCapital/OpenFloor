@@ -1,0 +1,151 @@
+---
+title: Portfolio Greeks
+description: Add up the risk of options on different stocks. Beta-weight the deltas, adjust vega for time, and run a stress table that shows what the Greeks miss when the market falls 10%.
+section: options
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Explain why raw deltas of different stocks cannot be added.
+  - Convert deltas to index shares with beta weighting.
+  - Compare vega across expirations.
+  - Build a stress table of index moves and volatility changes.
+keyTerms: [beta-weighted-delta, delta, gamma, theta, vega, beta]
+related: [options/delta, options/vega, options/risk-and-reward-modeling, risk-management/portfolio-heat]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: How to Right-Size Hedges via Beta Weighting with XSP Options
+    publisher: Cboe
+    url: https://www.cboe.com/insights/posts/how-to-right-size-hedges-via-beta-weighting-with-xsp-options/
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: "Asymmetric Correlations of Equity Portfolios (Ang and Chen, Journal of Financial Economics, 2002)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/eee/jfinec/v63y2002i3p443-494.html
+---
+
+With one position you can watch four [Greeks](/options/delta/). With positions in several stocks you have a table full of them, and the useful question is what happens to **all of it** if the market drops tomorrow.
+
+## The book
+
+Four hypothetical positions, all with a 4% rate:
+
+| Underlying | Price | Beta | Position | Days left |
+| --- | --- | --- | --- | --- |
+| Index fund | $600 | 1.0 | Short 4 put spreads, 570/550 | 45 |
+| Chip maker | $150 | 1.8 | 200 shares, short 2 calls at 165 | 30 |
+| Bank | $60 | 1.1 | Long 10 calls at 60 | 60 |
+| Utility | $80 | 0.4 | Short 5 straddles at 80 | 30 |
+
+And their Greeks, in shares and dollars:
+
+| Underlying | Delta | Gamma | Theta per day | Vega per point |
+| --- | --- | --- | --- | --- |
+| Index fund | +43 | −1.5 | +$18 | −$112 |
+| Chip maker | +148 | −3.3 | +$22 | −$28 |
+| Bank | +546 | +58.2 | −$26 | +$96 |
+| Utility | −36 | −96.2 | +$27 | −$91 |
+| **Simple sum** | **+701** | **−42.9** | **+$42** | **−$134** |
+
+Theta is in dollars, so its sum is fine. The delta sum is meaningless. A share of the bank at $60 and a share of the index fund at $600 are different amounts of money, and they react differently to the market.
+
+## Beta-weighted delta
+
+Convert every delta into the number of index shares that would gain or lose the same amount.
+
+**Beta-weighted delta = delta × beta × stock price ÷ index price**
+
+<Example title="The bank position in index shares">
+546 × 1.1 × 60 ÷ 600 = **60 index shares**.
+
+If the index rises 1%, the bank is expected to rise 1.1%, or $0.66. The position gains about 546 × 0.66 = $360. Sixty index shares gain 60 × $6 = $360.
+
+</Example>
+
+| Underlying | Raw delta | Beta-weighted delta | Gain or loss for a 1% index move |
+| --- | --- | --- | --- |
+| Index fund | +43 | +43 | $258 |
+| Chip maker | +148 | +67 | $401 |
+| Bank | +546 | +60 | $360 |
+| Utility | −36 | −2 | −$11 |
+| **Total** | | **+168** | **$1,007** |
+
+Now the picture is clear. The book behaves like 168 shares of the index fund, about $100,700 worth. The chip maker, with a modest raw delta, carries the most market risk, and the bank, which looked dominant, is second.
+
+To bring the market exposure to zero you would sell 168 index shares, or use options or [futures](/stocks/hedging-a-stock-portfolio/) with the same delta.
+
+Beta is an estimate from the past, and it assumes that the stock follows the index. On the day the bank reports earnings, its beta is irrelevant.
+
+## Vega needs a time adjustment
+
+The index fund position has 45 days left, the bank has 60 and the other two have 30. When market volatility jumps, short-dated volatility jumps more. A common rule of thumb scales each vega by the square root of time:
+
+**Weighted vega = vega × √(30 ÷ days left)**
+
+| Underlying | Vega | Days | Weighted to 30 days |
+| --- | --- | --- | --- |
+| Index fund | −$112 | 45 | −$91 |
+| Chip maker | −$28 | 30 | −$28 |
+| Bank | +$96 | 60 | +$68 |
+| Utility | −$91 | 30 | −$91 |
+| **Total** | **−$134** | | **−$142** |
+
+The bank's long calls protect less against a volatility spike than the raw number suggests. A utility and a chip maker do not have the same volatility reaction either, so treat the total as a rough guide.
+
+## Where the Greeks stop working
+
+Greeks describe small changes. Suppose the index falls 10%. The beta-weighted delta predicts a loss of 10 × $1,007 = $10,070. To find the real figure, revalue every option at the new prices. We move each stock by its beta times the index move and shift all volatilities by the same number of points.
+
+| Index move | Volatility −5 points | Unchanged | +5 points | +15 points |
+| --- | --- | --- | --- | --- |
+| −10% | −$12,714 | −$12,271 | −$12,047 | −$11,888 |
+| −5% | −$5,274 | −$5,785 | −$6,133 | −$6,632 |
+| 0% | +$671 | $0 | −$630 | −$1,622 |
+| +5% | +$4,676 | +$4,344 | +$3,858 | +$2,810 |
+| +10% | +$7,914 | +$7,723 | +$7,429 | +$6,594 |
+
+<DataChart
+  id="pg-stress"
+  name="book-stress"
+  title="Result of the whole book by index move"
+  desc="Two curves that bend downward. With volatility unchanged the book loses about 12,300 dollars if the index falls 10 percent and gains about 7,700 if it rises 10 percent. With volatility up 15 points the curve is lower in the middle and about the same for large falls."
+/>
+
+Three things to read from this table:
+
+- **The book is lopsided.** It loses $12,271 in a 10% fall and gains $7,723 in a 10% rise. That is negative gamma at work, and the delta of 168 does not show it.
+- **Volatility matters most near today's prices.** With no change in the index, a 15-point jump costs $1,622. After a 10% fall it makes little difference, since the short put spread is already near its largest loss.
+- **Realistic pairs lie on a diagonal.** Falls come with rising volatility. The likely bad day is −5% with volatility up 5 to 15 points, a loss of $6,100 to $6,600.
+
+Look at the parts as well. In the case of −10% and +15 points, the chip maker loses $4,926, the index spreads $4,093, the utility $1,535 and the bank $1,334. All four lose. There is no diversification here on the day it is needed.
+
+## Limits for a book of options
+
+| Limit | Example for a $100,000 account |
+| --- | --- |
+| Loss in the case of −5% and volatility up 10 points | 6% of the account |
+| Loss in the case of −10% and volatility up 15 points | 10% of the account |
+| Beta-weighted delta | Between −100 and +150 index shares |
+| Loss from one stock falling 25% overnight | 3% of the account |
+| Margin used | Half of what is available |
+
+The numbers are examples. Under these rules the book above is too large. It would lose about 12% in the severe case, its delta is above the limit, and a 25% fall in the chip maker alone would cost about 7%. The simplest repair is to shrink the position that adds the most to the loss, here the chip maker.
+
+The fourth limit matters because stress tests on the index hide it. A single stock can fall 25% while the index is unchanged, and beta weighting shows nothing.
+
+## A weekly routine
+
+1. Export positions with their Greeks. Most brokers can beta-weight for you. Check which index and which beta they use.
+2. Note total beta-weighted delta, weighted vega and theta.
+3. Run at least four cases: −10%, −5%, +5% and one volatility jump.
+4. Find the position that loses the most in each case.
+5. Check again after any move of 3% in the index, since all the numbers have changed.
+
+## Key points
+
+- Raw deltas from different stocks cannot be added. Convert them with beta and price.
+- Short-dated volatility moves more, so scale vega by √(30 ÷ days) before adding.
+- Greeks are local. For large moves, revalue the whole book.
+- Stress price and volatility together, since they move together in real sell-offs.
+- Add a separate limit for a shock in a single stock.

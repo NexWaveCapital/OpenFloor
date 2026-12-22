@@ -1,0 +1,173 @@
+---
+title: Multi-leg strategy analysis
+description: A method for reading any options position, however many legs it has. Break it into verticals, walk along the payoff slopes, find breakevens, then check Greeks, costs and the days before expiration.
+section: options
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - Split a multi-leg position into spreads you already know.
+  - Find the payoff slope between strikes, the breakevens and the largest loss.
+  - Read the Greeks of the whole position and how they change with time.
+  - Estimate what the bid-ask spread costs on every leg.
+keyTerms: [vertical-spread, breakeven, legging-risk, contract-multiplier, put-call-parity, delta]
+related: [options/bull-call-spreads, options/bear-call-spreads, options/iron-butterflies, options/portfolio-greeks]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+---
+
+Brokers and books give names to dozens of option positions: condors, jade lizards, broken wings, Christmas trees. You do not need to memorize them. Every one is a sum of calls, puts and stock, and the same six steps explain them all.
+
+We will use one unfamiliar position as the example.
+
+- Buy 1 call at $100 for $3.02
+- Sell 2 calls at $105 for $1.17 each
+- Buy 1 call at $112 for $0.20
+
+The stock is at $100, and as in our other lessons there are 30 days left, 25% implied volatility and a 4% rate. Prices are Black-Scholes values to the cent.
+
+## Step 1: count what is uncovered
+
+Add up the calls and then the puts. We are long 2 calls and short 2, so every short call is matched by a long one. The risk is limited. If the count of short calls were higher, the loss on the upside would have no limit.
+
+## Step 2: net the premium
+
+3.02 − 2 × 1.17 + 0.20 = **$0.88 paid**, or $88 for one set.
+
+## Step 3: split it into spreads you know
+
+| Piece | Legs | Price |
+| --- | --- | --- |
+| [Bull call spread](/options/bull-call-spreads/) 100/105 | Long 100, short 105 | $1.85 paid |
+| [Bear call spread](/options/bear-call-spreads/) 105/112 | Short 105, long 112 | $0.97 received |
+| **Together** | | **$0.88 paid** |
+
+Now the position makes sense. You buy a $5-wide bullish spread and pay for half of it by selling a $7-wide bearish spread above it. It is called a **broken-wing butterfly**, because the upper wing is wider than the lower one.
+
+## Step 4: walk along the slope
+
+Move the stock price from left to right and count how many calls are active at expiration.
+
+| Stock price | Calls in the money | Change in value per $1 | What happens |
+| --- | --- | --- | --- |
+| Below $100 | none | $0 | Lose the $88 paid |
+| $100 to $105 | +1 | +$100 | Gains, up to the peak |
+| $105 to $112 | +1 − 2 = −1 | −$100 | Gives the gains back, and more |
+| Above $112 | +1 − 2 + 1 = 0 | $0 | Fixed loss |
+
+From the slope you can find everything else:
+
+- **Peak at $105:** 5.00 − 0.88 = $4.12, or **$412**
+- **Lower breakeven:** 100 + 0.88 = **$100.88**
+- **Upper breakeven:** 105 + 4.12 = **$109.12**
+- **Above $112:** 4.12 − 7.00 = −$2.88, a loss of **$288**
+
+<PayoffChart
+  id="ml-payoff"
+  title="Broken-wing call butterfly at expiration"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 2 },
+    { kind: 'call', side: 'long', strike: 112, premium: 0.2, quantity: 1 },
+  ]}
+  min={92}
+  max={120}
+  caption="Original diagram. The largest loss, $288, comes from a strong rally, although the position was opened as a mildly bullish trade."
+/>
+
+This is the discovery that makes the exercise worth it. The position looks bullish, costs little and loses the **most** if the stock rises sharply. A trader who reads only the name or the debit would miss that.
+
+## Step 5: look at the time before expiration
+
+The payoff at expiration is one day out of thirty. Here is the same position on other days, with volatility unchanged.
+
+<HorizonChart
+  id="ml-horizon"
+  title="The position before expiration"
+  legs={[
+    { kind: 'call', side: 'long', strike: 100, premium: 3.02, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 2 },
+    { kind: 'call', side: 'long', strike: 112, premium: 0.2, quantity: 1 },
+  ]}
+  days={30}
+  horizons={[30, 10, 2]}
+  min={92}
+  max={120}
+  vol={0.25}
+  rate={0.04}
+  caption="The peak appears only in the last days. With ten days left, a stock at exactly $105 shows a profit of about $101, a quarter of the maximum."
+/>
+
+| Stock price | Today | 20 days later | 28 days later | At expiration |
+| --- | --- | --- | --- | --- |
+| $100 | $1 | $31 | −$14 | −$88 |
+| $105 | −$5 | $101 | $257 | $412 |
+| $110 | −$75 | −$49 | −$73 | −$88 |
+| $115 | −$167 | −$221 | −$281 | −$288 |
+
+A quick jump to $105 on the first day earns nothing. You need the stock to get there **and** stay there.
+
+The Greeks at the start say the same in numbers:
+
+| Greek | Value for one set | Meaning |
+| --- | --- | --- |
+| Delta | +5 | Almost neutral today, like 5 shares |
+| Gamma | −1.9 | Delta falls as the stock rises. By about $103 the position is already short |
+| Theta | +$1.62 a day | Time helps while the stock stays near here |
+| Vega | −$4.00 per point | Rising volatility hurts |
+
+Delta and theta describe this moment only. Recheck them when the stock has moved a few percent or a week has passed.
+
+## Step 6: count the cost of trading it
+
+Three strikes and four contracts mean four times the spread and fees.
+
+<Example title="From mid-price to real price">
+| Leg | Bid | Ask | You trade at |
+| --- | --- | --- | --- |
+| Buy 1 × 100 call | 3.00 | 3.04 | 3.04 |
+| Sell 2 × 105 call | 1.15 | 1.19 | 1.15 |
+| Buy 1 × 112 call | 0.18 | 0.22 | 0.22 |
+
+At these prices the position costs 3.04 − 2.30 + 0.22 = **$0.96** instead of $0.88. That is $8 to get in, and about the same to get out early. At $0.65 a contract, commissions add $2.60 each way.
+
+Together that is more than $20 of cost on a trade that risks $88 to the downside. And the 112 call, worth $0.20, has a spread of 20% of its value.
+
+</Example>
+
+Enter such positions as **one order with a net limit price**, never leg by leg. If one leg fills and the market moves before the next, you hold something you did not plan. That is [legging risk](/glossary/#legging-risk).
+
+## Is there a simpler way?
+
+Two different sets of options can have the same payoff. [Put-call parity](/options/put-call-parity/) says that this butterfly can also be built with three puts at the same strikes. It would cost more to open and be worth more at the end, for the same profit or loss. Compare the two when one set has tighter spreads.
+
+Then ask whether the extra legs earn their place. Against a regular 100/105/110 butterfly, this one costs $15 less ($88 instead of $103) and has a peak $15 higher. In exchange, a rally to $115 loses $288 instead of $103. If that trade-off is not one you want, the simpler position is better.
+
+## A form to fill in for any position
+
+1. Are all short options covered? By what?
+2. What did it cost or bring in?
+3. Which known spreads is it made of?
+4. What is the slope in each zone? Where are the peak, the breakevens and the worst loss?
+5. In which direction, and after how many days, does it start to hurt?
+6. What do all the spreads and fees add up to, in and out?
+7. Could a position with fewer legs do nearly the same?
+
+The [payoff calculator](/tools/option-payoff-calculator/) draws up to six legs, so you can check your answers.
+
+## Key points
+
+- Any position is a sum of calls, puts and stock. Split it into spreads you know.
+- Count the options in the money in each zone to get the slope. Breakevens and extremes follow.
+- The worst loss may be on the side you were not watching.
+- Peaks at expiration appear only in the last few days.
+- Each extra leg adds spread and fees. Trade the package as one order.

@@ -1,0 +1,137 @@
+---
+title: Trading systems
+description: A trading system is more than an entry signal. Build a complete one for 60 simulated stocks, with market filter, ranking, sizing, limits and exits, then see what each part contributes and when the whole thing fails.
+section: stocks
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - List the parts of a complete trading system and what each decides.
+  - Read system results next to a simple benchmark.
+  - Judge the effect of a filter, of costs and of risk per trade.
+  - Set rules in advance for reducing or stopping a system.
+keyTerms: [trading-strategy, systematic-trading, trend-following, expectancy, drawdown, benchmark]
+related: [strategies/trend-following, strategies/what-makes-a-trading-strategy, strategies/strategy-performance-metrics, stocks/backtesting]
+tools: [/tools/drawdown-simulator/, /tools/position-size-calculator/]
+sources:
+  - title: Time Series Momentum (Moskowitz, Ooi and Pedersen, Journal of Financial Economics, 2012)
+    publisher: Copenhagen Business School Research Portal
+    url: https://research.cbs.dk/en/publications/time-series-momentum/
+  - title: "Returns to Buying Winners and Selling Losers (Jegadeesh and Titman, Journal of Finance, 1993)"
+    publisher: EconPapers/RePEc
+    url: https://econpapers.repec.org/RePEc:bla:jfinan:v:48:y:1993:i:1:p:65-91
+  - title: Staff Report on Algorithmic Trading in U.S. Capital Markets (August 2020)
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/algo_trading_report_2020.pdf
+---
+
+"Buy when the price makes a new high" is a signal. It says nothing about which of 14 new highs to buy, how many shares, when to sell, or what to do when the market collapses. A **trading system** answers all of those questions before the money is at risk.
+
+In this lesson we build one, run it on simulated stocks, and take it apart.
+
+## The parts
+
+| Part | Decides | Our system |
+| --- | --- | --- |
+| **Universe** | Which stocks can be traded | 60 stocks in 6 sectors |
+| **Market filter** | Whether new trades are allowed | Only when the index is above its 200-day average |
+| **Entry** | When to buy | Close above the highest close of the past 100 days |
+| **Ranking** | What to buy when there is too much choice | Strongest six-month return first |
+| **Exit** | When to sell | A stop that trails the highest close by 6 average daily moves |
+| **Size** | How many shares | Risk 0.5% of the account between entry and stop, at most 15% in one stock |
+| **Portfolio limits** | How much in total | At most 12 positions, at most 3 per sector |
+| **Execution** | How orders are filled | At the next close, paying 0.1% each way |
+
+Entry gets the attention, and it is one line of eight. It is a plain breakout rule, close to the one in [trend following](/strategies/trend-following/).
+
+## One run
+
+The market is simulated over eight years. We gave it two features on purpose: long rising phases with shorter, sharper falls, and stocks that tend to drift in one direction for a few months. In other words, this market **contains trends**.
+
+<DataChart
+  id="ts-equity"
+  name="system-equity"
+  title="The system and a simple holding of all 60 stocks"
+  desc="Growth of 100,000 dollars over eight years. Holding all the stocks rises to about 230,000 dollars in year 5, falls sharply and ends near 174,000. The system rises more slowly, falls less, and also ends near 174,000 dollars."
+/>
+
+| Measure | System | Holding all 60 stocks |
+| --- | --- | --- |
+| Return per year | 7.2% | 7.2% |
+| Volatility per year | 9.4% | 15.1% |
+| Largest drawdown | 15.6% | 38.6% |
+| Average share of money invested | 51% | 100% |
+
+Both end in the same place. The system got there with less than half the drawdown, because it stopped buying when the index fell below its average, and its stops emptied the portfolio. It was also far behind for years. At the peak in year 5 the simple holding was ahead by about $50,000, and staying with the system would have been hard.
+
+The trades behind it:
+
+| Trades | Win rate | Average win | Average loss | Expectancy | Average holding time |
+| --- | --- | --- | --- | --- | --- |
+| 457 | 39.6% | +1.76R | −0.72R | +0.26R | 35 trading days |
+
+Six trades in ten lost money. The best tenth of the trades made 212R together, and the whole system made 120R. Without those 46 trades it would have lost. Skipping a few signals because the last ones failed can remove the entire result.
+
+## What does each part add?
+
+Change one part at a time and run the same market again.
+
+| Change | Return per year | Largest drawdown |
+| --- | --- | --- |
+| As designed | 7.2% | 15.6% |
+| No market filter | 6.3% | 18.9% |
+| Costs of 0.3% each way instead of 0.1% | 5.7% | 16.9% |
+| Risk 1% per trade | 9.4% | 18.1% |
+| Risk 0.25% per trade | 3.7% | 8.3% |
+| Entry at a 50-day high | 7.0% | 15.9% |
+| Entry at a 200-day high | 6.6% | 15.1% |
+| No sector limit | 9.6% | 15.6% |
+
+Some observations:
+
+- **The entry length hardly matters.** Fifty, 100 or 200 days give similar results. That is reassuring. If only 100 worked, it would be luck.
+- **Costs matter.** Tripling them takes away a fifth of the return.
+- **Risk per trade works like a dial.** It scales both return and drawdown.
+- **The sector limit looks harmful.** Dropping it adds 2.4 points a year. Should we drop it?
+
+Before answering, we ran a second simulated market. There, dropping the limit **lowered** the return from 5.1% to 3.3% and raised the drawdown from 17.6% to 20.1%. In the first market one sector happened to do well. If you remove a safety rule because it cost money in one test, you have fitted the system to that test.
+
+## When there are no trends
+
+Now the important test. We ran the same system in 40 simulated markets with trends and in 40 markets without any, where each day is an independent draw around the same average.
+
+| Average of 40 markets | System | Holding all stocks | System had the higher return |
+| --- | --- | --- | --- |
+| With trends: return per year | 7.5% | 7.6% | 18 of 40 |
+| With trends: largest drawdown | 18.6% | 42.2% | |
+| Without trends: return per year | 3.2% | 8.2% | 5 of 40 |
+| Without trends: largest drawdown | 21.5% | 32.2% | |
+
+With trends, the system gave the return of the market at less than half the drawdown. Without them it gave up most of the return, and the drawdown fell by much less.
+
+So the system is a bet that trends exist. The rules cannot create them. Before trading any system, be able to say what it needs from the market, and what evidence there is that real markets provide it.
+
+## Deciding when to stop
+
+Every system has bad spells. You need to know in advance which ones are normal.
+
+1. **Know the normal range.** Our 40 runs had an average worst drawdown of 18.6%, so 16% in live trading is nothing unusual. The [drawdown simulator](/tools/drawdown-simulator/) shows the range for your own win rate and payoff.
+2. **Set a level that is outside it.** For example: at a drawdown of 1.5 times the worst in testing, cut the size in half. At twice the worst, stop and review.
+3. **Compare the pieces.** Are the fills worse than assumed? Has the win rate moved outside its expected range? A broken program looks like bad luck until you check.
+4. **Do not improve it in the middle of a drawdown.** Changes made under stress mostly remove whatever just hurt.
+
+## Turning rules into a routine
+
+A system that takes three hours a day will be abandoned. Most rules like these need 20 minutes after the close: update prices, list exits, list entries, work out sizes, place orders for the next day, record the fills. Write down each time you overrode the system and what it cost or saved. After a year that list will tell you whether your judgment adds anything.
+
+<Callout type="note" title="What this example shows">
+The stocks, prices and trends were simulated. The results show how the parts of a system work together. They say nothing about the profit this system would make in a real market.
+</Callout>
+
+## Key points
+
+- A system covers universe, filter, entry, ranking, exit, size, limits and execution. Entry is one part of many.
+- Compare it with simply holding the same stocks, on return and on drawdown.
+- A few large winners make the result, so skipping trades is costly.
+- Change one part at a time, and test any change in more than one market.
+- A trend system depends on trends. Know what yours depends on, and decide in advance when to cut back.

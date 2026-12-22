@@ -1,0 +1,140 @@
+---
+title: Skew and term structure
+description: Implied volatility differs by strike and by expiration. Read both curves, measure skew with a risk reversal, extract the volatility of a future period, and see how they change what a spread is worth.
+section: options
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Read a volatility skew and explain why index puts trade at higher implied volatility.
+  - Measure skew with a 25-delta risk reversal.
+  - Recognize a normal and an inverted term structure.
+  - Calculate the forward volatility between two expirations.
+keyTerms: [volatility-skew, term-structure, risk-reversal, forward-volatility, vix, implied-volatility]
+related: [options/implied-volatility, options/volatility-trading, options/calendar-spreads, options/put-call-parity]
+tools: [/tools/option-pricing-calculator/]
+sources:
+  - title: "Volatility Skew and Options: An Overview"
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/news/volatility-skew-and-options-an-overview-1
+  - title: Volatility Index Methodology for Selected S&P 500 Target Expected Volatility Terms
+    publisher: Cboe
+    url: https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Selected_SPX_Target_Expected_Volatility_Term_Indices.pdf
+  - title: Variance Risk Premiums (Carr and Wu, Review of Financial Studies, 2009)
+    publisher: New York University
+    url: https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf
+---
+
+The Black-Scholes model uses one volatility for a stock. The market does not. Open an option chain and each strike and each expiration has its own implied volatility. Plotted together they form a **volatility surface**. Along the strikes it is called **skew**. Along the expirations it is called **term structure**.
+
+Both are prices. They show where people are willing to pay extra.
+
+## Skew: one expiration, many strikes
+
+<DataChart
+  id="sk-curve"
+  name="skew-curve"
+  title="Implied volatility by strike"
+  desc="A curve that slopes down from about 41 percent at the 82 strike through 25 percent at the 100 strike to about 21 percent at the 116 strike, next to a flat line at 25 percent."
+/>
+
+This is a hypothetical curve with the shape common in U.S. stock indexes. The puts below the market have higher volatilities than the calls above it.
+
+There are two main reasons:
+
+- **Demand.** Many funds own stocks and buy puts below the market for protection. Some pay for them by selling calls above it.
+- **How markets fall.** Large declines are faster than large advances, and volatility jumps when prices drop. A low strike is worth more than a model with constant volatility says.
+
+The pattern became much stronger after the crash of October 19, 1987. Before it, index options traded on much flatter curves.
+
+Other shapes exist. Single stocks have a flatter skew, and before earnings some show a **smile**, with both ends raised. Some commodities slope the other way, because the feared move is a shortage and a price spike.
+
+## What skew does to prices
+
+Compare prices at a flat 25% with prices on the curve above. Stock at $100, 30 days.
+
+| Option | Flat 25% | Volatility on the curve | Price on the curve |
+| --- | --- | --- | --- |
+| 90 put | $0.19 | 32.0% | $0.51 |
+| 95 put | $0.90 | 28.0% | $1.15 |
+| 100 put | $2.69 | 25.0% | $2.69 |
+| 105 call | $1.17 | 22.9% | $0.97 |
+| 110 call | $0.35 | 21.7% | $0.20 |
+
+The 90 put costs more than twice as much as a flat model says. The same skew changes the value of spreads:
+
+<Example title="Two $5 spreads, with and without skew">
+| Spread | Flat | With skew |
+| --- | --- | --- |
+| Bear put spread, long 100 and short 95 | 2.69 − 0.90 = $1.79 | 2.69 − 1.15 = **$1.54** |
+| Bull call spread, long 100 and short 105 | 3.02 − 1.17 = $1.85 | 3.02 − 0.97 = **$2.05** |
+
+</Example>
+
+With this skew the bear put spread is cheaper, since the option you sell is the expensive one. The bull call spread costs more. This is not a free lunch for the bear. The put spread is cheaper because the market sees a different balance between small declines and large ones.
+
+## Measuring skew
+
+A common measure compares a put and a call with the same distance from the money, using delta to define distance.
+
+**25-delta risk reversal = IV of the 25-delta call − IV of the 25-delta put**
+
+On our curve the 25-delta put has a strike near $95.40 and a volatility of 27.7%. The 25-delta call has a strike near $105.10 and 22.9%. The risk reversal is 22.9 − 27.7 = **−4.8 points**.
+
+The number is useful next to its own history. A move from −4 to −8 says that investors are paying much more for protection than before. Check which sign convention your source uses, since some subtract the other way around.
+
+A **risk reversal** is also a trade: buy the call and sell the put, or the reverse. A [collar](/options/collar-strategies/) contains one. When skew is steep, a collar is less attractive, because you buy the expensive put and sell the cheap call.
+
+## Term structure: one strike, many expirations
+
+<DataChart
+  id="sk-term"
+  name="term-structure"
+  title="At-the-money implied volatility by expiration"
+  desc="In a calm market the curve rises from 15 percent at 7 days to 21 percent at one year. Under stress it falls from 48 percent at 7 days to 25 percent at one year."
+/>
+
+In a **calm** market the curve usually rises. Volatility is low now, and more can go wrong in a year than in a week. Under **stress** the curve turns over. The next weeks are priced for large moves, and the market expects things to calm down later. An inverted curve is a sign of present fear. It is a poor guide to what prices do next.
+
+Cboe publishes volatility indexes for several horizons based on S&P 500 options. The [VIX](/glossary/#vix) covers 30 days. Others cover 9 days, 93 days (about three months), 184 days and one year, so the curve can be followed without a data service.
+
+Notice how much more the short end moves. Between the two curves the 7-day volatility rises by 33 points and the one-year volatility by 4. A long-dated option has a larger [vega](/options/vega/), and its volatility changes less. Adding up the vega of a 7-day and a one-year option as if they were the same thing gives a wrong picture. [Portfolio Greeks](/options/portfolio-greeks/) shows an adjustment.
+
+## Forward volatility
+
+If the 30-day volatility is 17.0% and the 60-day volatility is 18.2%, what is the market saying about days 31 to 60 alone? Variance, the square of volatility, adds up over time, so subtract:
+
+**Forward volatility = √((far² × far days − near² × near days) ÷ (far days − near days))**
+
+<Example title="Days 31 to 60 in two markets">
+| Market | 30-day IV | 60-day IV | Forward, days 31 to 60 |
+| --- | --- | --- | --- |
+| Calm | 17.0% | 18.2% | √((0.182² × 60 − 0.170² × 30) ÷ 30) = **19.3%** |
+| Stressed | 38.0% | 33.5% | √((0.335² × 60 − 0.380² × 30) ÷ 30) = **28.3%** |
+
+</Example>
+
+The forward volatility moves more than the two prices suggest. This is what a [calendar spread](/options/calendar-spreads/) really trades. When you sell the near month and buy the far one, you are buying the second period, at 19.3% or at 28.3%.
+
+It also finds events. If the volatility between two weekly expirations is far above that of the weeks around it, look at the calendar. There is probably an earnings report or a central bank meeting in it.
+
+## When the stock moves
+
+Does the curve stay attached to the strikes or travel with the stock? If the index falls from 100 to 97, the at-the-money option is now the 97 strike, which already had a higher volatility. Under one assumption it keeps that volatility (**sticky strike**). Under another the whole curve shifts along with the price (**sticky delta**). Real markets do some of both, and in sharp falls the whole curve rises.
+
+For you it means that delta on the screen is incomplete. When the index falls, puts gain from the price and usually also from higher volatility, so they gain more than their delta says. When it rises, calls often gain less than expected, because volatility falls.
+
+## Using it
+
+- **Selling puts because their volatility is high** is being paid for crash risk. The high price has a reason.
+- **Compare like with like.** Check a spread's price with the volatility of each leg, and not with a single number for the stock.
+- **Match the horizon.** A 30-day index such as VIX says little about an option with 5 days or with 300.
+- **Watch for bad data.** A strange kink in the curve is usually a stale quote or a wide spread on an option that nobody trades.
+
+## Key points
+
+- Each strike and expiration has its own implied volatility.
+- Index skew slopes down: low-strike puts carry higher volatility than high-strike calls.
+- Skew makes bear put spreads cheaper and bull call spreads dearer than a flat model says.
+- Term structure usually rises in calm markets and inverts under stress. The short end moves most.
+- Forward volatility isolates the period between two expirations, which is what a calendar trades.
