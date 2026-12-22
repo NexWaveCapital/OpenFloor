@@ -1,0 +1,135 @@
+---
+title: Institutional participation
+description: Who the large players in futures are, how they split big orders, what the Commitments of Traders report and block trades reveal, and why following the smart money is harder than it sounds.
+section: futures
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Name the main groups of institutional traders and their reasons for trading.
+  - Explain how execution algorithms spread a large order and why.
+  - Read the categories of the Commitments of Traders report and its limits.
+  - Judge claims about smart money by what the data can and cannot show.
+keyTerms: [institutional-investor, commitments-of-traders, block-trade, hedger, speculator, iceberg-order, vwap]
+related: [foundations/retail-and-institutional-traders, futures/open-interest, futures/liquidity-concepts, futures/hedging-with-futures]
+sources:
+  - title: About the Commitments of Traders reports
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/MarketReports/CommitmentsofTraders/AbouttheCOTReports/index.htm
+  - title: Traders in Financial Futures explanatory notes
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/sites/default/files/idc/groups/public/@commitmentsoftraders/documents/file/tfmexplanatorynotes.pdf
+  - title: Block trades
+    publisher: CME Group
+    url: https://www.cmegroup.com/clearing/trading-practices/block-trades.html
+  - title: Findings regarding the market events of May 6, 2010
+    publisher: U.S. SEC and CFTC
+    url: https://www.sec.gov/files/marketevents-report.pdf
+---
+
+Most futures volume comes from **institutions**: banks, funds, trading firms and companies. Their orders move prices, so it is natural to want to know what they are doing. Some of it can be known. Much of what is sold as "institutional order flow" cannot.
+
+## Who they are and why they trade
+
+| Group | Typical reason for a futures trade |
+| --- | --- |
+| Pension funds, insurers, mutual funds | Adjust exposure quickly, hedge, or invest new cash |
+| Banks and dealers | Offset the risk of products sold to clients, such as options and swaps |
+| Hedge funds | Take views on direction, or on differences between related prices |
+| Trend-following funds | Follow rules over weeks to months across many markets |
+| Market makers and high-frequency firms | Earn small amounts by quoting both sides, and hold positions for seconds |
+| Companies and producers | Fix the price of something they sell or buy |
+
+These groups often trade against **each other**. There is no single institution with one opinion. A pension fund that sells 5,000 contracts may be hedging shares it plans to keep. The trade says nothing about where it expects price to go.
+
+## How a large order is worked
+
+An institution that needs to buy thousands of contracts cannot send one market order.
+
+<Example title="Buying 4,000 E-minis in a session (simulated)">
+  The six best prices in the regular-hours book from [Market depth](/futures/market-depth/) show 1,922 contracts on the offer. An order for 4,000 would use up every one of them and more than 2,000 beyond.
+
+  Spread through the session shown in [Initial balance](/futures/initial-balance/), which traded 1,446,325 contracts, 4,000 is less than **0.3%** of the volume. A program that follows the day's volume would buy:
+
+  | Half hour from | Share of the day's volume | Contracts bought |
+  | --- | --- | --- |
+  | 9:30 | 14.8% | 591 |
+  | 10:00 | 11.4% | 455 |
+  | 10:30 | 11.2% | 447 |
+  | 12:30 | 4.2% | 168 |
+  | 15:30 | 8.7% | 348 |
+
+  *Five of the thirteen half hours are shown.*
+</Example>
+
+Programs like this are called **execution algorithms**. Common types:
+
+- **VWAP:** trade in proportion to volume, to finish near the day's volume-weighted average price.
+- **TWAP:** trade equal amounts at equal intervals.
+- **Percentage of volume:** stay at a fixed share of trading, however busy the market is.
+- **Iceberg:** show a small part of the order and refill it.
+
+Spreading an order reduces its impact and adds **timing risk**. In that session, price opened at 6,013.25 and the day's VWAP was 6,021.14. A buyer who finished at VWAP paid about 7.9 points more than the opening price, around $395 a contract. On a falling day, the same method would have saved money.
+
+For someone watching the tape, the result is that a very large buyer looks like a long series of ordinary trades. Large single prints are often something else: a spread, a hedge, or many small traders filled at once.
+
+### When a program goes wrong
+
+The [flash crash of May 6, 2010](/futures/liquidity-concepts/) involved a percentage-of-volume program set to 9% of trading, without a limit on price or time. As volume rose in the panic, it sold faster.
+
+## What is reported
+
+### Commitments of Traders
+
+Every Friday at 3:30 p.m. Eastern, the CFTC publishes positions held at Tuesday's close. For financial futures, the most useful version sorts large traders into four groups:
+
+- **Dealers/intermediaries:** mostly banks that serve clients.
+- **Asset managers/institutional:** pension funds, insurers, mutual funds.
+- **Leveraged funds:** hedge funds and similar.
+- **Other reportables:** everyone else above the reporting size.
+
+Commodity futures have a different breakdown, with producers and merchants, swap dealers and managed money.
+
+It is good, free data. It has limits:
+
+- It is **three days old** on publication, and positions can change completely in that time.
+- It covers **futures and options on futures only**. A leveraged fund that is short futures may own the same amount in shares, as in the arbitrage described in [Basis and spreads](/futures/basis-and-spreads/). The net bet could be close to zero.
+- **Every long has a short.** If leveraged funds are heavily short, another group is just as heavily long.
+- **Extremes can last.** A record position can become a larger record.
+
+The report is useful for background over weeks and months, such as seeing that one group is unusually crowded on one side. It is of no help with today's trade.
+
+### Block trades
+
+A **block trade** is negotiated privately between large, qualified parties and then reported to the exchange, where it appears in the day's volume. It must meet a minimum size that depends on the product. Blocks appear on many data feeds with a marker. They do not hit the bid or lift the offer in the order book, so they should be excluded from delta. Check that your platform does this.
+
+### Open interest
+
+A change in [open interest](/futures/open-interest/) shows whether contracts were opened or closed overall. It says nothing about who opened them.
+
+## Testing a claim about smart money
+
+When someone says institutions are buying at a level, ask:
+
+1. **How do they know?** No public feed shows the identity behind an order. Trade size is a weak guide, because large orders are deliberately split into small ones.
+2. **Which institutions?** A dealer hedging options and a trend fund can take opposite sides of the same trade.
+3. **Over what horizon?** A fund that buys here may be content to be down 5% for a month. Your stop is ten points away.
+4. **Was it said before or after the move?**
+
+Zones, blocks and candles with names that suggest institutional origin are chart patterns. They may or may not be useful. Test them as patterns, and leave out the story about who drew them.
+
+## What is reasonable to conclude
+
+- Heavy volume at a price means that large participants were active on **both** sides there.
+- Sustained one-sided delta over an hour or more suggests that a large order is being worked. It can stop at any time.
+- Prices tend to react near closing times, settlement and index changes, because institutions must trade then.
+
+You do not need to know who is trading. You need to know what price would prove you wrong.
+
+## Key points
+
+- Institutions trade for many reasons, and most of them are not forecasts.
+- Large orders are split by algorithms and are hard to see on purpose.
+- The Commitments of Traders report is real data about positions, three days late, without the other side of the hedge.
+- Block trades are negotiated away from the order book and should not count in delta.
+- Test claims about smart money as you would any other chart pattern.

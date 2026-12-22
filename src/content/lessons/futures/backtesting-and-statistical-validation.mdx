@@ -1,0 +1,165 @@
+---
+title: Backtesting and statistical validation
+description: How to test a futures strategy without fooling yourself. Covers contract rolls, realistic fills, walk-forward tests, resampling a trade list and a checklist to go through before trading.
+section: futures
+level: advanced
+minutes: 14
+published: 2026-12-22
+objectives:
+  - Build a continuous price series that reflects what a futures holder earned.
+  - Use realistic assumptions for sessions, fills and costs.
+  - Read a walk-forward test and compare results inside and outside the training period.
+  - Use resampling to judge how much of a result and its drawdown could be luck.
+keyTerms: [back-adjusted-contract, continuous-contract, walk-forward, bootstrap, expectancy, drawdown, slippage]
+related: [strategies/backtesting-basics, strategies/overfitting-and-curve-fitting, futures/quantitative-analysis, futures/contract-rollover]
+sources:
+  - title: The probability of backtest overfitting
+    publisher: Bailey, Borwein, López de Prado and Zhu (Western Michigan University)
+    url: https://scholarworks.wmich.edu/math_pubs/40/
+  - title: Hypothetical performance rules, 17 CFR 4.41
+    publisher: Electronic Code of Federal Regulations
+    url: https://www.ecfr.gov/current/title-17/chapter-I/part-4/subpart-D/section-4.41
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+---
+
+A **backtest** applies fixed rules to past prices and records what would have happened. It is the cheapest way to discard a bad idea. It is also an easy way to produce a beautiful result that means nothing.
+
+[Backtesting basics](/strategies/backtesting-basics/) explains the general method. This lesson covers what is special about testing futures and then three tools for judging a result: walk-forward testing, resampling and a checklist.
+
+## Problem 1: the contract keeps changing
+
+A futures contract trades actively for weeks or months, so a long test must join many of them. How you join them changes the answer.
+
+<DataChart
+  id="roll-adjust"
+  name="roll-adjust"
+  title="The same year, joined two ways"
+  desc="Two lines over 252 days of simulated crude oil prices. The series joined without adjustment starts at 70.55 and ends at 70.76. The back-adjusted series starts at 76.60 and ends at 70.76. Eleven monthly rolls, each 0.55 dollars higher, explain the difference."
+/>
+
+In this simulated year of crude oil, each new month costs $0.55 more than the old one, a steady [contango](/futures/contango-and-backwardation/).
+
+- **Joined as they traded**, the series goes from 70.55 to 70.76. It looks as if a holder gained $0.21.
+- **Back-adjusted**, with each jump removed, it goes from 76.60 to 70.76. The holder lost **$5.84 a barrel**, or $5,840 per contract.
+
+The second is what an account would have shown. The holder sold each old contract at one price and bought the next one $0.55 higher, eleven times.
+
+Rules for using adjusted data:
+
+- Calculate **profit and loss in points** from the back-adjusted series.
+- Do **not** calculate percentage returns from it, because the price level is artificial. After many years, adjusted prices can even be negative.
+- Do not use its old highs and lows as real price levels.
+- Fix a roll rule, such as a set number of days before expiration or the day volume moves, and use it everywhere.
+
+## Problem 2: fills you would not have had
+
+| Assumption | Why it flatters | More realistic |
+| --- | --- | --- |
+| Buy at the close that gave the signal | You did not know the close until it was over | Fill at the next bar's open |
+| Limit orders fill when touched | You were behind others in the queue | Fill only if price trades through |
+| Stops fill at the stop price | Gaps and fast markets | Fill at the next available price, plus slippage |
+| Both stop and target in one bar: target first | You cannot tell from bar data | Assume the stop came first |
+| No costs | Every trade pays them | Fees plus at least one tick per round trip |
+
+One tick sounds trivial. On ES it is $12.50. A strategy with 500 round trips a year and one tick more slippage than assumed loses another $6,250 a year per contract.
+
+**Sessions** matter too. A daily bar from 6:00 p.m. to 5:00 p.m. has a different open, high and low from one that covers 9:30 a.m. to 4:00 p.m. Test with the hours you will trade.
+
+## Problem 3: fitting the past
+
+Every choice made after looking at the results fits the test to that particular past, a problem known as [overfitting](/strategies/overfitting-and-curve-fitting/). With enough settings to try, some combination will look excellent on random data. Bailey and coauthors showed that this happens after surprisingly few attempts, and that standard ways of holding back data do not fully prevent it.
+
+### Walk-forward testing
+
+A **walk-forward test** imitates what you could have done at the time:
+
+1. Choose the best settings on a training period, for example three years.
+2. Trade those settings on the next period, one year, that was not used in step 1.
+3. Move forward by a year and repeat.
+4. Judge only the joined test periods.
+
+The example tests a moving-average crossover on simulated prices. Each year, it picks the best of 25 pairs of averages from the previous three years.
+
+<DataChart
+  id="walk-forward"
+  name="walk-forward"
+  title="Growth of $100 over the eight test years, joined together"
+  desc="A line that starts at 100, climbs to 185 after two and a half years, falls to 113 shortly before the end of the fourth year, moves mostly between 115 and 165 for three years, and ends the eighth year at 185. Dashed vertical lines mark the start of each year, when new settings were chosen."
+/>
+
+The table compares the periods used for choosing with the years that followed:
+
+| Measure | In training | In the following year |
+| --- | --- | --- |
+| Average Sharpe ratio of the eight windows | 0.92 | 0.56 |
+| Best window | 1.38 | 2.26 |
+| Worst window | 0.21 | −0.80 |
+
+Three things stand out:
+
+- **The average fell by more than a third** outside training. That is typical, and it is the figure to plan with.
+- **The best training result was followed by the worst year**: 1.38, then −0.80.
+- **The chosen settings kept changing**, from 20 and 120 days to 40 and 60, then 10 and 200. If the best setting jumps around, no setting is special.
+
+Joined together, the eight test years turned $100 into $185, about 8% a year, with a Sharpe ratio of 0.55 and a largest [drawdown](/risk-management/drawdowns-and-recovery/) of **39%**. Many people would have stopped long before the end. These prices were built to contain trends, so a real market may well be harder.
+
+## How lucky was it?
+
+A trade list is one sample of what could have happened. **Bootstrapping** draws thousands of new lists from it at random, with repetition, and looks at how much the results differ.
+
+<Example title="Sixty trades, resampled 10,000 times (simulated)">
+  The original list: 60 trades, 26 winners (43%), average win 1.92R, average loss 1.05R, expectancy **+0.24R** a trade, largest drawdown 7.3R.
+
+  | Result | Middle | 5% were below | 5% were above |
+  | --- | --- | --- | --- |
+  | Average per trade | +0.24R | −0.09R | +0.57R |
+
+  - In **12%** of the resampled lists, the strategy lost money.
+  - The largest drawdown had a middle value of 7.7R, and in one list out of twenty it was more than **15.5R**.
+</Example>
+
+The test looked profitable, and it still leaves open that the strategy earns nothing. The drawdown matters just as much. Someone who sized the position for 7.3R should be ready for twice that.
+
+With **300 trades** from the same source, the average was +0.21R, the 90% range narrowed to between +0.07R and +0.35R, and fewer than 1% of the lists lost money. More trades did not improve the strategy. They improved what we know about it.
+
+Resampling assumes that trades are independent and that the future resembles the past. Losses that come in clusters make true drawdowns worse than these.
+
+## A checklist
+
+**Before the test**
+
+- There is a reason why the idea should work.
+- The rules are written so that two people would take the same trades.
+- The roll method, session hours, costs and fill rules are fixed.
+
+**During the test**
+
+- Every signal uses only information available at that moment.
+- Every variation tried is recorded.
+- Final data has been set aside and will be used **once**.
+
+**After the test**
+
+- There are enough trades, at least several hundred for short-term methods.
+- Neighboring settings give similar results.
+- The result survives twice the assumed costs.
+- It does not depend on a few trades or one unusual year.
+- It holds, at least roughly, in related markets.
+- The likely drawdown is one you could live with.
+
+A strategy that passes is a candidate. The next stage is simulated trading with live data, then one micro contract, as described in [Automated futures strategies](/futures/automated-futures-strategies/).
+
+## Reading other people's tests
+
+U.S. rules require commodity trading professionals who show hypothetical results to state that such results have inherent limitations, are prepared with the benefit of hindsight, and do not represent actual trading. Read every backtest, including your own, with that sentence in mind. Ask how many versions were tried, how rolls and costs were handled, and what the results were after publication.
+
+## Key points
+
+- Use back-adjusted prices for profit and loss, and actual prices for levels and percentages.
+- Assume late, costly fills. If the result disappears, it was never there.
+- Walk-forward tests show how much performance is lost outside training.
+- Resampling shows the range of results, and drawdowns are usually worse than the one you saw.
+- More trades make the estimate more certain. They do not improve the strategy.
+- Set the rules before the test, count every attempt, and use the final data once.

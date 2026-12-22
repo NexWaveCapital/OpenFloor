@@ -1,0 +1,158 @@
+---
+title: Failed breakouts
+description: Why breakouts fail in futures, what delta and volume look like when they do, and one written rule applied to two sessions at the same level, one that wins and one that loses.
+section: futures
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Explain who is trapped when a breakout fails and why price can then move quickly.
+  - Compare the order flow of a failed breakout with one that recovers.
+  - Write a failed-breakout rule with entry, stop and target, and apply it to both cases.
+  - Work out the win rate such a rule needs after costs.
+keyTerms: [false-breakout, stop-run, retest, volume-delta, risk-reward-ratio, r-multiple]
+related: [technical-analysis/breakouts-and-retests, strategies/breakout-trading, futures/liquidity-concepts, futures/order-flow-analysis]
+tools: [/tools/position-size-calculator/, /tools/futures-contract-calculator/]
+sources:
+  - title: Stop-loss orders and price cascades in currency markets
+    publisher: Federal Reserve Bank of New York
+    url: https://www.newyorkfed.org/research/staff_reports/sr150.html
+  - title: Futures order types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A **failed breakout** is a move beyond a clear level that cannot hold and returns inside. Futures traders see many of them, because index futures revisit prior highs and lows almost every day. A failure can be the start of a good move the other way. It can also be a pause before the breakout succeeds. This lesson looks at both.
+
+## Who is trapped
+
+When price trades above a prior high, two groups buy:
+
+- **Breakout traders**, who buy because the level broke.
+- **Short sellers whose stops sit above the level.** Their stop orders become market buys.
+
+That buying can push price a few points further. If no one else joins, it stops. Now the breakout traders hold a position that is not working, and the shorts are already out. When price falls back below the level, the breakout traders' own stops add selling. The fuel for the move down is the group that bought the top.
+
+[Liquidity concepts](/futures/liquidity-concepts/) covers why stops gather at such levels.
+
+## A breakout that failed
+
+The previous day's high is 6,020.
+
+<CandleChart
+  id="failed-break"
+  scenario="futures-failed-break-5m"
+  panel="delta"
+  volume
+  digits={2}
+  levels={[{ price: 6020, label: 'Previous day high 6,020.00', kind: 'resistance', labelAt: 'end' }]}
+  markers={[{ i: 22, label: 'Above', at: 'low' }, { i: 28, label: 'Below', at: 'high' }]}
+  caption="Arrows mark the first close above the level and the first close back below it."
+  xTitle="Eastern Time, 5-minute bars"
+  title="Heavy buying above the level goes nowhere"
+  desc="Five-minute candles with volume and delta. Price closes above 6,020 at 11:20, reaches 6,024.00 at 11:35 with strong positive delta, and closes back below the level at 6,018.75 in the 11:50 bar. It falls through the afternoon to close at 6,001.50."
+/>
+
+From 11:20 to 11:35, four bars trade above the level on an average of 33,577 contracts each, with a combined delta of +26,917. Price gains 4.75 points. The next bars turn negative, and the 11:50 bar closes at 6,018.75, back below 6,020, with a delta of −9,080.
+
+## The same level, another day
+
+<CandleChart
+  id="break-holds"
+  scenario="futures-break-holds-5m"
+  panel="delta"
+  volume
+  digits={2}
+  levels={[{ price: 6020, label: 'Previous day high 6,020.00', kind: 'support', labelAt: 'end' }]}
+  markers={[{ i: 21, label: 'Above', at: 'low' }, { i: 27, label: 'Below', at: 'high' }]}
+  caption="Arrows mark the first close above the level and the first close back below it."
+  xTitle="Eastern Time, 5-minute bars"
+  title="A dip below the level, then the breakout succeeds"
+  desc="Five-minute candles with volume and delta. Price closes above 6,020 at 11:15, reaches 6,023.50, closes back below at 6,019.75 in the 11:45 bar, dips to 6,017.75 and then turns up. It closes the session at 6,035.50."
+/>
+
+Here price also closes above 6,020, stalls near 6,023.50 and closes back below. Up to the 11:45 bar, the two charts look alike. Then price turns up again and closes at 6,035.50.
+
+The order flow does differ a little:
+
+| Measure | Failed | Recovered |
+| --- | --- | --- |
+| Delta, from the first close above to the high | +26,917 | +7,575 |
+| Points gained over the same bars | 4.75 | 3.25 |
+| Points per 10,000 delta | 1.8 | 4.3 |
+| Average volume over the same bars | 33,577 | 26,152 |
+| Delta of the first bar to close back below | −9,080 | −265 |
+
+In the failed case, very heavy buying was absorbed, and strong selling followed. In the other, activity was moderate and the return below the level came with almost no selling. These clues point the right way here. In real trading they are often mixed, and you will not have the other chart to compare with.
+
+## One rule, both sessions
+
+A written rule treats both the same way:
+
+- **Setup:** a five-minute close above the level.
+- **Entry:** sell at the open after the first close back below it, within one hour.
+- **Stop:** one tick above the highest price of the attempt.
+- **Target:** twice the distance from the signal's close to the stop.
+
+<RuleTrades
+  rule="failed-break-high"
+  scenario="futures-failed-break-5m"
+  unit="time"
+  caption="First session: the breakout failed"
+/>
+
+<RuleTrades
+  rule="failed-break-high"
+  scenario="futures-break-holds-5m"
+  unit="time"
+  caption="Second session: the breakout recovered"
+/>
+
+In the first session, the sale at 6,018.75 risked 5.50 points and reached the target at 6,007.75. In the second, the sale at 6,020.00 risked 3.75 points and was stopped at 6,023.75 about 25 minutes later.
+
+Two trades prove nothing. They show the shape of the trade: a small, well-defined loss and a larger possible gain.
+
+## What it takes to break even
+
+<Example title="Break-even win rate with a 2-to-1 target">
+  Ignoring costs, a trade that wins 2R or loses 1R breaks even at 1 ÷ (1 + 2) = **33.3%**.
+
+  Now add costs. Suppose the stop is 4.00 points on one MES, or $20.00, and each round trip costs $1.30 in fees plus one tick of slippage, $1.25. That is $2.55, or 0.13R.
+
+  - Win: 2 − 0.13 = 1.87R. Loss: 1 + 0.13 = 1.13R.
+  - Break-even: 1.13 ÷ (1.87 + 1.13) = about **38%**.
+</Example>
+
+Whether failed breakouts at your chosen level succeed more often than that is a question for your own records. [Backtesting and statistical validation](/futures/backtesting-and-statistical-validation/) describes how to answer it.
+
+## Improving the odds without fooling yourself
+
+Conditions that many traders add, each with a reason that can be tested:
+
+- **The level is meaningful** and was marked before the session.
+- **The higher timeframe is in balance.** Failures are more useful at the edge of a range than in the middle of a strong trend.
+- **Effort without result** above the level, as in the first chart.
+- **Time.** If price has held above the level for an hour, it is no longer a failure in progress. It is acceptance.
+
+Add conditions one at a time, for a reason, and check that enough trades remain to learn from. Five filters that leave twelve trades a year cannot be tested.
+
+## If you trade breakouts
+
+Failures matter just as much if you are on the other side. A breakout trader can:
+
+- wait for a pullback to the level to hold before entering,
+- exit on a close back inside, without waiting for the full stop,
+- accept that a quick exit will sometimes be followed by a recovery, as in the second chart.
+
+There is no setting that avoids both problems. A fast exit costs you the recoveries, and a slow exit costs more on the failures.
+
+## Key points
+
+- A failed breakout traps the traders who bought it, and their exits add to the move back.
+- Heavy delta above the level with little progress is a warning; a quiet dip back is less convincing.
+- Before the outcome is known, failures and recoveries look very similar.
+- Use a written rule with a stop beyond the extreme of the attempt, and count costs in the break-even rate.
+- Holding beyond a level for a long time is acceptance. Stop looking for a failure.

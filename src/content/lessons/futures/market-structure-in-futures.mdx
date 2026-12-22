@@ -1,0 +1,113 @@
+---
+title: Market structure in futures
+description: How to read swings, session highs and lows, and settlement prices on futures charts, what makes futures structure different from stocks, and how a contract roll shifts every level you have marked.
+section: futures
+level: advanced
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Mark the session levels that futures traders use and explain why they matter.
+  - Read a sequence of daily highs and lows as trend, range or transition.
+  - Tell a real break of structure from a brief excursion beyond a level.
+  - Adjust marked levels when moving to a new contract month.
+keyTerms: [swing-high, swing-low, break-of-structure, globex, settlement-price, rollover, continuous-contract]
+related: [technical-analysis/market-structure-basics, futures/globex-and-regular-trading-hours, futures/auction-market-theory, futures/contract-rollover]
+sources:
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+  - title: "Trader's guide to futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/content/dam/cmegroup/education/files/a-traders-guide-to-futures.pdf
+---
+
+**Market structure** is the pattern of highs and lows that shows whether a market is trending, ranging or changing from one to the other. [Market structure basics](/technical-analysis/market-structure-basics/) covers the general idea. Futures add three complications: they trade nearly around the clock, they settle every day, and each contract expires.
+
+## Session levels
+
+A futures day has more than one high and low, because it has more than one session. These levels are marked by a large number of traders before the U.S. open:
+
+| Level | Why it is watched |
+| --- | --- |
+| Previous regular-session high and low | The edges of the last session with full participation |
+| Previous settlement price | The price at which every account was marked to market |
+| Overnight high and low | The edges of trading since the last close |
+| Previous week's high and low | Slower reference points for swing traders |
+| Previous value area and point of control | Where most of the last session's business was done |
+| [Opening range](/futures/opening-range/) and [initial balance](/futures/initial-balance/) | The first evidence of the new day |
+
+None of these prices has power of its own. They matter because orders gather near them. Traders place stops just beyond a prior high, take profits just before it, and decide in advance what to do if it breaks.
+
+## Reading a sequence of days
+
+The chart shows five regular sessions, with each day's high and low.
+
+<CandleChart
+  id="msf-week"
+  scenario="futures-week-30m"
+  digits={2}
+  levels={[
+    { price: 6010.5, label: 'Tuesday high 6,010.50', kind: 'resistance', from: 16, to: 64, labelAt: 'end' },
+    { price: 5984.75, label: 'Wednesday low 5,984.75', kind: 'support', from: 29, to: 64, labelAt: 'end' },
+  ]}
+  markers={[{ i: 43, label: 'Break', at: 'high' }]}
+  xTitle="Regular sessions, 30-minute bars"
+  title="Daily highs and lows across a week"
+  desc="Sixty-five 30-minute candles for five sessions. Tuesday's high is 6,010.50. Wednesday falls to 5,984.75, below Monday's low of 5,989.75, and closes at 6,005.75. On Thursday the 11:30 bar closes at 6,014.50, above Tuesday's high, and price goes on to 6,044.25. Friday's low is 6,035."
+/>
+
+| Day | High | Low | Close | What changed |
+| --- | --- | --- | --- | --- |
+| Monday | 6,007.25 | 5,989.75 | 5,995.75 | Starting point |
+| Tuesday | 6,010.50 | 5,992.50 | 6,000.50 | Higher high and higher low |
+| Wednesday | 6,006.75 | 5,984.75 | 6,005.75 | Lower high and lower low, but a strong close |
+| Thursday | 6,044.25 | 6,002.00 | 6,042.75 | Broke the week's high and kept going |
+| Friday | 6,049.00 | 6,035.00 | 6,040.25 | Slightly higher high, much higher low, small range |
+
+Two moments deserve attention.
+
+**Wednesday's low was not a break of structure.** Price traded five points below Monday's low and then recovered 21 points by the close. Anyone who sold the new low was wrong within a session. A single trade beyond a level proves little. A **close** beyond it, and trade that stays there, says more.
+
+**Thursday's high was.** The 11:30 bar closed at 6,014.50, above every price of the week, and no later bar closed below 6,010.50. From then on, the last important low is Thursday's 6,002, not Wednesday's 5,984.75. The point at which the new uptrend would be in doubt moved up with it.
+
+## Which swings count
+
+On a five-minute chart you can find a dozen swing highs a day. Most mean nothing. Three filters help:
+
+- **Session matters.** A high made at 10:30 a.m. on heavy volume is a stronger reference than one made at 2:00 a.m.
+- **Reaction matters.** A low that led to a 20-point rally matters more than one followed by four points.
+- **Timeframe matters.** Decide which chart sets your direction and stay with it. [Multi-timeframe analysis](/technical-analysis/multi-timeframe-analysis/) covers this.
+
+## Trend day, range day
+
+Structure within the day can be read the same way. In a [trend day](/futures/market-profile-strategies/), each pullback holds above the last, and price finishes near its extreme. In a range day, both early highs and lows are tested and hold. The initial balance is often the first clue, but not a reliable one: a narrow first hour can lead to either.
+
+## When the contract changes
+
+Structure drawn on one contract month does not carry over directly to the next. The new contract trades at a different price for reasons of interest, dividends or storage, not because the market moved. [Contract rollover](/futures/contract-rollover/) explains why.
+
+<Example title="Moving a level to the new contract (hypothetical prices)">
+  You marked the weekly high at **6,010.50** on the expiring contract. On the day you roll, the expiring contract trades at 6,040.00 and the new one at 6,085.00.
+
+  - Gap between them: 6,085.00 − 6,040.00 = 45.00 points.
+  - The same level on the new contract: 6,010.50 + 45.00 = **6,055.50**.
+
+  If you left the line at 6,010.50 on the new chart, it would sit 45 points away from where the market reacted.
+</Example>
+
+Charting platforms handle this in different ways. A **continuous contract** may join the months as they traded, leaving a jump at each roll, or shift older prices so that there is no jump. In the second case, old highs and lows on your chart are not prices at which anyone traded. Know which one you are using before you mark a level from three months ago.
+
+## Around-the-clock charts
+
+A swing high on a full-session chart may not exist on a regular-hours chart, and the reverse. Neither is wrong. Problems start when you mix them, for example by taking a stop level from one chart and an entry from the other. Choose one as your main chart, and mark the overnight high and low on it if it leaves out the night.
+
+## Key points
+
+- Mark session highs and lows, settlement and the overnight range before the open.
+- A trade beyond a level is weak evidence; a close beyond it and staying there is stronger.
+- After a break, the low that matters is the one the new move started from.
+- When you roll, shift every level by the price gap between the two contracts.
+- Know how your continuous chart treats rolls and which hours it includes.
