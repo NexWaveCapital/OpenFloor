@@ -1,0 +1,158 @@
+---
+title: Volume profile strategies
+description: Three ways traders use volume profile levels, a return to value, a move through thin volume and a pullback to a heavy node, with one written rule tested on two simulated sessions.
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Turn value area, point of control and thin areas into written plans with entry, stop and target.
+  - Apply a return-to-value rule to a two-day example and work out the win rate it needs.
+  - Use low-volume areas to set realistic targets and to avoid poorly placed stops.
+  - Choose the period a profile covers and explain how that choice changes the levels.
+keyTerms: [volume-profile, value-area, point-of-control, high-volume-node, low-volume-node, naked-poc, risk-reward-ratio]
+related: [futures/volume-profile, futures/value-area, futures/auction-market-theory, strategies/range-trading]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+sources:
+  - title: Market Profile study reference
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+  - title: "Trader's guide to futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/content/dam/cmegroup/education/files/a-traders-guide-to-futures.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A [volume profile](/futures/volume-profile/) shows where trading took place. By itself it gives no buy or sell signal. A strategy adds the missing parts: when to act, where the idea is wrong, and where to take profit. This lesson builds three such plans and tests one of them step by step.
+
+## What the levels suggest
+
+| Level | What it records | How traders use it |
+| --- | --- | --- |
+| Point of control (POC) | The price with the most volume | A target, or a place where price may slow down |
+| Value area high and low | The edges of about 70% of volume | The border between accepted and unusual prices |
+| High-volume node | A price area with heavy trade | Price often lingers there |
+| Low-volume node | A price area with little trade | Price often passes through quickly, or turns at its edge |
+| Naked POC | An earlier POC that has not been touched since | A possible target |
+
+"Often" is the important word. These are tendencies that people have described, and their strength differs by market and period.
+
+## Plan 1: return to value
+
+The idea comes from [auction market theory](/futures/auction-market-theory/). A session opens outside the previous day's value area. If price then comes back inside and stays, the attempt to move value has failed, and price may travel to the other side.
+
+<CandleChart
+  id="vps-rotation"
+  scenario="futures-two-day-5m"
+  digits={2}
+  levels={[
+    { price: 5997, label: 'VAH 5,997', kind: 'resistance', from: 78, to: 155, labelAt: 'end' },
+    { price: 5989, label: 'POC 5,989', kind: 'neutral', from: 78, to: 155, labelAt: 'end' },
+    { price: 5987, label: 'VAL 5,987', kind: 'support', from: 78, to: 155 },
+  ]}
+  spans={[{ from: 0, to: 77, label: 'Day 1' }, { from: 78, to: 155, label: 'Day 2' }]}
+  markers={[{ i: 102, label: 'Sell', at: 'high' }, { i: 129, label: 'Target', at: 'low' }]}
+  xTitle="Two regular sessions, 5-minute bars"
+  title="A session that opens above value and falls back into it"
+  desc="Two sessions of five-minute candles. Day 1 trades between 5,980 and 6,002.25, with a value area from 5,987 to 5,997 and a point of control at 5,989. Day 2 opens at 6,000, reaches 6,008 in the first half hour, falls back below 5,997 by 11:00, reaches 5,987 at 13:45 and closes at 5,981."
+  caption="Levels from day 1: value area high (VAH), value area low (VAL) and point of control (POC)."
+/>
+
+A written rule for the short side:
+
+- **Setup:** the session opens above the previous value area high.
+- **Entry:** two half-hour closes in a row back inside the value area. Sell at the next open.
+- **Stop:** one tick above the session high.
+- **Target:** the previous value area low.
+
+<RuleTrades
+  rule="value-rotation"
+  scenario="futures-two-day-5m"
+  unit="time"
+  caption="The return-to-value rule on day 2"
+/>
+
+It worked here, and the result deserves a closer look. Risk was 11.75 points, from 5,996.50 to 6,008.25. The gain was 9.50 points. A winning trade made **less** than a losing one would have cost.
+
+<Example title="The win rate this trade needs">
+  With a gain of 0.81R and a loss of 1R, the break-even win rate is 1 ÷ (1 + 0.81) = **55%**, before costs.
+
+  Waiting for two closes gave confirmation and used up part of the distance to the target. Entering earlier would improve the ratio and bring in more false starts.
+</Example>
+
+You may read that such trades reach the other side of value "80% of the time". Treat that as a claim without a source. Definitions differ, and so do markets and periods. Count your own cases, including every one that met your rule and failed.
+
+## Plan 2: moving through thin volume
+
+This is the profile of the five sessions from the auction market theory lesson.
+
+<CandleChart
+  id="vps-week"
+  scenario="futures-week-30m"
+  profile={1}
+  digits={2}
+  zones={[{ from: 47, to: 64, top: 6023.5, bottom: 6019.5, label: 'Thin volume', kind: 'gap', labelBelow: true }]}
+  xTitle="Regular sessions, 30-minute bars"
+  title="A thin area between two heavy ones"
+  desc="Sixty-five 30-minute candles for five sessions with a volume profile. Volume is heaviest near 5,996 and near 6,042. Between 6,020 and 6,023 each price traded about 9,000 contracts, compared with about 187,000 at 6,042 and 270,000 at 5,996."
+/>
+
+Between 6,020 and 6,023, each one-point row holds about 9,000 contracts. The row at 6,042 holds about 187,000 and the one at 5,996 about 270,000. Thursday's 12:30 bar crossed the whole thin area at once.
+
+What a trader might do with this:
+
+- **As a path.** If Friday's range breaks downward and price reaches 6,023, nothing in the profile suggests a pause before roughly 6,015. A target in the middle of the thin area gives up distance for no reason.
+- **As an edge.** Some traders expect price to turn at the first touch of a thin area, because it was rejected quickly before. The plan is then to buy near 6,023 with a stop below 6,020.
+- **For stops.** A stop inside a thin area is likely to be filled worse than expected. Place it on the far side and reduce size.
+
+The first two ideas disagree. Both are taught, often by the same people. Decide which one your plan follows **before** price arrives, or the profile will seem to explain whatever happens.
+
+## Plan 3: pullback to a heavy node
+
+After a move, traders look for a pullback to a price where much trade has taken place, on the theory that those who bought there may defend it.
+
+- **Setup:** an uptrend, with a high-volume node below the current price.
+- **Entry:** price touches the node and a bar closes back above it.
+- **Stop:** below the far edge of the node.
+- **Target:** the last high, or a multiple of the risk.
+
+Heavy volume also attracts trade in both directions, so price may simply get stuck there. If it stays inside the node for long, the reason for the trade has gone.
+
+## Which profile?
+
+The levels depend on the period you choose. In the same week:
+
+| Profile | Value area | Point of control |
+| --- | --- | --- |
+| Wednesday only | 5,992 to 6,004 | 6,002 |
+| Monday to Wednesday | 5,994 to 6,003 | 5,996 |
+| Whole week | 5,985 to 6,026 | 5,996 |
+
+Three profiles give three sets of levels, and all are correct. Some principles help:
+
+- **Match the period to the holding time.** A day trader uses the previous session and the current one. A swing trader uses weeks.
+- **Group sessions that belong together.** Monday to Wednesday were one balance, so one profile describes them well.
+- **Do not mix a balance with a trend.** The whole-week value area is 41 points wide and describes neither.
+- **Choose before you look for trades.** With enough profiles, there is always a level near the current price.
+
+Also check how your platform builds the profile. The charts here spread each bar's volume evenly across its range. A platform with trade-by-trade data gives more exact rows, and different row sizes shift the levels by a point or two.
+
+## Testing a profile idea
+
+1. Write the rule so that another person would take the same trades.
+2. Fix the profile period, row size, value area percentage and session hours.
+3. Use only what was known at the time. Today's finished profile contains the rest of the day.
+4. Record every case for at least several months, with costs.
+5. Compare it with something simple, such as entering at the same times at random. If the levels do not beat that, they add nothing.
+
+Point 3 is the most common mistake. The POC moves during the session, and a chart that shows the final POC makes many entries look obvious that were not. See [Backtesting and statistical validation](/futures/backtesting-and-statistical-validation/).
+
+## Key points
+
+- A profile level becomes a strategy only with an entry rule, a stop and a target.
+- Returning to value offers a clear target, but waiting for confirmation can leave less gain than risk.
+- Thin areas are useful for judging paths, targets and stops. Decide in advance whether you expect a pass or a turn.
+- Different periods give different levels. Match the profile to your holding time.
+- Test with the profile as it was at the time, not as it looked at the close.

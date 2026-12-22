@@ -1,0 +1,123 @@
+---
+title: S&P 500 futures
+description: How S&P 500 futures work and why they are the benchmark for U.S. stocks. Compares ES, MES and NES with an index fund, follows a trading day, and shows what a stop order can and cannot do on news.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Explain what the S&P 500 measures and why its futures are so widely used.
+  - Compare holding S&P 500 futures with holding an index fund.
+  - Place the main events of a trading day on the futures clock.
+  - Calculate the loss when price jumps past a stop.
+keyTerms: [e-mini, cap-weighted-index, notional-value, fair-value, slippage, globex, special-opening-quotation]
+related: [futures/e-mini-contracts, futures/equity-index-futures, futures/globex-and-regular-trading-hours, futures/basis-and-spreads]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: S&P U.S. Indices methodology
+    publisher: S&P Dow Jones Indices
+    url: https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+  - title: E-mini S&P 500 futures (education lesson)
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/lessons/product-e-mini-s-and-p.html
+  - title: Historical first trade dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/media-room/historical-first-trade-dates.html
+---
+
+When someone on the news says "stock futures are lower this morning", they usually mean **S&P 500 futures**. The index covers most of the value of the U.S. stock market, and its futures trade almost around the clock, so they have become the market's running opinion of U.S. shares.
+
+## The index
+
+The S&P 500 follows about 500 large U.S. companies. A committee chooses them from companies that meet published rules on size, trading activity and profitability. Each company's weight is based on **float-adjusted market value**: its share price times the number of shares that are available for the public to trade.
+
+Two consequences follow:
+
+- **Size decides influence.** A 2% move in one of the largest companies can matter more than a 10% move in one of the smallest.
+- **All major sectors are included**, from banks and hospitals to software and energy, so it is broader than the Nasdaq-100 or the Dow.
+
+## The contracts
+
+<ContractTable
+  symbols={['ES', 'MES', 'NES']}
+  prices={{ ES: 6000, MES: 6000, NES: 6000 }}
+  caption="S&P 500 futures"
+/>
+
+S&P 500 futures date from April 21, 1982. The E-mini followed in 1997, the Micro E-mini in 2019 and the E-nano in 2026. [E-mini contracts](/futures/e-mini-contracts/) tells that story.
+
+ES is one of the deepest futures markets anywhere. In regular hours there are usually hundreds of contracts waiting at each price, one tick apart. That is why large investors use it, and why many order-flow examples in this academy are modeled on it.
+
+## Futures or an index fund?
+
+Both give you the S&P 500. They suit different jobs.
+
+| Feature | S&P 500 futures | S&P 500 index fund or ETF |
+| --- | --- | --- |
+| Money needed | A margin deposit; you owe or receive gains and losses every day | The full purchase price |
+| Dividends | Not paid; already reflected in the futures price | Paid to you |
+| Expiration | Quarterly; long holding means rolling | None |
+| Hours | About 23 hours a day, Sunday evening to Friday afternoon | Stock market hours, with thin trading before and after |
+| Going short | Same as going long | Needs borrowed shares or a special fund |
+| Forced exit | Possible at any time if margin runs short | Not if you paid in full |
+| Suited to | Hedging and short holding periods | Long-term investing |
+
+A person building savings over decades has no need for futures. The fund does the same job without daily margin payments, expirations or leverage. Futures earn their place when you need speed, short exposure, overnight access or a hedge.
+
+## The price is not the index
+
+At any moment there are several "S&P 500" numbers. Suppose the index is at 6,000.00. A futures contract with 90 days left might trade near 6,040, because of interest and dividends over the period. [Basis and spreads](/futures/basis-and-spreads/) shows the calculation. The next quarter's contract will be higher again.
+
+When you mark levels from a chart, use the chart of the contract you trade. A support level taken from the index itself will be in the wrong place on the futures.
+
+## A day on the clock
+
+All times are Eastern.
+
+| Time | What happens |
+| --- | --- |
+| 6:00 p.m. | The new trading day opens |
+| About 3:00 a.m. | European stock markets open and volume rises |
+| 8:30 a.m. | Many U.S. economic reports, including consumer inflation and the monthly jobs report |
+| 9:30 a.m. | The stock market opens; volume peaks |
+| 10:00 a.m. | A second group of economic reports on some days |
+| 2:00 p.m. | Federal Reserve decisions, on the days the committee ends a meeting |
+| 4:00 p.m. | The stock market closes; volume jumps in the final minutes |
+| 5:00 p.m. | Futures pause for an hour |
+
+Volume, spreads and typical ranges change through the day. A method that works at 10:00 a.m. may have nothing to work with at 10:00 p.m.
+
+## When news jumps past your stop
+
+<Example title="Holding 2 MES through an 8:30 report (hypothetical prices)">
+  You are long 2 MES from 6,010.00, with a stop order at 6,000.00. The planned risk is 10 points × $5 × 2 = **$100**.
+
+  At 8:30 an inflation report is worse than expected. The last trade before it was 6,008.00. The next price at which your stop can fill is 5,992.00.
+
+  - Points lost: 6,010 − 5,992 = 18.
+  - Loss: 18 × $5 × 2 = **$180**, before fees.
+
+  The stop worked as designed. It became a market order at 6,000 and filled at the next available price. The loss was 1.8 times the plan.
+</Example>
+
+This is why many short-term traders stand aside for scheduled releases, or hold a smaller position into them. The dates are published months ahead. [Economic indicators](/foundations/economic-indicators/) lists the main ones.
+
+## Who is on the other side
+
+- **Pension funds, mutual funds and insurers** hedging or adjusting stock exposure.
+- **Market makers and arbitrage firms** keeping the futures, the ETFs and the 500 stocks in line with each other.
+- **Hedge funds and trend followers** taking positions over days to months.
+- **Individuals**, a large number of people and a small share of the volume.
+
+Most of this activity is not a prediction about the next hour. A fund that sells 2,000 ES may be hedging stock it intends to keep for years. [Institutional participation](/futures/institutional-participation/) returns to this point.
+
+## Key points
+
+- S&P 500 futures follow about 500 large U.S. companies weighted by float-adjusted market value.
+- ES, MES and NES are worth $50, $5 and $0.50 a point.
+- For long-term saving, an index fund is simpler; futures suit hedging, short exposure and short holding periods.
+- Read levels from the futures contract you trade, because its price differs from the index.
+- A stop limits when you exit, not the price you receive. News can carry price past it.

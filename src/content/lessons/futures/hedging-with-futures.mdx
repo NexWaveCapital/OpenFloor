@@ -1,0 +1,135 @@
+---
+title: Hedging with futures
+description: How a farmer and a stock investor can use futures to reduce price risk. Works through full examples with cash and futures results, basis risk, hedge ratios, margin and the cost of being protected.
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Choose the right side of the market for a short or a long hedge.
+  - Calculate the result of a crop hedge when prices rise and when they fall.
+  - Work out a beta-adjusted hedge ratio for a stock portfolio.
+  - Name the risks that remain after hedging, including basis, margin and quantity.
+keyTerms: [hedge, hedger, basis, basis-risk, hedge-ratio, beta, cross-hedge]
+related: [futures/basis-and-spreads, futures/agricultural-futures, futures/s-and-p-500-futures, options/protective-puts]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: Hedging with E-mini S&P 500 futures
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/whitepapers/hedging-with-e-mini-sp-500-future
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: "Trader's guide to futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/content/dam/cmegroup/education/files/a-traders-guide-to-futures.pdf
+---
+
+A **hedge** is a position that is meant to offset a risk you already have. Hedging is the reason futures markets exist, and hedgers are still among their largest users. A good hedge makes the final result more predictable, without making it better on average.
+
+## Which side?
+
+| You | Your risk | The hedge |
+| --- | --- | --- |
+| Own something, or will have it to sell | Price falls | **Short** hedge: sell futures |
+| Will need to buy something | Price rises | **Long** hedge: buy futures |
+
+A farmer, an oil producer and an investor with shares use short hedges. A bakery, an airline and a fund that expects new money next month use long hedges.
+
+## A crop hedge from start to finish
+
+In June, a farmer expects to harvest 10,000 bushels of corn in the fall. December corn futures trade at **440 cents**. Local buyers usually pay about 25 cents less than futures at harvest, so the farmer expects to receive about 415 cents.
+
+One contract is 5,000 bushels, so the farmer sells **two December contracts at 440**.
+
+| At harvest | Prices fall | Prices rise |
+| --- | --- | --- |
+| December futures | 400 | 500 |
+| Local cash price | 378 | 476 |
+| Basis (cash minus futures) | −22 | −24 |
+| Futures result per bushel | +40 | −60 |
+| **Cash price plus futures result** | **418** | **416** |
+| Without the hedge | 378 | 476 |
+
+The hedged price is 418 or 416 cents, close to the 415 expected in June, although the market ended 100 cents apart.
+
+Two things to notice:
+
+- **The hedge removed the good outcome too.** With prices at 500, the farmer without a hedge received 60 cents more. A hedge is not judged by whether the futures side made money.
+- **The small difference comes from the basis.** The final price equals the futures price at the start plus the basis at the end: 440 − 22 = 418, and 440 − 24 = 416. The hedger has swapped the risk of the price level for the much smaller risk of a change in [basis](/futures/basis-and-spreads/).
+
+### The cash comes before the crop
+
+<Example title="Margin calls on a hedge that works">
+  Between June and harvest, futures rise from 440 to 500. The loss on two contracts is 60 cents × 10,000 bushels = **$6,000**, on top of the initial margin.
+
+  That money must be paid as prices move. The matching gain is in corn that is still in the field and cannot be used to pay it.
+</Example>
+
+A hedge can be sound and still fail because the hedger runs out of cash and must close it at the worst time. Arrange the money, or a credit line, before starting.
+
+## Hedging a stock portfolio
+
+An investor holds $430,000 in shares and wants less market risk for a few weeks without selling. The portfolio's [beta](/foundations/volume-and-volatility/) against the S&P 500 is 1.1, so it has tended to move 1.1% for each 1% in the index.
+
+**Contracts = portfolio value × beta ÷ notional value of one contract**
+
+<Example title="Finding the hedge ratio (hypothetical prices)">
+  E-mini S&P 500 at 6,000: 6,000 × $50 = $300,000 per contract.
+
+  - Exposure: $430,000 × 1.1 = $473,000.
+  - Contracts: 473,000 ÷ 300,000 = 1.58.
+  - One E-mini (ES) and six Micros (MES): $300,000 + 6 × $30,000 = **$480,000** short.
+</Example>
+
+If the index falls 8%:
+
+- The portfolio loses 8% × 1.1 = 8.8%, or $37,840.
+- The futures gain 8% of $480,000 = $38,400.
+- Net: **+$560**. The hedge was slightly too large, because contracts come in whole numbers.
+
+Now suppose that the portfolio's beta turns out to be 1.3 during the fall. It loses 10.4%, or $44,720, and the net result is **−$6,320**. Beta is an average from the past, and it often rises in a sell-off.
+
+### Why not sell the shares?
+
+Selling is simpler and cheaper if you want out. Futures make sense when selling would trigger taxes, when the holdings are hard to trade, or when you want to keep the individual shares and remove only the market's part of the risk. U.S. tax rules can treat a hedge as a sale in some cases, so ask a tax adviser first.
+
+A hedge that stays on for a long time gives up the return that stocks offer for bearing risk. What remains is roughly a short-term interest rate plus whatever your choice of shares adds or loses.
+
+## What a hedge leaves open
+
+| Risk | What it means |
+| --- | --- |
+| **Basis risk** | Cash and futures prices do not move exactly together |
+| **Cross-hedge risk** | The contract is for a related product, such as jet fuel hedged with diesel |
+| **Quantity risk** | The harvest, or the amount you need, differs from the plan |
+| **Margin risk** | Cash is needed before the offsetting gain is available |
+| **Roll risk** | A longer hedge must be renewed at prices not known today |
+
+**Quantity risk** is easily overlooked. If drought cuts the harvest to 6,000 bushels, the farmer is short futures on 4,000 bushels that do not exist, probably with prices rising. For this reason, many producers hedge only part of an expected crop.
+
+## How much to hedge
+
+Hedging everything is not the only choice. Common approaches:
+
+- **A fixed share**, such as half, leaves room for gains and limits losses.
+- **In stages**, for example a quarter of the crop in each of four months, avoids depending on one price.
+- **When a price covers costs plus a margin**, so that the decision comes from the business and not from a view on the market.
+- **With options**, which set a floor and keep the upside, for a premium. [Protective puts](/options/protective-puts/) shows the trade-off.
+
+## Hedge or speculation?
+
+The difference is what happens to your **total** risk. A farmer who sells futures on the expected crop reduces it. A farmer who sells three times the crop, or lifts the hedge because prices "must" fall and puts it back later, is trading.
+
+Two questions tell you which one you are doing:
+
+1. Can you point to the exact holding or purchase that it offsets?
+2. Will you close it when that holding is sold, regardless of how the futures side is doing?
+
+## Key points
+
+- Sell futures to protect something you own or will sell; buy futures to protect a future purchase.
+- The final hedged price is the starting futures price plus the ending basis.
+- For a stock portfolio, multiply its value by beta and divide by the contract's notional value.
+- A working hedge can still demand cash. Plan for margin calls.
+- Hedging lowers uncertainty and gives up gains. Judge it by the combined result.

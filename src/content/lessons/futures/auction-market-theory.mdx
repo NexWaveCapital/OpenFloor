@@ -1,0 +1,121 @@
+---
+title: Auction market theory
+description: How markets move between balance and imbalance in search of fair prices. Follows five simulated sessions from three days of balance through a breakout to acceptance at higher prices.
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Describe a market as an auction that moves price until both sides are willing to trade.
+  - Tell balance from imbalance using ranges, value areas and overlap from day to day.
+  - Distinguish responsive from initiative activity, and acceptance from rejection.
+  - State what would confirm or cancel a move out of balance.
+keyTerms: [auction-market-theory, balance-area, value-area, point-of-control, initiative-activity, excess, volume-profile]
+related: [futures/value-area, futures/market-profile, futures/market-structure-in-futures, futures/market-profile-strategies]
+sources:
+  - title: Market Profile study reference
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+  - title: "Trader's guide to futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/content/dam/cmegroup/education/files/a-traders-guide-to-futures.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+**Auction market theory** sees a market as a continuous two-way auction. Price moves up until buyers lose interest and down until sellers do. Between those points, trade builds up around prices that both sides find acceptable. The idea grew out of the work of J. Peter Steidlmayer, a Chicago trader who developed [Market Profile](/futures/market-profile/) in the 1980s.
+
+It is a way to describe and organize what a market is doing. It is not a law, and it does not say where price will go.
+
+## Three ideas
+
+- **Price** advertises opportunity. A move to a new price asks whether anyone wants to trade there.
+- **Time** shows whether they do. If price stays, that level is being accepted. If it leaves at once, it was rejected.
+- **Volume** shows how much business was done, and so how much the answer matters.
+
+Where price, time and volume come together, the market has found **value** for now. The [value area](/futures/value-area/), the range that held about 70% of a session's volume, is the usual way to measure it.
+
+## Balance and imbalance
+
+A market is in one of two conditions:
+
+- **Balance.** Buyers and sellers broadly agree. Price moves back and forth in a range, and value areas from day to day overlap. The edges of the range are where one side steps back in.
+- **Imbalance.** One side is willing to pay up, or accept less, to get its business done. Price travels in one direction until it finds enough trade on the other side to stop.
+
+Markets move from one to the other and back. A long balance ends in a move, and the move ends in a new balance.
+
+## Five sessions
+
+The chart shows five regular sessions in 30-minute bars, with the volume traded at each price on the side.
+
+<CandleChart
+  id="amt-week"
+  scenario="futures-week-30m"
+  profile={1}
+  digits={2}
+  zones={[{ from: 0, to: 38, top: 6010.5, bottom: 5984.75, label: 'Balance', kind: 'range' }, { from: 52, to: 64, top: 6049, bottom: 6035, label: 'New balance', kind: 'range', labelBelow: true }]}
+  xTitle="Regular sessions, 30-minute bars"
+  title="From balance to imbalance to balance again"
+  desc="Sixty-five 30-minute candles covering five sessions, with a volume profile. Monday to Wednesday trade between 5,984.75 and 6,010.50. Thursday opens at 6,005.75, breaks above 6,010.50 late in the morning and closes at 6,042.75. Friday trades between 6,035 and 6,049. The profile has two bulges, one around 5,996 and one around 6,042, with little volume between 6,020 and 6,023."
+/>
+
+| Day | Range | Value area | Point of control | Volume |
+| --- | --- | --- | --- | --- |
+| Monday | 5,989.75 to 6,007.25 | 5,993 to 5,999 | 5,996 | 1,077,250 |
+| Tuesday | 5,992.50 to 6,010.50 | 5,995 to 6,003 | 6,001 | 1,047,593 |
+| Wednesday | 5,984.75 to 6,006.75 | 5,992 to 6,004 | 6,002 | 1,096,607 |
+| Thursday | 6,002.00 to 6,044.25 | 6,002 to 6,033 | 6,008 | 1,540,088 |
+| Friday | 6,035.00 to 6,049.00 | 6,040 to 6,046 | 6,042 | 969,940 |
+
+**Monday to Wednesday: balance.** The three value areas overlap. Prices above 6,008 and below 5,990 were visited and did not hold. Wednesday fell below Monday's low, found buyers at 5,984.75 and closed back at 6,005.75. The lower prices were rejected.
+
+**Thursday: imbalance.** Price passed Tuesday's high of 6,010.50 in the 11:30 bar and did not come back. Volume was 43% above the average of the first three days. Trade was spread thinly over a wide range, with no price holding it for long.
+
+**Friday: a new balance.** The whole session traded above Thursday's midpoint. Its value area, 6,040 to 6,046, has no overlap with the earlier balance. Volume fell, because the market was no longer searching.
+
+By the end of the week, buyers and sellers had agreed that this market was worth about 40 points more than on Wednesday. That process, from one accepted area to another, is what the theory describes.
+
+## Responsive and initiative activity
+
+- **Responsive** traders act against a move away from value: they sell above it and buy below it. They kept price inside the range from Monday to Wednesday.
+- **Initiative** traders act with it: they buy above value or sell below it, because they believe value is changing. They drove Thursday.
+
+At the edge of a balance, you are watching to see which group is stronger. The same price, 6,010, is an attractive place to sell if the balance continues and an attractive place to buy if it does not.
+
+## Acceptance and rejection
+
+A trade beyond the edge is only the question. The answer comes afterwards.
+
+| Sign | Acceptance of new prices | Rejection |
+| --- | --- | --- |
+| Time | Several 30-minute periods close beyond the old range | Price returns within one or two periods |
+| Volume | Trade builds at the new prices | Little volume, or heavy volume with no progress |
+| Value | The day's value area forms outside the old one | Value stays where it was |
+| Pullbacks | Hold at or above the old edge | Go straight through it |
+
+On Thursday, every half-hour bar from 11:30 on closed above 6,010.50, and after that first bar price never touched it again. That was acceptance as it happened.
+
+**Excess** is the clearest rejection: price leaves an extreme quickly, with only a thin tail of trade behind it. A high or low where price stopped several times without being pushed away is a weaker ending, often called a **poor** high or low. Many traders expect it to be tested again.
+
+## Using it to plan
+
+The theory does not produce signals. It organizes the plan into cases, prepared before the session:
+
+1. **Balance holds.** Trades from the edges toward the middle make sense, with the exit just outside the range. The middle offers little.
+2. **Balance breaks and is accepted.** Trades at the edges in the old direction are wrong. Look for a pullback toward the old edge.
+3. **Balance breaks and fails.** Price is back inside. The opposite edge becomes the reference. See [Failed breakouts](/futures/failed-breakouts/).
+
+Every case has a price that cancels it. If you cannot name that price, the plan is not finished.
+
+<Callout type="note" title="Easy to see afterwards">
+  Looking back, every chart divides neatly into balance and imbalance. While it is happening, a breakout and a failed breakout look alike for the first few bars. Judge the method by plans you wrote in advance, not by charts you explained later.
+</Callout>
+
+## Key points
+
+- An auction moves price until it finds trade from the other side, then builds value there.
+- Overlapping value areas indicate balance; value that moves without overlap indicates that the market has repriced.
+- Responsive traders defend value and initiative traders move it.
+- A break is a question. Time, volume and value at the new prices answer it.
+- Use the theory to prepare cases and exits, not to predict.

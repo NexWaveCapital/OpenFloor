@@ -5,6 +5,7 @@
  * teaching. Lessons quote numbers computed from these with src/lib/orderflow.ts.
  */
 import { footprintBar, seconds, type BookLevel, type FootprintBar, type Trade } from '../lib/orderflow';
+import { FUTURES_BOOKS, FUTURES_FOOTPRINTS, FUTURES_TAPES } from './orderflow-futures';
 
 export const TICK = 0.25;
 export const TICK_VALUE = { emini: 12.5, micro: 1.25 } as const;
@@ -66,6 +67,7 @@ export const BOOKS: Record<string, { title: string; levels: BookLevel[]; volume?
       [5999.0, 55, 0],
     ]),
   },
+  ...FUTURES_BOOKS,
 };
 
 const tape = (rows: [string, number, number, 'buy' | 'sell'][]): Trade[] =>
@@ -97,6 +99,7 @@ export const TAPES: Record<string, Trade[]> = {
     ['10:14:13', 6001.0, 7, 'buy'],
     ['10:14:14', 6000.75, 1, 'sell'],
   ]),
+  ...FUTURES_TAPES,
 };
 
 /**
@@ -139,4 +142,5 @@ export const FOOTPRINTS: Record<string, FootprintBar[]> = {
       [6001.75, 22, 15],
     ], TICK),
   ],
+  ...FUTURES_FOOTPRINTS,
 };

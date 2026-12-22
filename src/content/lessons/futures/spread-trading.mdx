@@ -1,0 +1,146 @@
+---
+title: Spread trading
+description: Trading the difference between two futures instead of one price. How to match the two sides, what correlation does to risk, and how calendar, crush and index spreads are built.
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Build a spread with equal dollar exposure on both sides.
+  - Explain how the correlation between the legs determines the risk of the pair.
+  - Calculate a simple soybean crush margin from three futures prices.
+  - Recognize legging risk and use exchange-listed spreads where they exist.
+keyTerms: [calendar-spread, intermarket-spread, legging-risk, correlation, contango, backwardation, notional-value]
+related: [futures/basis-and-spreads, futures/contango-and-backwardation, futures/agricultural-futures, futures/energy-futures]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: Soybean crush reference guide
+    publisher: CME Group
+    url: https://www.cmegroup.com/content/dam/cmegroup/education/files/soybean-crush-reference-guide.pdf
+  - title: An introduction to crack spreads
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/whitepapers/an-introduction-to-crack-spreads.html
+  - title: Why smart money trades spreads
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/articles-and-reports/why-smart-money-trades-spreads-a-three-part-series
+  - title: E-mini Russell 2000 index futures spread trading
+    publisher: CME Group
+    url: https://cmegroup.com/education/articles-and-reports/e-mini-russell-2000-index-futures-spread-trading.html
+---
+
+A **spread trade** buys one futures contract and sells a related one at the same time. The result depends on how the two prices move **relative to each other**, not on whether the market as a whole rises or falls. [Basis and spreads](/futures/basis-and-spreads/) introduced the types. This lesson builds and measures them.
+
+## The main types
+
+| Type | Example | What it expresses |
+| --- | --- | --- |
+| Calendar | Long July corn, short December corn | The old crop will tighten against the new |
+| Intermarket | Long Nasdaq 100, short S&P 500 | Technology will do better than the wider market |
+| Product | Long soybeans, short meal and oil | The processing margin will shrink |
+| Delivery location or grade | Two crude oil benchmarks | A change in transport or quality differences |
+
+## Matching the two sides
+
+One contract against one contract is rarely balanced. The usual starting point is **equal notional value**.
+
+<Example title="Nasdaq 100 against the S&P 500 (hypothetical prices)">
+  - MNQ at 21,000 × $2 = $42,000 per contract.
+  - MES at 6,000 × $5 = $30,000 per contract.
+  - Ratio: 42,000 ÷ 30,000 = 1.4, or 5 MNQ to 7 MES.
+
+  Long 5 MNQ = **$210,000**. Short 7 MES = **$210,000**.
+</Example>
+
+Equal dollars do not mean equal risk. If the Nasdaq 100 usually moves more than the S&P 500, the pair still tends to gain when both rise and lose when both fall. Some traders therefore weight by volatility and hold fewer contracts of the livelier market. Decide which kind of neutrality you want: dollars or risk.
+
+## Correlation decides the risk
+
+Suppose annual volatility is 22% for the first side and 16% for the second. A typical one-day move is then about $2,910 for the long side and $2,117 for the short side. The risk of the pair depends on the [correlation](/foundations/asset-class-correlations/) of the two:
+
+| Correlation | Typical one-day move of the pair |
+| --- | --- |
+| 0.92 | $1,271 |
+| 0.70 | $2,080 |
+| 0.50 | $2,606 |
+
+With a high correlation, most of the movement cancels. When correlation falls, risk doubles without any change in the position. That tends to happen at bad moments, when one market is hit by news of its own.
+
+<DataChart
+  id="spread-legs"
+  name="spread-legs"
+  title="Sixty days of a pair: two large results, one small one"
+  desc="Running result in dollars over 60 simulated trading days. The long side of 5 MNQ ends at a gain of 30,178, the short side of 7 MES at a loss of 25,633, and the pair at a gain of 4,544. The pair's result ranges from zero to 12,865 during the period."
+/>
+
+In this simulated period both markets rose. The long side made $30,178, the short side lost $25,633, and the pair gained **$4,544**. The pair had been up $12,865 along the way, so it too gave back most of its best gain.
+
+Notice how much larger the sides are than the result. An error in one side, such as a missed fill or the wrong number of contracts, leaves you with a position many times riskier than intended.
+
+## Calendar spreads
+
+A **calendar spread** trades the shape of the [futures curve](/futures/contango-and-backwardation/). Both sides are the same product, so most price movement cancels.
+
+- **Buying the spread** usually means buying the nearer month and selling the later one. It gains when the nearer month strengthens relative to the later one, as in a shortage.
+- **Selling the spread** gains when storage fills and the nearer month weakens.
+
+In storable commodities, the later month cannot stay above the nearer one by much more than the cost of storing and financing the goods, because someone would store them and collect the difference. There is no such limit in the other direction. A shortage can lift the nearer month without a ceiling, so a **short** calendar spread can lose far more than its history suggests.
+
+### New crop, old crop
+
+July and December corn belong to different harvests. A spread between them looks like a calendar spread and behaves more like a trade between two products. The usual relations can break down in a dry summer.
+
+## Processing spreads
+
+These track the margin of an industry.
+
+**The crush.** A bushel of soybeans yields about 44 pounds of meal and 11 pounds of oil in the exchange's convention. The gross margin per bushel is:
+
+**(meal price × 0.022) + (oil price in cents × 0.11) − soybean price**
+
+<Example title="A crush margin (hypothetical prices)">
+  Meal $300 a short ton, oil 48.00 cents a pound, soybeans $10.50 a bushel.
+
+  - Meal: 300 × 0.022 = $6.60.
+  - Oil: 48.00 × 0.11 = $5.28.
+  - Margin: 6.60 + 5.28 − 10.50 = **$1.38 per bushel**.
+</Example>
+
+In contracts, a balanced crush is **10 soybeans : 11 meal : 9 oil**. A processor who wants to lock in the margin buys the beans and sells the products. A trader who thinks the margin is too high does the opposite.
+
+**The crack** does the same for a refinery, with crude oil against gasoline and diesel. The common 3:2:1 version uses three crude, two gasoline and one diesel contract. [Energy futures](/futures/energy-futures/) has an example.
+
+## Margin and its message
+
+Clearing houses charge less margin for recognized spreads than for two separate positions, because the risk is usually smaller. For the same money, you can hold a much larger spread than an outright position.
+
+<Callout type="warn" title="Low margin invites oversized positions">
+  A spread with a quarter of the margin is not a quarter as risky in every market. Size it by what it could lose in dollars if the relationship breaks, using its worst past moves as a starting point. Margin credits can also be withdrawn or reduced.
+</Callout>
+
+## Getting in and out
+
+**Legging** means placing the two sides one after the other. Between the first fill and the second, you hold an outright position. In a fast market, that gap can cost more than the spread was expected to earn.
+
+Better choices, where available:
+
+1. **Exchange-listed spreads.** Calendars and several product spreads, including the crush, trade as single instruments with their own order book. Both sides fill together or not at all.
+2. **Platform spread orders**, which work one side and send the other when it fills. These reduce the gap without removing it.
+3. **Limit orders on the less liquid side first**, then a market order on the liquid one.
+
+Costs are charged on both sides. The pair above involves 12 micro contracts. At $1.30 in fees per round trip, that is $15.60, plus slippage on each side.
+
+## Planning a spread trade
+
+- **Reason.** Why should the difference change? "It is far from its average" is weak on its own. Differences can move to a new level and stay there.
+- **History.** How has the spread behaved over several years, including bad ones?
+- **Stop.** Set it on the spread, in dollars, not on either side alone.
+- **Time limit.** Decide when to leave if nothing happens.
+- **Delivery.** Close or roll before the nearer month enters its notice period.
+
+## Key points
+
+- A spread gains or loses from the difference between two related futures.
+- Match the sides by notional value or by risk, and know which you chose.
+- Risk depends on correlation, which can fall suddenly.
+- A short calendar spread in a storable commodity can lose much more than it can gain.
+- Use listed spreads to avoid legging, and choose the size from the possible loss.

@@ -1,0 +1,150 @@
+---
+title: Quantitative analysis
+description: How to study futures with data. Looks at fat tails, volatility clusters and trends in returns, how much data a result needs, and how to size positions by volatility.
+section: futures
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - Turn a trading idea into a question that data can answer.
+  - Explain fat tails, volatility clustering and why returns are hard to predict while volatility is easier.
+  - Estimate how many years of data a given Sharpe ratio needs before it is convincing.
+  - Size a futures position to a target level of daily risk.
+keyTerms: [standard-deviation, historical-volatility, correlation, continuous-contract, back-adjusted-contract, volatility-targeting, systematic-trading]
+related: [futures/backtesting-and-statistical-validation, futures/automated-futures-strategies, technical-analysis/volatility-indicators, foundations/asset-class-correlations]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: Time series momentum
+    publisher: Moskowitz, Ooi and Pedersen (AQR)
+    url: https://www.aqr.com/Insights/Research/Journal-Article/Time-Series-Momentum
+  - title: A century of evidence on trend-following investing
+    publisher: Hurst, Ooi and Pedersen (AQR)
+    url: https://www.aqr.com/insights/research/journal-article/a-century-of-evidence-on-trend-following-investing
+  - title: Carry (working paper 19325)
+    publisher: Koijen, Moskowitz, Pedersen and Vrugt (NBER)
+    url: https://www.nber.org/papers/w19325
+  - title: The probability of backtest overfitting
+    publisher: Bailey, Borwein, López de Prado and Zhu (Western Michigan University)
+    url: https://scholarworks.wmich.edu/math_pubs/40/
+---
+
+**Quantitative analysis** uses data and statistics to answer questions about markets. It does not require advanced mathematics. It requires a clear question, clean data and a willingness to accept the answer.
+
+## From idea to question
+
+"Gold goes up when inflation is high" cannot be tested as it stands. A testable version names the market, the measure, the timing and the comparison:
+
+> In the 20 trading days after a monthly inflation report that was higher than the previous one, did gold futures return more than in all other 20-day periods, from 1990 to today?
+
+Writing the question often shows how much was undecided: which report, revised or as first published, which contract, and how the roll is handled.
+
+## Data first
+
+Futures data has its own traps:
+
+- **Rolls.** Joining contract months without adjusting creates price jumps that were never gains or losses. The [backtesting lesson](/futures/backtesting-and-statistical-validation/) shows an example.
+- **Returns, not price changes.** A 50-point move meant far more when the index was at 1,000 than at 6,000. Work in percent, or in units of volatility.
+- **Sessions.** Decide whether a day starts at 6:00 p.m. or 9:30 a.m., and keep to it.
+- **Changes in the contract.** Tick sizes, hours and contract sizes have changed over the years.
+- **Points in time.** Economic data is revised. A test must use the number that was known on the day.
+
+## What returns look like
+
+The chart comes from ten years of simulated daily returns, built with features that are found in real markets. It shows the volatility of the latest 20 days, expressed as a yearly rate.
+
+<DataChart
+  id="volatility-clusters"
+  name="volatility-clusters"
+  title="Volatility comes in clusters"
+  desc="Twenty-day annualized volatility of 2,520 simulated daily returns. It ranges from 5.8 percent to 49.3 percent around a long-run average of 17.0 percent, with quiet periods lasting many months and sharp peaks that fade slowly."
+/>
+
+**Fat tails.** The whole sample has a volatility of 17.0% a year. If returns followed a normal bell curve, about 7 of 2,520 days would move more than three standard deviations. Here there are **29**. Beyond four standard deviations, the bell curve expects a fraction of one day. There are **7**. Plans based on a normal curve underestimate bad days by a wide margin, as [Tail risk](/risk-management/tail-risk/) explains.
+
+**Clusters.** Large moves follow large moves, in either direction, and calm follows calm. The 20-day volatility ranged from 5.8% to 49.3%.
+
+**Direction is hard, size is easier.** Compare each day with the one before:
+
+| Correlation with an earlier day | 1 day | 5 days | 20 days |
+| --- | --- | --- | --- |
+| Return (direction) | −0.01 | 0.01 | 0.03 |
+| Size of the move, ignoring direction | 0.19 | 0.25 | 0.19 |
+
+Yesterday's return says nothing about today's direction. Yesterday's **size** says something about today's size, and even the size 20 days ago does. That is why risk management based on recent volatility is on firmer ground than most forecasts of direction.
+
+## How much evidence is enough?
+
+A strategy's [**Sharpe ratio**](/strategies/strategy-performance-metrics/) is its average return above the risk-free rate, divided by its volatility. One simple check on whether an average differs from zero is the **t-statistic**:
+
+**t ≈ annual Sharpe ratio × square root of the number of years**
+
+A t of 2 is the usual minimum for taking a result seriously. Turned around, that gives the length of record needed:
+
+| True Sharpe ratio | Years for t = 2 |
+| --- | --- |
+| 0.3 | 44 |
+| 0.5 | 16 |
+| 1.0 | 4 |
+| 2.0 | 1 |
+
+A respectable strategy with a Sharpe ratio of 0.5 needs sixteen years before its average clearly separates from luck. A good year proves almost nothing.
+
+### Many tries, false finds
+
+The threshold assumes **one** test. If you try 20 worthless ideas, each with a 5% chance of looking good by accident, the chance that at least one does is 1 − 0.95²⁰ = **64%**. Trying different settings of the same idea counts as well.
+
+So keep a list of everything you tried, ask for stronger evidence when the list is long, and prefer ideas with a reason behind them.
+
+## Relations between markets
+
+[Correlation](/foundations/asset-class-correlations/) measures how two return series move together. Some cautions for futures:
+
+- Use **returns**. Two rising price series look correlated even if they have nothing in common.
+- Use the **same closing time**. Contracts that settle at different hours seem less related than they are.
+- Correlations **change**, and in a crisis many rise at once. Four index futures are close to one position.
+- Correlation says nothing about **cause**, or about which market moves first.
+
+## Volatility targeting
+
+Because recent volatility helps to predict near-term volatility, many systematic traders scale positions to keep risk roughly steady.
+
+**Contracts = target daily risk ÷ (notional value × annual volatility ÷ √252)**
+
+<Example title="Keeping daily risk near $1,000 with MES (hypothetical)">
+  MES at 6,000 is worth $30,000 per contract.
+
+  | Recent annual volatility | Typical daily move per MES | Contracts |
+  | --- | --- | --- |
+  | 10% | $189 | 5 |
+  | 16% | $302 | 3 |
+  | 35% | $661 | 1 |
+
+  When volatility rises from 10% to 35%, the position shrinks from five contracts to one, with the same dollar risk.
+</Example>
+
+This does not raise returns by itself. It stops the most violent periods from deciding the result. It reacts after volatility has risen, so it cannot protect against a shock that arrives in a calm market.
+
+## What the research supports
+
+Studies of futures have found some regularities that held over long periods:
+
+- **Trend.** Markets that rose over the past year tended to keep rising for a while, and the reverse, across dozens of futures markets and in data going back more than a century.
+- **Carry.** Contracts that would earn a holder more if prices stood still, such as those in [backwardation](/futures/contango-and-backwardation/), tended to return more than those that would earn less, such as those in contango. The authors also note that such strategies did poorly around global recessions.
+
+Each worked **on average and over many markets**, with losing stretches that could last years. Once a pattern is well known, more people trade it, and its returns may shrink.
+
+## Starting small
+
+1. Use a spreadsheet or a free language such as Python.
+2. Begin with daily data for one market. Calculate returns, volatility and the largest losses.
+3. Repeat a published result before inventing your own. If you cannot reproduce it, find out why.
+4. Write down the question and the test **before** you look at the outcome.
+5. Report what failed.
+
+## Key points
+
+- A question that data can answer names the market, measure, timing and comparison.
+- Futures returns have more extreme days than a bell curve and calm and rough periods in clusters.
+- Volatility is easier to anticipate than direction, which makes it useful for sizing.
+- Strong evidence takes years: about 16 for a Sharpe ratio of 0.5.
+- Testing many ideas guarantees some false discoveries. Count every attempt.

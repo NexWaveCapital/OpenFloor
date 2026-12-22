@@ -1,0 +1,116 @@
+---
+title: Dow futures
+description: How the Dow's price weighting and divisor work, what a dollar move in one stock does to YM and MYM, and how Dow futures compare with S&P 500 futures.
+section: futures
+level: beginner
+minutes: 8
+published: 2026-12-22
+objectives:
+  - Explain price weighting and what the Dow divisor does.
+  - Work out how a move in one stock changes the Dow and a futures position.
+  - Price a trade in YM, MYM or NDOW.
+  - Decide when Dow futures are, and are not, a good stand-in for the wider market.
+keyTerms: [price-weighted-index, e-mini, micro-contract, tick-value, stock-split, notional-value]
+related: [futures/equity-index-futures, futures/s-and-p-500-futures, futures/micro-contracts, stocks/market-capitalization]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: Dow Jones Averages methodology
+    publisher: S&P Dow Jones Indices
+    url: https://www.spglobal.com/spdji/en/documents/methodologies/methodology-dj-averages.pdf
+  - title: The S&P 500 and The Dow
+    publisher: S&P Dow Jones Indices
+    url: https://www.spglobal.com/spdji/en/research-insights/index-literacy/the-sp-500-and-the-dow/
+  - title: "CBOT Rulebook, Chapter 27: E-mini Dow ($5) Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CBOT/III/27.pdf
+  - title: E-nano Equity Index futures FAQ
+    publisher: CME Group
+    url: https://www.cmegroup.com/articles/faqs/faq-e-nano-equity-index-futures.html
+---
+
+**Dow futures** follow the Dow Jones Industrial Average, one of the oldest U.S. stock indexes and the one most often quoted on television. It holds 30 companies and is calculated in an unusual way, which every trader of its futures should understand.
+
+## Thirty stocks, weighted by price
+
+A committee picks 30 large U.S. companies, all members of the S&P 500. It covers most industries except transportation and utilities, which have Dow averages of their own.
+
+Most indexes give larger companies more weight. The Dow is **price-weighted**: a company's influence depends on its share price alone. A company whose shares cost $600 counts ten times as much as one whose shares cost $60, even if the second company is far larger.
+
+The index is the sum of the 30 share prices divided by a number called the **divisor**. The divisor is adjusted whenever a company is replaced or splits its stock, so that the index does not jump for a reason unrelated to the market. Over the years it has fallen well below 1, which means that a $1 change in a single share price moves the index by several points.
+
+<Example title="What one stock does to the Dow (hypothetical divisor of 0.16)">
+  Every $1 change in any one of the 30 stocks moves the index by 1 ÷ 0.16 = **6.25 points**.
+
+  | Stock | Share price | A 2% move | Effect on the Dow |
+  | --- | --- | --- | --- |
+  | High-priced | $600 | $12.00 | 75 points |
+  | Low-priced | $60 | $1.20 | 7.5 points |
+
+  The same 2% change has ten times the effect in the high-priced stock.
+</Example>
+
+If a large part of a day's move in the Dow puzzles you, check the highest-priced stocks first. S&P Dow Jones Indices publishes the current divisor.
+
+## The contracts
+
+<ContractTable
+  symbols={['YM', 'MYM', 'NDOW']}
+  prices={{ YM: 44000, MYM: 44000, NDOW: 44000 }}
+  caption="Dow futures"
+/>
+
+Dow futures belong to the Chicago Board of Trade, part of CME Group. The E-mini Dow began trading on April 5, 2002. They follow the same quarterly cycle and cash settlement as the other U.S. index futures.
+
+The tick is **one full index point** in YM and MYM, and two points in NDOW. There are no quarters or tenths to deal with.
+
+## Big numbers, smaller percentages
+
+With the index in the tens of thousands, point moves sound dramatic. Convert them.
+
+<Example title="A trade in MYM (hypothetical prices)">
+  You sell 3 MYM at 44,120 with a stop at 44,220 and later buy them back at 43,940.
+
+  - Risk: 100 points × $0.50 × 3 = **$150**. As a percentage, 100 points is 0.23% of the index.
+  - Result: 44,120 − 43,940 = 180 points. 180 × $0.50 × 3 = **$270** before fees, or 1.8 times the amount risked.
+</Example>
+
+A headline that says "the Dow fell 400 points" describes a drop of 0.9% at this level. In 1987, a 508-point fall was 22.6%.
+
+## Dow or S&P 500?
+
+| Feature | Dow (YM) | S&P 500 (ES) |
+| --- | --- | --- |
+| Companies | 30 | About 500 |
+| Weighting | Share price | Float-adjusted market value |
+| Value of a 1% move, at the prices above | $2,200 | $3,000 at an index of 6,000 |
+| Typical volume and depth | Lower | Much higher |
+| Influence of one stock | Can be large if its price is high | Large only for the biggest companies |
+
+The two usually move in the same direction. They part when a few high-priced Dow members have news of their own, or when technology stocks lead, because the Dow holds fewer of them.
+
+Reasons traders give for choosing YM:
+
+- **Lower dollar swings per contract** than ES or NQ, on most days.
+- **Lower volatility.** The index has fewer fast-growing companies.
+- **Spread trades.** Some traders buy one index and sell another to trade the difference, as in [Spread trading](/futures/spread-trading/).
+
+Reasons to choose ES or MES instead:
+
+- **Deeper markets.** Orders fill with less slippage, above all overnight.
+- **Better match.** If you are hedging a broad U.S. portfolio, 500 companies are closer to it than 30.
+
+## Watch for company-specific days
+
+Because the index holds only 30 stocks, one company's news can account for most of a day's move. Before you trade the Dow, it helps to know:
+
+1. Which members report earnings that day.
+2. Which members have the highest share prices, and so the most influence.
+3. Whether a member is about to split its stock. A 4-for-1 split cuts that company's weight to about a quarter of what it was.
+
+## Key points
+
+- The Dow holds 30 companies weighted by share price, not by size.
+- A divisor turns the sum of prices into the index; each $1 move in any member is worth the same number of points.
+- YM is $5 a point, MYM $0.50 and NDOW $0.05.
+- Convert Dow points into percentages before judging how large a move is.
+- For broad hedging, the S&P 500 is usually a closer match and a deeper market.

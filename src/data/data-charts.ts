@@ -5,6 +5,7 @@
 import type { LineSeries } from '../lib/linechart';
 import { breakEvenWinRate, portfolioSpread, recoveryNeeded } from '../lib/risk';
 import { crossoverPosition, holdSignal } from '../lib/backtest';
+import { FUTURES_DATA_CHARTS } from './data-charts-futures';
 import { backtestA, bestInSample, GRID, OVERFIT_SEED, randomMarket, runningAverages, sameTrades, searchGrid } from './testing-examples';
 
 export interface DataChartSpec {
@@ -96,4 +97,5 @@ export const DATA_CHARTS: Record<string, () => DataChartSpec> = {
       note: SIMULATED,
     };
   },
+  ...FUTURES_DATA_CHARTS,
 };

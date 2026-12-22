@@ -1,0 +1,141 @@
+---
+title: Market profile strategies
+description: How to use the shape of the day in planning. Compares a trend day with a balanced day letter by letter, then applies one initial balance breakout rule to both.
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Recognize trend, balanced and double-distribution days from their time profile.
+  - Use the initial balance and early range extension to judge what kind of day is developing.
+  - Apply one breakout rule to a trend day and a balanced day and compare the results.
+  - Plan for the next session from single prints, tails and an unfinished high or low.
+keyTerms: [market-profile, tpo, initial-balance, range-extension, single-print, value-area, trend-day]
+related: [futures/market-profile, futures/initial-balance, strategies/opening-range-breakouts, futures/auction-market-theory]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Market Profile study reference
+    publisher: CQG
+    url: https://help.cqg.com/cqgic/25/Documents/marketprofilemp.htm
+  - title: "Trader's guide to futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/content/dam/cmegroup/education/files/a-traders-guide-to-futures.pdf
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+---
+
+[Market Profile](/futures/market-profile/) prints a letter at every price touched in each half hour. The shape that results says how the day was traded. Strategies built on it try to answer one question early: **is this a day to trade with the move or against it?**
+
+Both sessions below use letters A for 9:30 to 10:00, B for 10:00 to 10:30, and so on to M.
+
+## A trend day
+
+<TpoChart
+  id="mps-trend"
+  scenario="futures-trend-day-5m"
+  step={2}
+  digits={0}
+  title="Time profile of a trend day"
+  desc="A tall, narrow time profile from 6,002 to 6,038 in rows of two points. No price holds more than four letters. The first hour covers only the lowest rows. The widest rows are at 6,018 and 6,020, and single M prints mark the top."
+/>
+
+- The profile is **tall and thin**. No row has more than four letters, so the market never settled anywhere.
+- The [initial balance](/futures/initial-balance/) covered 6,002.00 to 6,009.75. That is 7.75 points of a 36-point day, or 22%.
+- Later letters appear higher and higher. The M period, the last half hour, set the high.
+- There are single letters at the bottom (A) and at the top (M). The day finished 1.25 points below its high.
+
+## A balanced day
+
+<TpoChart
+  id="mps-balanced"
+  scenario="balanced-5m"
+  step={2}
+  digits={0}
+  title="Time profile of a balanced day"
+  desc="A short, wide time profile from 5,194 to 5,210 in rows of two points. The rows at 5,202 and 5,204 hold ten letters each. The value area runs from 5,198 to 5,206, and only the ends have one or two letters."
+/>
+
+- The profile is **short and wide**, like a bell on its side. Two rows hold ten letters each.
+- The initial balance covered 5,195.75 to 5,206.00: 10.25 points of a 15.5-point day, or 66%.
+- Value ran from 5,198 to 5,206. Price visited both edges and returned.
+- Early and late letters are found in the same rows.
+
+A third common shape is the **double distribution**: two wide areas joined by a narrow neck. The market balanced, moved quickly to a new area, often after news, and balanced again.
+
+## Clues during the day
+
+You only have the finished shape at 4:00 p.m. By then it is of no use for that day. What is known earlier?
+
+| Clue | More typical of a trend day | More typical of a balanced day |
+| --- | --- | --- |
+| Initial balance | Narrow compared with recent days | Average or wide |
+| Range extension | On one side, and it holds | On neither side, or on both |
+| Pullbacks | Stay on one side of VWAP | Cross VWAP again and again |
+| Rows | Few letters each, value moves | Letters pile up in the middle |
+| Volume | Above normal, and it continues | Fades after the morning |
+
+In the trend example, only one five-minute bar all day closed below [VWAP](/futures/vwap-for-futures-traders/). In the balanced example, 33 of 78 did.
+
+None of these is certain by 10:30. Narrow opening hours happen on dull days as well.
+
+## One rule on both days
+
+A simple breakout rule for the initial balance:
+
+- **Entry:** a five-minute close outside the initial balance after 10:30. Trade in that direction at the next open.
+- **Stop:** the middle of the initial balance.
+- **Exit:** the session close, if the stop has not been hit.
+- **Limit:** at most two trades a day.
+
+<RuleTrades
+  rule="ib-break"
+  scenario="futures-trend-day-5m"
+  unit="time"
+  caption="Initial balance breakout on the trend day"
+/>
+
+<RuleTrades
+  rule="ib-break"
+  scenario="balanced-5m"
+  unit="time"
+  caption="Initial balance breakout on the balanced day"
+/>
+
+On the trend day, one trade made 26.25 points on 4.50 points of risk. On the balanced day, the rule bought just above the range, sold just below it, and lost both times.
+
+Neither result is a verdict on the rule. Together they show how such a method earns: **many small losses, paid for by a few large days**. A trader who gives up after a week of balanced days, or takes profit early on the trend day, removes what makes it work, if it works at all.
+
+## The opposite plan
+
+On balanced days, trading **back into** the range is the natural approach:
+
+- Sell when price fails above the initial balance and closes back inside. Buy when it fails below.
+- Stop beyond the extreme of the failed attempt.
+- Target the middle or the other side of value.
+
+On a trend day this plan sells a rising market over and over. That is its main danger, so it needs a rule for when to stop. One example: no further trades against the move after two losses, or once half an hour has closed beyond the initial balance.
+
+Nobody can run both plans at once. Decide what evidence puts you in one or the other, and accept that sometimes it will be wrong.
+
+## What to carry into the next day
+
+- **Previous value area.** An open inside it is usually taken as a sign of a quieter day. An open outside it raises the question of whether the new price will be accepted. [Volume profile strategies](/futures/volume-profile-strategies/) tests one answer.
+- **Single prints.** Prices with only one letter in the middle of a profile were crossed quickly. Many traders watch their edges for a reaction.
+- **Tails.** Several single letters at an extreme, made early in the day, show quick rejection.
+- **An extreme without a tail.** A high or low with two or more letters, like the ones in a slow market, is seen as unfinished, and some traders expect another visit.
+- **A close at the extreme.** The trend day ended with its high in the last period. There was no rejection, so the auction had not finished when the session closed.
+
+Each is a reason to prepare a plan. None is enough on its own for a trade at the open.
+
+<Callout type="note" title="Names on charts">
+  "Market Profile" is a registered trademark of the Chicago Board of Trade, now part of CME Group. Other platforms call the same kind of chart a TPO chart or time profile.
+</Callout>
+
+## Key points
+
+- Trend days leave tall, thin profiles; balanced days leave short, wide ones.
+- The initial balance as a share of a normal day's range is an early clue, not proof.
+- A breakout rule and a fade rule are right on different days. Their losses come on the other kind.
+- Methods that depend on a few large days need every one of those days, and many small losses in between.
+- Use tails, single prints and value as starting points for the next day's plan.

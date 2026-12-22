@@ -4,6 +4,7 @@
  * invented and do not depict any real instrument.
  */
 import { clockLabels, simulateBars, type Bar, type PathSpec } from '../lib/marketdata';
+import { FUTURES_SCENARIOS } from './chart-scenarios-futures';
 
 type Scenario = { spec: PathSpec } | { bars: Bar[] } | { derive: () => Bar[] };
 
@@ -511,6 +512,9 @@ export const SCENARIOS: Record<string, Scenario> = {
       labels: clockLabels(9 * 60 + 30, 5, 12),
     },
   },
+
+  // Sessions for the advanced futures lessons.
+  ...FUTURES_SCENARIOS,
 };
 
 const cache = new Map<string, Bar[]>();

@@ -23,12 +23,17 @@ const list = curves.map((k) => {
 });
 const months = list[0]!.months;
 if (list.some((c) => c.months.join() !== months.join())) throw new Error(`${id}: curves must share the same months`);
-const series = list.map((c) => ({ label: `${c.label} (${curveShape(c.prices)})`, points: c.prices.map((p, i) => [i, p] as [number, number]) }));
+/** The curve's shape in brackets; a curve that rises and falls has no single name, so it gets none. */
+const shape = (prices: number[]) => (curveShape(prices) === 'mixed' ? '' : ` (${curveShape(prices)})`);
+const series = list.map((c) => ({ label: `${c.label}${shape(c.prices)}`, points: c.prices.map((p, i) => [i, p] as [number, number]) }));
 const desc =
   `Futures prices by contract month, ${list[0]!.unit}. ` +
-  list.map((c) => `${c.label}, ${curveShape(c.prices)}: ${c.months.map((m, i) => `${m} ${c.prices[i]!.toFixed(2)}`).join(', ')}.`).join(' ') +
+  list.map((c) => `${c.label}${shape(c.prices)}: ${c.months.map((m, i) => `${m} ${c.prices[i]!.toFixed(2)}`).join(', ')}.`).join(' ') +
   ' Hypothetical prices.';
-const opts = { title, desc, includeZero: false, xLabel: 'Contract month', xFormat: (n: number) => months[Math.round(n)] ?? '', yFormat: (n: number) => `$${n.toFixed(n % 1 === 0 ? 0 : 1)}` };
+// Grain curves are quoted in cents; everything else here is in dollars.
+const dollar = list[0]!.unit.startsWith('$') ? '$' : '';
+const yFormat = (n: number) => dollar + n.toFixed(n % 1 === 0 ? 0 : 1);
+const opts = { title, desc, includeZero: false, xLabel: 'Contract month', xFormat: (n: number) => months[Math.round(n)] ?? '', yFormat };
 const svg = lineSvg(series, { ...opts, id });
 const svgSm = lineSvg(series, { ...opts, id: `${id}-sm`, width: 400, height: 300 });
 ---

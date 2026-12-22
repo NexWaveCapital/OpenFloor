@@ -1,0 +1,133 @@
+---
+title: Scalping
+description: What scalping futures involves, how fees and slippage raise the win rate a small target needs, what a year of it costs, and what research says about people who trade all day.
+section: futures
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Define scalping and explain how it differs from other day trading.
+  - Calculate the win rate needed for a given target, stop and cost.
+  - Work out what a high number of trades costs per day and per month.
+  - Compare the conditions a person trades in with those of a professional scalping firm.
+keyTerms: [scalping, slippage, spread, queue-position, day-trading-margin, expectancy]
+related: [futures/day-trading-futures, futures/order-flow-analysis, risk-management/slippage-and-liquidity-risk, psychology/overtrading]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+sources:
+  - title: Day trading for a living?
+    publisher: Chague, De-Losso and Giovannetti (University of São Paulo)
+    url: https://econpapers.repec.org/paper/spawpaper/2019wpecon47.htm
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: Futures order types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+---
+
+**Scalping** is trading for very small gains, often a few ticks, many times a day. Positions last from seconds to a few minutes. In futures it became known through floor traders, who bought at the bid and sold at the offer hundreds of times a day.
+
+It appeals to beginners because each trade is short and seems controlled. The arithmetic is less friendly than it looks. This lesson is mostly about that arithmetic.
+
+## Costs do not shrink with the target
+
+A trade costs about the same whether it aims for 4 ticks or 100. The smaller the target, the larger the share that goes to costs.
+
+Assume hypothetical fees per round trip of **$4.50 on ES** and **$1.30 on MES**, including commission, exchange and clearing fees. Yours will differ. Measured in ticks:
+
+| Cost per round trip | ES | MES |
+| --- | --- | --- |
+| Fees only | $4.50 = 0.36 ticks | $1.30 = 1.04 ticks |
+| Fees plus one tick of slippage | $17.00 = 1.36 ticks | $2.55 = 2.04 ticks |
+
+One tick of slippage is what you pay by entering or leaving once with a market order across a one-tick [spread](/foundations/bid-ask-spread-and-liquidity/). Two market orders cost more.
+
+In dollars, micros are cheap. In ticks, they cost more, because fees do not fall to a tenth. That matters most when the target is a few ticks.
+
+## The win rate you need
+
+With a target and stop of the same size, a trader without costs breaks even at 50%. With costs, the requirement rises:
+
+**Win rate needed = (stop + cost) ÷ (target + stop)**, all in ticks.
+
+<DataChart
+  id="scalp-win-rate"
+  name="scalp-win-rate"
+  title="Break-even win rate when target and stop are equal"
+  desc="Lines of the win rate needed to break even for targets of 3 to 24 ticks. With a 4-tick target and stop, ES with fees only needs 54.5 percent, ES with one tick of slippage 67 percent and MES with one tick of slippage 75.5 percent. With 20 ticks the figures are 50.9, 53.4 and 55.1 percent."
+/>
+
+| Target and stop | ES, fees only | ES, fees plus one tick | MES, fees plus one tick |
+| --- | --- | --- | --- |
+| 4 ticks | 54.5% | 67.0% | 75.5% |
+| 8 ticks | 52.3% | 58.5% | 62.8% |
+| 20 ticks | 50.9% | 53.4% | 55.1% |
+
+At 4 ticks on MES, you must win more than three trades in four just to lose nothing. That is not a target a small improvement in reading charts will reach.
+
+<Example title="Checking one figure">
+  MES, 4-tick target, 4-tick stop, cost 2.04 ticks.
+
+  - Win: 4 − 2.04 = +1.96 ticks. Loss: 4 + 2.04 = −6.04 ticks.
+  - Break-even: 6.04 ÷ (1.96 + 6.04) = **75.5%**.
+</Example>
+
+A common answer is to use a wide stop with a small target, so that more trades win. The rate you need rises as well: with a 4-tick target and a 12-tick stop on ES, it is (12 + 1.36) ÷ 16 = 83.5%. Such records look excellent until one or two losses take back weeks of gains.
+
+## What activity costs
+
+<Example title="Twenty round trips a day (hypothetical fees)">
+  One ES contract, 20 round trips a day, $4.50 in fees and one tick of slippage each time.
+
+  - Per trade: $4.50 + $12.50 = $17.00.
+  - Per day: 20 × $17.00 = **$340**.
+  - Per month of 20 trading days: **$6,800**.
+
+  The strategy has to make that much before it earns the first dollar.
+</Example>
+
+Every trader should know this figure for their own account. Platform statements often show gross profit first.
+
+## Earning the spread instead of paying it
+
+The way around slippage is to enter and leave with limit orders. That is what the floor traders did, and it is what market-making firms do now. The difficulty is the **queue**.
+
+Orders at the same price are generally filled in order of arrival. If you join a bid behind 400 contracts:
+
+- When price touches your bid and bounces, you are often **not** filled, because the 400 ahead of you took the trades.
+- When price falls through your bid, you are **always** filled.
+
+So the trades you get are worse than the trades you wanted. This is called **adverse selection**. A backtest that assumes a fill whenever price touches a limit order leaves it out completely.
+
+## Who you compete with
+
+At a horizon of seconds, most of the volume comes from firms with computers next to the exchange's matching engine, lower fees, and models that adjust quotes in microseconds. A person looking at a screen sees each change after it has been acted upon.
+
+People can still make decisions that machines find hard. Those decisions tend to involve context and longer horizons, where a few ticks of cost matter less. That is an argument for fewer trades with larger targets.
+
+## What research shows
+
+Three researchers followed everyone who started day trading equity index futures in Brazil between 2013 and 2015. Of those who persisted for at least 300 days, **97% lost money**. Only 0.4% earned more than a bank teller. The authors found no evidence that the traders improved with experience.
+
+That covers day trading in one country, not scalping in particular. It does show the size of the problem for people who trade very often. Those who persisted for 300 days were, if anything, the committed ones.
+
+## If you want to try
+
+- **Use a simulator that models the queue**, or assume that a limit order fills only when price trades **through** it.
+- **Record every trade net of costs**, in ticks, and calculate the win rate you needed.
+- **Set limits per day** for both losses and number of trades. [Overtrading](/psychology/overtrading/) is the usual way for scalping to go wrong.
+- **Avoid thin hours and scheduled reports**, when the spread widens.
+- **Judge it after several hundred trades.** With small targets, results are noisy, and a good week means little.
+- **Compare with a slower version** of the same idea. If holding for 20 ticks produces a better net result than holding for 6, there is no reason to scalp.
+
+<Callout type="warn" title="Speed adds pressure">
+  Dozens of quick decisions with real money tire anyone. Mistakes such as skipping a stop, doubling a losing position or entering the wrong size are more likely late in a session. One of them can cost more than a day of careful work earned.
+</Callout>
+
+## Key points
+
+- Scalping aims for a few ticks, so fees and slippage are a large part of every trade.
+- The break-even win rate rises quickly as the target shrinks: 75.5% for a 4-tick target and stop on MES in the example.
+- Twenty ES round trips a day can cost $340 before any profit.
+- Limit orders avoid the spread but fill most reliably when the trade is going wrong.
+- Evidence from frequent futures traders is discouraging. Compare any scalping plan with a slower one, after costs.

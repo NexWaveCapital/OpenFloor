@@ -16,6 +16,7 @@ import FootprintChart from '../../components/diagrams/FootprintChart.astro';
 import ForwardCurve from '../../components/diagrams/ForwardCurve.astro';
 import DataChart from '../../components/diagrams/DataChart.astro';
 import RuleTrades from '../../components/diagrams/RuleTrades.astro';
+import ContractTable from '../../components/diagrams/ContractTable.astro';
 import Callout from '../../components/ui/Callout.astro';
 import Example from '../../components/ui/Example.astro';
 import Icon from '../../components/ui/Icon.astro';
@@ -119,7 +120,7 @@ const jsonLd = {
         </section>
 
         <div class="prose">
-          <Content components={{ Callout, Example, PayoffChart, StrategySummary, DecayChart, HorizonChart, CandleChart, TpoChart, CandleAnatomy, FinancialStatement, DomLadder, TimeAndSales, FootprintChart, ForwardCurve, DataChart, RuleTrades }} />
+          <Content components={{ Callout, Example, PayoffChart, StrategySummary, DecayChart, HorizonChart, CandleChart, TpoChart, CandleAnatomy, FinancialStatement, DomLadder, TimeAndSales, FootprintChart, ForwardCurve, DataChart, RuleTrades, ContractTable }} />
         </div>
 
         <LessonQuiz lessonId={lesson.id} />

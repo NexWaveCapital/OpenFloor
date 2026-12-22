@@ -1,0 +1,117 @@
+---
+/**
+ * Contract facts for a list of futures symbols, read from src/data/futures-contracts.ts so that a
+ * lesson and the reference table can never disagree. Pass `prices` to add what one contract would
+ * be worth at a hypothetical price.
+ */
+import { contract, contractsChecked, formatTick, notional, tickValue } from '../../data/futures-contracts';
+
+interface Props {
+  symbols: string[];
+  caption: string;
+  /** Hypothetical price for each symbol; adds a contract value column. */
+  prices?: Record<string, number>;
+  /** Hide how the contract settles when every row is the same and the text says so. */
+  settlement?: boolean;
+}
+const { symbols, caption, prices, settlement = true } = Astro.props;
+const rows = symbols.map(contract);
+const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 4 })}`;
+const price = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 7 });
+const value = (symbol: string) => {
+  const p = prices?.[symbol];
+  if (p == null) throw new Error(`ContractTable: no price given for ${symbol}`);
+  return { at: price(p), worth: usd(notional(symbol, p)) };
+};
+const checked = new Date(`${contractsChecked}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+
+<figure class="contracts">
+  <div class="scroll" tabindex="0" role="region" aria-label={caption}>
+    <table>
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Symbol</th>
+          <th scope="col">Contract</th>
+          <th scope="col">Size</th>
+          <th scope="col" class="r">Tick</th>
+          <th scope="col" class="r">Tick value</th>
+          {settlement && <th scope="col">Settles by</th>}
+          {prices && <th scope="col" class="r">One contract</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((c) => (
+            <tr>
+              <th scope="row">{c.symbol}</th>
+              <td class="wrap">{c.name}</td>
+              <td>{c.size}</td>
+              <td class="r">{c.tickText ?? formatTick(c)}</td>
+              <td class="r">{usd(tickValue(c))}</td>
+              {settlement && <td>{c.settles === 'cash' ? 'Cash' : 'Delivery'}</td>}
+              {prices && (
+                <td class="r">
+                  {value(c.symbol).worth} <span class="at">at {value(c.symbol).at}</span>
+                </td>
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <figcaption>
+    {prices && 'Prices are hypothetical. '}Contract terms checked against CME Group on {checked}. Exchanges change them from time to
+    time, so confirm before trading.
+  </figcaption>
+</figure>
+
+<style>
+  .contracts {
+    margin-inline: 0;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  .scroll:focus-visible {
+    outline: 2px solid var(--focus, var(--brand));
+    outline-offset: 2px;
+  }
+  table {
+    width: 100%;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    font-weight: 650;
+    padding-bottom: var(--s-2);
+  }
+  th,
+  td {
+    white-space: nowrap;
+  }
+  .wrap {
+    white-space: normal;
+    min-width: 8rem;
+  }
+  tbody th {
+    font-weight: 600;
+    text-align: left;
+  }
+  .r {
+    text-align: right;
+  }
+  .at {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  figcaption {
+    margin-top: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+</style>

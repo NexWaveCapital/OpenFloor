@@ -1,5 +1,5 @@
 ---
-import { contractsChecked, futuresContracts, tickValue } from '../../data/futures-contracts';
+import { contractsChecked, formatTick, futuresContracts, tickValue } from '../../data/futures-contracts';
 import { tools } from '../../data/tools';
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import { formatDate } from '../../lib/content';
@@ -102,7 +102,7 @@ const groups = [...new Set(futuresContracts.map((c) => c.group))];
           </p>
         </div>
       </div>
-      <div class="table-wrap" data-pagefind-ignore>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Contract specifications" data-pagefind-ignore>
         <table class="table">
           <thead>
             <tr>
@@ -117,8 +117,8 @@ const groups = [...new Set(futuresContracts.map((c) => c.group))];
                   <td>{c.name}</td>
                   <td>{c.unit}</td>
                   <td class="r">${c.pointValue.toLocaleString('en-US')}</td>
-                  <td class="r">{+c.tickSize.toFixed(6)}</td>
-                  <td class="r">${tickValue(c).toLocaleString('en-US', { maximumFractionDigits: 3 })}</td>
+                  <td class="r">{c.tickText ?? formatTick(c)}</td>
+                  <td class="r">${tickValue(c).toLocaleString('en-US', { maximumFractionDigits: 4 })}</td>
                 </tr>
               ))
             }
@@ -152,7 +152,9 @@ const groups = [...new Set(futuresContracts.map((c) => c.group))];
   function update() {
     const c = futuresContracts.find((x) => x.symbol === el('contract').value) ?? futuresContracts[0]!;
     const tv = tickValue(c);
-    spec.textContent = `Point value $${fmt(c.pointValue)} · tick ${fmt(c.tickSize, 6)} = $${fmt(tv, 3)} · quoted in ${c.unit}`;
+    // Prices show 4 decimals, or 7 for contracts with a finer tick, such as the yen.
+    const pd = c.tickSize < 0.0001 ? 7 : 4;
+    spec.textContent = `Point value $${fmt(c.pointValue)} · tick ${fmt(c.tickSize, 8)} = $${fmt(tv, 4)} · quoted in ${c.unit}`;
     const qty = Number(el('qty').value);
     const entry = Number(el('entry').value);
     const exit = Number(el('exit').value);
@@ -184,18 +186,18 @@ const groups = [...new Set(futuresContracts.map((c) => c.group))];
     };
     setSigned('total', signed(total), total);
     setSigned('per', signed(per), per);
-    out('points').textContent = `${fmt(points)} point${Math.abs(points) === 1 ? '' : 's'}`;
+    out('points').textContent = `${fmt(points, pd)} point${Math.abs(points) === 1 ? '' : 's'}`;
     out('ticks').textContent = `${fmt(ticks, 2)} ticks`;
-    out('tick').textContent = `$${fmt(tv, 3)}`;
+    out('tick').textContent = `$${fmt(tv, 4)}`;
     out('point').textContent = `$${fmt(c.pointValue)} per point`;
     out('notional').textContent = money(Math.round(notional * qty));
-    out('notionalNote').textContent = `${qty} contract${qty === 1 ? '' : 's'} at ${fmt(entry)} (${money(Math.round(notional))} each)`;
-    out('explain').textContent = `(${fmt(exit)} − ${fmt(entry)})${dir < 0 ? ' × −1 for a short' : ''} = ${fmt(points)} points. ${fmt(points)} × $${fmt(c.pointValue)} = ${signed(per)} per contract, × ${qty} = ${signed(total)}.`;
+    out('notionalNote').textContent = `${qty} contract${qty === 1 ? '' : 's'} at ${fmt(entry, pd)} (${money(Math.round(notional))} each)`;
+    out('explain').textContent = `(${fmt(exit, pd)} − ${fmt(entry, pd)})${dir < 0 ? ' × −1 for a short' : ''} = ${fmt(points, pd)} points. ${fmt(points, pd)} × $${fmt(c.pointValue)} = ${signed(per)} per contract, × ${qty} = ${signed(total)}.`;
 
     const warn = out('warn');
     const offGrid = Math.abs(ticks - Math.round(ticks)) > 1e-6;
     warn.hidden = !offGrid;
-    warn.textContent = offGrid ? `Note: ${c.symbol} trades in steps of ${fmt(c.tickSize, 6)}, so this move is not a whole number of ticks.` : '';
+    warn.textContent = offGrid ? `Note: ${c.symbol} trades in steps of ${fmt(c.tickSize, 8)}, so this move is not a whole number of ticks.` : '';
   }
 
   try {

@@ -1,0 +1,148 @@
+---
+title: Swing trading futures
+description: How to hold futures for days or weeks. Covers overnight margin, gaps, contract choice and rolling, with a pullback rule applied to 140 simulated days and sized in micro contracts.
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Explain what changes when a futures position is held overnight.
+  - Size a swing trade from daily volatility and check it against a gap.
+  - Follow a pullback rule through a losing and an open winning trade, including the trailing stop.
+  - Plan for the contract roll and for scheduled events during a holding period.
+keyTerms: [swing-trading, average-true-range, trailing-stop, gap, rollover, initial-margin, maintenance-margin]
+related: [strategies/pullback-trading, strategies/trend-following, risk-management/gap-and-overnight-risk, futures/contract-rollover]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+sources:
+  - title: Time series momentum
+    publisher: Moskowitz, Ooi and Pedersen (AQR)
+    url: https://www.aqr.com/Insights/Research/Journal-Article/Time-Series-Momentum
+  - title: Equity index roll dates
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/rolldates.html
+  - title: Equity index price limits, frequently asked questions
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/us-based-equity-index-futures-price-limits-faq.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A **swing trade** lasts from a few days to several weeks. Futures suit it in some ways: they trade nearly around the clock, they cost little to hold, and there are many unrelated markets to choose from. They also mark every loss to market each day, and they expire.
+
+## What changes overnight
+
+- **Full margin.** Day-trading margin ends at the broker's cut-off. You need the overnight initial margin, and a [maintenance margin](/futures/initial-and-maintenance-margin/) call can come at any time.
+- **Daily cash flow.** Losses leave your account every day through [mark-to-market](/futures/mark-to-market/), even if the trade later works.
+- **Gaps.** Index futures pause for an hour each weekday and from Friday afternoon to Sunday evening. News during those breaks moves the opening price past your stop.
+- **Stops work at night.** A stop order that is active around the clock can be hit in thin trading at 3:00 a.m. One that is active only in regular hours cannot protect you at night. Choose deliberately.
+
+## Choosing the contract
+
+| Question | Why it matters |
+| --- | --- |
+| Is one contract small enough? | A daily chart stop can be 80 points or more on the S&P 500 |
+| Which month has the volume? | Spreads and slippage are lowest there |
+| When does it expire, or when is first notice day? | You may need to roll before the trade ends |
+| How does it move with my other positions? | Two index futures are close to one larger bet |
+
+[Micro contracts](/futures/micro-contracts/) make swing trading possible for smaller accounts, because daily stops are wide.
+
+## A rule on a daily chart
+
+<CandleChart
+  id="swing-daily"
+  scenario="futures-daily"
+  indicators={['ema:20', 'sma:50']}
+  digits={0}
+  markers={[{ i: 67, label: 'Buy', at: 'low' }, { i: 79, label: 'Stopped', at: 'low' }, { i: 83, label: 'Buy', at: 'low' }]}
+  xTitle="Trading days"
+  title="Pullbacks in a rising market"
+  desc="One hundred and forty daily candles of a simulated index future between about 5,590 and 6,123, with a 20-day exponential and a 50-day simple moving average. A purchase on day 68 at 5,863 is stopped out on day 80 at 5,780.25. A second purchase on day 84 at 5,851 is still open at the end of the chart at 6,101.50."
+/>
+
+The rule buys a pullback in an uptrend:
+
+- **Trend:** the 20-day average is above the 50-day average.
+- **Pullback:** within the last three days, price touched the 20-day average.
+- **Entry:** a close above the previous day's high. Buy at the next open.
+- **Stop:** two times the 14-day [average true range](/technical-analysis/volatility-indicators/) (ATR) below the signal's close.
+- **Exit:** trail the stop three ATR below the highest close. Never lower it.
+
+<RuleTrades
+  rule="futures-swing"
+  scenario="futures-daily"
+  caption="Every trade the rule makes in 140 days"
+/>
+
+**The first trade lost.** The signal came on day 67 with a close of 5,861.25 and an ATR of 43 points, so the stop was 5,775.25. The market fell for two weeks. By then the trailing stop had risen a little, and the trade ended at 5,780.25.
+
+**The second was entered lower**, four days later, at 5,851. That takes discipline after a loss. It was still open on day 140, up 250.5 points, or $1,252.50 per MES.
+
+Two trades in 140 days are far too few to judge the rule. They do show that swing trading involves long waits.
+
+## Sizing with the ATR
+
+<Example title="First trade, account of $40,000 (hypothetical)">
+  - Stop distance: 5,863 − 5,775.25 = 87.75 points.
+  - Per MES: 87.75 × $5 = $438.75. Per ES: $4,387.50.
+  - Risk of 1% = $400. That is less than one MES needs.
+
+  Options: risk $438.75 (1.1%), skip the trade, or choose a smaller contract if one is available with enough volume. Tightening the stop to fit the budget changes the trade into a different one, with a much higher chance of being stopped out by ordinary movement.
+</Example>
+
+A daily range of 43 points, about 0.7% of price, is normal here. A stop inside that range is hit by noise.
+
+## Allow for the gap
+
+A stop sets the plan. It cannot guarantee the price.
+
+<Example title="A gap through the stop">
+  You hold 2 MES from 5,851.00 with the stop at 5,765.25. Planned loss: 85.75 × $5 × 2 = $857.50.
+
+  Bad news breaks on Sunday, and the market opens at 5,690.00. The stop fills near there: 161.00 × $5 × 2 = **$1,610**, almost twice the plan.
+</Example>
+
+[Gap and overnight risk](/risk-management/gap-and-overnight-risk/) covers this in detail. Before each weekend and each major report, ask what a move of three or four times the ATR would do to the account. If the answer is unacceptable, reduce the position while the market is open. Stock index futures also have [price limits](/futures/s-and-p-500-futures/), and a market stopped at its limit may not let you out at all.
+
+## Rolling a swing trade
+
+If the contract nears expiration, you close the old month and open the next. The gap between the two months is not a gain or a loss, but your levels must move with it.
+
+<Example title="Moving the stop at the roll (hypothetical prices)">
+  Old month 6,040.00, new month 6,085.00. Your stop was at 5,960.00.
+
+  New stop: 5,960.00 + 45.00 = **6,005.00**. The distance to the market is 80 points on both contracts.
+</Example>
+
+Use a calendar spread order where your broker offers one, so that both sides fill together. [Contract rollover](/futures/contract-rollover/) has the details. In commodities, first notice day may come before expiration, so check the calendar when you open the trade.
+
+## Is there evidence for trends?
+
+A well-known study by Moskowitz, Ooi and Pedersen looked at 58 futures and forward contracts over more than 25 years. It found that a market's own return over the past 12 months tended to continue for the following months, across stock indexes, currencies, commodities and bonds.
+
+Read it with care:
+
+- The result comes from holding **many markets at once**, sized by volatility. Single markets had long bad periods.
+- The horizon is months, not the days of a typical swing trade.
+- Trend-following funds have since gone through several weak years at a time.
+
+It supports the idea that trends exist in futures. It does not support any particular rule on any one chart, including the one above.
+
+## A weekly routine
+
+1. **Weekend:** review the daily and weekly charts, roll dates and the economic calendar.
+2. **Each evening:** check signals after the close. Place or adjust orders for the next session.
+3. **Each open position:** new stop, distance in dollars, margin left in the account.
+4. **Correlation:** add up what you would lose if all positions went wrong on the same day.
+5. **Once a month:** compare results with the plan, in R.
+
+That takes less than half an hour a day, which is the main advantage over day trading.
+
+## Key points
+
+- Overnight positions need full margin, settle in cash every day and can gap past a stop.
+- Size from the daily ATR. Often that means micro contracts, or no trade.
+- Trail stops by a fixed rule and expect to be stopped out before some good moves.
+- Shift stops and targets by the spread between months when you roll.
+- Research supports trends across many markets over months. That is not the same as support for one rule on one market.

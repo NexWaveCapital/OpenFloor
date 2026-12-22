@@ -1,0 +1,141 @@
+---
+title: Day trading futures
+description: How a futures day trade is planned, sized and closed, what intraday margin really allows, and one rule followed through ten simulated sessions to show how uneven results are.
+section: futures
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - Prepare a session plan with levels, scheduled events, risk limits and a stopping time.
+  - Size a day trade from the stop distance and not from the margin available.
+  - Read a series of results in R and see how much depends on a few trades.
+  - Describe what studies found about the results of people who trade futures.
+keyTerms: [day-trading, day-trading-margin, position-sizing, r-multiple, opening-range, vwap, risk-per-trade]
+related: [futures/scalping, futures/swing-trading-futures, risk-management/daily-loss-limits, psychology/pre-market-routines]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+sources:
+  - title: Day trading for a living?
+    publisher: Chague, De-Losso and Giovannetti (University of São Paulo)
+    url: https://econpapers.repec.org/paper/spawpaper/2019wpecon47.htm
+  - title: Retail Traders in Futures Markets
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/sites/default/files/2024-02/Retail_Traders_Futures_V2_website_ada.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+  - title: Trading hours
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading-hours.html
+---
+
+**Day trading** futures means closing every position before the session ends. The general advantages and drawbacks are covered in [Day trading and swing trading](/stocks/day-trading-and-swing-trading/). This lesson covers what is particular to futures: small margin, long hours, large contracts and a daily routine built around them.
+
+## What attracts people, and the catch
+
+| Feature | The attraction | The catch |
+| --- | --- | --- |
+| Intraday margin | A broker may ask for a small sum per contract | The contract is as large as ever, and losses are too |
+| Long hours | You can trade before or after work | Liquidity is thin at night, and tiredness is a cost |
+| No stock day-trading margin rules | Futures accounts follow different rules | Nothing stops you from trading too much |
+| Micro contracts | One tick can be $1.25 or $0.50 | Fees are higher relative to the contract |
+| Long and short are equally easy | No shares to borrow | Two ways to be wrong in a sideways market |
+
+**Day-trading margin** is set by the broker. It is usually lower than the exchange's margin and applies only until a cut-off time before the close. If you still hold the position then, the full margin applies, and the broker may close it for you.
+
+<Example title="Why margin is no guide to size (hypothetical)">
+  A broker asks $50 per MES during the day. An account with $5,000 could open 100 contracts.
+
+  100 MES at 6,000 are worth $3,000,000. A move of **10 points**, one sixth of 1%, is $5,000: the whole account.
+
+  With a risk of 1%, or $50, and a 6-point stop ($30 per contract), the right size is **one contract**.
+</Example>
+
+## Before the session
+
+A plan written before 9:30 a.m. Eastern takes about fifteen minutes:
+
+1. **Calendar.** Which reports are due, and when? Decide in advance to be flat, or not to open anything new, around them.
+2. **Contract.** Am I in the month with the volume? Is a [roll](/futures/contract-rollover/) near?
+3. **Levels.** Previous high, low, settlement and value area, and the overnight range.
+4. **Context.** Balance or trend? Did the market open inside or outside yesterday's value?
+5. **Scenarios.** Two or three "if this, then that" sentences, each with a stop.
+6. **Limits.** Risk per trade, maximum loss for the day, maximum number of trades, and the time to stop.
+
+A typical [daily limit](/risk-management/daily-loss-limits/) is two or three times the risk per trade. When it is reached, the day is over. The limit protects you most on the days when you least want to follow it.
+
+## Through the day
+
+The day has a rhythm in U.S. index futures, shown in [Volume in futures](/futures/volume-in-futures/):
+
+- **9:30 to 10:30.** Highest volume and fastest moves. Good opportunities and quick losses. New traders do well to watch the first 15 to 30 minutes.
+- **10:30 to 12:00.** The direction of the day, if there is one, often becomes clearer.
+- **12:00 to 14:00.** Quiet. Breakouts have less behind them.
+- **14:00 to 16:00.** Activity returns, with heavy trading into the 4:00 close.
+
+Be flat before your broker's cut-off, and do not turn a losing day trade into an overnight position. The reason for the trade, the margin and the risk were all based on one session.
+
+## One rule over ten sessions
+
+[Market profile strategies](/futures/market-profile-strategies/) introduced a rule for trading breaks of the [initial balance](/futures/initial-balance/). Here it is applied, without changes, to ten simulated sessions used in the futures lessons.
+
+| Session | Trades | Result |
+| --- | --- | --- |
+| Trend day | 1 | +5.83R |
+| Balanced day | 2 | −1.00R, −1.00R |
+| Range extension day | 1 | +1.67R |
+| Failed breakout day | 2 | −1.00R, +1.00R |
+| Breakout that held | 1 | +8.90R |
+| Three pushes and reversal | 1 | −1.00R |
+| Absorption at the low | 1 | −1.00R |
+| Afternoon reversal | 1 | −1.00R |
+| Late recovery | 1 | −1.00R |
+| Slow rise | 1 | +2.71R |
+
+Five of twelve trades won, for a total of **+13.11R** before costs. Now remove the two best days. The remaining ten trades lose **1.62R**.
+
+<Callout type="warn" title="Do not read this as evidence that the rule works">
+  These sessions were written to illustrate particular patterns in other lessons. They were not drawn from a market, and strong trends are over-represented. The table is here to show the **shape** of such results: most trades lose, and nearly all the profit comes from a few.
+</Callout>
+
+That shape has practical consequences:
+
+- Missing one good day, because of a holiday, a late start or fear after three losses, can turn a gain into a loss.
+- Taking profit early on a big day does the same.
+- A run of four or five losses is normal and says nothing by itself.
+- Ten days are far too few to judge a method. Several hundred trades are a better start.
+
+## Sizing with a stop in points
+
+**Contracts = dollar risk ÷ (stop in points × point value)**, rounded down.
+
+<Example title="Account of $15,000, risking 0.5% (hypothetical)">
+  Dollar risk: $75. The trade is long at 6,010.50 with a stop at 6,006.00: 4.50 points.
+
+  - MES: 4.50 × $5 = $22.50 per contract. 75 ÷ 22.50 = 3.3, so **3 contracts**, risking $67.50.
+  - ES: 4.50 × $50 = $225 per contract. Not possible within the limit.
+
+  Add costs. At $2.55 per MES round trip, three contracts cost $7.65, about 0.11R per trade.
+</Example>
+
+## What the evidence says
+
+- A study of everyone who began day trading equity index futures in Brazil from 2013 to 2015 found that **97% of those who persisted for at least 300 days lost money**. Only 0.4% earned more than a bank teller's pay.
+- A CFTC staff study of 36,538 U.S. retail futures accounts found that the median trader had an estimated loss of about $100 to $200 and appeared in the data for only a handful of trades. It used overnight positions, so it does not measure day trading as such.
+
+These are averages over many people and methods. They say that losing is the normal outcome, that it does not require bad luck, and that a new trader should expect to be on the usual side until a long record shows otherwise.
+
+## Sensible first steps
+
+- Trade in a simulator with a written plan for at least two or three months.
+- Move to one micro contract. Size up only after a defined number of trades with a positive net result.
+- Keep a record with the plan, a screenshot, the result in R, and whether you followed your rules.
+- Use money you can lose entirely without changing how you live.
+- Review once a week. Do not change rules during the session.
+
+## Key points
+
+- Low intraday margin allows positions that a small move can wipe out. Size from the stop.
+- Write levels, scenarios and limits before the open, and stop when a limit is reached.
+- Results are uneven: a few days usually decide the total.
+- Studies find that most people who day trade futures for a long time lose money.
+- Start in simulation, continue with one micro contract, and judge the method over hundreds of trades.

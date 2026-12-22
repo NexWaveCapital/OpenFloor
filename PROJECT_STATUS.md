@@ -1,6 +1,13 @@
 # Project status
 
-Last updated: 2026-12-22 · Phase 5 complete; Phase 6 (advanced tracks) in progress · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-22 · Phases 1 to 5 released to Production; Phase 6 (advanced tracks): futures complete, stocks and options next · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 2 (2026-12-22)
+
+Phase 5, approved by the product owner on 2026-12-22, moved from `develop` (9f2be7c) to `main` by pull
+request 2 (a2b4109): 44 lessons, quizzes on all 201 lessons, three practice tools and the progress file.
+After the deployment every page of `https://openfloor.nexwavecapital.net` loaded, and the quiz, the drawdown
+simulator and search were tried on the live site.
 
 ## Production release 1 (2026-12-21)
 
@@ -17,6 +24,57 @@ request.
 
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
+
+## Milestone report: Phase 6a, futures instruments and advanced futures (complete 2026-12-22)
+
+### 1. What was completed
+
+- **33 new lessons**, which complete the Futures Trading section (70 of 70 topics); 234 of 259 topics are live.
+  - **Futures Instruments: 13 of 13.** Equity index futures, E-mini and micro contracts, the four U.S. index
+    contracts, Treasury, currency, energy, agricultural, metals and cryptocurrency futures.
+  - **Futures Advanced: 20 of 20.** Order flow, auction market theory, structure, liquidity, absorption,
+    exhaustion, imbalances, delta divergence, failed breakouts, institutional participation, volume and market
+    profile strategies, scalping, day, swing and spread trading, hedging, quantitative analysis, automation,
+    and backtesting with statistical validation.
+- **99 quiz questions** for these lessons (703 in total) and **31 glossary terms** (409 in total).
+- **Contract reference: 47 contracts** (from 20), checked against CME Group on 2026-12-22, including the E-nano
+  index contracts, micro grains and round-the-clock crypto hours. The calculator lists all of them.
+- **Examples include losing cases.** The same written rule is shown winning in one session and losing in
+  another; absorption and delta divergence are each shown failing; ten sessions of one rule show how much
+  depends on two days. Each lesson says that simulated sessions prove nothing about profit.
+- Sources: CFTC, CME Group, the SEC and CFTC report on May 6, 2010, Federal Reserve Bank of New York, FTSE
+  Russell, the Bank for International Settlements, and published research on order flow, trends, carry, day
+  trading and backtest overfitting.
+
+### 2. Files created or modified
+
+- `src/content/lessons/futures/**` (33 new).
+- `src/data/`: `chart-scenarios-futures.ts`, `strategy-rules-futures.ts`, `orderflow-futures.ts`,
+  `data-charts-futures.ts`, `futures-testing.ts`, `quizzes/futures-markets.ts` (new); `futures-contracts.ts`,
+  `forward-curves.ts`, `glossary.ts` and the files that register the new data.
+- `src/lib/`: `bonds.ts`, `resample.ts` (new); `candlechart.ts`, `tpochart.ts`.
+- `src/components/diagrams/`: `ContractTable` (new); `ForwardCurve`, `RuleTrades`.
+- `src/pages/`: Futures hub, futures contract calculator, lesson page.
+- `tests/`: `futures-instruments`, `futures-advanced` (new). They recalculate the figures the lessons quote.
+
+### 3. What is functional
+
+- `npm run qa` passes: 0 type errors, 1,219 unit and content tests, 262 pages built, all internal links resolve.
+- Accessibility checks (axe, WCAG 2.2 AA) report no violations on the 33 lessons, the Futures hub and the
+  calculator, on desktop in light mode and on a phone in dark mode. No page scrolls sideways.
+
+### 4. What remains
+
+- Phase 6b: Stocks Advanced (13) and Options Advanced (12), the last 25 topics of the syllabus.
+- Phases 7 to 9: video and podcast library, public launch checks, translations.
+
+### 5. Issues requiring your decision
+
+No new decisions.
+
+### 6. Next task
+
+Phase 6b: advanced stocks and options lessons.
 
 ## Milestone report: Phase 5, strategies, psychology and practice (complete 2026-12-22)
 
@@ -422,3 +480,4 @@ tracks.
 | 2026-12-21 | Expected move calculator, time decay explorer, before-expiration chart in the payoff calculator; Phase 3 done. |
 | 2026-12-21 | Licenses decided and applied: CC BY-NC-SA 4.0 for content, MIT for code. |
 | 2026-12-22 | Phase 5 complete: 44 lessons on strategies, risk and psychology; quizzes on every lesson; drawdown simulator, journal template and pre-trade checklist; progress file; glossary at 378 terms. |
+| 2026-12-22 | Phase 6a complete: 33 futures lessons (13 instruments, 20 advanced) finish the Futures section; 47 contracts in the reference table; 99 quiz questions; glossary at 409 terms. |

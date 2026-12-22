@@ -1,0 +1,132 @@
+---
+title: Liquidity concepts
+description: "What liquidity really measures, how much a large order moves price in busy and quiet markets, why stop orders gather beyond obvious levels, and what happened when liquidity vanished on May 6, 2010."
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Describe liquidity by spread, depth and how quickly the book refills.
+  - Calculate the slippage of a market order from an order book.
+  - Explain why stops cluster beyond highs and lows and how that can speed up a move.
+  - Judge order size and order type against the liquidity available.
+keyTerms: [liquidity, market-depth, slippage, stop-run, stop-order, spoofing, iceberg-order, spread]
+related: [futures/market-depth, futures/absorption, futures/failed-breakouts, foundations/bid-ask-spread-and-liquidity]
+sources:
+  - title: Stop-loss orders and price cascades in currency markets
+    publisher: Federal Reserve Bank of New York
+    url: https://www.newyorkfed.org/research/staff_reports/sr150.html
+  - title: Findings regarding the market events of May 6, 2010
+    publisher: U.S. SEC and CFTC
+    url: https://www.sec.gov/files/marketevents-report.pdf
+  - title: CFTC case on spoofing (press release 6649-13)
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/PressRoom/PressReleases/pr6649-13
+  - title: The price impact of order book events
+    publisher: Cont, Kukanov and Stoikov (arXiv)
+    url: https://arxiv.org/abs/1011.6402
+---
+
+**Liquidity** is the ability to trade a useful amount, quickly, without moving the price much. Traders often use the word loosely, for "the place where stops are" or "whatever the big players want". This lesson keeps to what can be measured, then looks at stops.
+
+## Three measurements
+
+- **Spread.** The gap between best bid and best offer. In a busy index future it is one tick.
+- **Depth.** How many contracts wait at each price near the market.
+- **Resilience.** How quickly new orders replace those that were used up. A book can look thin and refill within a second, or look deep and disappear when pressed.
+
+The first two are visible at any moment. The third only shows itself under pressure, and it decides how a market behaves in trouble.
+
+## What size does to price
+
+A market order larger than the best offer takes the next price, and the next. The chart shows the average cost of a buy order of different sizes against two simulated books from [Market depth](/futures/market-depth/): one in regular hours, one overnight.
+
+<DataChart
+  id="impact-cost"
+  name="impact-cost"
+  title="Average slippage of a market order by size"
+  desc="Average fill above the best offer, in ticks, for market buy orders of different sizes. Overnight, 50 contracts cost 0.38 ticks, 100 cost 0.94 and 250 cost 2.62. In regular hours the cost is zero up to 231 contracts, 0.54 ticks for 500 and 1.41 ticks for 1,000."
+/>
+
+<Example title="The same 100 contracts, twice">
+  **Overnight book.** Offers: 31 contracts at 6,000.50, 44 at 6,000.75 and 38 at 6,001.00.
+
+  - Fills: 31 at the best price, 44 one tick higher, 25 two ticks higher.
+  - Average slippage: (44 × 1 + 25 × 2) ÷ 100 = **0.94 ticks**, or $11.75 per E-mini.
+
+  **Regular hours.** The best offer alone shows 231 contracts. All 100 fill there, with no slippage.
+</Example>
+
+For one or two micro contracts, depth is rarely a problem in regular hours. It becomes one overnight, around reports, in thin contract months and in stop orders that trigger at the same time as everyone else's.
+
+The study by Cont, Kukanov and Stoikov mentioned in [Order flow analysis](/futures/order-flow-analysis/) found the same relation in stocks: a given order imbalance moves price more when depth is smaller.
+
+## Large orders you can see
+
+<DomLadder
+  book="large-bid"
+  title="A bid of 1,850 contracts at 5,990.00"
+  caption="Every other price shows between 241 and 402 contracts."
+/>
+
+A large displayed order invites two opposite conclusions: "strong support" and "a target". Treat it as uncertain:
+
+- It may be **real** and get filled, in which case price can pause there while it is worked through. [Absorption](/futures/absorption/) looks at that case.
+- It may be **canceled** before price arrives. Traders change their minds, and algorithms adjust constantly.
+- It may be **fake**. Placing orders with the intent to cancel them before they trade is called **spoofing** and is illegal in U.S. futures markets. The CFTC has brought many cases, which shows that it happens.
+
+Large interest that is real is often not displayed at all. **Iceberg orders** show a small part and refill. Seeing trades happen at a price tells you more than seeing size wait there.
+
+## Where stop orders gather
+
+A stop order is future liquidity demand. A sell stop below the market becomes a market sell order when it is reached. Nobody outside the brokers and the exchange can see where the stops are, but traders think alike, and their placement can be guessed:
+
+- just below obvious swing lows and just above obvious swing highs,
+- just beyond the overnight range or the previous day's high and low,
+- just past round numbers.
+
+Research supports the pattern. Carol Osler studied stop-loss orders at a large currency dealer and found that they cluster just beyond round numbers. She also found that price tends to move quickly after reaching those levels, consistent with a **cascade**: each triggered stop pushes price toward the next.
+
+<Example title="A stop run in slow motion (hypothetical)">
+  The overnight low is 5,997.00. Suppose 900 contracts of sell stops rest between 5,996.75 and 5,995.75, and the visible bids over those prices total 1,300.
+
+  1. A seller pushes price to 5,996.75, and the first stops trigger.
+  2. They become market orders and use up bids along with ordinary selling.
+  3. If new buyers see value and step in, price stops around 5,995.50 and rebounds, because the stop selling is finished.
+  4. If they do not, the stops thin out the bids, and the fall continues.
+</Example>
+
+Steps 3 and 4 start in the same way. The brief version is often called a **stop run** or **liquidity sweep**. Some descriptions claim that large traders engineer these moves to take money from small ones. Occasionally someone may try. Most of the time no plot is needed: orders are concentrated there, so price moves faster when it arrives.
+
+What to take from it:
+
+- **Do not place stops exactly where everyone else does** just because the chart is tidy. Allow for some movement beyond the level, and reduce size to keep the dollar risk the same.
+- **Expect worse fills on stops** beyond obvious levels.
+- **Do not assume a reversal.** A sweep is only a sweep after price has come back.
+
+## When liquidity disappears
+
+On May 6, 2010, U.S. stock index futures fell sharply in minutes and recovered most of the loss soon after. The report by the SEC and CFTC describes a large trader selling **75,000 E-mini contracts**, worth about $4.1 billion, with an automated program. The program aimed for 9% of trading volume and took no account of price or time.
+
+As price fell, buyers withdrew. The report found that depth on the buy side of the E-mini dropped to **less than 1%** of its level that morning. High trading volume continued, because short-term firms passed contracts back and forth, so the selling program kept selling faster. A five-second trading pause gave buyers time to return, and the fall stopped.
+
+Two lessons carry over to any market:
+
+- **Volume is not liquidity.** Heavy trading can happen with almost nothing waiting in the book.
+- **Liquidity is there until it is needed most.** Market makers are not obliged to catch a falling market. Position size should assume a day when the exit is far worse than planned.
+
+## Matching orders to conditions
+
+- Compare your order with the size at the best price, not with the day's volume.
+- Use limit orders when you can wait, and market orders when being out matters more than price.
+- Split larger orders, or trade them when the book is deepest.
+- Avoid market orders in the first seconds after a report.
+- Trade the contract month with the volume.
+
+## Key points
+
+- Liquidity has a spread, a depth and a speed of refilling. Only the first two are visible.
+- Slippage grows with order size and shrinks with depth.
+- Displayed size can be canceled, hidden or deceptive. Trades are better evidence.
+- Stops cluster beyond obvious levels, which makes moves through those levels faster, in either outcome.
+- Heavy volume does not guarantee liquidity, as May 6, 2010 showed.

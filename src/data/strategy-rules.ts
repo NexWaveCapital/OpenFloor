@@ -8,6 +8,7 @@ import { atr, bollinger, ema, sma, vwap } from '../lib/indicators';
 import { priorHigh, priorLow, runRules, type Rules, type Side, type Trade } from '../lib/backtest';
 import type { Bar } from '../lib/marketdata';
 import { scenarioBars } from './chart-scenarios';
+import { FUTURES_RULES } from './strategy-rules-futures';
 
 const cents = (x: number) => Number(x.toFixed(2));
 
@@ -133,6 +134,8 @@ export const RULES = {
       exit: (i) => bars[i]!.c < v[i]!,
     };
   },
+  // Rule sets for the advanced futures lessons.
+  ...FUTURES_RULES,
 } satisfies Record<string, RuleFactory>;
 
 export type RuleId = keyof typeof RULES;

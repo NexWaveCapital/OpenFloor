@@ -63,8 +63,10 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 
 ## Phase 6: Advanced tracks
 
-- Stocks Advanced (13), Options Advanced (12), Futures Instruments (13) and Advanced (20).
-- Backtesting and statistical validation lessons with downloadable, synthetic practice data.
+- Done (2026-12-22): Futures Instruments (13) and Futures Advanced (20), including backtesting and statistical
+  validation.
+- Next: Stocks Advanced (13) and Options Advanced (12).
+- Downloadable, synthetic practice data for the backtesting lessons.
 
 ## Phase 7: Videos and podcasts library
 

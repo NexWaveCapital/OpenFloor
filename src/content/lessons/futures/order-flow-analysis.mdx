@@ -1,0 +1,111 @@
+---
+title: Order flow analysis
+description: How to combine depth, trades, delta and footprints into one reading of a market. Uses a four-step routine and a full simulated session to compare the effort of buyers and sellers with the result.
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Separate passive orders that wait from aggressive orders that trade, and say which tools show each.
+  - Apply a four-step routine of context, location, effort and result.
+  - Compare delta with price movement to find effort that produced little result.
+  - Describe what research supports and what order flow cannot tell you.
+keyTerms: [order-flow, aggressor, volume-delta, cumulative-volume-delta, footprint-chart, liquidity, market-depth]
+related: [futures/absorption, futures/imbalances, futures/liquidity-concepts, futures/cumulative-volume-delta]
+sources:
+  - title: The price impact of order book events
+    publisher: Cont, Kukanov and Stoikov (arXiv)
+    url: https://arxiv.org/abs/1011.6402
+  - title: Futures order types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+**Order flow analysis** studies the orders behind each price change: who is waiting, who is willing to cross the spread to trade now, and what price does in response. The intermediate lessons covered the tools one at a time. This one joins them into a routine.
+
+## Two kinds of participants
+
+Every trade has one of each:
+
+- **Passive** traders place limit orders and wait. Together, their orders are the market's **liquidity**.
+- **Aggressive** traders send market orders, or limit orders that can fill at once. They use up liquidity.
+
+Price moves up when aggressive buyers use up the offers at one price faster than new offers arrive, so the next trade happens a tick higher. It moves down for the opposite reason. When aggressive orders arrive and price does **not** move, someone passive is taking the other side.
+
+| Tool | What it shows | What it leaves out |
+| --- | --- | --- |
+| [Depth and the DOM](/futures/the-dom/) | Passive orders waiting now | Orders not yet placed, hidden size, orders about to be canceled |
+| [Time and sales](/futures/time-and-sales/) | Each trade and its aggressor | Why anyone traded |
+| [Footprint](/futures/footprint-charts/) | Aggressive volume at each price | Depth that was there but did not trade |
+| [Delta and CVD](/futures/cumulative-volume-delta/) | Net aggression over time | Where inside the bar it happened |
+
+## A four-step routine
+
+1. **Context.** Is the market in balance or trending? What time is it? Is a report due? See [Auction market theory](/futures/auction-market-theory/).
+2. **Location.** Is price at a level that matters, decided beforehand? Order flow in the middle of a range is mostly noise.
+3. **Effort.** Who is aggressive here, and how strongly compared with normal for this time of day?
+4. **Result.** Did price move as far as that effort would normally carry it?
+
+The third and fourth steps are where order flow adds something that a price chart cannot show. Effort with a matching result means the move is working. Effort without result means the other side is absorbing it.
+
+## A session read step by step
+
+In this simulated session, the previous day's high is 6,020. Mark it before the open, because it is the location that matters.
+
+<CandleChart
+  id="ofa-session"
+  scenario="futures-failed-break-5m"
+  panel="cvd"
+  digits={2}
+  levels={[{ price: 6020, label: 'Previous day high 6,020.00', kind: 'resistance', labelAt: 'end' }]}
+  spans={[{ from: 0, to: 21, label: '1' }, { from: 22, to: 25, label: '2' }, { from: 26, to: 30, label: '3' }, { from: 31, to: 77, label: '4' }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="Four stages of a session around the previous day's high"
+  desc="Five-minute candles from 9:30 a.m. to 4:00 p.m. with cumulative volume delta below. Stage 1, until 11:20, rises from 6,006.25 to 6,018.50. Stage 2, from 11:20 to 11:40, pushes above 6,020 to a high of 6,024 while cumulative delta jumps from 15,702 to 42,619. Stage 3, until 12:05, falls to 6,015.75 and cumulative delta drops to 13,428. Stage 4 drifts down to 6,001.50 at the close."
+  caption="The dashed line is the previous day's high."
+/>
+
+| Stage | Time | Delta | Price change | Points per 10,000 delta |
+| --- | --- | --- | --- | --- |
+| 1. Morning rise | 9:30 to 11:20 | +15,702 | +12.25 | 7.8 |
+| 2. Break above 6,020 | 11:20 to 11:40 | +26,917 | +4.75 | 1.8 |
+| 3. Return below | 11:40 to 12:05 | −29,191 | −7.50 | 2.6 |
+| 4. Afternoon decline | 12:05 to 16:00 | −31,677 | −14.25 | 4.5 |
+
+Reading it with the routine:
+
+- **Stage 1.** Modest net buying moves price a long way. Few sellers are in the way.
+- **Stage 2.** At the marked level, buying is far heavier: more net buying in 20 minutes than in the previous 110. Price gains less than five points. Large effort, small result. Someone is selling passively to every buyer.
+- **Stage 3.** Sellers turn aggressive, and price falls back through 6,020. The buyers from stage 2 are now holding losses.
+- **Stage 4.** Selling is spread over four hours, and each unit of it moves price further. The support that would have slowed it is gone.
+
+A chart of prices alone shows a breakout that failed. The delta shows that it was failing while it still looked strong. [Failed breakouts](/futures/failed-breakouts/) covers how a trader might act on that, and how the same picture can resolve the other way.
+
+## What research supports
+
+A widely cited study of 50 U.S. stocks by Cont, Kukanov and Stoikov found that over short intervals, price changes have a close, roughly linear relationship with the **imbalance** between orders at the best bid and offer. The same imbalance moves price more when the book is thin.
+
+That supports the idea behind order flow analysis: imbalance and depth explain short-term moves. It is important to see what it does not say. The relationship is between imbalance and the price change **over the same interval**. Explaining a move while it happens is not the same as predicting the next one. The study also covered stocks, not futures.
+
+## Limits to keep in mind
+
+- **Intent is hidden.** A large buyer may be opening a position, closing one or hedging something else.
+- **Passive orders can lie.** Displayed size can be canceled in milliseconds, and hidden size never shows at all.
+- **Data quality matters.** Without exchange data that marks the aggressor, delta is an estimate.
+- **Speed.** Firms with faster systems see and act on the same information first. Order flow helps a manual trader judge a situation over minutes. It does not offer a race that a person can win.
+- **Costs.** Order-flow trades tend to have small targets, so fees and slippage weigh heavily. [Scalping](/futures/scalping/) has the arithmetic.
+
+## Practicing
+
+Pick two or three levels before each session. When price reaches one, write down the effort and the result, and what you expect next, before you know the answer. After 50 such notes, count how often you were right and by how much. That record is worth more than any description of a pattern, including this one.
+
+## Key points
+
+- Aggressive orders move price only by using up passive ones. When they fail to move it, someone is absorbing them.
+- Work through context, location, effort and result, in that order.
+- Compare delta with the distance price traveled. Large effort with little result is a warning for that side.
+- Research links order imbalance with price changes over the same short period; it does not promise a forecast.
+- Order flow shows actions, not intentions.

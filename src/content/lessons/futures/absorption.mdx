@@ -1,0 +1,136 @@
+---
+title: Absorption
+description: How a passive buyer or seller can stop a move without appearing on the chart, what absorption looks like in a footprint and on the tape, and an example where the buyer runs out and price breaks.
+section: futures
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Define absorption and find it in volume, delta and price together.
+  - Recognize signs of an iceberg order in time and sales.
+  - Compare absorption that held with absorption that failed.
+  - Plan a trade around absorption with a clear point at which it is wrong.
+keyTerms: [absorption, iceberg-order, footprint-chart, volume-delta, aggressor, time-and-sales, support]
+related: [futures/exhaustion, futures/order-flow-analysis, futures/footprint-charts, futures/liquidity-concepts]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: Matching algorithm steps
+    publisher: CME Group
+    url: https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457218521
+  - title: Futures order types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: The price impact of order book events
+    publisher: Cont, Kukanov and Stoikov (arXiv)
+    url: https://arxiv.org/abs/1011.6402
+---
+
+**Absorption** happens when aggressive orders keep arriving and price stops moving, because someone passive is taking the other side of all of them. Sellers hit the bid again and again, and the bid is still there. It is the clearest case of effort without result from [Order flow analysis](/futures/order-flow-analysis/).
+
+It has three parts, and all of them are needed:
+
+1. **Heavy aggressive volume** at or near one price.
+2. **Delta strongly on one side.**
+3. **Little or no progress** in that direction.
+
+## On a session chart
+
+In this simulated session, price falls to the 5,990 area three times.
+
+<CandleChart
+  id="absorption-session"
+  scenario="futures-absorption-5m"
+  panel="delta"
+  volume
+  digits={2}
+  zones={[{ from: 22, to: 40, top: 5991, bottom: 5989.75, label: 'Three tests', kind: 'demand', labelBelow: true }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="Heavy selling that stops making progress"
+  desc="Five-minute candles with volume and delta. Price falls from 6,010 at 9:30 to 5,990.50 at 11:35, 5,990.75 at 12:10 and 5,990.25 at 12:45, on heavy volume and strongly negative delta. It then rises to 6,002.50 by 13:45 and closes at 6,007.25."
+  caption="Bars in the lower panel show each bar's delta."
+/>
+
+From 11:20 to 12:45, 420,747 contracts traded, with a delta of **−110,635**. That is a great deal of net selling. Over those 90 minutes price went from 5,994.00 to 5,992.00. The three lows were 5,990.50, 5,990.75 and 5,990.25.
+
+Compare the morning. From 9:30 to 11:00, a delta of −34,964 moved price down 10.5 points. Three times as much net selling near 5,990 achieved two.
+
+After 12:50, delta turned mildly positive, +13,092 over the next hour, and price rose nine points. The sellers had finished, and nobody was left between 5,992 and 6,002 to slow a small amount of buying.
+
+## Inside the bars
+
+A separate example shows how this looks in one-minute footprints, again around 5,990.00.
+
+<FootprintChart
+  data="absorption"
+  cumulativeDelta
+  title="Sellers meet a passive buyer at 5,990.00"
+/>
+
+- **14:02.** Sellers are in control: delta −901, and price falls seven ticks.
+- **14:03.** 886 contracts are sold at 5,990.00. Delta is −1,102, worse than the bar before, but the bar closes where it opened.
+- **14:04.** Another 1,042 are sold at the same price. Delta is −1,063, and the bar closes a tick **higher**.
+- **14:05.** Only 154 trade at 5,990.00. Buyers start lifting offers: delta +260.
+- **14:06.** Delta +685, and price is back at 5,992.50.
+
+In three minutes, 2,082 contracts were sold at one price, and it never traded a tick lower.
+
+## On the tape
+
+Part of the 14:03 bar shows what kind of order was doing this. Suppose the ladder displayed a bid of only **60 contracts** at 5,990.00 throughout.
+
+<TimeAndSales
+  tape="iceberg"
+  title="Ten seconds at 5,990.00"
+  caption="Sales at 5,990.00 total 530 contracts against a displayed bid of 60."
+  large={75}
+/>
+
+The bid was hit for 530 contracts and still showed 60. That is the signature of an **iceberg order**: only part of the size is displayed, and it is refilled as it trades. On CME, each refill goes to the back of the queue at that price. It can also be several traders bidding at the same price. The effect is the same.
+
+## When absorption fails
+
+The same evidence does not always lead to a turn.
+
+<FootprintChart
+  data="absorption-fails"
+  cumulativeDelta
+  title="A buyer at 5,995.00 who runs out"
+/>
+
+At 10:41 and 10:42, 640 and then 905 contracts are sold at 5,995.00, and price holds. Up to this point it looks just like the first example. At 10:43 another 388 trade there, the bid gives way, and price falls six ticks in the same minute with sell imbalances at six prices in a row. Everyone who bought at 5,995.00 because of the absorption is now selling too, which adds to the fall.
+
+Nothing in the first two bars could have told you which way it would go. The passive buyer may have had 1,900 contracts to buy and got them. Buyers have limits, and you cannot see them.
+
+## Trading around it
+
+Because absorption can fail, the evidence that matters comes **after** it:
+
+- **Wait for price to leave** the level in the other direction, on delta that agrees. In the first example, that is the 14:05 bar.
+- **Place the stop beyond the level**, where the idea is clearly wrong.
+- **Prefer absorption at a level marked beforehand**, such as a prior low or value area edge. Absorption in the middle of nowhere is often one trader's business and nothing more.
+
+<Example title="A plan for the first example (hypothetical fills)">
+  The 14:05 bar closes at 5,991.25, with positive delta for the first time.
+
+  - Buy 2 MES at 5,991.50.
+  - Stop at 5,989.25, three ticks below the defended price. Risk: 2.25 points × $5 × 2 = **$22.50**.
+  - First target at 5,996.00: 4.50 points, or $45.00, twice the risk.
+
+  In the second example, price never leaves 5,995.00 upward, so there is no entry and no loss.
+</Example>
+
+A 2.25-point stop is tight, and a single burst of selling can reach it before price turns. A wider stop with fewer contracts is a reasonable alternative.
+
+## Easily confused with absorption
+
+- **Quiet trading.** Price that does not move on low volume is just quiet.
+- **Exchange-wide pauses**, or a market waiting for a report.
+- **Normal end-of-session volume**, when large orders trade against each other at the close.
+- **Bad data.** If your platform guesses the aggressor, heavy "selling" may not be selling at all.
+
+## Key points
+
+- Absorption is heavy aggressive volume with little price progress, because a passive trader takes the other side.
+- A footprint shows it as large volume at one price that holds; the tape may show far more traded than was displayed.
+- It can fail at any time, because the size of the passive order is unknown.
+- Wait for price to leave the level before acting, and put the stop beyond it.

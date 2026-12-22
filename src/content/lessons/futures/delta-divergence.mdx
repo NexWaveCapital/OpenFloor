@@ -1,0 +1,130 @@
+---
+title: Delta divergence
+description: How to read price and cumulative volume delta when they disagree. One simulated divergence leads to a reversal and another lasts all day without one, which shows why confirmation matters.
+section: futures
+level: advanced
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Identify bullish and bearish divergences between price swings and cumulative volume delta.
+  - Explain two different causes of the same divergence.
+  - Wait for a defined price event before acting, and measure what the wait costs.
+  - Recognize a divergence that persists and avoid trading against it.
+keyTerms: [divergence, cumulative-volume-delta, volume-delta, swing-high, swing-low, aggressor]
+related: [futures/cumulative-volume-delta, futures/absorption, futures/exhaustion, technical-analysis/rsi-and-macd]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: The price impact of order book events
+    publisher: Cont, Kukanov and Stoikov (arXiv)
+    url: https://arxiv.org/abs/1011.6402
+  - title: Futures order types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A **delta divergence** is a disagreement between price and [cumulative volume delta](/futures/cumulative-volume-delta/) (CVD) at two swings in the same direction. Price makes a new extreme, and net aggression does not. It is one of the most popular ideas in order flow trading and one of the easiest to misuse.
+
+## The two basic forms
+
+| Form | Price | CVD | Plain meaning |
+| --- | --- | --- | --- |
+| Bullish | Lower low | Higher low | The new low came with less net selling |
+| Bearish | Higher high | Lower high | The new high came with less net buying |
+
+Always compare **swing with swing**, using the same starting point for CVD. Comparing two neighboring bars, or a swing in the regular session with one from overnight, produces divergences that mean nothing.
+
+## A divergence that led to a turn
+
+<CandleChart
+  id="divergence-bull"
+  scenario="futures-cvd-bull-5m"
+  panel="cvd"
+  digits={2}
+  markers={[{ i: 21, label: 'Low 5,988.75', at: 'low' }, { i: 43, label: 'Low 5,987.00', at: 'low' }]}
+  levels={[{ price: 5992.5, label: 'Rebound high 5,992.50', kind: 'resistance', from: 47, to: 60 }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="Lower low in price, higher low in cumulative delta"
+  desc="Five-minute candles with cumulative volume delta below. Price falls to 5,988.75 at 11:15 with cumulative delta at minus 83,423, rebounds to 5,997.25, then makes a lower low of 5,987.00 at 13:05 with cumulative delta at minus 72,670. Price then rises to 6,003.75 by the close and the line rises to minus 9,468."
+/>
+
+- **11:15.** Price reaches 5,988.75. CVD stands at −83,423. Sellers have been aggressive all morning.
+- **13:05.** Price makes a lower low, 5,987.00. CVD is at −72,670, **higher** than before.
+
+Between the two lows, price fell a net 1.75 points while net aggression was positive by more than 10,000 contracts. The second decline had little selling behind it.
+
+After that, buyers became active, and price closed at 6,002.75.
+
+## One picture, two causes
+
+The same divergence can come from opposite situations:
+
+1. **Exhaustion.** Few people want to sell any more. Price drifts to a new low because buyers are absent too. This is weak, and any buying can turn it.
+2. **Passive selling.** Buyers are aggressive, which lifts CVD, but a large passive seller keeps meeting them, and price still slips. This is strong selling in disguise, and price can go much lower.
+
+CVD alone cannot separate them. Volume helps: a new low on **light** volume fits the first case, and heavy volume with positive delta fits the second. In the example, the bars from 12:30 to the 13:05 low averaged 13,939 contracts, against 27,400 in the morning decline. That suggests exhaustion, though midday volume is usually lighter in any case.
+
+## A divergence that never paid
+
+<CandleChart
+  id="divergence-persists"
+  scenario="futures-cvd-persist-5m"
+  panel="cvd"
+  digits={2}
+  markers={[{ i: 12, label: '6,009.50', at: 'high' }, { i: 26, label: '6,012.50', at: 'high' }, { i: 57, label: '6,021.50', at: 'high' }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="Price rises all day while cumulative delta falls"
+  desc="Five-minute candles with cumulative volume delta below. Cumulative delta peaks at 53,956 at 10:30 and falls for the rest of the day, to 47,736 at 11:40, 22,443 at 14:15 and 13,995 at the close. Price rises from 6,009.50 at 10:30 to 6,012.50, 6,021.50 and 6,026.25 at the end of the session."
+/>
+
+| Time | Price high | CVD |
+| --- | --- | --- |
+| 10:30 | 6,009.50 | +53,956 |
+| 11:40 | 6,012.50 | +47,736 |
+| 14:15 | 6,021.50 | +22,443 |
+| 15:55 | 6,026.25 | +13,995 |
+
+A bearish divergence appeared at 11:40 and was still there at the close, more than 13 points higher. A trader who sold at 11:40's close of 6,011.75 was ahead by three points at best, just after noon, and behind by more than 14 at the close.
+
+What was happening? Net selling at the bid met a patient buyer who kept raising the price at which they were willing to buy. That is **absorption**, and it is a sign of strength. In a market like this, falling CVD is the evidence of how much supply was being taken without price falling.
+
+No pullback in this session broke the low before it. That was the information that mattered, and it was on the price chart.
+
+## Make price confirm
+
+A divergence says that something may be changing. Let price show that it has.
+
+<Example title="A confirmation rule on the first chart (hypothetical fills)">
+  Rule: after a bullish divergence, buy only on a five-minute close above the first rebound high.
+
+  - The rebound after the 13:05 low reached 5,992.50 at 13:25.
+  - The first close above it came at 14:05: 5,992.75. Entry at the next open, 5,992.75.
+  - Stop one tick below the low, 5,986.75: **6.00 points** of risk, or $30 per MES.
+  - Session close: 6,002.75. Gain: 10.00 points, or 1.7 times the risk.
+
+  Buying the low itself would have made more. It would also have required knowing that it was the low.
+</Example>
+
+On the second chart, the matching rule for a short sale would be a close below the most recent pullback low. It never happened, so there would have been no trade and no loss.
+
+## A short checklist
+
+1. Are the two swings clear, in the same session, and measured from the same start?
+2. Is price at a level that was marked beforehand?
+3. Does volume at the second extreme suggest exhaustion or absorption?
+4. What price event will confirm it, and what price will cancel it?
+5. Is the higher timeframe trending strongly against the trade? If so, leave it.
+
+<Callout type="warn" title="You will always find one">
+  In a trending market, divergences form again and again before the move ends, if it ends at all. Counting only the last one, which worked, is hindsight. When you test the idea, record every divergence that met your definition, including those that failed.
+</Callout>
+
+## Key points
+
+- A delta divergence is a new price extreme without a new extreme in cumulative delta, compared swing to swing.
+- It can mean exhaustion or absorption, which point in opposite directions.
+- Divergences can persist all day while price keeps trending.
+- Wait for a defined price event before acting, and accept a worse entry in return.
+- Test with every occurrence, not with the memorable ones.

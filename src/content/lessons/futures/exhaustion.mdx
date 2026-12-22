@@ -1,0 +1,117 @@
+---
+title: Exhaustion
+description: How moves end when one side runs out of orders. Reads three pushes to new highs on falling volume and delta, looks inside the final bars, and compares exhaustion with absorption.
+section: futures
+level: advanced
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Define exhaustion and distinguish it from absorption.
+  - Compare the volume and delta of successive pushes in a trend.
+  - Recognize thin trading at an extreme in a footprint.
+  - Allow for time of day before calling falling volume a warning.
+keyTerms: [exhaustion, volume-delta, footprint-chart, selling-climax, divergence, excess, momentum]
+related: [futures/absorption, futures/delta-divergence, futures/failed-breakouts, technical-analysis/reversals]
+sources:
+  - title: Futures order types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: "Trader's guide to futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/content/dam/cmegroup/education/files/a-traders-guide-to-futures.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A rising market needs a steady supply of people willing to buy at higher prices. **Exhaustion** is what happens when they run out. Price is still at or near its high, but each new high attracts fewer buyers, and the move ends for lack of support.
+
+It is easy to confuse with [absorption](/futures/absorption/). The result can look the same on a price chart. The cause is different.
+
+| Feature | Absorption | Exhaustion |
+| --- | --- | --- |
+| Volume at the extreme | Heavy | Light |
+| Delta | Strongly in the direction of the move | Fading |
+| What stops price | A passive trader on the other side | No one left to push |
+| Typical picture | Large numbers at one price that holds | Tiny numbers at the last few prices |
+
+## Three pushes
+
+This simulated session makes three highs, each a little above the last.
+
+<CandleChart
+  id="exhaustion-pushes"
+  scenario="futures-three-pushes-5m"
+  panel="delta"
+  volume
+  digits={2}
+  spans={[{ from: 0, to: 14, label: 'Push 1' }, { from: 21, to: 31, label: 'Push 2' }, { from: 39, to: 48, label: 'Push 3' }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="Three pushes higher on fading volume and delta"
+  desc="Five-minute candles with volume and delta. The first push, from 9:30 to 10:45, reaches 6,012.75. The second, from 11:15 to 12:10, reaches 6,016.00. The third, from 12:45 to 13:35, reaches 6,018.75. Volume and delta fall with each push. Price then declines to close at 6,002.25."
+/>
+
+| Push | High | Points gained above the last high | Average volume per bar | Delta |
+| --- | --- | --- | --- | --- |
+| 1 (9:30 to 10:45) | 6,012.75 | First high | 29,800 | +71,122 |
+| 2 (11:15 to 12:10) | 6,016.00 | 3.25 | 16,214 | +15,975 |
+| 3 (12:45 to 13:35) | 6,018.75 | 2.75 | 9,960 | +3,269 |
+
+Each push reached a new high, so on price alone the trend was intact. Underneath, net buying shrank from about 71,000 contracts to 16,000 and then 3,000. By the third push, almost as many contracts were sold at the bid as were bought at the offer.
+
+After 13:35, sellers became active, with a delta of −32,215 in the next hour. Price fell through 6,010.50, the low before the last push, and closed at 6,002.25.
+
+### Allow for the time of day
+
+Part of the drop in volume means nothing. Volume in index futures is almost always highest near the open and lowest around midday, as [Volume in futures](/futures/volume-in-futures/) shows. Push 1 started at 9:30 and push 3 at 12:45, so some decline was certain.
+
+A fair comparison uses the normal volume for each time of day. If a 12:45 bar usually trades 10,000 contracts, 9,960 is ordinary. The fall in **delta as a share of volume** is more telling, because it does not depend on the hour: about 16% of volume in push 1, 9% in push 2 and 3% in push 3.
+
+## Inside the last bars
+
+A separate footprint example shows the end of a rally minute by minute.
+
+<FootprintChart
+  data="exhaustion"
+  cumulativeDelta
+  title="Buying that dries up, then selling"
+/>
+
+- **13:21.** Strong buying: 1,997 contracts, delta +827, price up five ticks.
+- **13:22.** Volume falls to 897 and delta to +241. Price still rises three ticks.
+- **13:23.** Only 328 contracts trade. The top price, 6,018.75, trades **7**. Buyers have stopped following.
+- **13:24.** Sellers arrive: delta −482, with sell imbalances at four prices in a row from 6,018.25 down to 6,017.50.
+
+The seven contracts at the top matter. A rally that ends with a few contracts at the last price met no resistance there. It had no more buyers. In auction terms, a high that is left quickly on thin trade shows some **excess**, a sign that the higher price was rejected.
+
+## The other kind: a climax
+
+Moves can also end in a burst. In a **climax**, volume and range explode after a long move, as the last buyers rush in or the last holders give up. The [selling climax](/technical-analysis/reading-volume/) is the best known form.
+
+A climax and a fade are opposites in volume and alike in meaning: the pool of people who still wanted to act has been used up. In both, the evidence that counts is what happens next.
+
+## Using it
+
+Exhaustion is better at telling you what **not** to do than what to do:
+
+- **Do not add** to a position in the third push of a fading move.
+- **Tighten the exit** on an existing trade, for example to the last swing low.
+- **Do not short** only because buying is fading. A market with no aggressive buyers and no sellers drifts up as easily as it drifts sideways. Quiet, low-volume advances can last for days.
+
+If you want to trade the turn, wait for the other side to show up, as in the 13:24 bar or the break of 6,010.50 on the session chart. That costs part of the move. It also avoids many trades against a trend that was only resting.
+
+<Example title="What waiting costs in the session example">
+  - Nobody could know in advance that 6,018.75 would be the last high.
+  - A sale at the 13:30 bar's close of 6,018.00 has only fading delta behind it.
+  - The first close below 6,010.50 comes at 14:20, at 6,010.25. A sale there gives up 8.5 points from the high, but by then price, volume and delta agree.
+
+  The second is a guess. The third can be written as a rule and tested.
+</Example>
+
+## Key points
+
+- Exhaustion is a move ending because one side has run out of orders. Absorption is a move being stopped by someone on the other side.
+- Compare each push with the last: volume, delta and points gained.
+- Correct for the time of day. Delta as a share of volume is a fairer comparison than raw volume.
+- A few contracts at the extreme price show that buyers stopped following.
+- Fading buying calls for caution. Wait for sellers to appear before selling short.

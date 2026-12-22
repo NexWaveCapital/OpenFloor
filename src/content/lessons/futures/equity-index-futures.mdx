@@ -1,0 +1,135 @@
+---
+title: Equity index futures
+description: What stock index futures are, how the four main U.S. index contracts differ, what moves them, how they settle, and how price limits work when markets fall hard.
+section: futures
+level: beginner
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Explain what an equity index future tracks and why it settles in cash.
+  - Compare the S&P 500, Nasdaq-100, Dow and Russell 2000 by what they hold and how they are weighted.
+  - Turn a 1% index move into dollars for each contract.
+  - Describe the quarterly cycle, the final settlement and the price limits of U.S. index futures.
+keyTerms: [futures-contract, cash-settlement, cap-weighted-index, price-weighted-index, special-opening-quotation, price-limit, notional-value]
+related: [futures/s-and-p-500-futures, futures/nasdaq-100-futures, futures/dow-futures, futures/russell-2000-futures]
+tools: [/tools/futures-contract-calculator/]
+sources:
+  - title: "CME Rulebook, Chapter 358: E-mini S&P 500 Stock Price Index Futures"
+    publisher: CME Group
+    url: https://www.cmegroup.com/rulebook/CME/IV/350/358.pdf
+  - title: U.S.-based equity index futures price limits FAQ
+    publisher: CME Group
+    url: https://www.cmegroup.com/trading/equity-index/us-based-equity-index-futures-price-limits-faq.html
+  - title: Index mathematics methodology
+    publisher: S&P Dow Jones Indices
+    url: https://www.spglobal.com/spdji/en/documents/methodologies/methodology-index-math.pdf
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+A stock index is a number, calculated from the prices of the shares inside it. You cannot buy the number itself. An **equity index future** is a contract whose value follows that number, so one trade gives exposure to a whole market: up if you buy, down if you sell.
+
+These are among the most heavily traded futures in the world, and they are where many people first meet the futures market. This lesson covers what they have in common. The lessons that follow take the main contracts one at a time.
+
+## Four U.S. indexes, four contracts
+
+<ContractTable
+  symbols={['ES', 'NQ', 'YM', 'RTY']}
+  prices={{ ES: 6000, NQ: 21000, YM: 44000, RTY: 2300 }}
+  settlement={false}
+  caption="E-mini contracts on the four main U.S. indexes"
+/>
+
+The indexes themselves are built differently, and that is why they do not move together all the time.
+
+| Index | What it holds | How companies are weighted |
+| --- | --- | --- |
+| S&P 500 | About 500 large U.S. companies chosen by a committee | By market value of the shares available to trade |
+| Nasdaq-100 | 100 large non-financial companies listed on Nasdaq | By market value, with caps on the largest |
+| Dow Jones Industrial Average | 30 large U.S. companies chosen by a committee | By share price |
+| Russell 2000 | About 2,000 smaller U.S. companies | By market value of the shares available to trade |
+
+In the first, second and fourth, the biggest companies count the most. In the Dow, the company with the highest share price counts the most, whatever its size.
+
+Other countries have their own index futures, listed on their own exchanges and quoted in their own currencies. The ideas below apply to them too, but the hours, limits and settlement rules differ.
+
+## What a 1% move is worth
+
+Point values differ between contracts, so comparing points is misleading. Comparing percentages works.
+
+<Example title="A 1% move in each contract (hypothetical prices)">
+  | Contract | Index level | 1% in points | Point value | Gain or loss |
+  | --- | --- | --- | --- | --- |
+  | ES | 6,000 | 60 | $50 | $3,000 |
+  | NQ | 21,000 | 210 | $20 | $4,200 |
+  | YM | 44,000 | 440 | $5 | $2,200 |
+  | RTY | 2,300 | 23 | $50 | $1,150 |
+</Example>
+
+A 1% day is ordinary for a stock index. Each figure is for one E-mini contract. The [micro contracts](/futures/micro-contracts/) are one tenth of this size.
+
+## Why they settle in cash
+
+Delivering all 500 stocks of an index in the right proportions would be impractical. Instead, an index future ends with a **cash payment**. On the final day, the exchange compares the last settlement price with a **special opening quotation** (SOQ), a value of the index calculated from the opening price of every stock in it. The difference is paid or collected, and the position is gone.
+
+U.S. index futures follow a quarterly cycle: March, June, September and December. Trading in the expiring contract stops at the stock market's open on the **third Friday** of the contract month. Traders who want to keep a position move it to the next quarter beforehand, as [Contract rollover](/futures/contract-rollover/) explains.
+
+## Why the future and the index differ
+
+Before expiration, the futures price is usually a little above the index. Holding the future ties up only margin, so the rest of your cash can earn interest, but you receive no dividends. The gap between the two prices reflects that trade-off. It is not a forecast, and it shrinks to nothing by expiration. [Basis and spreads](/futures/basis-and-spreads/) works through the arithmetic.
+
+This matters in the morning. When a news report says "futures are up 0.5%", it is comparing the futures price with the futures' own previous settlement, which is the right comparison. Comparing the futures price with yesterday's index close would mix in the basis.
+
+## What moves them
+
+- **Company earnings and outlooks**, especially from the largest companies in the index.
+- **Interest rates.** Higher rates reduce the value today of profits expected years from now, and raise borrowing costs.
+- **Economic reports.** Many U.S. reports, including inflation and employment, are released at 8:30 a.m. Eastern, an hour before the stock market opens. Index futures are already trading.
+- **Central bank decisions** and the words around them.
+- **World events** at any hour. Futures are often the first place U.S. investors can react overnight.
+
+Because the futures trade nearly 23 hours a day from Sunday evening to Friday afternoon, the stock market's opening price mostly reflects what the futures have already done. See [Globex and regular trading hours](/futures/globex-and-regular-trading-hours/).
+
+## Price limits
+
+Stock index futures have **price limits** that line up with the stock market's own circuit breakers.
+
+| Time (Eastern) | Limits, measured from the reference price |
+| --- | --- |
+| 9:30 a.m. to 3:25 p.m. | 7%, 13% and 20% down, in steps |
+| 3:25 p.m. to 4:00 p.m. | 20% down |
+| All other trading hours | 7% up or down |
+
+The reference price comes from trading in the final 30 seconds of the previous regular session.
+
+<Example title="Limits for a hypothetical reference price of 6,000">
+  - 7% down: 6,000 × 0.93 = **5,580**
+  - 13% down: 6,000 × 0.87 = **5,220**
+  - 20% down: 6,000 × 0.80 = **4,800**
+
+  If the market falls to a limit, trading can continue at or above that price, but nobody can sell below it. During the day, a fall of that size in the S&P 500 itself also halts the stock market.
+</Example>
+
+A limit is not protection. If the market is locked at its limit, a stop order below it cannot fill, and the next trade may be far lower once the limit widens. These events are rare, but they are the days when it matters that you know the rules. The exchange also uses shorter pauses when price jumps sharply within a short time.
+
+## What people use them for
+
+- **Hedging.** A fund that owns stocks can sell index futures to reduce its market exposure without selling a single share.
+- **Quick exposure.** A manager who receives new cash can buy futures the same day and pick individual stocks later.
+- **Overnight risk.** Investors can respond to news while the stock market is closed.
+- **Speculation.** Traders take a view on direction, often within a single day.
+
+Index futures remove the risk of a single company's bad news dominating your result. They do not remove market risk, and with [leverage](/futures/leverage/) that risk is larger than the margin deposit suggests.
+
+<Callout type="warn" title="One market, four names">
+  Buying ES, NQ, YM and RTY at the same time is mostly one bet on U.S. stocks, taken four times. Their returns are strongly related on most days, and most of all in sharp falls. Add up the notional value across all of them before deciding how much risk you have.
+</Callout>
+
+## Key points
+
+- An equity index future follows the value of a stock index and settles in cash.
+- The S&P 500, Nasdaq-100 and Russell 2000 weight companies by market value; the Dow weights them by share price.
+- Compare contracts by the dollar value of a percentage move, not by points.
+- Contracts expire each quarter on the third Friday, at a special opening quotation.
+- Price limits can stop trading below a certain level, which also means a stop order may not fill there.

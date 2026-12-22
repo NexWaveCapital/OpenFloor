@@ -1,0 +1,121 @@
+---
+title: Imbalances
+description: What footprint imbalances are, how stacked imbalances can mark a zone, how often they appear by pure chance, and which filters make them more useful.
+section: futures
+level: advanced
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Calculate diagonal imbalances and identify stacked ones.
+  - Use a stacked zone as a reference on a pullback, with a price that cancels it.
+  - Explain how often imbalances appear at random and why volume per price matters.
+  - Choose sensible settings for ratio and minimum volume.
+keyTerms: [footprint-imbalance, footprint-chart, aggressor, volume-delta, retest]
+related: [futures/footprint-charts, futures/order-flow-analysis, futures/absorption, futures/bid-and-ask-volume]
+sources:
+  - title: The price impact of order book events
+    publisher: Cont, Kukanov and Stoikov (arXiv)
+    url: https://arxiv.org/abs/1011.6402
+  - title: Futures order types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: Basics of Futures Trading
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm
+---
+
+[Footprint charts](/futures/footprint-charts/) introduced the **imbalance**: a price where one side's aggressive volume is at least three times the other side's, compared diagonally. Platforms highlight them in bright colors, which makes them look important. This lesson shows when they are and when they are noise.
+
+## A stack in a breakout
+
+<FootprintChart
+  data="stacked"
+  cumulativeDelta
+  title="A breakout minute and the pullback after it"
+/>
+
+At 10:51, trade is even: 891 contracts and a delta of −19. At 10:52, buyers lift offer after offer.
+
+<Example title="Checking the 10:52 bar diagonally">
+  Compare buying at each price with selling **one tick lower**.
+
+  | Price | Bought at the ask | Sold at the bid one tick lower | Ratio |
+  | --- | --- | --- | --- |
+  | 6,005.25 | 219 | 51 at 6,005.00 | 4.3 |
+  | 6,005.00 | 247 | 49 at 6,004.75 | 5.0 |
+  | 6,004.75 | 262 | 66 at 6,004.50 | 4.0 |
+  | 6,004.50 | 231 | 72 at 6,004.25 | 3.2 |
+
+  Four prices in a row pass the 3-to-1 test. The next two down, 6,004.25 and 6,004.00, have ratios of 2.3 and 2.2 and do not.
+</Example>
+
+Three or more in a row are called **stacked imbalances**. They mark a stretch of prices where buyers were so eager that sellers barely took part.
+
+## The zone on a pullback
+
+The usual use of a stack is as a zone. The reasoning goes like this: traders who bought there are in profit and may defend it, and those who missed the move may buy a second chance. If price goes back through the whole zone, that reasoning was wrong.
+
+In the example, the 10:53 bar pulls back into the zone, trades down to 6,004.25 and closes at 6,004.75. Selling is moderate, with a delta of −149, compared with +976 the minute before. At 10:54, buyers return, delta is +581, and price reaches 6,006.50.
+
+- **Zone:** 6,004.50 to 6,005.25.
+- **Canceled by:** a close below 6,004.50, or trade well below it.
+
+This pullback held. Many do not, and the example was built to show the idea. The question for a trader is how often it holds in their own market, after costs, and that needs a count.
+
+## How many appear by chance?
+
+Here is a test. Take a market where nobody has an edge: at each price, a certain number of trades take place, each between 1 and 20 contracts, and a coin toss decides whether a buyer or a seller started it. Then count the imbalances. The table shows 20,000 simulated bars, each eight prices tall.
+
+| Trades at each price | Comparisons that show an imbalance | Bars with three stacked on one side |
+| --- | --- | --- |
+| 5 | 27% | 5.1% |
+| 10 | 10% | 0.6% |
+| 20 | 1.7% | Almost none |
+| 40 | 0.1% | None |
+
+With only five trades at each price, more than a quarter of all comparisons are "imbalances", and one bar in twenty has a stack. All of it is random. With 20 or more trades at each price, random imbalances nearly vanish, and those that remain are more likely to mean something.
+
+This has direct consequences:
+
+- **Overnight and in thin contracts**, most highlighted imbalances are noise.
+- **On very short bars**, such as 10 seconds, the same is true in busy contracts.
+- **A minimum volume filter** matters more than the ratio.
+
+Real order flow is less random than a coin toss, because large orders are split into many trades on the same side. That makes real imbalances more frequent than the table suggests, though not more predictive.
+
+## Better settings
+
+- **Minimum volume.** Ignore a cell unless it holds a meaningful number of contracts for that market and time. Start by looking at the average volume per price in a normal bar.
+- **Ratio.** Three to one is a common default. Four to one shows fewer and stronger cases.
+- **Bar size.** Use bars large enough to have many trades at each price. Volume bars, which close after a fixed number of contracts, keep this steady through the day.
+- **Zeros.** Many platforms count a cell against zero as an infinite ratio. At the edges of a bar that is normal and means little.
+
+Change these once, after thought, and then leave them. If you adjust the settings until past signals look good, you are fitting noise.
+
+## Where imbalances mean more
+
+| Situation | Why it matters |
+| --- | --- |
+| At the break of a level marked beforehand | Shows that aggressive traders are behind the break |
+| Against the trend at an extreme, after a long move | Can be the first sign that the other side has arrived |
+| Stacked, on volume well above normal | Harder to produce by chance |
+| In the middle of a range at midday | Usually nothing |
+
+An imbalance with **no follow-through** is information as well. If buyers stack imbalances at a high and price does not move up, they are being absorbed. See [Absorption](/futures/absorption/).
+
+## Other things called imbalance
+
+The word has several meanings in trading. Do not mix them up:
+
+- **Order book imbalance** compares resting bids with resting offers, before any trade.
+- **Closing auction imbalance** is published by stock exchanges before the close and shows unmatched orders in the auction.
+- **Imbalance** in [auction market theory](/futures/auction-market-theory/) is a market condition: the opposite of balance.
+- Some chart traders use it for a **gap between candles**, where one bar's wick does not overlap another's.
+
+## Key points
+
+- An imbalance compares aggressive volume diagonally; three or more in a row are stacked.
+- A stacked zone is a reference for a pullback, canceled when price closes through it.
+- With few trades at each price, imbalances and even stacks appear by chance all the time.
+- Filter by volume first and ratio second, and do not tune the settings to past charts.
+- Location and follow-through matter more than the color of the cell.

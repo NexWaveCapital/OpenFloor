@@ -1,0 +1,138 @@
+---
+title: Automated futures strategies
+description: What an automated futures system consists of, the checks it needs before every order, how systems fail in practice, and how to judge bots and signals offered for sale.
+section: futures
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Describe the parts of an automated trading system and what each is responsible for.
+  - List the pre-trade checks and the kill switch a system needs.
+  - Plan for common failures such as duplicate orders, lost connections and unnoticed rolls.
+  - Evaluate claims made for trading bots sold to the public.
+keyTerms: [systematic-trading, kill-switch, slippage, stop-order, time-in-force, rollover]
+related: [futures/quantitative-analysis, futures/backtesting-and-statistical-validation, futures/futures-order-types, futures/contract-rollover]
+sources:
+  - title: Electronic Trading Risk Principles (press release 8331-20)
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/PressRoom/PressReleases/8331-20
+  - title: Customer advisory on trading bots
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/AITradingBots.html
+  - title: Findings regarding the market events of May 6, 2010
+    publisher: U.S. SEC and CFTC
+    url: https://www.sec.gov/files/marketevents-report.pdf
+  - title: Hypothetical performance rules, 17 CFR 4.41
+    publisher: Electronic Code of Federal Regulations
+    url: https://www.ecfr.gov/current/title-17/chapter-I/part-4/subpart-D/section-4.41
+---
+
+An **automated strategy** sends orders from a program according to rules written in advance. Large parts of futures volume are automated, from market makers to monthly trend systems. The advantages are consistency and speed. The price is a new kind of risk: a program repeats a mistake as reliably as it follows a good rule.
+
+Automation does not create an edge. A losing method loses faster and with less effort.
+
+## Levels of automation
+
+| Level | What the program does | What the person does |
+| --- | --- | --- |
+| Alerts | Watches for conditions | Decides and trades |
+| Order management | Places stops and targets after a manual entry | Chooses the trades |
+| Supervised | Trades by its rules | Watches, and can stop it |
+| Fully automated | Trades around the clock | Checks reports and alarms |
+
+Many traders gain most from the second level, where the protective stop never gets forgotten. There is no need to go further.
+
+## The parts of a system
+
+1. **Data.** Receives prices, checks them, and notices when they stop.
+2. **Signal.** Applies the rules and says what position is wanted, such as "long 2 MES".
+3. **Risk.** Allows, reduces or refuses that position.
+4. **Execution.** Compares the wanted position with the actual one and sends the orders needed.
+5. **Records.** Logs every input, decision, order and fill.
+6. **Monitoring.** Tells a person when something is wrong.
+
+Keep the parts separate. The risk part should be simple and should not trust the signal part. If the signal asks for 200 contracts because of an error, a different piece of code has to say no.
+
+**Work toward a position.** A system that thinks in terms of "I want to be long 2" can compare that with the broker's record and correct itself after an interruption. A system that thinks "send a buy order now" may send it twice.
+
+## Checks before every order
+
+| Check | Example rule (hypothetical) |
+| --- | --- |
+| Largest order | Never more than 3 contracts |
+| Largest position | Never more than 5 contracts in total |
+| Price sanity | No order more than 0.5% from the last trade |
+| Order rate | No more than 10 orders a minute |
+| Daily loss | Flat and stopped after a loss of $500 |
+| Data age | No trading if the last price is more than 5 seconds old |
+| Trading hours | No new positions near the daily close or around chosen reports |
+| Contract | Only the month on the approved list |
+
+A **kill switch** cancels all working orders, closes positions if you choose, and prevents new orders. It must work when the main program does not, so know how to do the same thing by phone or on your broker's own platform. Test it.
+
+Exchanges and brokers have their own controls. U.S. futures exchanges are required by CFTC rules to have pre-trade risk controls for electronic orders. Those protect the market from you. They do not protect your account from a bad rule.
+
+## How systems fail
+
+Most problems have little to do with the strategy.
+
+<Example title="A duplicate order">
+  The program sends an order to buy 2 MES. The connection drops before the confirmation arrives. The program restarts, sees no position and buys 2 again.
+
+  Both orders were filled. The account is long 4, and the stop covers 2.
+
+  **Prevention:** give every order its own identifier, and after any interruption ask the broker for open orders and positions **before** sending anything.
+</Example>
+
+Other common ones:
+
+- **Lost connection with a position open.** Protective stops should rest at the exchange or the broker, not only in your program's memory.
+- **Partial fills.** You wanted 3 and got 1. Is the stop for 3 or for 1?
+- **The roll.** The program continues to trade the old month while volume leaves it, or treats the price gap between months as a signal.
+- **Time.** Daylight saving changes, holidays and early closes. Store times in one zone and use the exchange calendar.
+- **Bad ticks.** One wrong price triggers a stop or an entry. Require confirmation or filter impossible values.
+- **Feedback.** The program reacts to price changes that its own orders caused.
+- **Changed rules at the exchange.** Tick sizes, hours and margin are updated.
+
+The flash crash of [May 6, 2010](/futures/liquidity-concepts/) shows the scale that a missing rule can reach. A program sold 75,000 E-minis at a set share of volume, with no limit for price or time. It did exactly what it was told.
+
+## From test to live
+
+1. **Backtest** with realistic costs. See [Backtesting and statistical validation](/futures/backtesting-and-statistical-validation/).
+2. **Replay** recorded data through the actual program, including gaps and bad ticks.
+3. **[Simulated trading](/strategies/forward-testing-and-paper-trading/)** with live data for several weeks. Compare each trade with what the backtest would have done. Explain every difference.
+4. **One micro contract** with real money. Compare fills and slippage with your assumptions.
+5. **Increase slowly**, at dates or trade counts set in advance.
+
+Decide beforehand what would make you stop: a drawdown larger than any in the test, slippage well above the assumption, or a number of trades that does not match. Without that rule, people tend to switch systems off at the bottom and on again at the top.
+
+## Looking after it
+
+Automation changes the work. Expect to:
+
+- check positions against the broker's statement every day,
+- read the log after each unusual event,
+- update contract months and holidays,
+- keep copies of every version, and never change code while a position is open,
+- run it on a machine with reliable power and connection, with an alarm that reaches your phone.
+
+## Bots and signals for sale
+
+The CFTC has published a customer advisory about trading bots and signal services that promise unrealistic or guaranteed returns. Its main message is that no technology can predict the future or sudden market changes. Warning signs:
+
+- Guaranteed, fixed or "risk-free" returns, or win rates near 100%.
+- Results shown only as screenshots, or only from a backtest. U.S. rules require commodity trading professionals to add a specific warning to hypothetical results, because such results are prepared with hindsight and do not involve real trades.
+- Pressure to act quickly, or to send money in cryptocurrency.
+- A seller who cannot explain the source of the profit or name the worst loss.
+- A request for your account login.
+
+Ask the obvious question: why sell a reliable money machine for a small monthly fee? Also check registration with the regulator before you send money to anyone who trades for you.
+
+## Key points
+
+- Automation carries out rules consistently, including bad ones.
+- Separate data, signal, risk, execution, records and monitoring, and let risk overrule the signal.
+- Compare the wanted position with the broker's record after every interruption.
+- Keep protective stops at the broker or exchange, and have a tested kill switch.
+- Move from test to live in steps, with stopping rules set in advance.
+- A bot sold with a promise of returns is a warning sign.
