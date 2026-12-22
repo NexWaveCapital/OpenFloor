@@ -1,0 +1,122 @@
+---
+title: Backtesting
+description: Testing rules on past stock data has traps that a single futures market does not. See how missing failed companies, today's index list, splits and late filings turn a losing rule into a winner on paper.
+section: stocks
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Explain survivorship bias and show how it changes the result of a rule.
+  - Recognize a test built on today's list of stocks.
+  - Handle splits, dividends, delistings and publication dates correctly.
+  - Set up a checklist for testing a rule on many stocks.
+keyTerms: [backtesting, survivorship-bias, look-ahead-bias, delisting, adjusted-price, point-in-time-data]
+related: [strategies/backtesting-basics, strategies/overfitting-and-curve-fitting, futures/backtesting-and-statistical-validation, stocks/trading-systems]
+sources:
+  - title: "The Delisting Bias in CRSP Data (Shumway, Journal of Finance, 1997)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/bla/jfinan/v52y1997i1p327-40.html
+  - title: "Do Stocks Outperform Treasury Bills? (Bessembinder, Journal of Financial Economics, 2018)"
+    publisher: EconPapers/RePEc
+    url: https://econpapers.repec.org/RePEc:eee:jfinec:v:129:y:2018:i:3:p:440-457
+---
+
+A backtest applies a rule to past prices and counts what would have happened. [Backtesting basics](/strategies/backtesting-basics/) shows how to run one, and [overfitting](/strategies/overfitting-and-curve-fitting/) shows how too many attempts produce a fake winner.
+
+Tests on stocks have further problems, because the list of stocks itself keeps changing. Companies go public, merge and fail. Most of the errors below make results look better than they were.
+
+## The companies that are not there
+
+Download ten years of prices for all stocks trading today, and you have left out every company that went bankrupt or was thrown off the exchange. Your rule can never buy one of them. This is **survivorship bias**.
+
+To measure it, we simulated 400 companies over ten years. When a share price falls below $3 the company is delisted, and its holders lose 70% of what was left. By the end, 33 of the 400 are gone.
+
+Then we tested a simple rule: every month, buy the 10% of stocks that fell the most over the past year, hoping for a rebound. We ran it twice.
+
+<DataChart
+  id="bt-survivors"
+  name="survivorship"
+  title="Buying the losers, with and without the companies that failed"
+  desc="Growth of ten thousand dollars. On survivors only, the rule grows to about 24,900 dollars. With every company included it ends near 14,900 dollars, below the 19,000 dollars earned by holding everything."
+/>
+
+| Return per year | Survivors only | Every company |
+| --- | --- | --- |
+| Buy the biggest losers | **10.7%** | **4.5%** |
+| Hold everything | 9.6% | 6.7% |
+| The rule compared with holding | +1.1 points | −2.2 points |
+
+With survivors only, the rule looks like a discovery. With all the data it is worse than doing nothing. The rule buys companies in trouble, and the test had removed the ones that never recovered.
+
+Any rule that favors fallen, cheap, small or indebted companies is exposed to this. The more it likes trouble, the larger the error.
+
+## Today's winners, tested on yesterday
+
+A close relative: "I tested my rule on the stocks in the S&P 500." On which list? If it is today's, you picked companies that were successful enough to be in the index **now**, and gave your rule that knowledge ten years early.
+
+<Example title="The forty largest companies">
+In the same simulation, we bought the 40 largest companies and held them for ten years.
+
+| Which forty? | Return per year |
+| --- | --- |
+| The 40 largest at the **start** | 9.3% |
+| The 40 largest at the **end** | 36.5% |
+
+Only 11 companies are on both lists. The second result needed no rule at all. It only needed to know the future.
+
+</Example>
+
+The remedy is a list of index members **as of each date**, including those that later left. If you cannot get one, test on a list you could have written down at the start.
+
+## Four errors in the prices
+
+**Splits.** A stock at $120 splits 2-for-1 and opens at $60. Unadjusted data shows a 50% crash, and your trend rule sells. Use split-adjusted prices for signals. Watch the opposite error too: adjusted prices from ten years ago can be tiny, so a rule such as "only stocks above $5" must use the price as it was then.
+
+**Dividends.** A price chart leaves them out. Take a stock whose price rises 5% a year and pays a 2% dividend. Over ten years $10,000 becomes $16,289 on price alone and $19,672 with dividends reinvested. Comparing a rule that holds cash half the time with an index **without** dividends flatters the rule.
+
+**Delistings.** When a stock disappears from the data, the simple programs drop it at its last price, as if you had sold. Tyler Shumway showed that the standard U.S. academic database was missing many of these final returns, and that when companies were delisted for bad reasons, the missing returns were large losses. Assume a heavy loss unless you know better.
+
+**Prices you could not trade.** A closing price is one print. If the rule uses the close to decide, it cannot also buy at that close without some planning. Use the next open, add the spread, and check that the order would have been small compared with the volume that day.
+
+## Knowing things too early
+
+Company data has two dates: the period it describes and the day it became public. Third-quarter results describe the period to September 30 and may be released on November 5. A test that uses them on October 1 knows the results 35 days early.
+
+Results are also **restated**. The figure in a database today may be a correction made two years later. Data that keeps the original value with its publication date is called **point-in-time** data. If yours does not have dates, delay every fundamental figure by at least three months in the test.
+
+The same applies to index changes, analyst ratings and anything labeled "as of".
+
+## One stock proves little
+
+A rule tested on one stock gives a handful of trades and one story. Testing on hundreds of stocks looks like far more evidence, and it is less than it seems. If 80 stocks give a buy signal in the same week of the same rally, that is closer to one event than to 80. See [correlation](/stocks/correlation/).
+
+Judge the result by **periods** and not only by trades. How did the rule do in each year? If one year produced the whole gain, you have learned about that year.
+
+## A checklist for stock tests
+
+| Question | A good answer |
+| --- | --- |
+| Which stocks were eligible on each date? | A list as of that date, with later failures included |
+| What happens when a stock is delisted? | The final loss is counted |
+| Are signals on split-adjusted prices? | Yes, and price filters use the price at the time |
+| Are dividends in both the rule and the benchmark? | Yes, in both |
+| When was each fundamental figure public? | Publication date, or a delay of three months or more |
+| Which price fills the order? | The next open or later, plus spread and slippage |
+| Was the stock liquid enough? | Orders below about 1% of average daily volume |
+| How many versions did you try? | Written down, with untouched data kept for a final test |
+
+<Callout type="tip" title="A quick smell test">
+Run your program with a rule that has no skill, such as buying ten random stocks each month. It should earn about the same as the average stock, less costs. If random picks beat the market, the data is biased, and so is everything else you test on it.
+</Callout>
+
+## Free data and what it misses
+
+Free sources usually cover today's stocks, with split-adjusted prices and sometimes dividends. They rarely include delisted companies. You can still learn from them if you restrict yourself to rules where survivorship matters less, such as timing a broad index fund, and if you treat results on single stocks as an upper limit.
+
+## Key points
+
+- Leaving out failed companies can turn a losing rule into a winning one, above all for rules that buy fallen stocks.
+- Never test on today's index members unless you use the members as of each date.
+- Adjust for splits, include dividends in rule and benchmark, and count delisting losses.
+- Use fundamental data only from the day it was published.
+- Random picks should match the market in your test. If they do not, fix the data first.

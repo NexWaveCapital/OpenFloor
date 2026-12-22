@@ -19,7 +19,7 @@ const tracks = await getTrackStatus('stocks');
 const lessons = inSyllabusOrder((await getLessons()).filter((l) => l.data.section === 'stocks'));
 const live = lessons.length;
 const tool = tools.find((t) => t.href === '/tools/position-size-calculator/')!;
-const path = learningPaths.find((p) => p.id === 'first-stock-trade')!;
+const paths = learningPaths.filter((p) => ['first-stock-trade', 'reading-price-and-volume', 'stock-portfolio'].includes(p.id));
 
 const startHere = await Promise.all(
   ['stocks/what-is-a-stock', 'foundations/bid-ask-spread-and-liquidity', 'foundations/market-limit-and-stop-orders'].map(getTopic),
@@ -133,7 +133,7 @@ const steps = await Promise.all(workflow.map(async (w) => ({ ...w, topic: await 
       <div class="section-head">
         <div>
           <h2 id="syllabus-title">The syllabus</h2>
-          <p>Beginner to advanced. Live lessons are links; the rest are in development.</p>
+          <p>Beginner to advanced. Every topic has a lesson and a short quiz.</p>
         </div>
       </div>
       <div class="tracks">
@@ -149,14 +149,16 @@ const steps = await Promise.all(workflow.map(async (w) => ({ ...w, topic: await 
   </section>
 
   <section class="section section--subtle" aria-labelledby="path-title">
-    <div class="container narrow">
+    <div class="container">
       <div class="section-head">
         <div>
-          <h2 id="path-title">Guided path</h2>
-          <p>If you prefer a set order, follow this path from your first lesson to a sized, planned trade.</p>
+          <h2 id="path-title">Guided paths</h2>
+          <p>If you prefer a set order: one path for your first trade, one for reading charts, and one for managing a portfolio.</p>
         </div>
       </div>
-      <PathCard path={path} detailed />
+      <div class="grid grid--3">
+        {paths.map((p) => <PathCard path={p} detailed />)}
+      </div>
     </div>
   </section>
 

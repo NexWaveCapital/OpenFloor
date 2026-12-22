@@ -1,0 +1,134 @@
+---
+title: Hedging a stock portfolio
+description: Reduce market risk without selling everything. Measure beta in dollars, compare selling, futures, inverse funds and puts on a $250,000 portfolio, and see what a hedge cannot remove.
+section: stocks
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Convert a portfolio's beta into a dollar exposure to the index.
+  - Size a full or partial hedge with index futures.
+  - Compare selling stock, futures, inverse funds and put options.
+  - Explain basis risk, beta drift and the cost of being hedged when the market rises.
+keyTerms: [hedge, beta, hedge-ratio, basis-risk, leveraged-etf, notional-value]
+related: [futures/hedging-with-futures, options/hedging-with-options, stocks/correlation, risk-management/tail-risk]
+sources:
+  - title: "SEC and FINRA Investor Alert: Leveraged and Inverse ETFs"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/news-alerts/investor-alerts/sec-finra-investor-alert-leveraged-inverse-etfs
+  - title: "26 U.S. Code § 1259: Constructive sales treatment for appreciated financial positions"
+    publisher: Cornell Legal Information Institute
+    url: https://www.law.cornell.edu/uscode/text/26/1259
+  - title: Micro E-mini S&P 500 Futures Contract Specs
+    publisher: CME Group
+    url: https://www.cmegroup.com/markets/equities/sp/micro-e-mini-sandp-500.contractSpecs.html
+---
+
+You own $250,000 of stocks you want to keep, and you are worried about the next three months. A hedge is a second position that gains when the first one loses. It lowers the damage from a fall, and it takes away part of the gain if the fall never comes.
+
+The simplest way to lower risk is to own less. Every hedge should be compared with that.
+
+## Step 1: measure what you are hedging
+
+A portfolio of stocks is not the index. Its **beta** says how much it tends to move when the index moves 1%. The beta of a portfolio is the average of its stocks' betas, weighted by value.
+
+**Index exposure = portfolio value × beta**
+
+Our example has a beta of 1.15, so $250,000 of stocks behaves like $250,000 × 1.15 = **$287,500** of the index. If the index falls 15%, we expect to lose about $43,125, before anything the companies do on their own.
+
+## Step 2: decide how much to remove
+
+Hedging everything turns the portfolio into something close to cash with extra costs. Most people who want to stay invested hedge a part.
+
+**Amount to sell short = value × (beta now − beta wanted)**
+
+<Example title="Bringing beta down from 1.15 to about 0.6">
+Amount to hedge: 250,000 × (1.15 − 0.60) = **$137,500** of the index.
+
+The index is at 6,000. One Micro E-mini S&P 500 future is worth $5 × 6,000 = $30,000.
+
+137,500 ÷ 30,000 = 4.6, so sell **5 contracts**, or $150,000 of the index.
+
+Remaining exposure: 287,500 − 150,000 = $137,500, a beta of **0.55** on $250,000.
+
+</Example>
+
+## Step 3: choose the tool
+
+| Tool | How it works | Main costs | Watch out for |
+| --- | --- | --- | --- |
+| **Sell some stock** | Less of everything | Taxes on gains, spread | You must decide when to buy back |
+| **Short index futures** | Gains when the index falls | Small fees. Margin must be posted, and losses are paid in cash daily | A rally drains cash while the gains sit in your stocks |
+| **Short an index fund** | Same idea, in a stock account | Borrow fee, dividends paid to the lender | Needs a margin account |
+| **Inverse fund** | A fund that rises when the index falls | Higher annual fee | Resets daily, so it drifts over longer periods |
+| **Buy index puts** | Pays below the strike | The premium, paid every time | Covered in [hedging with options](/options/hedging-with-options/) |
+
+## Selling or hedging: the same thing?
+
+Compare two investors. One sells $130,000 of the stocks. The other keeps everything and shorts five futures. Both end up with about the same exposure to the index.
+
+| Index move | No hedge | Sold $130,000 | Short 5 futures |
+| --- | --- | --- | --- |
+| −15% | −$43,125 | −$20,700 | −$20,625 |
+| 0% | $0 | $0 | $0 |
+| +10% | +$28,750 | +$13,800 | +$13,750 |
+
+If the stocks do exactly what their beta says, there is no difference. The hedge halves the loss and it halves the gain. Selling is simpler.
+
+The difference appears when your stocks do **better or worse** than beta predicts. Suppose the index falls 10%.
+
+| Case | No hedge | Sold $130,000 | Short 5 futures |
+| --- | --- | --- | --- |
+| Stocks beat their beta by 4 points | −$18,750 | −$9,000 | −$3,750 |
+| Stocks lag their beta by 4 points | −$38,750 | −$18,600 | −$23,750 |
+
+A hedge removes the market and keeps your stock picking, at full size. That is an advantage only if your picks are good. If they are not, the hedged investor does worse than the one who sold.
+
+Two other reasons to hedge instead of selling: selling would trigger a large tax bill, or you are not allowed to sell for a while. In the United States, a short position in the same or a nearly identical security can count as a **constructive sale** and be taxed as if you had sold. A broad index is usually different enough from a list of stocks, but this is a question for a tax professional. Nothing here is tax advice.
+
+## What a hedge leaves behind
+
+**Basis risk.** Your stocks and the index are different things. How much risk remains depends on their correlation:
+
+| Correlation with the index | Volatility before | Volatility after a full hedge |
+| --- | --- | --- |
+| 0.95 | 20% | 6.2% |
+| 0.90 | 20% | 8.7% |
+| 0.85 | 20% | 10.5% |
+| 0.70 | 20% | 14.3% |
+
+The formula is volatility × √(1 − correlation²). A portfolio of eight small biotechnology companies cannot be hedged well with the S&P 500. Selling is the better answer there.
+
+**Beta drift.** Beta is measured on the past, and it can jump in a sell-off. If the real beta in a 15% fall turns out to be 1.4 instead of 1.15, the unhedged loss is $52,500, and the investor with five futures loses $30,000 instead of the planned $20,625. Hedge a little more than the formula says if your stocks are the kind that investors flee first.
+
+**Timing.** A hedge that stays on for years removes return for years. Before you put it on, write down what will make you take it off: a date, a price level or an event that has passed.
+
+## The daily reset problem
+
+An inverse fund aims for −1 times the index **each day**. Over longer periods the result depends on the path.
+
+<Example title="An index that goes nowhere">
+The index falls 3% one day and rises 3.09% the next, back to where it started. It repeats that ten times over 20 trading days and ends unchanged.
+
+The inverse fund gains 3% and then loses 3.09% each time. After 20 days it is down **1.8%**, before fees.
+
+</Example>
+
+With funds that aim for −2 or −3 times the index, the effect grows quickly. The SEC and FINRA describe a period in which an index rose 2% over four months while a fund aiming for twice the *opposite* of its daily move fell 25%. These funds are built for days. A hedge meant to last a quarter needs regular resizing if you use one.
+
+## A checklist
+
+1. Would selling some stock do the job more simply?
+2. What is the portfolio's beta in dollars today?
+3. What exposure do you want instead?
+4. Can your account handle the margin calls if the market rises 10% first?
+5. What date or event ends the hedge?
+6. Who will resize it when the portfolio changes?
+
+## Key points
+
+- Index exposure is value × beta. Hedge the difference between the beta you have and the one you want.
+- A futures hedge and a partial sale give the same market exposure. The hedge keeps your stock-specific gains and losses at full size.
+- Hedges reduce gains as well as losses.
+- What remains depends on correlation, and beta can rise in a fall.
+- Inverse funds reset daily and drift over weeks. Futures lose cash first in a rally.

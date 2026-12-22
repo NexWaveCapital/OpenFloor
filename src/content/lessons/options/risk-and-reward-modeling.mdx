@@ -1,0 +1,141 @@
+---
+title: Risk and reward modeling
+description: Go beyond maximum profit and loss. Put probabilities on every outcome of an iron condor, find its expected value under different volatilities, look at the tail, and decide the size.
+section: options
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Combine a payoff with a set of probabilities to get an expected value.
+  - Explain why a high probability of profit does not make a good trade.
+  - Test a position against several views, including one with fat tails.
+  - Estimate how many trades it takes before an edge becomes visible.
+keyTerms: [expectancy, probability-of-profit, fat-tails, tail-risk, risk-neutral-probability, standard-deviation]
+related: [options/probability-of-profit, options/iron-condors, risk-management/expectancy, risk-management/tail-risk]
+tools: [/tools/option-payoff-calculator/, /tools/drawdown-simulator/]
+sources:
+  - title: "Understanding Index Option Returns (Broadie, Chernov and Johannes)"
+    publisher: Columbia Business School
+    url: https://business.columbia.edu/faculty/research/understanding-index-option-returns-0
+  - title: Variance Risk Premiums (Carr and Wu, Review of Financial Studies, 2009)
+    publisher: New York University
+    url: https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf
+  - title: Options Pricing
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/optionsoverview/options-pricing
+---
+
+An iron condor offers $153 of profit against $347 of risk, with a 64% chance of making money. Is that good? You cannot tell from those three numbers. They leave out how much you lose when you lose, how likely the worst case is, and whether 64% is right.
+
+A model answers this in three steps: the **payoff** at every price, the **probability** of every price, and the sum of the two multiplied together.
+
+## The position
+
+The [iron condor](/options/iron-condors/) from the strategy lessons: stock at $100, 30 days, 25% implied volatility, 4% rate. Long the $90 put, short the $95 put, short the $105 call, long the $110 call, for a credit of $1.53.
+
+<PayoffChart
+  id="rr-payoff"
+  title="Iron condor at expiration"
+  legs={[
+    { kind: 'put', side: 'long', strike: 90, premium: 0.19, quantity: 1 },
+    { kind: 'put', side: 'short', strike: 95, premium: 0.9, quantity: 1 },
+    { kind: 'call', side: 'short', strike: 105, premium: 1.17, quantity: 1 },
+    { kind: 'call', side: 'long', strike: 110, premium: 0.35, quantity: 1 },
+  ]}
+  min={82}
+  max={118}
+  caption="Original diagram. Profit of $153 between $95 and $105, and a loss of up to $347 beyond $90 and $110."
+/>
+
+A shortcut looks at the two extremes only. Risking 347 to make 153, you would need to win 347 ÷ (347 + 153) = **69.4%** of the time to break even. With a 64% chance, the trade looks bad. That is too harsh, because many losses are partial. The average loss is about $243 and not $347.
+
+## Expected value
+
+**Expected value = sum of (probability × result) over all outcomes**
+
+We split the price at expiration into thousands of small steps and added them up. The probabilities come from a bell-shaped distribution of returns whose width is the volatility you **believe** in.
+
+| If the stock's volatility turns out to be | Chance of profit | Average win | Average loss | Expected value |
+| --- | --- | --- | --- | --- |
+| 15% | 87% | $144 | −$167 | **+$103** |
+| 20% | 75% | $140 | −$213 | **+$50** |
+| **25%, as priced** | 64% | $139 | −$243 | **+$1** |
+| 30% | 55% | $138 | −$263 | **−$42** |
+
+At the volatility the options are priced with, the expected value is about zero. That is what a fair price means. The high win rate is paid for by larger losses.
+
+The trade is worth taking only if you have a reason to expect less movement than the options price. An iron condor is a view on volatility, whatever the probability on your broker's screen says.
+
+<DataChart
+  id="rr-ev"
+  name="expected-value-by-vol"
+  title="Expected value by the volatility that follows"
+  desc="Two falling lines that cross zero at 25 percent. For the iron condor the expected value goes from about plus 130 dollars at 12 percent to minus 100 at 40 percent. For the short strangle with the same short strikes it goes from about plus 185 to minus 300 dollars."
+/>
+
+The second line is the same position **without** the long options: a short strangle, for a credit of $207. It earns more when volatility is low and loses much more when it is high.
+
+## Where does the probability come from?
+
+The [probability of profit](/options/probability-of-profit/) shown by a broker is derived from option prices. It is a **risk-neutral** probability: the market's price of an outcome, including what people pay for protection. It is not a forecast from history. Putting market probabilities and market prices together always gives an expected value near zero, less costs. To find an edge you need a view of your own that differs from the market's, and evidence for it.
+
+Your evidence might be the stock's realized volatility over the past months, compared with what its options priced at the time. For index options the priced figure was higher on average. [Volatility trading](/options/volatility-trading/) explains why that is a payment for crash risk.
+
+## Fat tails
+
+The bell curve treats very large moves as almost impossible. Real markets have more of them. We tried a different view: 92% of the time the stock is calm, with 20% volatility, and 8% of the time it is wild, with 58%. The overall volatility is the same 25%.
+
+| Position and view | Chance of profit | Expected value | Average of the worst 1% |
+| --- | --- | --- | --- |
+| Iron condor, bell curve at 25% | 64% | +$1 | −$347 |
+| Iron condor, fat tails | 71% | +$32 | −$347 |
+| Short strangle, bell curve at 25% | 68% | $0 | −$1,444 |
+| Short strangle, fat tails | 75% | +$23 | −$2,625 |
+
+With fat tails both trades win **more** often, since most months are calm. The iron condor's worst case does not change, because its wings cap it. The strangle's worst 1% almost doubles.
+
+This is how sellers of uncovered options get into trouble. Their record looks better and better, and the risk they carry does not show up in it. When you compare two strategies, compare the tails and not only the averages.
+
+## Costs
+
+The iron condor has four legs. With $0.02 of slippage and $0.65 of commission on each, opening costs $8.00 + $2.60 = **$10.60**. Closing early costs about the same again.
+
+If you expect 20% volatility, the expected value falls from $50 to about $40 when you hold to expiration, and to about $29 if you close early. If the volatility turns out to be 22% instead of 20%, about half of what is left disappears.
+
+## How long until you know?
+
+At 20% volatility the expected value is $50 per trade, or $40 after opening costs. The standard deviation of a single result is $168. The average after *n* trades becomes twice as large as its likely error at about
+
+**n = (2 × 168 ÷ 40)² = about 72 trades**
+
+One a month would take six years. A few winners in a row tell you very little, since a trade with a 64% win rate and no edge produces runs of five or more wins all the time.
+
+## Choosing the size
+
+1. **Use the worst case for size.** With $50,000 and 1% risk, you can lose $500 per trade. One iron condor at $347 fits. Two do not.
+2. **Add positions that lose together.** Iron condors on three stock indexes are nearly the same trade.
+3. **Leave the averages out of it.** An expected value of $40 is no reason to take ten times the size. A single bad month would cost $3,470.
+4. **Run the sequence.** Put the win rate and average win and loss into the [drawdown simulator](/tools/drawdown-simulator/). Here that is 75%, $140 and $213, or a payoff of 0.66.
+
+## A one-page model
+
+For each trade, write down:
+
+| Line | This iron condor |
+| --- | --- |
+| Best and worst result | +$153, −$347 |
+| Volatility priced in | 25% |
+| My view and why | 20%, realized over the past 60 days, no events before expiration |
+| Expected value under my view, after costs | +$40 |
+| Expected value if it is 30% instead | −$42 before costs |
+| Worst 1% | −$347 |
+| Size | 1 contract |
+| What would change my mind | A date for earnings or a merger inside the period |
+
+## Key points
+
+- Expected value combines every outcome with its probability. Maximum profit, maximum loss and win rate do not.
+- At the volatility the market prices, expected value is about zero before costs.
+- An edge must come from a justified view that differs from the market's.
+- Fat tails raise the win rate of option sellers and hide the risk. Capped losses matter.
+- Size by the worst case, and expect dozens of trades before results mean anything.

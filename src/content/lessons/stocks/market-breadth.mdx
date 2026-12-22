@@ -1,0 +1,121 @@
+---
+title: Market breadth
+description: An index can rise while most of its stocks fall. Measure participation with the advance-decline line, the share of stocks above their average, new highs and lows, and equal-weighted indexes.
+section: stocks
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Calculate an advance-decline line and the share of stocks above a moving average.
+  - Explain how a cap-weighted index can hide what most stocks are doing.
+  - Recognize a breadth divergence and describe what it does and does not say.
+  - Use breadth as context for trades in single stocks.
+keyTerms: [market-breadth, advance-decline-line, cap-weighted-index, equal-weight-index, divergence, fifty-two-week-high]
+related: [stocks/relative-strength, stocks/trend-analysis, stocks/etfs-and-index-funds, futures/equity-index-futures]
+sources:
+  - title: Using New Highs and New Lows to Measure Market Breadth
+    publisher: American Association of Individual Investors
+    url: https://www.aaii.com/journal/article/455994-using-new-highs-and-new-lows-to-measure-market-breadth
+  - title: S&P 500 Equal Weight Index FAQ
+    publisher: S&P Dow Jones Indices
+    url: https://www.spglobal.com/spdji/en/education/article/sp-500-equal-weight-index-faq/
+  - title: "Do Stocks Outperform Treasury Bills? (Bessembinder, Journal of Financial Economics, 2018)"
+    publisher: EconPapers/RePEc
+    url: https://econpapers.repec.org/RePEc:eee:jfinec:v:129:y:2018:i:3:p:440-457
+---
+
+The S&P 500 closes up 0.4%. You own ten stocks from it, and eight of them fell. Nothing is wrong with your screen. The index gives the largest companies the largest say, so a good day for a few giants can cover a bad day for hundreds of others.
+
+**Market breadth** counts how many stocks take part in a move, whatever their size.
+
+## A market of ten stocks
+
+<Example title="Breadth by hand">
+Ten stocks, with their share of a cap-weighted index and today's change.
+
+| Stock | Weight | Change | Contribution to the index |
+| --- | --- | --- | --- |
+| A | 30% | +2.0% | +0.60 points |
+| B | 20% | +1.5% | +0.30 points |
+| C to J, eight stocks | 50% in total | −1.0% each | −0.50 points |
+
+The cap-weighted index gains 0.60 + 0.30 − 0.50 = **+0.40%**.
+
+An equal-weighted average of the same stocks is (2.0 + 1.5 − 8 × 1.0) ÷ 10 = **−0.45%**.
+
+Two stocks advanced and eight declined, so net advances were **−6**.
+
+</Example>
+
+Both averages are correct. They answer different questions: what happened to the money in the market, and what happened to the typical stock.
+
+## The main measures
+
+| Measure | How it is built | What it shows |
+| --- | --- | --- |
+| **Advance-decline line** | Each day, add the number of rising stocks minus falling stocks to a running total | Whether most stocks are trending with the index |
+| **Share above a moving average** | Percentage of stocks above their 50-day or 200-day average | How widespread the trend is right now |
+| **New highs minus new lows** | Stocks at a 52-week high minus stocks at a 52-week low | Whether leadership is growing or damage is spreading |
+| **Equal-weighted index** | Every member gets the same weight, reset on a schedule | Return of the average stock, comparable with the usual index |
+
+S&P publishes an equal-weight version of the S&P 500 that gives each company about 0.2% at every quarterly rebalance. Funds track it, so the comparison is easy to chart.
+
+## A simulated divergence
+
+We built a market of 100 stocks to show how breadth and an index part ways. Five giants make up 40% of the index. For 80 days every stock has the same upward drift. After day 80 the five giants keep rising on average, and the other 95 drift down.
+
+<DataChart
+  id="mb-index"
+  name="breadth-index"
+  title="Two averages of the same 100 stocks"
+  desc="The index weighted by company size starts at 100, reaches 111 on day 80, dips to 100 near day 130 and recovers to a new high near 112.6 on day 152. The equal-weighted average reaches 107 on day 80 and is only back to about 101 on day 152."
+/>
+
+By day 152 the usual index is at a **new high**, 112.6 against 112.3 at its earlier peak. The average stock is 6.5% below its own peak. An investor who watched only the first line would call this a healthy recovery.
+
+<DataChart
+  id="mb-ad"
+  name="breadth-ad-line"
+  title="Advance-decline line of the same market"
+  desc="The running total of advancing minus declining stocks rises to about 316 on day 81, falls to about minus 436 near day 130 and recovers only to about minus 96 when the index makes its new high."
+/>
+
+The advance-decline line peaked at 316 on day 81. When the index made its new high on day 152, the line stood at −96. This is a **breadth divergence**: a new high in price that most stocks do not confirm. From day 80 to day 160 the index gained 1.1%, only 28 of the 100 stocks rose, and the median stock lost 8.1%.
+
+<DataChart
+  id="mb-above"
+  name="breadth-above-average"
+  title="Share of stocks above their 50-day average"
+  desc="The share is 82 percent on day 80, falls to 8 percent by day 120, and is back at 72 percent on day 152."
+/>
+
+The third measure tells a different story. By day 152, 72% of stocks were above their 50-day average again, because the average itself had fallen. A short-term measure can look strong while the longer-term damage remains. Look at more than one, and know how far back each one reaches.
+
+## What a divergence means
+
+Falling breadth under a rising index says that the advance depends on fewer companies. It does not say when, or whether, the index will fall.
+
+- Narrow markets can stay narrow for a long time. The leaders may be large because their profits grew.
+- A divergence can end with the other stocks catching up.
+- Concentration is normal over the long run. Hendrik Bessembinder found that the best 4% of U.S. listed companies account for the whole net gain of the stock market over Treasury bills since 1926.
+
+There are many ways to define a "breadth signal" and few market peaks to test them on, so be careful with any claim that one of them predicts crashes.
+
+<Callout type="note" title="At the other extreme">
+Very low readings are watched too. When only a few percent of stocks are above their 50-day average, selling has reached almost everything. In the simulation, 8% on day 120 came ten days before the low. In a longer decline such readings can persist for weeks.
+</Callout>
+
+## Using breadth in practice
+
+1. **Match the measure to your trade.** For swing trades, use the 50-day share and daily advances. For positions held for months, use the 200-day share and the advance-decline line.
+2. **Adjust your expectations.** Breakouts in ordinary stocks have a harder time when most stocks are falling. When breadth is wide, more of them follow through.
+3. **Compare with your own list.** If your watchlist looks far worse than the index, check breadth before you blame your stock picking.
+4. **Mind the data.** An exchange-wide count includes funds and preferred shares, which can blur the picture. Counts limited to index members are cleaner.
+
+## Key points
+
+- Breadth counts how many stocks take part in a move and ignores their size.
+- A cap-weighted index can rise while most of its members fall.
+- The advance-decline line, share above an average, and new highs minus lows each cover a different time span.
+- A divergence shows a narrow advance. It gives no date for a reversal.
+- Use breadth as context for single-stock trades, and check more than one measure.

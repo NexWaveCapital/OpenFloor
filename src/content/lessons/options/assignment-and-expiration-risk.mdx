@@ -1,0 +1,148 @@
+---
+title: Assignment and expiration risk
+description: The last day of an option brings risks that the payoff diagram does not show. Work through a spread that loses more than its "maximum", early assignment before a dividend, after-hours exercise and morning settlement.
+section: options
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Explain how a defined-risk spread can lose more than its stated maximum.
+  - Predict when a short call is likely to be assigned before a dividend.
+  - Describe what can happen between the close and the exercise deadline.
+  - Follow a routine for the last week of an option.
+keyTerms: [assignment, pin-risk, early-assignment, exercise-by-exception, special-opening-quotation, ex-dividend-date]
+related: [options/exercise-and-assignment, options/expiration, options/bull-put-spreads, options/dealer-positioning-concepts]
+sources:
+  - title: "Trading Options: Understanding Assignment"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/trading-options-understanding-assignment
+  - title: "Information Notice: Exercise Cut-Off Time for Expiring Standardized Equity Options"
+    publisher: FINRA
+    url: https://www.finra.org/rules-guidance/notices/information-notice-20261116
+  - title: Special Opening Quotation (SOQ) Settlement of Standard AM-Settled Index Futures and Options
+    publisher: Cboe
+    url: https://cdn.cboe.com/api/global/us_indices/governance/SOQ-Settlement-of-Standard-AM-Settled-Index-Futures-and-Options.pdf
+  - title: S&P 500 Index Options Specifications
+    publisher: Cboe
+    url: https://www.cboe.com/tradable_products/sp_500/spx_options/specifications/
+---
+
+A payoff diagram stops at the closing bell on expiration day. Your account does not. Between that bell and Monday morning, options turn into stock, deadlines pass, and prices keep moving. Most unpleasant surprises in options trading happen in those hours.
+
+[Exercise and assignment](/options/exercise-and-assignment/) covers the rules. This lesson covers what goes wrong.
+
+## The spread that lost twice its maximum
+
+You sell a [bull put spread](/options/bull-put-spreads/): short the $100 put at $2.69, long the $95 put at $0.90. You receive $1.79. The textbook says that the most you can lose is 5.00 − 1.79 = $3.21, or $321.
+
+On expiration Friday the stock closes at **$98**, between the strikes.
+
+1. Your short put is in the money. You are assigned and buy 100 shares at $100, for **$10,000**.
+2. Your long put is out of the money and expires. Your protection is gone.
+3. You are now long 100 shares over the weekend, with no hedge.
+
+At Friday's close you are down $21: the $2 loss on the stock less the $1.79 credit. Over the weekend the company cuts its forecast, and on Monday the stock opens at **$91**.
+
+<Example title="The real result">
+| Item | Per share | Total |
+| --- | --- | --- |
+| Credit received | +$1.79 | +$179 |
+| Bought at $100, now $91 | −$9.00 | −$900 |
+| **Result** | **−$7.21** | **−$721** |
+
+The "maximum" loss was $321.
+
+</Example>
+
+The diagram was correct for one moment, the close on Friday. The limit on your loss came from the long put, and it stopped existing first.
+
+There is a second problem. You may not have $10,000. A broker that sees this coming can close your position on Friday afternoon at whatever price is available, or send a margin call on Monday.
+
+**The rule:** close or roll any spread with the stock near or between the strikes before the last hour of the last day. Paying $0.10 to end a position is cheap compared with the example above.
+
+## You do not know until Monday
+
+If the stock closes at $100.05 and you are short the $100 put, you may expect it to expire. Usually it does. But the owner decides, and in the United States the owner has until **5:30 p.m. Eastern Time** to tell the broker, 90 minutes after the stock market closes. Many brokers set an earlier limit.
+
+By default, options that are at least $0.01 in the money are [exercised automatically](/glossary/#exercise-by-exception). The owner can give the opposite instruction in both directions.
+
+<Example title="News at 4:40 p.m.">
+The stock closes at $100.20. Your short $100 put is out of the money by 20 cents.
+
+At 4:40 p.m. the company announces a recall and the stock trades at $94 after hours. Holders of the $100 put can still exercise. They do.
+
+On Monday you own shares at $100 that open at $94, a loss of **$600** per contract on an option that "expired worthless".
+
+</Example>
+
+This uncertainty is called [pin risk](/glossary/#pin-risk). With ten short contracts you might be assigned on none, on four or on all of them, and learn the number the next morning.
+
+## Early assignment and dividends
+
+American-style options can be exercised on any day. It rarely makes sense, since exercising throws away the remaining [extrinsic value](/options/intrinsic-and-extrinsic-value/). The usual exception is a call just before the stock goes ex-dividend. The owner of the call does not get the dividend. The owner of the stock does.
+
+**A call is likely to be exercised the day before the ex-dividend date if the dividend is larger than the call's extrinsic value.**
+
+<Example title="Short a deep in-the-money call">
+The stock is at $100. You are short a $90 call with 30 days left, worth $10.49. Its extrinsic value is **$0.49**. Tomorrow is the ex-dividend date.
+
+| Dividend | Compared with extrinsic value | What a rational owner does |
+| --- | --- | --- |
+| $0.25 | Smaller | Keeps the call |
+| $0.75 | Larger | Exercises today |
+
+If you are assigned with the $0.75 dividend, you deliver shares. If you did not own them, you are now short 100 shares and **owe the dividend**, $75.
+
+</Example>
+
+For a covered call, this only means that your shares leave a little early. For a call spread it can be worse: the short call becomes a short stock position and your long call is still open. You can exercise your long call or buy the shares, but the dividend is lost either way.
+
+A quick check: the extrinsic value of a deep in-the-money call is about the price of the **put** with the same strike plus a little interest. If that put is cheaper than the dividend, expect assignment.
+
+Puts can be assigned early as well, most often when they are deep in the money with little time value left.
+
+## Cash-settled does not mean simple
+
+Index options such as those on the S&P 500 pay cash, so no shares arrive and early exercise is not possible. They have their own trap: **when** the settlement price is set.
+
+| Feature | Traditional monthly SPX | SPXW: weeklies and end of month |
+| --- | --- | --- |
+| Last trading | The business day before settlement, usually Thursday | Expiration day, until 4:00 p.m. ET |
+| Settlement price | Opening prices of all 500 stocks on Friday, called the SOQ | The closing level |
+
+<Example title="Safe on Thursday, a loss on Friday">
+You are short a 5,950 put from the monthly series. On Thursday the index closes at 6,000 and trading in your option ends. You are 50 points clear.
+
+Overnight there is bad news. The Friday opening prices give a settlement value of 5,925. You owe 25 × $100 = **$2,500**, and you could not trade the option after Thursday.
+
+</Example>
+
+The settlement value may even differ from every index level shown on Friday, because it uses each stock's own opening price, and stocks open at different times.
+
+## How common is assignment?
+
+FINRA, citing the clearing house's figures, says that about 7% of options are exercised. Most are closed before the end, and many expire. The risk for sellers is concentrated in a few situations: in the money on the last day, near the strike on the last day, or deep in the money before a dividend.
+
+## The last week, day by day
+
+| When | What to do |
+| --- | --- |
+| A week before | List every option that expires. Note ex-dividend dates and earnings in between |
+| Two days before | Decide for each: close, roll, or let it settle. Check that you have the cash or shares |
+| The day before an ex-dividend date | Compare each short call's extrinsic value with the dividend |
+| Morning of the last day | Close any short option within about 2% of its strike |
+| An hour before the close | Close spreads with the stock between the strikes, no exceptions |
+| After the close | Check for instructions you need to give before your broker's deadline |
+| Next morning | Check positions **before** the open. Correct surprises first |
+
+<Callout type="tip" title="Choose the exit when you enter">
+Many traders close credit spreads when half or three quarters of the credit has been earned, or with a week left. The last few cents carry most of the risks in this lesson.
+</Callout>
+
+## Key points
+
+- The maximum loss of a spread holds only while both legs exist. Between the strikes at expiration, one of them disappears.
+- Option owners can decide after the close, until 5:30 p.m. ET, so a short option near the strike is uncertain until the next morning.
+- A short call is likely to be assigned before an ex-dividend date when the dividend exceeds its extrinsic value.
+- Traditional monthly index options settle at Friday's opening prices, after trading has stopped.
+- Close positions near the strike before the last hour. The remaining cents are not worth the risk.

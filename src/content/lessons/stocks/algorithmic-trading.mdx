@@ -1,0 +1,139 @@
+---
+title: Algorithmic trading
+description: What trading algorithms do in the stock market, how large orders are cut into pieces, what it costs to move size, and what a private trader should check before letting software send orders.
+section: stocks
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Separate execution algorithms from algorithms that decide what to trade.
+  - Compare VWAP, TWAP, participation and implementation shortfall methods.
+  - Estimate how trading cost grows with order size and speed.
+  - List the controls an automated strategy needs before it trades real money.
+keyTerms: [systematic-trading, twap, vwap, market-impact, implementation-shortfall, kill-switch]
+related: [futures/automated-futures-strategies, stocks/backtesting, stocks/trading-systems, foundations/market-makers]
+sources:
+  - title: Staff Report on Algorithmic Trading in U.S. Capital Markets (August 2020)
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/algo_trading_report_2020.pdf
+  - title: SEC Charges Knight Capital With Violations of Market Access Rule
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/news/press-release/2013-222
+  - title: "Direct Estimation of Equity Market Impact (Almgren, Thum, Hauptmann and Li, 2005)"
+    publisher: University of Pennsylvania
+    url: https://www.cis.upenn.edu/~mkearns/finread/costestim.pdf
+  - title: Algorithmic Trading
+    publisher: FINRA
+    url: https://www.finra.org/rules-guidance/key-topics/algorithmic-trading
+  - title: "Auto-Trading: Unregistered Entities"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/auto-trading-unregistered-entities
+---
+
+Most orders in U.S. stocks are sent by software. Some of that software decides **what** to buy. Much of it only decides **how**: a person or a fund has already chosen to buy 120,000 shares, and a program works out how to do it without pushing the price up.
+
+Knowing the difference helps you read the market, and it keeps you from expecting too much of a trading bot.
+
+## Two jobs, two kinds of algorithm
+
+| Question | Execution algorithm | Strategy algorithm |
+| --- | --- | --- |
+| Decides | Timing, size and venue of each piece | What to buy or sell, and when to get out |
+| Goal | Low trading cost | Profit |
+| Typical user | Fund managers, through their brokers | Trading firms, funds and some private traders |
+| Measured against | A benchmark such as VWAP or the price at the start | Return and risk |
+
+## Cutting up a large order
+
+Suppose a fund wants 120,000 shares of a stock that trades 2.4 million a day. That is 5% of the volume. Sent as one market order, it would sweep through the order book. So it is sliced.
+
+| Method | How it slices | Good for | Weak point |
+| --- | --- | --- | --- |
+| **TWAP** | Equal pieces over time | Simplicity | Large share of volume at quiet times |
+| **VWAP** | Pieces follow the usual volume pattern | Matching the day's average price | Works from a forecast of volume |
+| **Participation (POV)** | A fixed share of actual volume | Staying in proportion | No certainty of finishing |
+| **Implementation shortfall** | Balances impact against the risk of waiting | Urgent orders | Trades more at the start |
+
+Stock volume is heavy at the open and the close and light at midday. That shape makes equal slices surprisingly visible.
+
+<DataChart
+  id="al-slices"
+  name="order-participation"
+  title="Share of each half hour's volume taken by the order"
+  desc="With equal slices, the order takes 2.7 percent of the volume in the first and last half hour and 7.7 percent around midday. With slices that follow the volume pattern it takes 5 percent throughout."
+/>
+
+<Example title="The same order at three times of day">
+| Half hour | Expected volume | TWAP slice | Share of volume | VWAP slice | Share of volume |
+| --- | --- | --- | --- | --- | --- |
+| 9:30 | 336,000 | 9,231 | 2.7% | 16,800 | 5.0% |
+| 12:30 | 120,000 | 9,231 | 7.7% | 6,000 | 5.0% |
+| 15:30 | 336,000 | 9,231 | 2.7% | 16,800 | 5.0% |
+
+</Example>
+
+**Implementation shortfall** is also the name of a way to measure cost: the difference between the price when you decided to trade and the average price you got, including any shares you failed to buy. It is the most complete measure, because it counts the cost of waiting. You can apply it to your own trades with a spreadsheet.
+
+## What size costs
+
+A buyer pushes the price up. Part of that fades once the buying stops, and part stays. Robert Almgren and co-authors studied almost 30,000 large orders from Citigroup's trading desk and fitted a formula to the average cost. Applied to a hypothetical stock that moves 2% on a typical day, it gives:
+
+| Order size, as a share of daily volume | Spread over a full day | Rushed into a fifth of a day |
+| --- | --- | --- |
+| 0.1% | 0.006% | 0.013% |
+| 1% | 0.03% | 0.06% |
+| 5% | 0.11% | 0.19% |
+| 10% | 0.20% | 0.31% |
+| 20% | 0.36% | 0.53% |
+
+The estimate is from 2005 and covers large U.S. stocks, so look at the shape and not the decimals. Cost rises with size, more slowly than size itself, and speed is expensive.
+
+For a private trader buying 200 shares of a stock like this, market impact is close to zero. Your costs are the [spread](/glossary/#spread) and poor timing. In a stock that trades 20,000 shares a day, your 200 shares are already 1% of volume.
+
+## Families of strategies
+
+- **Market making.** Quote both sides, earn the spread, and avoid being run over by informed traders. It depends on speed and low fees.
+- **Arbitrage.** Keep related prices in line, such as an ETF and its holdings, or the same stock on several venues.
+- **Statistical arbitrage.** Trade many small deviations between related stocks. It needs low costs and a large number of trades.
+- **Trend and momentum.** Follow moves over days to months. It is open to slower traders.
+- **Event-driven.** Read news, filings and earnings by machine within milliseconds.
+
+High-frequency firms live in the first two and the last. They spend heavily on data feeds and on computers placed next to the exchange. A home connection has no chance at that game and no need to play it. Rules that hold for days or weeks do not care about milliseconds.
+
+## When it goes wrong
+
+On August 1, 2012, Knight Capital released new software with a mistake in it. Old code on one server was switched on again. While trying to fill 212 customer orders, the system sent more than **4 million orders** in 45 minutes and traded 397 million shares. The firm lost over **$460 million**. The SEC found that it had no adequate controls in place, and that 97 internal emails about the error had gone out before the market opened without anyone acting on them.
+
+The strategy was not the problem. There was no limit that stopped it.
+
+| Control | What it does |
+| --- | --- |
+| Maximum order size and price band | Refuses orders far from the market or far too large |
+| Maximum position and daily loss | Stops trading when a limit is reached |
+| Order rate limit | Catches a loop that sends the same order again and again |
+| Reconciliation | Compares the program's idea of the position with the broker's |
+| Kill switch | Cancels everything and closes or freezes the position, by hand and automatically |
+| Staged release | New code runs on paper, then with minimum size, then in full |
+
+[Automated futures strategies](/futures/automated-futures-strategies/) goes through a full set of controls with numbers.
+
+## If you want to automate your own rules
+
+1. **Write the rules so that a stranger could follow them.** If you cannot, there is nothing to automate.
+2. **Test them properly.** See [backtesting](/stocks/backtesting/) for the traps that are special to stocks.
+3. **Start with alerts.** Let the program tell you and place the orders yourself for a month. You will find missing cases.
+4. **Run it on paper, then small.** Compare each fill with the test.
+5. **Plan for failure.** What happens if the internet drops while a position is open? Keep stops at the broker, not only in your program.
+6. **Watch it.** Automatic does not mean unattended.
+
+<Callout type="warn" title="Bots for sale">
+Be wary of anyone selling software or signals with a stated win rate or monthly return. FINRA warns about firms offering to trade your account automatically without being registered. Never give out your account password, and ask why someone with a machine that prints money would rent it to you for $99 a month.
+</Callout>
+
+## Key points
+
+- Execution algorithms cut up orders that have already been decided. Strategy algorithms decide what to trade.
+- VWAP follows the volume pattern, TWAP uses equal slices, and implementation shortfall weighs impact against waiting.
+- Trading cost rises with size and speed. For small orders the spread matters most.
+- Controls matter as much as the strategy. Knight Capital lost $460 million in 45 minutes without them.
+- Automate only rules that are written, tested and watched.

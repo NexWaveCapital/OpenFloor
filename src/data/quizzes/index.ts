@@ -8,15 +8,17 @@ import { foundations } from './foundations';
 import { futures } from './futures';
 import { futuresMarkets } from './futures-markets';
 import { options } from './options';
+import { optionsAdvanced } from './options-advanced';
 import { psychology } from './psychology';
 import { riskManagement } from './risk-management';
 import { stocks } from './stocks';
+import { stocksAdvanced } from './stocks-advanced';
 import { strategies } from './strategies';
 import { technicalAnalysis } from './technical-analysis';
 
 export const quizzes: Record<CurriculumSectionId, Record<string, QuizItem[]>> = {
-  stocks,
-  options,
+  stocks: { ...stocks, ...stocksAdvanced },
+  options: { ...options, ...optionsAdvanced },
   futures: { ...futures, ...futuresMarkets },
   foundations,
   'technical-analysis': technicalAnalysis,

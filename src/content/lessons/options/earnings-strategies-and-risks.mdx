@@ -1,0 +1,142 @@
+---
+title: Earnings strategies and risks
+description: Four option trades for an earnings report, valued the next morning after volatility collapses. Find the move that the options already price, see what each trade really bets on, and why private traders lose on average.
+section: options
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - Separate the expected earnings move from ordinary volatility.
+  - Compare a straddle, iron condor, call spread and calendar the morning after a report.
+  - State what each trade needs from the move and from implied volatility.
+  - Explain why trading options around earnings has cost individual investors money.
+keyTerms: [volatility-crush, expected-move, straddle, iron-condor, implied-volatility, event-risk]
+related: [options/volatility-crush, options/expected-move, stocks/earnings-analysis, risk-management/event-risk]
+tools: [/tools/expected-move-calculator/, /tools/option-pricing-calculator/]
+sources:
+  - title: "Retail investors lose big in options markets, research shows (de Silva, So and Smith)"
+    publisher: MIT Sloan School of Management
+    url: https://mitsloan.mit.edu/ideas-made-to-matter/retail-investors-lose-big-options-markets-research-shows
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: Characteristics and Risks of Standardized Options
+    publisher: The Options Clearing Corporation
+    url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
+---
+
+A company reports tonight. The stock could jump 10% either way, and options look like the perfect tool: limited risk, large potential. Everyone else had the same thought, and it is in the price. This lesson shows how much is in the price, and what four common trades look like at the open tomorrow.
+
+Read [volatility crush](/options/volatility-crush/) first if you have not. This lesson builds on its example.
+
+## Step 1: find the event inside the volatility
+
+The stock is at $100. Options with 7 days left trade at 60% implied volatility. On an ordinary week this stock's volatility is 30%. The difference belongs to one night.
+
+Variance adds up over days, so subtract the ordinary days from the total:
+
+**Event variance = (0.60² × 7 − 0.30² × 6) ÷ 365 = 0.00542**
+
+The square root is **7.4%**. That is the size of one standard deviation of the earnings move, as the options price it. In about two reports out of three the stock should move less than that.
+
+A quicker estimate is the price of the at-the-money straddle, $6.62 with each leg rounded to the cent, or 6.6% of the stock. It includes a few ordinary days of movement.
+
+<Example title="Compare with the past">
+Over the last eight reports, suppose this stock moved 3%, 9%, 4%, 6%, 2%, 11%, 5% and 4%. The average is 5.5%.
+
+An event with a standard deviation of 7.4% has an average move of about 0.8 × 7.4 = 5.9%. The options are priced a little above the average of the past. Eight reports are too few to call that a mistake.
+
+</Example>
+
+## Step 2: choose the trade by what it bets on
+
+All four are opened in the evening. By the next morning, implied volatility in every expiration is back at 30%.
+
+| Trade | Legs | Cost or credit | Bets on |
+| --- | --- | --- | --- |
+| **Long straddle** | Buy the 100 call at $3.35 and the 100 put at $3.27, 7 days | $662 paid | A move larger than priced |
+| **Iron condor** | Buy 85 put, sell 92 put, sell 108 call, buy 115 call, 7 days | $125 received, $575 at risk | A move smaller than priced |
+| **Bull call spread** | Buy the 100 call at $3.35, sell the 108 call at $0.84, 7 days | $251 paid | Direction: up |
+| **Calendar** | Sell the 7-day 100 call at $3.35, buy the 35-day 100 call at $4.87 | $152 paid | The stock staying near $100 |
+
+The 35-day call has an implied volatility of 37.9%, because the same event is spread over more days. It loses volatility too, only less.
+
+## Step 3: look at tomorrow morning
+
+| Move on the report | Straddle | Iron condor | Call spread | Calendar |
+| --- | --- | --- | --- | --- |
+| −15% | +$831 | −$444 | −$251 | −$138 |
+| −10% | +$332 | −$123 | −$251 | −$94 |
+| −5% | −$136 | +$86 | −$235 | +$2 |
+| 0% | −$355 | +$120 | −$98 | +$75 |
+| +5% | −$118 | +$69 | +$217 | +$25 |
+| +10% | +$346 | −$138 | +$466 | −$54 |
+| +15% | +$845 | −$411 | +$540 | −$97 |
+
+<DataChart
+  id="es-morning"
+  name="earnings-morning"
+  title="Four earnings trades the next morning"
+  desc="The long straddle is a valley: about minus 355 dollars with no move and more than 800 dollars of profit at 15 percent either way. The iron condor is a hill: plus 120 dollars at no move and losses of more than 400 at 15 percent. The call spread gains on rises and loses 251 dollars on falls. The calendar gains up to 75 dollars near no move and loses beyond about 5 to 6 percent."
+/>
+
+**The straddle** needs a move of about 6.5% to break even. A 5% jump sounds like a win for someone who owns both sides, and it loses $136 or $118. With no move, more than half of the money is gone by breakfast.
+
+**The iron condor** earns up to $120 inside about 7.5% and loses more than three times that in a very large move. It wins often. Whether it wins in total depends on the size of the rare losses.
+
+**The call spread** is right about volatility by design, since it sells one inflated option against another. It still needs the correct direction. A 5% rise makes $217 on $251 paid. The 100 call alone would have made about $190 on $335.
+
+**The calendar** looks cheap. It loses if the stock falls more than about 5% or rises more than about 6%, and before the report it is hard to know what the later option will be worth.
+
+## Do any of them have an edge?
+
+If the options price the event correctly, none of them does. We averaged each trade over a full range of moves, with different typical sizes:
+
+| Standard deviation of the move | Straddle | Iron condor | Call spread | Calendar |
+| --- | --- | --- | --- | --- |
+| 4.5%, smaller than priced | −$190 | +$79 | −$40 | +$34 |
+| **7.5%, as priced** | +$12 | −$4 | +$2 | −$2 |
+| 9.0%, larger than priced | +$118 | −$49 | +$16 | −$16 |
+
+When the price is right, all four average close to zero, **before costs**. After costs they lose. An edge must come from knowing better than the market how far the stock will move, or which way. Changing the structure only changes how you win and lose.
+
+Costs are large here. Quotes widen before a report. If each leg of the iron condor costs $0.05 from the middle, that is $20 to open and $20 to close, a third of the greatest possible profit.
+
+## What happened to real traders
+
+Tim de Silva, Eric So and Kevin Smith studied individual investors' option trades around more than 30,000 earnings announcements from 2010 to early 2021. On average they lost **5% to 9%** of their money, and **10% to 14%** around reports with high expected volatility. The authors point to three reasons: they pay too much for volatility, they pay wide spreads, and they hold on too long after the news.
+
+The last point is the easiest to fix. Once the report is out, the reason for the trade is gone. Close it.
+
+## Risks that are special to earnings
+
+- **No chance to react.** The move happens while options are closed. A stop order does not help.
+- **Stock can move twice.** The price reacts to the numbers and then again to the guidance on the call. After-hours prices can reverse by the morning.
+- **Assignment.** A short option that is now deep in the money can be [assigned](/options/assignment-and-expiration-risk/) early.
+- **Date changes.** Companies move their report dates. Check that your option really covers the event. An option that expires the day before is a different trade.
+- **Correlated reports.** Five iron condors on five banks in the same week are one position.
+
+## Handling the size
+
+An uncovered short straddle or strangle before earnings can lose many times its credit in one night. Do not do it.
+
+For limited-risk trades, assume the full loss. With $50,000 and a rule of 1% per trade, one iron condor with $575 at risk is already too large, and the call spread at $251 fits. If you trade earnings often, count all reports of the same week together.
+
+Skipping the report is also a strategy. Many traders close before earnings and look for a setup afterwards, when volatility is lower and the news is known.
+
+## A checklist
+
+1. Report date and time confirmed on the company's website?
+2. What move do the options price? What were the last eight?
+3. What do you believe that is different, and why would the market have missed it?
+4. What does the trade lose at twice the priced move?
+5. What do the spreads cost, in and out?
+6. When will you close it? Write down the time.
+
+## Key points
+
+- Subtract ordinary variance from the option's variance to find the priced earnings move.
+- After the report, implied volatility returns to normal and every option loses the event premium.
+- Straddles need a move larger than priced. Iron condors need a smaller one and lose more when wrong.
+- If the event is priced correctly, every structure averages about zero before costs.
+- Individual investors have lost on average in these trades. Costs, volatility and holding too long explain it.

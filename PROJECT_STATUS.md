@@ -1,6 +1,12 @@
 # Project status
 
-Last updated: 2026-12-22 · Phases 1 to 5 and the futures part of Phase 6 released to Production; advanced stocks and options next · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-22 · Phases 1 to 5 and 6a released to Production; Phase 6b (advanced stocks and options) complete on Development, all 259 syllabus topics have a lesson · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 4 (2026-12-22)
+
+Link previews, approved by the product owner on 2026-12-22, moved from `develop` (f9ef155) to `main` by pull
+request 4 (eb2f80a). A shared link now shows a picture with the logo, where it used to show a bare link. No
+lessons, quizzes or tools changed.
 
 ## Production release 3 (2026-12-22)
 
@@ -31,6 +37,56 @@ request.
 
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
+
+## Milestone report: Phase 6b, advanced stocks and options (complete 2026-12-22)
+
+### 1. What was completed
+
+- **25 new lessons**, which complete the written syllabus: **259 of 259 topics are live.**
+  - **Stocks Advanced: 13 of 13.** Institutional ownership, sector rotation, market breadth, relative strength,
+    correlation, advanced valuation, earnings analysis, portfolio construction, hedging, position sizing,
+    algorithmic trading, backtesting and trading systems.
+  - **Options Advanced: 12 of 12.** Multi-leg analysis, volatility trading, skew and term structure, portfolio
+    Greeks, gamma exposure, dealer positioning, options flow, hedging, earnings, assignment and expiration,
+    risk and reward modeling, and strategy backtesting.
+- **95 quiz questions** for these lessons (798 in total) and **32 glossary terms** (441 in total).
+- **21 new charts** and a new advanced path, "From stock picks to a portfolio" (12 paths in total).
+- **The lessons show where ideas fail.** The same rotation rule wins in one simulated market and loses in
+  another; a stock test turns from a loss into a gain when failed companies are left out; a put-selling rule
+  is shown with and without a crash; the gamma exposure figure changes sign with one assumption.
+- Sources: SEC and Investor.gov, FINRA, the OCC, Cboe, S&P Dow Jones Indices, MSCI, NBER, and published
+  research on momentum, diversification, accruals, market impact, variance premiums and retail options trading.
+
+### 2. Files created or modified
+
+- `src/content/lessons/stocks/**` (13 new), `src/content/lessons/options/**` (12 new).
+- `src/data/`: `stocks-advanced.ts`, `options-advanced.ts`, `data-charts-advanced.ts`,
+  `quizzes/stocks-advanced.ts`, `quizzes/options-advanced.ts` (new); `glossary.ts`, `paths.ts` and the files
+  that register the new data.
+- `src/lib/portfolio.ts` (new). `src/styles/charts.css` (chart legends now line up).
+- `src/pages/`: Stocks, Options and section hubs, Learning Center.
+- `tests/`: `portfolio`, `stocks-advanced`, `options-advanced` (new). They recalculate the figures the lessons
+  quote.
+
+### 3. What is functional
+
+- `npm run qa` passes: 0 type errors, 1,407 unit and content tests, 287 pages built, all internal links resolve.
+- Accessibility checks (axe, WCAG 2.2 AA) report no violations on the 25 lessons, the hubs, the glossary, the
+  Learning Center and the home page, on desktop in light mode and on a phone in dark mode. No page scrolls
+  sideways.
+
+### 4. What remains
+
+- Phase 6: downloadable practice data for the backtesting lessons.
+- Phases 7 to 9: video and podcast library, public launch checks, translations.
+
+### 5. Issues requiring your decision
+
+No new decisions.
+
+### 6. Next task
+
+Phase 7: the video and podcast library.
 
 ## Milestone report: Phase 6a, futures instruments and advanced futures (complete 2026-12-22)
 
@@ -488,3 +544,4 @@ tracks.
 | 2026-12-21 | Licenses decided and applied: CC BY-NC-SA 4.0 for content, MIT for code. |
 | 2026-12-22 | Phase 5 complete: 44 lessons on strategies, risk and psychology; quizzes on every lesson; drawdown simulator, journal template and pre-trade checklist; progress file; glossary at 378 terms. |
 | 2026-12-22 | Phase 6a complete: 33 futures lessons (13 instruments, 20 advanced) finish the Futures section; 47 contracts in the reference table; 99 quiz questions; glossary at 409 terms. |
+| 2026-12-22 | Phase 6b complete: 13 advanced stock and 12 advanced options lessons; all 259 syllabus topics are live; 95 quiz questions; glossary at 441 terms. |

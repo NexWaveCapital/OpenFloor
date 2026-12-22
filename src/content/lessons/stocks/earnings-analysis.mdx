@@ -1,0 +1,141 @@
+---
+title: Earnings analysis
+description: Read a quarterly report in the right order. Separate a real beat from one made by taxes and buybacks, check cash against profit, weigh the guidance, and see what research says about prices after the news.
+section: stocks
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - Compare a quarter with the estimate and with the same quarter a year earlier.
+  - Split an earnings surprise into operations, tax rate and share count.
+  - Use cash flow and receivables to judge the quality of earnings.
+  - Explain why a stock can fall after a beat.
+keyTerms: [earnings-surprise, earnings-release, guidance, accruals, post-earnings-drift, diluted-eps]
+related: [stocks/revenue-earnings-and-eps, stocks/cash-flow, risk-management/event-risk, options/volatility-crush]
+sources:
+  - title: How to Read an 8-K
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8
+  - title: Non-GAAP Financial Measures (Compliance and Disclosure Interpretations)
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/divisions/corpfin/non-gaap-financial-measures
+  - title: "Earnings Quality and Stock Returns (Chan, Chan, Jegadeesh and Lakonishok)"
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/papers/w8308
+  - title: Is Post-Earnings Announcement Drift a Thing? Again?
+    publisher: UCLA Anderson Review
+    url: https://anderson-review.ucla.edu/is-post-earnings-announcement-drift-a-thing-again
+  - title: SEC Proposes Amendments to Permit Optional Semiannual Reporting by Public Companies
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/newsroom/press-releases/2026-42-sec-proposes-amendments-permit-optional-semiannual-reporting-public-companies
+---
+
+The headline arrives at 4:05 p.m.: "Riverbend beats by three cents." By 4:20 the stock is down 6%. To understand that, you need to know what the market expected, where the three cents came from, and what the company said about the next quarter.
+
+## What is published, and when
+
+| Document | When | Use it for |
+| --- | --- | --- |
+| **Press release** | On the day, usually before the open or after the close. It is filed with the SEC on Form 8-K under Item 2.02 | Headline numbers, tables and guidance |
+| **Conference call** | Usually within hours | Management's explanation, and the questions analysts ask |
+| **Form 10-Q or 10-K** | The same day or some weeks later | The full statements, notes and risks |
+
+The release is written by the company and leads with its best numbers. Scroll to the tables first.
+
+<Callout type="note" title="Will reports stay quarterly?">
+In May 2026 the SEC proposed letting public companies report twice a year instead of every quarter if they choose to. When this lesson was written the proposal had not been adopted. Check its status before you rely on a reporting calendar.
+</Callout>
+
+## Two comparisons
+
+Every number needs two reference points: the same quarter **a year ago**, which removes the seasons, and the **consensus estimate**, which is what the price already reflects.
+
+Here is the first quarter of Year 4 for Riverbend Tools, our fictional company. Money is in millions.
+
+| Line | Year ago | Estimate | Actual |
+| --- | --- | --- | --- |
+| Revenue | 230.0 | 255.0 | 262.0 |
+| Gross margin | 41.5% | 42.5% | 41.2% |
+| Operating income | 28.0 | 35.5 | 33.5 |
+| Operating margin | 12.2% | 13.9% | 12.8% |
+| Tax rate | 20% | 20% | 12% |
+| Diluted shares | 50.0 | 50.0 | 49.0 |
+| **Diluted EPS** | **$0.41** | **$0.54** | **$0.57** |
+
+Revenue grew 13.9% from a year ago and beat the estimate by 2.7%. EPS beat by three cents. So far, so good.
+
+Then look at the middle rows. Gross margin fell short of the estimate and of last year. Operating income, the profit of the actual business, **missed** by 2.0 million. The company sold more tools and earned less on each one than expected, perhaps through discounts or higher steel costs.
+
+## Where did the beat come from?
+
+<Example title="Taking the surprise apart">
+Recalculate EPS with the tax rate and share count that analysts had assumed: 31.5 of pretax profit × 0.80 ÷ 50.0 = **$0.504**.
+
+| Source | Effect on EPS |
+| --- | --- |
+| Estimate | $0.536 |
+| Weaker operations | −$0.032 |
+| Lower tax rate, 12% instead of 20% | +$0.050 |
+| Fewer shares after buybacks | +$0.011 |
+| **Reported** | **$0.566** |
+
+Without the tax benefit and the buyback, this quarter was a miss of about three cents.
+
+</Example>
+
+A low tax rate in one quarter rarely repeats, so the market pays little for it. Buybacks do last, and they were paid for with cash. When you see a beat, ask which line it began on. Revenue and gross margin say most about demand and pricing.
+
+Check **adjusted** earnings too. Many companies lead with a figure that leaves out restructuring, stock-based pay or other items, and SEC rules require a reconciliation to the standard figure. Read what was removed. A "one-time" cost that appears every year is a running cost. Make sure as well that the estimate you compare with was built on the same basis.
+
+## Is the profit turning into cash?
+
+Net income includes sales that customers have not paid for. The gap between profit and cash is called **accruals**, and large accruals deserve a question.
+
+**Accrual ratio = (net income − operating cash flow) ÷ average total assets**
+
+For all of Year 3, Riverbend earned 100 and collected 126.8 of operating cash on average assets of 760: (100 − 126.8) ÷ 760 = **−3.5%**. A negative number is healthy here. Cash came in ahead of profit.
+
+Now suppose the new quarter shows receivables of 150, against 118 a year ago.
+
+| Item | Year ago | Now | Change |
+| --- | --- | --- | --- |
+| Revenue in the quarter | 230 | 262 | +13.9% |
+| Receivables | 118 | 150 | +27.1% |
+| Days to collect (receivables ÷ revenue × 91) | 46.7 | 52.1 | +5.4 days |
+
+Receivables grew twice as fast as sales. Customers may have been given longer to pay so that orders landed before the quarter closed. If so, some of this quarter's revenue was borrowed from the next.
+
+There is evidence that this matters. Konan Chan and co-authors sorted U.S. companies by accruals and found that those with the highest accruals trailed those with the lowest by 8.8 percentage points in the following year. The sample ended in the 1990s, and widely known patterns tend to weaken, so treat it as a reason to look closer.
+
+## Guidance usually matters most
+
+A share price reflects years of future profit. One quarter is a small part of that, while a change in the outlook touches all of it.
+
+Riverbend now says it expects $0.52 to $0.56 for the next quarter. Analysts had $0.60. The midpoint, $0.54, is 10% below. That explains a 6% fall after a "beat".
+
+Compare the tone with last quarter's call. Has a phrase disappeared, such as "we remain confident in our full-year target"? Did an executive avoid a direct question about pricing?
+
+Remember that expectations are managed. Companies often guide low so that they can beat, which is why most large companies beat most quarters. A beat of a cent or two is close to neutral.
+
+## What happens to the price
+
+**The first move.** Most of the reaction comes within minutes, often in after-hours trading with wide spreads. The options market prices the size of the move in advance. See [expected move](/options/expected-move/) and [event risk](/risk-management/event-risk/).
+
+**The weeks after.** Studies from the 1960s on found that stocks kept drifting in the direction of the surprise, known as **post-earnings announcement drift**. Newer work disputes it. Charles Martineau reports that it has been gone from large stocks since about 2006. Papers from 2025 still disagree, and much of the answer depends on whether tiny, hard-to-trade companies are included. For a large, liquid stock, do not assume it is there.
+
+## A 15-minute routine
+
+1. Write down the consensus for revenue, EPS and next quarter's EPS before the release.
+2. Fill in the table above from the release: growth, margins, tax rate, share count.
+3. Rebuild EPS with the expected tax rate and share count.
+4. Compare net income with operating cash flow, and receivables and inventory with sales.
+5. Compare guidance with the estimate.
+6. Only then look at the price. If the reaction does not fit your reading, find out what the market saw before you trade against it.
+
+## Key points
+
+- Compare each figure with the same quarter last year and with the estimate.
+- Trace a beat to its line. Tax and share count are weaker reasons than revenue and margin.
+- Profit that is not followed by cash deserves suspicion. Watch accruals, receivables and inventory.
+- Guidance often moves the stock more than the quarter does.
+- Drift after earnings was well documented in the past and is disputed today, especially for large stocks.

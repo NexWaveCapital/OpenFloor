@@ -1,0 +1,110 @@
+---
+title: Options flow interpretation
+description: Large options trades are published in real time, and most are misread. Work through eight prints to see what the tape shows, what open interest confirms the next day, and why a big call purchase may not be bullish.
+section: options
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Read an options print with its bid, ask, volume and open interest.
+  - Tell opening trades from closing trades as far as the data allows.
+  - Recognize spreads, hedges and stock replacement in the tape.
+  - Explain the limits of put-call ratios and unusual-activity alerts.
+keyTerms: [open-interest, volume, put-call-ratio, sweep-order, aggressor, block-trade]
+related: [options/bid-ask-and-open-interest, options/dealer-positioning-concepts, futures/time-and-sales, options/option-chains]
+sources:
+  - title: "Open Interest: Why It Matters"
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/news/open-interest-why-it-matters
+  - title: "The Information of Option Volume for Future Stock Prices (Pan and Poteshman)"
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/papers/w10925
+  - title: Retail Trading in Options and the Rise of the Big Three Wholesalers (Bryzgalova, Pavlova and Sikorskaya)
+    publisher: London Business School
+    url: https://www.london.edu/faculty-and-research/academic-research/r/retail-trading-in-options-and-the-rise-of-the-big-three-wholesalers
+---
+
+An alert pops up: "$315,000 of calls bought in XYZ!" It sounds as if somebody knows something. Services sell such alerts under names like unusual activity or smart money. The data is real. The conclusion usually skips several steps.
+
+## What a print contains
+
+Every options trade is reported with the contract, price, size, time and exchange. Add the quote at that moment and the contract's [open interest](/options/bid-ask-and-open-interest/), and you can ask three questions:
+
+1. **Who was in a hurry?** A trade at the ask suggests that the buyer paid up. At the bid, the seller did. In the middle, you cannot tell.
+2. **Is it new?** If the size is larger than the open interest, at least part of it must be an opening trade. If it is smaller, it can be either.
+3. **Is it alone?** Look for other legs at the same second, or a stock trade of matching size.
+
+No print tells you why.
+
+## Eight prints
+
+The stock is at $50.00. All of these are hypothetical.
+
+| # | Time | Contract | Size | Price | Bid / ask | Open interest |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 10:02 | Jan 55 call | 2,000 | 0.45 | 0.40 / 0.45 | 350 |
+| 2 | 10:15 | Jan 50 put | 500 | 1.60 | 1.60 / 1.70 | 12,000 |
+| 3 | 11:07:32 | Feb 55 call | 3,000 | 1.05 | 1.00 / 1.05 | 4,100 |
+| 4 | 11:07:32 | Feb 60 call | 3,000 | 0.35 | 0.35 / 0.40 | 2,800 |
+| 5 | 13:30 | Mar 40 put | 1,500 | 0.52 | 0.48 / 0.52 | 900 |
+| 6 | 14:00 | Jan 52.50 call | 800 in 6 parts | 0.95 to 1.00 | 0.90 / 0.95 | 5,000 |
+| 7 | 14:40 | Jan 35 call | 1,000 | 15.20 | 15.00 / 15.40 | 1,200 |
+| 8 | 15:20 | Jan 55 call | 2,000 | 0.55 | 0.55 / 0.60 | 350 |
+
+**Print 1.** At the ask, and much larger than the open interest. Probably someone opened 2,000 calls for $90,000. This is the kind of trade that alerts are made for. Keep it in mind for later.
+
+**Print 2.** At the bid, in a contract with 12,000 open. Someone sold puts. It could be a new sale, which is mildly bullish, or an old owner taking profits after a fall. The print cannot tell you.
+
+**Prints 3 and 4.** An alert service might report "3,000 February calls bought, $315,000". One line further down is the other half: 3,000 of the 60 calls sold at the same second. Together this is a **bull call spread** for a net $0.70, or $210,000, with a gain that stops at $60. Bullish, and far less dramatic.
+
+**Print 5.** Puts bought at the ask, more than the open interest. Bearish? At the same moment 150,000 shares of stock traded at $50. Someone bought stock and insurance for it. This is a [protective put](/options/protective-puts/), and the buyer wants the stock to rise.
+
+**Print 6.** One order split across several exchanges at once, taking the offers and paying higher prices as it goes. That is a **sweep**. It shows urgency. It does not show knowledge, since many ordinary broker systems route orders this way.
+
+**Print 7.** A call that is $15 in the money, traded near the middle of the quote. It behaves almost like stock. It may be a way to hold 100,000 shares with less cash, or part of a trade around a dividend. It says little about direction.
+
+**Print 8.** The same 2,000 January 55 calls as in the morning, now sold at the bid for $0.55. It looks like the buyer from print 1 took a gain of $0.10 a share, or $20,000, after five hours. If you had followed the alert, you would now own calls that the "smart money" has sold.
+
+## What the next morning shows
+
+[Open interest](/glossary/#open-interest) is counted once, overnight. It is the best check you have.
+
+| Contract | Yesterday | Volume | Today | What it suggests |
+| --- | --- | --- | --- | --- |
+| Jan 55 call | 350 | 4,120 | 385 | Prints 1 and 8 opened and closed the same position |
+| Jan 50 put | 12,000 | 640 | 11,510 | Print 2 was mostly a closing sale |
+| Feb 55 call | 4,100 | 3,060 | 7,130 | Prints 3 and 4 were new |
+| Mar 40 put | 900 | 1,500 | 2,400 | Print 5 was new |
+
+Two of the most interesting prints of the day turned out to be a round trip and an exit.
+
+## Put-call ratios
+
+A **put-call ratio** divides put volume by call volume. With 24,000 puts and 30,000 calls traded, it is 0.80. High readings are said to show fear and low ones greed.
+
+The problems are the same ones. Volume mixes opening and closing trades, buyers and sellers, hedges and bets. An index has a high ratio all the time, since funds hedge with index puts, while popular single stocks have a low one. Compare a ratio only with its own history.
+
+There is better evidence for a cleaner version. Jun Pan and Allen Poteshman used records showing which trades were **opened by buyers**. Stocks with low put-call ratios on that measure beat stocks with high ratios by more than 0.40% the next day and more than 1% over the next week. They also found that the information came from data the public could not see. What is visible on the tape had much less value.
+
+## Who is on the other side
+
+Much of the options volume today comes from individual investors. Svetlana Bryzgalova, Anna Pavlova and Taisiya Sikorskaya studied it and found a preference for cheap, short-dated weekly options, where the average quoted spread was 12.6%, and losses on average. A large number of small calls at the ask is more likely to be a crowd than an insider.
+
+Trading on inside information is illegal, and people who do it have every reason to avoid a single huge print at the ask.
+
+## Rules for using flow
+
+1. **Look at the whole minute.** Search for matching legs and stock.
+2. **Compare size with open interest and with normal volume.** Two thousand contracts are large in one stock and nothing in another.
+3. **Wait for tomorrow's open interest** before calling anything a new position.
+4. **Check the calendar.** Volume before earnings or a dividend date has ordinary explanations.
+5. **Use it as a question.** "Why would someone do this?" sends you to the news and the chart. Never enter only because of a print.
+6. **Keep score.** If you follow alerts, record every one, including those you skipped. Services show you the winners.
+
+## Key points
+
+- The tape shows price, size and time. Direction and motive are guesses.
+- Trades at the ask suggest a buyer in a hurry. Size above open interest suggests an opening trade.
+- Many large prints are one leg of a spread, a hedge or a closing trade.
+- Next-day open interest settles many questions, a day late.
+- Research found value in opening-buyer data that the public tape does not show.

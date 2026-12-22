@@ -1,0 +1,133 @@
+---
+title: Portfolio construction
+description: Choose weights on purpose. Compare equal, size-based and volatility-based weights, find out which holdings carry the risk, and set rebalancing rules that do not trade too much.
+section: stocks
+level: advanced
+minutes: 12
+published: 2026-12-22
+objectives:
+  - Compare common ways to weight a portfolio of stocks.
+  - Read a table of risk shares and find the holdings that dominate.
+  - Calculate how weights drift and apply a rebalancing band.
+  - Explain why simple weights often do as well as optimized ones.
+keyTerms: [rebalancing, risk-contribution, diversification, correlation, turnover, cap-weighted-index]
+related: [stocks/correlation, stocks/position-sizing-for-stock-traders, risk-management/portfolio-heat, stocks/etfs-and-index-funds]
+sources:
+  - title: "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy? (DeMiguel, Garlappi and Uppal, Review of Financial Studies, 2009)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/oup/rfinst/v22y2009i5p1915-1953.html
+  - title: "Concentration Risk: Know When Too Many Eggs Are in One Basket"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/concentration-risk
+  - title: "Do Stocks Outperform Treasury Bills? (Bessembinder, Journal of Financial Economics, 2018)"
+    publisher: EconPapers/RePEc
+    url: https://econpapers.repec.org/RePEc:eee:jfinec:v:129:y:2018:i:3:p:440-457
+---
+
+You have done the research and like five stocks. How much of each do you buy? Many people give the largest amount to the idea they are most excited about, and then never look at the weights again. The weights often matter more to the result than the fifth stock on the list.
+
+## Five stocks, three sets of weights
+
+Our example holdings, with hypothetical volatilities:
+
+| Holding | Volatility per year |
+| --- | --- |
+| Software company | 35% |
+| Chip maker | 45% |
+| Bank | 28% |
+| Food producer | 18% |
+| Utility | 16% |
+
+The software company and the chip maker have a correlation of 0.65, the food producer and the utility 0.45, and the other pairs between 0.10 and 0.40.
+
+**By conviction.** The two technology stocks are the favorites and get 35% and 30%. The rest is spread over the others.
+
+**Equal weights.** Each stock gets 20%.
+
+**By volatility.** Each weight is proportional to 1 ÷ volatility, so that each holding swings by a similar dollar amount.
+
+| Holding | Conviction | Equal | By volatility |
+| --- | --- | --- | --- |
+| Software company | 35% | 20% | 14.0% |
+| Chip maker | 30% | 20% | 10.9% |
+| Bank | 20% | 20% | 17.5% |
+| Food producer | 10% | 20% | 27.2% |
+| Utility | 5% | 20% | 30.6% |
+| **Portfolio volatility** | **27.0%** | **20.0%** | **16.1%** |
+
+The average volatility of the five stocks is 28.4%. With equal weights the portfolio comes out at 20.0%, because the stocks do not all move together. The conviction portfolio gives up most of that benefit.
+
+## Where the risk really is
+
+A weight tells you where the money is. The **risk share** tells you where the swings come from. It depends on the weight, on the stock's volatility and on how the stock moves with everything else.
+
+| Holding | Conviction: weight | Conviction: risk share | Equal: weight | Equal: risk share |
+| --- | --- | --- | --- | --- |
+| Software company | 35% | 40.0% | 20% | 28.6% |
+| Chip maker | 30% | 44.6% | 20% | 37.6% |
+| Bank | 20% | 12.7% | 20% | 19.0% |
+| Food producer | 10% | 2.0% | 20% | 8.3% |
+| Utility | 5% | 0.7% | 20% | 6.3% |
+
+In the conviction portfolio, two related stocks produce **85%** of the risk. The food producer and the utility are there for diversification and are too small to provide any.
+
+Equal weights are not equal risk either. The chip maker alone accounts for more than a third. Weighting by volatility brings the five shares to between 17% and 22%.
+
+Lower volatility has a price. The third portfolio holds 58% in two slow businesses and will lag badly in a strong market for technology. Choose the weights because you want that mix, and expect both sides of it.
+
+## Can a computer find the best weights?
+
+In theory, yes: give an optimizer the expected return, volatility and correlation of each stock, and it returns the ideal weights. In practice the inputs are guesses, and the optimizer puts the most money where the guess is most wrong.
+
+Victor DeMiguel, Lorenzo Garlappi and Raman Uppal compared 14 optimizing models with plain equal weights on seven sets of data. None of the models beat equal weights consistently. They estimated that a portfolio of 25 assets would need about 3,000 months of data, or 250 years, before optimization reliably won.
+
+So start simple, and use the risk shares to correct what is clearly out of line.
+
+## Limits worth writing down
+
+| Limit | Example | What it protects against |
+| --- | --- | --- |
+| Largest single stock | 10% at purchase, trimmed at 15% | A company-specific disaster |
+| Largest sector | 30% | One theme taking over the portfolio |
+| Smallest position | 2% | Positions too small to matter that still need attention |
+| Total in illiquid stocks | 10% | Being unable to leave |
+| Employer's stock | 5%, including share plans | Losing your job and your savings together |
+
+These are examples. Choose numbers that suit you, and choose them before you own anything. FINRA warns that concentration often builds up unnoticed, through a stock that has done well, shares received from an employer, or several funds that own the same companies.
+
+There is a tension here. Hendrik Bessembinder found that a small number of companies produce most of the market's long-run gain. Trimming every winner early means owning less of them. A band that is wide enough lets a winner grow without letting it take over.
+
+## Drift and rebalancing
+
+Weights change by themselves.
+
+<Example title="One winner in an equal-weighted portfolio">
+Five stocks of $20,000 each, $100,000 in total. The chip maker doubles and the others do not move.
+
+The chip maker is now $40,000 of $120,000, or **33.3%**. The other four are 16.7% each.
+
+Returning to equal weights means selling $16,000 of the chip maker and buying $4,000 of each of the others.
+
+</Example>
+
+Three ways to decide when to act:
+
+- **By calendar.** Once or twice a year. Simple, and it may let a problem grow in between.
+- **By band.** Act when a holding leaves a range, such as 5 points either side of its target. It trades only when needed.
+- **By cash flow.** Send new money to the holdings that are below target. No selling, so no taxes. This works well while you are still adding money.
+
+Rebalancing keeps the risk where you put it. Whether it raises returns depends on the market. If the stocks swing back and forth, selling high and buying low helps. If one of them trends for years, rebalancing costs you part of the gain. Selling in a taxable account can also trigger capital gains tax, so many investors rebalance inside retirement accounts first. This is general information and not tax advice.
+
+## Core and satellite
+
+One practical structure keeps most of the money, for example 80%, in a broad, low-cost [index fund](/stocks/etfs-and-index-funds/) and uses the rest for individual stocks or trading. The core gives you the market's return with little effort. The satellite is where you use your own judgment, with a size that cannot do lasting damage.
+
+It also gives you a fair test. If the satellite does not beat the core over several years after costs, you have learned something useful at a modest price.
+
+## Key points
+
+- Decide on weights deliberately. They shape the result as much as the choice of stocks.
+- Risk shares show which holdings drive the swings. Volatile, related stocks dominate.
+- Volatility-based weights spread the risk and tilt the portfolio toward slow companies.
+- Optimizers need far more data than anyone has. Equal weights are hard to beat.
+- Set limits in advance, let weights drift inside a band, and rebalance with new money first.

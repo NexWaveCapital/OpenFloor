@@ -1,0 +1,124 @@
+---
+title: Volatility trading
+description: Trade how much a stock moves without choosing a direction. Hedge the delta of a straddle every day, compare implied with realized volatility, and see how widely results spread even when you are right.
+section: options
+level: advanced
+minutes: 13
+published: 2026-12-22
+objectives:
+  - Explain how delta hedging turns an option position into a trade on volatility.
+  - Compare the daily gain from gamma with the daily cost of theta.
+  - Describe the variance risk premium and why it is not free income.
+  - Choose a structure for a view on volatility and state what can go wrong.
+keyTerms: [realized-volatility, implied-volatility, delta-hedging, gamma, theta, variance-risk-premium]
+related: [options/straddles, options/historical-volatility, options/gamma, options/skew-and-term-structure]
+tools: [/tools/option-pricing-calculator/, /tools/expected-move-calculator/]
+sources:
+  - title: Variance Risk Premiums (Carr and Wu, Review of Financial Studies, 2009)
+    publisher: New York University
+    url: https://engineering.nyu.edu/sites/default/files/2019-01/CarrReviewofFinStudiesMarch2009-a.pdf
+  - title: Volatility and the Greeks
+    publisher: Options Industry Council
+    url: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - title: "Understanding Index Option Returns (Broadie, Chernov and Johannes)"
+    publisher: Columbia Business School
+    url: https://business.columbia.edu/faculty/research/understanding-index-option-returns-0
+---
+
+A stock trader needs to know which way. A volatility trader asks a different question: will this stock move **more or less** than its options say?
+
+The options say it through [implied volatility](/options/implied-volatility/). At 25%, they price daily moves of about 25% ÷ √252 = **1.57%**. If the stock moves more than that over the life of the option, its options were cheap. If it moves less, they were expensive.
+
+## Taking direction out
+
+Buy a [straddle](/options/straddles/) at $100 and you start out neutral. After a rally to $104 you are long, because the call has grown and the put has shrunk. From then on you are partly betting on direction.
+
+**Delta hedging** removes that. At a fixed time, for example each close, you trade enough stock to bring the position's delta back to zero. After a rally you sell some shares. After a fall you buy some back. A long straddle therefore sells high and buys low all the way. Each round trip earns a little, and time decay takes a little every day.
+
+## One day at a time
+
+Take a straddle with 21 trading days left at 25% implied volatility. It costs $5.76 a share. It has a gamma of 0.11 and loses about $0.14 to time in a day. We hedge its small delta and let one day pass:
+
+| Move of the stock | Result for the day, per share |
+| --- | --- |
+| 0% | −$0.14 |
+| 0.5% | −$0.12 |
+| 1.0% | −$0.08 |
+| **1.57%** | **$0.00** |
+| 2.0% | +$0.08 |
+| 3.0% | +$0.35 |
+
+A move of 1.57% is the daily breakeven, the same number we got from the formula. The gain grows with the **square** of the move, so one 3% day pays for two and a half quiet ones. That is what owning gamma means: many small losses and a few larger gains.
+
+Whoever sold the straddle has the opposite: many small gains and a few larger losses.
+
+## A month of hedging, 2,000 times
+
+One path proves nothing, so we simulated 2,000 months. In each, the straddle was bought at 25% implied volatility and hedged once a day. Only the volatility that the stock really delivered differs between the rows.
+
+| Volatility realized | Average result per contract | Middle 90% of results | Months with a gain |
+| --- | --- | --- | --- |
+| 15% | −$233 | −$393 to −$91 | 0% |
+| 20% | −$117 | −$288 to +$27 | 9% |
+| **25%** | **−$1** | −$177 to +$174 | 49% |
+| 30% | +$115 | −$81 to +$365 | 82% |
+| 40% | +$347 | +$61 to +$805 | 99% |
+
+<DataChart
+  id="vt-range"
+  name="hedged-straddle"
+  title="Result of a hedged straddle by realized volatility"
+  desc="Three rising lines for the 95th percentile, the average and the 5th percentile. The average crosses zero at 25 percent, the implied volatility paid. At that point results range from a loss of about 180 dollars to a gain of about 170 dollars."
+/>
+
+The averages follow a simple rule:
+
+**Average result ≈ vega × (realized − implied volatility)**
+
+The straddle's vega is about $23 per point. Realized volatility of 30% is five points above what we paid, and 5 × 23 = $115.
+
+The ranges teach the second lesson. At exactly 25% the average is zero and single months still run from −$177 to +$174. The result depends on **when** the moves come. A large move while the stock is near the strike and time is short pays well. The same move when the stock is far from the strike, where gamma is small, pays little. You can be right about volatility and lose money.
+
+## Are options overpriced?
+
+On average, for stock indexes, yes. Peter Carr and Liuren Wu measured the gap between the variance implied by options and the variance that followed. For the S&P 500 and other large indexes, the implied figure was reliably higher. The gap is called the **variance risk premium**. For single stocks it was smaller, and for many of them it was close to nothing.
+
+It exists for the same reason that insurance costs more than the average claim. Option buyers pay to be protected in a crash, and sellers want to be paid for losing money at the worst possible time.
+
+That last point is where selling volatility goes wrong. The premium arrives in small amounts over years, and the losses arrive in days. Mark Broadie, Mikhail Chernov and Michael Johannes showed that the high past returns from selling index puts are not strong evidence of a mistake in prices: standard models with crash risk can produce them. A long run of steady gains tells you little about what one crash will cost.
+
+## Ways to express a view
+
+| View | Structure | What else it exposes you to |
+| --- | --- | --- |
+| Moves will be larger than implied | Long [straddle](/options/straddles/) or [strangle](/options/strangles/), hedged or not | Time decay every day |
+| Moves will be smaller than implied | [Iron condor](/options/iron-condors/) or [iron butterfly](/options/iron-butterflies/) | A gap through the strikes, with a capped loss |
+| Implied volatility itself will rise | Longer-dated options, which have more vega | Being right too late |
+| Near-term volatility is too high compared with later | [Calendar spread](/options/calendar-spreads/) | A large move away from the strike |
+
+An uncovered short straddle is the pure form of the second view. Its loss has no limit, and a private account has no business holding it.
+
+## Hedging in practice
+
+- **How often?** Hedging more often narrows the range of results and costs more in spreads. A middle way is to hedge when delta passes a limit, for example the equivalent of 15 shares per contract.
+- **How much does it cost?** If each hedge costs one cent a share in spread and you trade 25 shares a day, that is $0.25 a day per contract. It adds up when the average edge is a few dollars.
+- **Which volatility?** The delta you hedge depends on the volatility in your model. Two traders with different models will hold different hedges.
+- **Gaps.** You cannot hedge while the market is closed. Overnight news is a gain for the owner of gamma and a loss for the seller.
+
+Most private traders do not hedge every day. The idea is still useful to them, because it shows what they own: an unhedged straddle is a volatility position plus an accidental bet on direction that changes as the stock moves.
+
+## Before you trade volatility
+
+1. What is implied volatility now, and what has the stock realized over the past 20 and 60 days?
+2. Is there an event, such as earnings, that explains the difference? See [earnings strategies](/options/earnings-strategies-and-risks/).
+3. Is implied volatility high or low against its own past year? See [IV rank](/options/iv-rank-and-iv-percentile/).
+4. What is the daily breakeven move, and how often has the stock beaten it?
+5. What does the position lose in the worst day you can imagine?
+
+## Key points
+
+- Volatility trading compares implied volatility, which you pay, with realized volatility, which follows.
+- Delta hedging removes direction and leaves gamma gains against time decay.
+- The daily breakeven move is implied volatility ÷ √252.
+- The average result is about vega × the difference in volatility. Single months spread widely around it.
+- Index options have been overpriced on average. That premium pays sellers for rare, large losses.
