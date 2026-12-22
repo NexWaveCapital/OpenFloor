@@ -2,7 +2,7 @@
  * Glossary of terms used across the academy. Definitions are original and written for
  * beginners. `lesson` points to the lesson that explains a term in depth, when one exists.
  */
-export type GlossaryCategory = 'Markets' | 'Economy' | 'Stocks' | 'Options' | 'Futures' | 'Technical analysis' | 'Risk';
+export type GlossaryCategory = 'Markets' | 'Economy' | 'Stocks' | 'Options' | 'Futures' | 'Technical analysis' | 'Risk' | 'Strategy' | 'Psychology';
 
 export interface GlossaryTerm {
   id: string;
@@ -17,6 +17,8 @@ export const glossary: GlossaryTerm[] = [
   // Markets
   { id: 'financial-market', term: 'Financial market', category: 'Markets', definition: 'Any venue, physical or electronic, where buyers and sellers agree prices for financial assets such as stocks, bonds, currencies, commodities and derivatives.', lesson: 'foundations/what-is-a-financial-market' },
   { id: 'asset-class', term: 'Asset class', category: 'Markets', definition: 'A group of assets that behave in similar ways and follow similar rules, such as stocks, bonds, currencies, commodities or derivatives.', lesson: 'foundations/what-is-a-financial-market' },
+  { id: 'commission', term: 'Commission', category: 'Markets', definition: 'A fee a broker charges for executing a trade. Even when it is zero, trades still cost the spread and any slippage.', lesson: 'psychology/overtrading' },
+  { id: 'pre-market', term: 'Pre-market', category: 'Markets', definition: 'Trading in U.S. stocks before the regular session opens at 9:30 a.m. Eastern Time, with fewer participants and wider spreads.', lesson: 'foundations/trading-sessions-and-market-hours', also: ['Extended hours'] },
   { id: 'primary-market', term: 'Primary market', category: 'Markets', definition: 'Where new securities are sold for the first time, so the issuing company or government receives the money. An IPO is a primary-market sale.', lesson: 'foundations/primary-and-secondary-markets' },
   { id: 'secondary-market', term: 'Secondary market', category: 'Markets', definition: 'Where existing securities trade between investors. Nearly all day-to-day trading happens here; the issuer receives nothing from these trades.', lesson: 'foundations/primary-and-secondary-markets' },
   { id: 'exchange', term: 'Exchange', category: 'Markets', definition: 'An organized marketplace with published rules where orders are matched and trades are reported, such as a stock or futures exchange.', lesson: 'foundations/exchanges-and-market-participants' },
@@ -58,6 +60,7 @@ export const glossary: GlossaryTerm[] = [
   { id: 'settlement', term: 'Settlement', category: 'Markets', definition: 'Completing a trade by exchanging cash and the asset, or, for derivatives at expiration, by delivering the underlying or paying a cash amount.', lesson: 'foundations/brokers-and-clearing-houses' },
 
   // Economy
+  { id: 'economic-calendar', term: 'Economic calendar', category: 'Economy', definition: 'A schedule of upcoming releases and decisions, such as inflation, employment and central bank meetings, with their dates and times.', lesson: 'psychology/pre-market-routines' },
   { id: 'economic-indicator', term: 'Economic indicator', category: 'Economy', definition: 'A statistic that describes part of the economy, such as output, prices, jobs or spending, published on a regular schedule.', lesson: 'foundations/economic-indicators' },
   { id: 'gdp', term: 'Gross domestic product (GDP)', category: 'Economy', definition: 'The value of the final goods and services produced in a country. Growth is usually reported after inflation (real GDP) and, in the U.S., at an annualized rate.', lesson: 'foundations/gdp-inflation-and-employment', also: ['Real GDP'] },
   { id: 'inflation', term: 'Inflation', category: 'Economy', definition: 'The rate at which the general level of prices rises, reducing what a unit of money can buy.', lesson: 'foundations/gdp-inflation-and-employment' },
@@ -349,14 +352,65 @@ export const glossary: GlossaryTerm[] = [
   { id: 'leverage', term: 'Leverage', category: 'Risk', definition: 'Controlling a position larger than the money committed to it. It magnifies gains and losses alike.', lesson: 'futures/leverage' },
   { id: 'margin-account', term: 'Margin account', category: 'Risk', definition: 'A brokerage account that lets you borrow from the firm to buy securities, using them as collateral. Losses can exceed the money deposited.', lesson: 'risk-management/leverage-and-margin-risk' },
   { id: 'buying-power', term: 'Buying power', category: 'Risk', definition: 'The most an account is currently allowed to buy, including borrowed money or margin allowance. Using all of it means using maximum leverage.', lesson: 'risk-management/leverage-and-margin-risk' },
-  { id: 'drawdown', term: 'Drawdown', category: 'Risk', definition: 'A fall in account value from a peak to a later low, usually stated as a percentage of the peak.', lesson: 'risk-management/position-sizing' },
+  { id: 'drawdown', term: 'Drawdown', category: 'Risk', definition: 'A fall in account value from a peak to a later low, usually stated as a percentage of the peak.', lesson: 'risk-management/drawdowns-and-recovery' },
   { id: 'risk-reward-ratio', term: 'Risk-reward ratio', category: 'Risk', definition: 'The planned loss on a trade compared with its planned gain, such as risking $100 to make $200.', lesson: 'risk-management/risk-reward-ratio' },
-  { id: 'expectancy', term: 'Expectancy', category: 'Risk', definition: 'The average amount a strategy makes or loses per trade over many trades: win rate times average win, minus loss rate times average loss.', lesson: 'risk-management/risk-reward-ratio' },
+  { id: 'expectancy', term: 'Expectancy', category: 'Risk', definition: 'The average amount a strategy makes or loses per trade over many trades: win rate times average win, minus loss rate times average loss.', lesson: 'risk-management/expectancy' },
   { id: 'r-multiple', term: 'R-multiple', category: 'Risk', definition: 'A trade’s result expressed as a multiple of its planned risk (1R). A trade that hits its stop is −1R; one that gains twice the risk is +2R.', lesson: 'risk-management/risk-per-trade', also: ['R'] },
   { id: 'correlation', term: 'Correlation', category: 'Risk', definition: 'A number from −1 to +1 that describes how consistently two assets’ returns move together. It changes over time and is not a measure of cause.', lesson: 'foundations/asset-class-correlations' },
   { id: 'diversification', term: 'Diversification', category: 'Risk', definition: 'Spreading money across investments that do not all move together, so that losses in one may be offset by others. It reduces risk but does not eliminate it.', lesson: 'foundations/asset-class-correlations' },
+  { id: 'daily-loss-limit', term: 'Daily loss limit', category: 'Risk', definition: 'An amount, often two to three times the usual risk per trade, at which a trader closes everything and stops until the next session.', lesson: 'risk-management/daily-loss-limits' },
+  { id: 'portfolio-heat', term: 'Portfolio heat', category: 'Risk', definition: 'The total an account would lose if every open position hit its stop at once, usually as a percentage of the account.', lesson: 'risk-management/portfolio-heat', also: ['Total open risk'] },
+  { id: 'win-rate', term: 'Win rate', category: 'Risk', definition: 'The share of trades that make money. It says little about profit until it is combined with the payoff ratio.', lesson: 'risk-management/win-rate-and-payoff', also: ['Hit rate'] },
+  { id: 'payoff-ratio', term: 'Payoff ratio', category: 'Risk', definition: 'The average winning trade divided by the average losing trade. A payoff ratio of 2 means that wins are twice as large as losses on average.', lesson: 'risk-management/win-rate-and-payoff', also: ['Win-loss ratio'] },
+  { id: 'overnight-risk', term: 'Overnight risk', category: 'Risk', definition: 'The risk that news arriving while a market is closed moves the next opening price past a stop.', lesson: 'risk-management/gap-and-overnight-risk' },
+  { id: 'event-risk', term: 'Event risk', category: 'Risk', definition: 'The risk of a sudden large move caused by news such as an earnings report, a central bank decision or an unexpected political event.', lesson: 'risk-management/event-risk' },
+  { id: 'tail-risk', term: 'Tail risk', category: 'Risk', definition: 'The risk of a rare, extreme loss that lies far outside the usual range of results.', lesson: 'risk-management/tail-risk' },
+  { id: 'fat-tails', term: 'Fat tails', category: 'Risk', definition: 'The tendency of market returns to include extreme moves far more often than the normal, bell-shaped curve predicts.', lesson: 'risk-management/tail-risk' },
+  { id: 'risk-of-ruin', term: 'Risk of ruin', category: 'Risk', definition: 'The probability that losses take an account to the point where trading has to stop. It depends on the edge, the payoff and above all the risk per trade.', lesson: 'risk-management/risk-of-ruin' },
+  { id: 'kelly-criterion', term: 'Kelly criterion', category: 'Risk', definition: 'A formula for the share of capital that makes money grow fastest in the long run when the odds are known exactly. Traders use it, if at all, as an upper limit.', lesson: 'risk-management/risk-of-ruin' },
+  { id: 'risk-tolerance', term: 'Risk tolerance', category: 'Risk', definition: 'The amount of loss a person is both able to afford and willing to bear.', lesson: 'psychology/risk-tolerance' },
+  { id: 'losing-streak', term: 'Losing streak', category: 'Risk', definition: 'A run of losing trades in a row. Long runs are normal: a strategy that wins 45% of the time is likely to lose six in a row at some point in 100 trades.', lesson: 'psychology/handling-losing-streaks' },
+
+  // Strategy
+  { id: 'trading-strategy', term: 'Trading strategy', category: 'Strategy', definition: 'A set of written rules that says what to trade, when to enter, how much to trade and when to exit.', lesson: 'strategies/what-makes-a-trading-strategy' },
+  { id: 'edge', term: 'Edge', category: 'Strategy', definition: 'A reason, supported by evidence, to expect a positive average result per trade after costs.', lesson: 'strategies/what-makes-a-trading-strategy' },
+  { id: 'trading-plan', term: 'Trading plan', category: 'Strategy', definition: 'A written document that covers a trader’s markets, strategy rules, risk limits, routine, records and review dates.', lesson: 'strategies/writing-a-trading-plan' },
+  { id: 'invalidation', term: 'Invalidation', category: 'Strategy', definition: 'The price or event that shows a trade idea was wrong. A stop is usually placed just beyond it.', lesson: 'strategies/entry-exit-and-invalidation-rules' },
+  { id: 'time-stop', term: 'Time stop', category: 'Strategy', definition: 'A rule that closes a trade after a set number of bars or days if it has reached neither its stop nor its target.', lesson: 'strategies/entry-exit-and-invalidation-rules' },
+  { id: 'trend-following', term: 'Trend following', category: 'Strategy', definition: 'A family of strategies that buy strength and sell weakness, accepting many small losses in exchange for a few large gains.', lesson: 'strategies/trend-following' },
+  { id: 'donchian-channel', term: 'Donchian channel', category: 'Strategy', definition: 'The highest high and lowest low of the last set number of bars, such as 20 days. Trend followers use it for entries and exits.', lesson: 'strategies/trend-following' },
+  { id: 'mean-reversion', term: 'Mean reversion', category: 'Strategy', definition: 'The tendency of a price to return toward its average after a stretch away from it, and the strategies that trade that return.', lesson: 'strategies/mean-reversion' },
+  { id: 'rebalancing', term: 'Rebalancing', category: 'Strategy', definition: 'Adjusting holdings back to their target weights, or to a new ranking, on set dates.', lesson: 'strategies/momentum-trading' },
+  { id: 'turnover', term: 'Turnover', category: 'Strategy', definition: 'The share of a portfolio that is bought and sold over a period. Higher turnover means higher trading costs.', lesson: 'strategies/momentum-trading' },
+  { id: 'backtesting', term: 'Backtesting', category: 'Strategy', definition: 'Applying a trading rule to past prices to see what would have happened. The results are hypothetical.', lesson: 'strategies/backtesting-basics' },
+  { id: 'benchmark', term: 'Benchmark', category: 'Strategy', definition: 'A simple alternative used for comparison, such as buying and holding an index.', lesson: 'strategies/backtesting-basics' },
+  { id: 'look-ahead-bias', term: 'Look-ahead bias', category: 'Strategy', definition: 'An error in a backtest that uses information before it was available, such as trading on a closing price before the close.', lesson: 'strategies/backtesting-basics' },
+  { id: 'survivorship-bias', term: 'Survivorship bias', category: 'Strategy', definition: 'A distortion that arises when data includes only companies or funds that still exist and leaves out those that failed.', lesson: 'strategies/backtesting-basics' },
+  { id: 'out-of-sample', term: 'Out-of-sample data', category: 'Strategy', definition: 'Data that was not used to design or choose a strategy, kept aside to check it.', lesson: 'strategies/overfitting-and-curve-fitting', also: ['Holdout data'] },
+  { id: 'overfitting', term: 'Overfitting', category: 'Strategy', definition: 'Shaping a strategy so closely to past data that it captures random accidents and fails on new data.', lesson: 'strategies/overfitting-and-curve-fitting', also: ['Curve fitting'] },
+  { id: 'walk-forward', term: 'Walk-forward testing', category: 'Strategy', definition: 'Repeatedly choosing settings on one period and testing them on the next, then judging only the test periods.', lesson: 'strategies/overfitting-and-curve-fitting' },
+  { id: 'random-walk', term: 'Random walk', category: 'Strategy', definition: 'A price path in which each move is independent of those before it, so that past prices do not help to predict the next one.', lesson: 'strategies/overfitting-and-curve-fitting' },
+  { id: 'forward-testing', term: 'Forward testing', category: 'Strategy', definition: 'Following fixed rules on new prices as they arrive, on paper or at very small size, to check a strategy after backtesting.', lesson: 'strategies/forward-testing-and-paper-trading' },
+  { id: 'paper-trading', term: 'Paper trading', category: 'Strategy', definition: 'Recording or simulating trades without real money.', lesson: 'strategies/forward-testing-and-paper-trading', also: ['Simulated trading'] },
+  { id: 'profit-factor', term: 'Profit factor', category: 'Strategy', definition: 'The sum of all winning trades divided by the sum of all losing trades. Above 1 means the strategy made money.', lesson: 'strategies/strategy-performance-metrics' },
+  { id: 'sharpe-ratio', term: 'Sharpe ratio', category: 'Strategy', definition: 'Average return above a risk-free rate divided by the standard deviation of that return. It shows how much return came with each unit of variation.', lesson: 'strategies/strategy-performance-metrics' },
+  { id: 'standard-error', term: 'Standard error', category: 'Strategy', definition: 'A measure of how uncertain an average is: the standard deviation of the results divided by the square root of their number.', lesson: 'strategies/strategy-performance-metrics' },
+
+  // Psychology
+  { id: 'trading-journal', term: 'Trading journal', category: 'Psychology', definition: 'A record of each trade with its plan, its reason, its result in R and whether the rules were followed.', lesson: 'psychology/keeping-a-trading-journal' },
+  { id: 'if-then-plan', term: 'If-then plan', category: 'Psychology', definition: 'A plan in the form “if this happens, then I will do that”, made in advance so that no decision is needed under pressure.', lesson: 'psychology/trading-discipline', also: ['Implementation intention'] },
+  { id: 'fomo', term: 'FOMO (fear of missing out)', category: 'Psychology', definition: 'The urge to join a move because it is already happening and others seem to be profiting from it.', lesson: 'psychology/fomo' },
+  { id: 'revenge-trading', term: 'Revenge trading', category: 'Psychology', definition: 'Trading to win back a loss at once, usually with larger size and without a setup.', lesson: 'psychology/revenge-trading' },
+  { id: 'overtrading', term: 'Overtrading', category: 'Psychology', definition: 'Taking more trades than a plan calls for, so that costs and weak decisions reduce the result.', lesson: 'psychology/overtrading' },
+  { id: 'confirmation-bias', term: 'Confirmation bias', category: 'Psychology', definition: 'The habit of seeking and believing evidence that supports an existing opinion and discounting the rest.', lesson: 'psychology/confirmation-bias' },
+  { id: 'loss-aversion', term: 'Loss aversion', category: 'Psychology', definition: 'The tendency to feel a loss more strongly than a gain of the same size, often estimated at about twice as strongly.', lesson: 'psychology/loss-aversion' },
+  { id: 'disposition-effect', term: 'Disposition effect', category: 'Psychology', definition: 'The tendency of investors to sell winning positions too early and hold losing ones too long.', lesson: 'psychology/loss-aversion' },
+  { id: 'recency-bias', term: 'Recency bias', category: 'Psychology', definition: 'Giving recent events more weight than they deserve when judging what comes next.', lesson: 'psychology/recency-bias' },
+  { id: 'gamblers-fallacy', term: 'Gambler’s fallacy', category: 'Psychology', definition: 'The mistaken belief that after a run of one outcome the opposite is due, although the events are independent.', lesson: 'psychology/recency-bias' },
+  { id: 'overconfidence', term: 'Overconfidence', category: 'Psychology', definition: 'Trusting one’s own judgment more than its record justifies. In studies of accounts it goes with more trading and lower returns.', lesson: 'psychology/overconfidence' },
+  { id: 'outcome-bias', term: 'Outcome bias', category: 'Psychology', definition: 'Judging the quality of a decision by how it turned out instead of by what was known when it was made.', lesson: 'psychology/process-over-outcome' },
 ];
 
 export const glossaryById = new Map(glossary.map((t) => [t.id, t]));
 
-export const glossaryCategories: GlossaryCategory[] = ['Markets', 'Economy', 'Stocks', 'Options', 'Futures', 'Technical analysis', 'Risk'];
+export const glossaryCategories: GlossaryCategory[] = ['Markets', 'Economy', 'Stocks', 'Options', 'Futures', 'Technical analysis', 'Risk', 'Strategy', 'Psychology'];

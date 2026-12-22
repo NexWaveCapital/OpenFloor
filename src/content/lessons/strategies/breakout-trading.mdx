@@ -1,0 +1,115 @@
+---
+title: Breakout trading
+description: A breakout rule buys the first close beyond a range and exits if price falls back in. Compare the same rule on six simulated charts, and see what a volume filter improves and what it cannot fix.
+section: strategies
+level: intermediate
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Write a breakout rule that includes a level, a trigger, a stop and an exit.
+  - Use volume as a filter and explain its limits.
+  - Choose between entering at the breakout and waiting for a retest.
+  - Judge a filter by all the trades it changes.
+keyTerms: [breakout, false-breakout, retest, trading-range, relative-volume, average-true-range]
+related: [technical-analysis/breakouts-and-retests, technical-analysis/reading-volume, strategies/trend-following, strategies/opening-range-breakouts]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+---
+
+[Breakouts and retests](/technical-analysis/breakouts-and-retests/) explains how to read a breakout on a chart. This lesson turns that reading into a rule, applies the rule to several charts without choosing the good ones, and asks what a volume filter adds.
+
+Breakout trading and [trend following](/strategies/trend-following/) use similar entries. The difference is the reason for the trade. A breakout trader is betting on the escape from a particular range, and puts the stop where that escape has clearly failed.
+
+## The rule
+
+- **Level:** the highest high of the previous 20 days.
+- **Entry:** buy at the next open after a daily close above that level.
+- **Stop:** one 14-day ATR below the level. If price falls that far back, the breakout has failed.
+- **Exit:** sell at the next open after a close below the 10-day low.
+- **Optional filter:** take the trade only if the breakout day's volume is at least 1.5 times the average of the previous 20 days.
+
+## A breakout that works
+
+<CandleChart
+  id="bt-good"
+  scenario="range-breakout"
+  volume
+  title="A breakout on nearly three times normal volume"
+  desc="Price ranges between about 40.4 and 44.4 for 36 days. On day 37 it closes above the 20-day high on volume 2.95 times the average. The rule buys at 44.26 on day 38 with a stop at 43.20. Price rises above 47, returns to about 44.5 around day 48 without reaching the stop, and climbs to 49.70 by day 60."
+  levels={[{ price: 43.2, label: 'Stop 43.20', kind: 'support', from: 30, labelAt: 'end' }]}
+  markers={[{ i: 37, label: 'Buy 44.26', at: 'high' }]}
+/>
+
+The breakout day's volume was 2.95 times its 20-day average. The trade bought at 44.26 with a stop at 43.20, a risk of 1.06 per share. Price came back to about 44.5 during the retest, stayed above the stop, and reached 49.70 when the chart ends: **+5.13R**.
+
+## A breakout that fails
+
+<CandleChart
+  id="bt-bad"
+  scenario="failed-breakout"
+  volume
+  title="A breakout on light volume"
+  desc="Price ranges between about 70.3 and 74.1. On day 33 it closes above the 20-day high on volume only 0.66 times the average. The rule buys at 74.47 on day 34 with a stop at 73.17 and is stopped out on day 38 as price falls back into the range and later to about 67."
+  levels={[{ price: 73.17, label: 'Stop 73.17', kind: 'support', from: 28, labelAt: 'end' }]}
+  markers={[{ i: 33, label: 'Buy 74.47', at: 'high' }, { i: 37, label: 'Stopped', at: 'low' }]}
+/>
+
+Here the breakout came on 0.66 times normal volume. The trade was stopped four days later for **−1R**, and price then fell much further. The stop did its job.
+
+## The same rule on every chart
+
+Two charts chosen to make a point prove nothing. Here is the same rule on all six simulated charts in this course that contain a move to a new high, with every trade included.
+
+| Chart | Volume on the signal day | Result |
+| --- | --- | --- |
+| Range breakout | 2.95× average | +5.13R |
+| Failed breakout | 0.66× | −1.00R |
+| Failed breakout in a stock, first signal | 0.89× | −0.34R |
+| Failed breakout in a stock, second signal | 0.79× | −1.00R |
+| Round number, first signal | 1.20× | −0.60R |
+| Round number, second signal | 2.75× | −0.67R |
+| Round number, third signal | 1.04× | +0.80R |
+| Squeeze and expansion | 2.72× | +6.04R |
+| Earnings gap | 11.66× | +0.84R |
+
+- **All nine trades:** 4 winners, total **+9.20R**.
+- **With the 1.5× volume filter:** 4 trades, 3 winners, total **+11.34R**.
+
+The filter removed four losing trades and one winner, and it kept one loser. That looks good, and it fits the idea that a real breakout attracts many participants. It is also nine trades on charts that were drawn to illustrate patterns. A sample that small cannot tell a useful filter from a lucky one.
+
+<Callout type="tip" title="How to judge a filter">
+List every trade the filter would have removed, winners as well as losers. A useful filter removes trades that are worse on average than the ones it keeps, across many trades and several markets, and there is a reason why it should. If it mainly removes the three losses that annoyed you last month, it is fitted to the past.
+</Callout>
+
+## Breakout or retest?
+
+Buying the breakout close gets you into every move, including the ones that never look back. Waiting for a retest of the level gives a closer stop and a larger position for the same risk, and it misses the strongest moves completely.
+
+There is no free answer. A rule that enters half at the breakout and half at a retest is a compromise that you can test like any other. What cannot be tested is deciding case by case.
+
+## Costs and slippage
+
+Breakout entries are more expensive than they look on a chart. Many stop orders sit just past an obvious level, so when it breaks, buyers compete and the price jumps. In thin stocks the gap between the level and your fill can be a large part of the planned risk.
+
+In the example, the risk is 1.06 per share. Slippage of 0.10 on entry and 0.10 on a stopped exit turns a −1R loss into about −1.2R and trims every winner. Include it when you test. [Slippage and liquidity risk](/risk-management/slippage-and-liquidity-risk/) shows how to estimate it.
+
+## Common mistakes
+
+- **Buying before the close** because "it is obviously going". Many false breakouts are only visible as false at the close.
+- **Putting the stop at the level itself.** A normal retest touches the level, so the stop needs some room below it.
+- **Trading every 20-day high in a flat market.** Without a real range to escape from, a new high is just the top of the noise.
+- **Ignoring the calendar.** A breakout the day before an earnings report is mostly a bet on the report.
+
+## Key points
+
+- A breakout trade bets on the escape from a range, and its stop belongs where that escape has failed.
+- Heavy volume supports a breakout, but one of the losing trades here also came on 2.75 times normal volume.
+- Judge a rule or filter by all of its trades, never by selected charts.
+- Entering at the break catches every move; waiting for a retest gives a closer stop and misses the strongest ones.
+- Expect slippage at obvious levels and include it in tests.

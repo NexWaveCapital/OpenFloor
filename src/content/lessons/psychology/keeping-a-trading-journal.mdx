@@ -1,0 +1,111 @@
+---
+title: Keeping a trading journal
+description: A journal turns scattered trades into evidence. Learn what to record in under two minutes, how to review it each week, and how to find the few changes that would have made the most difference.
+section: psychology
+level: intermediate
+minutes: 9
+published: 2026-12-22
+featured: true
+objectives:
+  - Choose the fields worth recording for every trade.
+  - Record trades in R so that they can be compared.
+  - Run a weekly review that takes 20 minutes.
+  - Find patterns by grouping trades and testing one change at a time.
+keyTerms: [trading-journal, r-multiple, expectancy, trading-plan, slippage]
+related: [psychology/process-over-outcome, risk-management/expectancy, strategies/strategy-performance-metrics, psychology/trading-discipline]
+tools: [/tools/trading-journal-template/, /tools/pre-trade-checklist/]
+sources:
+  - title: "Trading Is Hazardous to Your Wealth (Barber and Odean, 2000)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+Ask traders for their win rate and most will give a number. Ask for the source of that number and most will not have one. Memory keeps the big wins and the painful losses and drops everything in between.
+
+A **trading journal** is a record of what you did, why you did it and what came of it. Your broker's statement covers the "what". The other parts exist only if you write them down.
+
+## What to record
+
+Keep it short enough that you will still be doing it in six months.
+
+| When | Field | Why |
+| --- | --- | --- |
+| Before | Date, market, direction | To sort and group |
+| Before | Setup name | To see which setups pay |
+| Before | Planned entry, stop, target, size | To compare with what happened |
+| Before | One sentence: why now? | To catch trades without a reason |
+| After | Actual entry and exit, costs | To measure slippage |
+| After | **Result in R** | To compare trades of different size |
+| After | **Followed the plan? Yes or no** | To separate strategy from discipline |
+| After | One sentence: what did I notice? | Raw material for the review |
+| After | Chart image | To check later what you really saw |
+
+**Result in R = (exit − entry) × quantity × point value ÷ planned risk**, after costs. For shorts, reverse the subtraction.
+
+The free [trading journal template](/tools/trading-journal-template/) has these columns. The spreadsheet version calculates R for you.
+
+<Example title="One entry">
+**Mar 12 · Stock XYZ · Long · Setup: pullback**
+
+- Planned: buy $42.10, stop $40.60, target $45.10, 100 shares. Risk $150.
+- Why now: third touch of the rising 20-day average, closed above yesterday's high, no earnings for five weeks.
+- Actual: bought $42.16, sold $45.05, costs $2.
+- Result: ($45.05 − $42.16) × 100 − $2 = $287. $287 ÷ $150 = **+1.9R**.
+- Plan followed: yes.
+- Noticed: wanted to sell at $43.50 when it stalled on day two. Did not look again until the evening.
+</Example>
+
+## The weekly review
+
+Twenty minutes, at a fixed time, with the market closed.
+
+1. **Count.** Number of trades, total R, share by the plan.
+2. **Read the "no" answers.** Which rule broke, and in what situation?
+3. **Look at the best and the worst trade.** Was the best one by the plan? Was the worst one a normal loss?
+4. **Choose one thing** to do differently next week. One.
+5. **Write it as an if-then line** and put it at the top of next week's page.
+
+## The monthly review
+
+With 20 or more trades, start grouping.
+
+<Example title="Grouping 60 trades">
+
+| Group | Trades | Average | Total |
+| --- | --- | --- | --- |
+| Pullback setups | 28 | +0.31R | +8.7R |
+| Breakout setups | 20 | +0.05R | +1.0R |
+| "Other" | 12 | −0.55R | −6.6R |
+| **All** | **60** | **+0.05R** | **+3.1R** |
+
+The trader's best improvement does not require a new skill. Without the "other" trades, the total would have been +9.7R in place of +3.1R.
+
+</Example>
+
+Useful ways to group: by setup, by time of day, by day of the week, by order within the day (first, second, third), by length of holding, by your state of mind, and by the plan or not.
+
+Be careful with small groups. If you slice 60 trades in ten different ways, something will look special by accident. Treat a finding from the journal as a question to test in the next 30 trades. [Overfitting](/strategies/overfitting-and-curve-fitting/) works on personal records as well.
+
+## What to do about gaps
+
+Everybody skips days. Two habits keep a journal alive:
+
+- **Record at once.** The entry takes two minutes right after the trade and ten minutes a week later, with half of it invented.
+- **Never skip the bad days.** Those pages are the most valuable. If you notice that you do not want to write one, write one line: "Bad day, 5 trades, 3 against the plan."
+
+If the full version feels like too much, use the minimum: **date, setup, R, plan followed.** Four fields will answer most of the important questions.
+
+## Paper, spreadsheet or software?
+
+Any of them works. Paper is good for reflection and poor for arithmetic. A spreadsheet can do both. Dedicated software imports trades automatically and usually costs money, and automatic import has a drawback: it skips the step where you write down why. Start with the free template and change only if something is missing.
+
+## Key points
+
+- A journal records the reason and the plan as well as the result.
+- Use R for every result, and note whether you followed the plan.
+- Review weekly for behavior and monthly for patterns, and change one thing at a time.
+- Often the largest gain comes from dropping one group of poor trades.
+- Four fields kept for a year are worth more than twenty fields kept for a week.

@@ -1,0 +1,116 @@
+---
+title: Pullback trading
+description: Pullback traders wait for an established trend to pause, then enter as it resumes. Follow all eight trades of one rule, including the four that failed, and learn to tell a pause from the start of a reversal.
+section: strategies
+level: intermediate
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Define a trend, a pullback and a resumption signal in testable terms.
+  - Place a stop below the pullback low and a target in multiples of the risk.
+  - Compare pullback entries with breakout entries on the same chart.
+  - List the warning signs that a pullback is turning into a reversal.
+keyTerms: [pullback, trend, exponential-moving-average, swing-low, risk-reward-ratio, r-multiple]
+related: [technical-analysis/higher-highs-and-higher-lows, technical-analysis/moving-averages-explained, strategies/trend-following, technical-analysis/fibonacci-retracements]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+  - title: Understanding Moving Averages
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/understanding-moving-averages.html
+---
+
+Trends move in steps: an advance, a pause or partial retreat, then another advance. A **pullback** strategy joins the trend during the retreat. Compared with buying a new high, the entry price is better and the stop is closer. The difficulty is that every reversal also begins by looking like a pullback.
+
+## Three things to define
+
+A pullback rule needs all three, in order.
+
+1. **The trend.** Price is above its 50-day simple moving average, and that average is higher than it was 10 days ago.
+2. **The pullback.** In the last three days, the low touched the 20-day exponential moving average.
+3. **The resumption.** Today's close is above the 20-day average and above yesterday's high.
+
+The third part matters most. Buying while price is still falling to the average means guessing where it will stop. Waiting for a close above the previous day's high means that buyers have already shown up.
+
+The rest of the rule:
+
+- **Entry:** the next open.
+- **Stop:** 10 cents below the lowest low of the last six days. Below that, the pullback has made a new low and the idea is wrong.
+- **Target:** twice the risk, measured from the signal day's close.
+
+## Every trade on one chart
+
+<CandleChart
+  id="pb-trend"
+  scenario="trend-cycle"
+  indicators={['ema:20', 'sma:50']}
+  from={50}
+  title="Pullback entries in a long uptrend"
+  desc="Daily candles from day 51 to day 280 with a 20-day exponential and a 50-day simple moving average. Price climbs from about 53 to 82 in steps and then falls to about 67. Eight entries are marked on days 64, 101, 132, 163, 166, 203, 207 and 241, each just after price touched the 20-day average."
+  markers={[
+    { i: 63, label: '1', at: 'low' },
+    { i: 100, label: '2', at: 'low' },
+    { i: 131, label: '3', at: 'low' },
+    { i: 162, label: '4', at: 'high' },
+    { i: 165, label: '5', at: 'low' },
+    { i: 202, label: '6', at: 'high' },
+    { i: 206, label: '7', at: 'low' },
+    { i: 240, label: '8', at: 'low' },
+  ]}
+/>
+
+<RuleTrades rule="pullback" scenario="trend-cycle" caption="All eight pullback trades on the trending chart" />
+
+Half of the trades won. With targets near 2R and losses at 1R, that is a total of **+4.16R** and an average of about +0.52R per trade.
+
+Look at trades 4 and 5, and at 6 and 7. In both pairs the first entry was stopped out within two days, and a second signal a few days later reached its target. A trader who gave up after the first loss, or who skipped the next signal out of irritation, would have kept the losses and missed the gains.
+
+## Pullbacks against breakouts
+
+The [20-day breakout rule](/strategies/trend-following/) traded the same chart. The two rules took the same trend in different ways.
+
+| Measure | Breakout, exit at 10-day low | Pullback, 2R target |
+| --- | --- | --- |
+| Trades | 4 | 8 |
+| Winners | 1 | 4 |
+| Largest winner | +8.63R | +2.16R |
+| Total | +5.86R | +4.16R |
+
+The breakout rule earned more, and all of it came from a single trade that lasted 149 days. The pullback rule earned its result in several smaller pieces and won more often, which many people find easier to stick with. On a chart with a shorter trend, the pullback rule could easily have come out ahead.
+
+In a sideways market the pullback rule struggles as well. On the ranging chart from the trend-following lesson it took two trades and lost both, because the trend filter turned on just as price reached the top of the range.
+
+## Pullback or reversal?
+
+No single sign settles it, but these shift the odds:
+
+| Looks like a pause | Looks like a reversal |
+| --- | --- |
+| Falls on lighter volume than the advance | Falls on heavier volume than the advance |
+| Overlapping, small daily bars | Large bars closing near their lows |
+| Holds above the previous swing low | Breaks the previous swing low |
+| Retraces a third to a half of the last advance | Retraces nearly all of it |
+| Other stocks in the group are also resting | The company has bad news of its own |
+
+The most useful is the third. An uptrend is a series of [higher highs and higher lows](/technical-analysis/higher-highs-and-higher-lows/). Once a swing low breaks, the definition no longer holds, and the "pullback" label should go with it. Trade 8 shows the case: price touched the average, closed above the previous high, and then rolled over into the decline that ended the trend.
+
+## Choosing the depth
+
+Shallow pullbacks to a fast average give many signals in strong trends. Deep pullbacks to the 50-day average give few signals, better prices and more reversals among them. [Fibonacci retracements](/technical-analysis/fibonacci-retracements/) are another way to describe depth. Pick one definition and test it. Using whichever level happened to hold is something you can only do afterwards.
+
+## Common mistakes
+
+- **Buying the touch of the average** with no resumption signal. Averages are not walls.
+- **Trading the tenth pullback like the second.** Trends age. Some traders take only the first few pullbacks after a breakout from a long base.
+- **Averaging down.** Adding as price falls through the pullback low turns a small planned loss into a large one.
+- **Setting the target by hope.** A 2R target needs room. If an old high sits at 1R, the trade may be poor even though the setup is perfect.
+
+## Key points
+
+- A pullback rule needs a trend definition, a pullback definition and a resumption signal.
+- The stop goes below the pullback low, since a new low means the pause has become something else.
+- Four of eight trades failed here, and the rule still made +4.16R, because winners were about twice the size of losses.
+- A second signal soon after a loss is part of the strategy. Take it if the rule says so.
+- A break of the last swing low is the clearest sign that a pullback has turned into a reversal.

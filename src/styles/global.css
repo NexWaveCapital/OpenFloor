@@ -600,9 +600,14 @@ kbd {
   }
 }
 
+@page {
+  margin: 12mm;
+}
+
 @media print {
   .site-header,
   .site-footer,
+  .crumbs,
   .no-print {
     display: none !important;
   }

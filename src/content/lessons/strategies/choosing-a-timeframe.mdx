@@ -1,0 +1,103 @@
+---
+title: Choosing a timeframe
+description: How bar length changes the size of moves, the share taken by costs, the number of trades and the hours you need, with a way to pick a timeframe that fits your schedule and account.
+section: strategies
+level: beginner
+minutes: 8
+published: 2026-12-22
+objectives:
+  - Estimate how trading costs compare with the stop distance on different timeframes.
+  - Match a timeframe to the hours you can give it.
+  - Use a higher timeframe for context without letting it overrule your rules.
+  - Avoid switching timeframe in the middle of a trade.
+keyTerms: [multi-timeframe-analysis, average-true-range, slippage, spread, day-trading, swing-trading]
+related: [technical-analysis/multi-timeframe-analysis, stocks/day-trading-and-swing-trading, risk-management/slippage-and-liquidity-risk, strategies/writing-a-trading-plan]
+sources:
+  - title: "Trading Simulator How-To Guide: Chart Time Frames"
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/using-the-trading-simulator/trading-sim-in-30-seconds-chart-time-frames.html
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+The **timeframe** is the bar length you make decisions on: five minutes, an hour, a day, a week. The same strategy can be run on any of them, but costs, the number of trades and the demands on your time change so much that the choice deserves a rule of its own.
+
+## Shorter bars, smaller moves
+
+Prices wander further when they are given more time, but not in proportion. As a rough guide, if price changes are independent, the typical move grows with the **square root of time**. A move over four days is about twice a one-day move, not four times.
+
+A U.S. stock session lasts 390 minutes, which is 78 five-minute bars. A stock that typically moves $2.00 in a day therefore moves about $2.00 ÷ √78 = $0.23 in five minutes.
+
+## Costs take a bigger share of small moves
+
+The cost of getting in and out does not shrink with the timeframe. The [bid-ask spread](/foundations/bid-ask-spread-and-liquidity/) is the same whether you hold for five minutes or five weeks.
+
+Suppose the round trip, including spread, slippage and fees, costs $0.04 per share, and the stop is always twice the typical bar.
+
+| Decision bar | Typical move per bar | Stop distance | Cost as a share of the risk |
+| --- | --- | --- | --- |
+| 5 minutes | $0.23 | $0.45 | 8.8% |
+| 1 hour | $0.78 | $1.57 | 2.5% |
+| 1 day | $2.00 | $4.00 | 1.0% |
+| 1 week | $4.47 | $8.94 | 0.4% |
+
+*Hypothetical stock moving $2.00 a day; other rows scaled by the square root of time.*
+
+The last column can be read directly in R. On five-minute bars, every trade starts about 0.09R behind. A strategy that makes +0.10R per trade before costs keeps almost nothing at that speed, and keeps nearly all of it on daily bars.
+
+The SEC makes the same point in plain words when it tells day traders to know how much they must make just to cover expenses and break even.
+
+## More trades is not automatically better
+
+Faster charts produce more signals. That has two effects.
+
+- **Learning is quicker.** Fifty trades might take a month on an hourly chart and a year on a daily one.
+- **Costs and mistakes add up faster.** Each extra trade pays the cost again and is another chance to break a rule.
+
+More trades help only if each one has a positive average result after costs. If the average is negative, trading more often simply loses faster.
+
+## Fit the timeframe to your day
+
+| Your situation | Timeframes that can work |
+| --- | --- |
+| Full-time job, 30 to 45 minutes in the evening | Daily and weekly bars |
+| Can check charts a few times a day | Four-hour and hourly bars, or futures outside work hours |
+| Free for the whole session, in a quiet place | Five- to fifteen-minute bars |
+| Cannot watch and cannot place orders reliably | Weekly bars, or no short-term trading for now |
+
+Trading a five-minute strategy from a phone between meetings means missing entries, and worse, missing exits.
+
+Overnight risk pulls the other way. Positions held for days are exposed to gaps, which a stop cannot prevent. [Gap and overnight risk](/risk-management/gap-and-overnight-risk/) covers how to size for it.
+
+## Use a higher timeframe for context
+
+Many traders look at one timeframe above the one they trade: daily charts for an hourly strategy, weekly for a daily one. The higher chart answers a single question, such as "is the larger trend up, down or sideways?" It helps you avoid buying straight into a level that everyone on the daily chart can see.
+
+Keep it to one question. If three timeframes all have a vote, one of them will always agree with whatever you want to do. [Multi-timeframe analysis](/technical-analysis/multi-timeframe-analysis/) shows a worked example.
+
+## Do not change timeframe during a trade
+
+A five-minute trade goes against you. You switch to the daily chart, notice that the long-term trend is still up, and decide to hold. This is the most common way that a small planned loss becomes a large one.
+
+The stop was set from the five-minute chart, and so was the size. The daily chart needs a stop several times further away, which would have meant a position several times smaller. Changing the chart does not change the risk you took on.
+
+<Example title="What the switch really costs">
+A trader buys 400 shares with a five-minute stop $0.45 away: planned risk $180. Price passes the stop. Holding with a daily-chart stop $4.00 below entry turns the same 400 shares into a risk of $1,600, almost nine times the plan. The daily trade would have allowed 45 shares.
+</Example>
+
+## Picking one
+
+1. Write down the hours when you can trade without interruption.
+2. List the timeframes those hours allow.
+3. Estimate the cost of a round trip and divide it by a typical stop on each one. Drop any where the cost is more than a small fraction of the risk.
+4. Choose one timeframe to decide on and one above it for context.
+5. Stay with it for at least 50 trades before judging it.
+
+## Key points
+
+- Typical moves grow roughly with the square root of time, so short bars mean small moves.
+- Costs stay the same, so they take a much larger share of the risk on fast charts.
+- More trades help only when each has a positive average result after costs.
+- Choose the timeframe your schedule allows, with one higher timeframe for context.
+- Never move to a slower chart to justify holding a losing trade.

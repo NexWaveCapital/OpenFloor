@@ -1,0 +1,126 @@
+---
+title: Entry, exit and invalidation rules
+description: How to write precise entry triggers, how to find the price that proves an idea wrong, and how six exit rules turned one identical entry into results from a small loss to more than eight times the risk.
+section: strategies
+level: beginner
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Write an entry rule that names the condition, the trigger and the order type.
+  - Define the invalidation point of a trade before entering it.
+  - Compare stop, target, trailing, time and rule-based exits.
+  - Explain why the exit rule can matter more than the entry.
+keyTerms: [invalidation, stop-order, trailing-stop, average-true-range, r-multiple, time-stop]
+related: [risk-management/stop-loss-placement, foundations/market-limit-and-stop-orders, strategies/trend-following, risk-management/risk-reward-ratio]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Types of Orders
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+  - title: Order types
+    publisher: FINRA
+    url: https://www.finra.org/investors/investing/investment-products/stocks/order-types
+---
+
+Every trade has one entry and one exit, yet most of the attention goes to the first. This lesson covers both, starting with the question that connects them: what would prove this trade wrong?
+
+## Start with invalidation
+
+The **invalidation point** is the price, or the event, that shows the reason for the trade no longer holds. Work it out before the entry, because it decides the stop, and the stop decides the size.
+
+| Reason for the trade | What invalidates it |
+| --- | --- |
+| Support at 48.20 will hold | A clear move below 48.20, beyond normal noise |
+| The breakout above 44.40 is real | Price back inside the old range |
+| The uptrend is intact | A lower low on the timeframe you trade |
+| The news will keep buyers interested today | The session ends without follow-through |
+
+The last row is a reminder that invalidation can be about time as well as price.
+
+If you cannot name the invalidation point, you do not have a trade idea yet. [Stop-loss placement](/risk-management/stop-loss-placement/) covers how far beyond that point the stop order should sit.
+
+## Writing an entry rule
+
+A complete entry rule has three parts.
+
+1. **Condition.** The background that must be true: "the 50-day average is rising".
+2. **Trigger.** The event that starts the trade: "a daily close above the highest high of the last 20 days".
+3. **Order.** How you get in: "a market order at the next open", or "a limit order at the breakout level, good for three days".
+
+Two details change results more than people expect.
+
+**Close or touch?** A rule that acts when price touches a level gets in earlier and catches more false moves. A rule that waits for the close gets a worse price and fewer false signals. Either can work. Mixing them, depending on how you feel that day, cannot be tested.
+
+**Which order?** A market order fills but at an uncertain price. A limit order controls the price but may not fill, and it has a hidden bias: it fills on the trades that come back to you and misses the ones that run away. A stop order to enter gets you in as the level breaks, often with slippage.
+
+## Six exits from the same entry
+
+To see how much the exit matters, hold the entry fixed. On this simulated chart, price closes above its 20-day high on day 88. The trade buys the next open at **54.33** with a stop at **51.55**, so the risk is 2.78 per share, or 1R.
+
+<CandleChart
+  id="ee-exits"
+  scenario="trend-cycle"
+  from={75}
+  to={262}
+  title="One entry and the exits that followed"
+  desc="Daily candles from day 76 to day 263. The trade enters at 54.33 on day 89. Price dips to the low 52s around day 97, then climbs in a series of pullbacks and new highs to a peak close of 81.57 on day 247 before falling to about 73 by day 263. Labels mark a target of twice the risk reached on day 118, a target of four times the risk on day 147 and an exit after a close below the 10-day low on day 238."
+  levels={[{ price: 51.55, label: 'Stop 51.55', kind: 'support', labelAt: 'end' }]}
+  markers={[
+    { i: 88, label: 'Buy 54.33', at: 'low' },
+    { i: 117, label: '2R target', at: 'high' },
+    { i: 146, label: '4R target', at: 'high' },
+    { i: 237, label: '10-day low exit', at: 'low' },
+  ]}
+/>
+
+| Exit rule | Exit | Result |
+| --- | --- | --- |
+| Trailing stop 2 ATR below the highest close | Day 97 at 52.39 | −0.70R |
+| Time exit after 20 days | Day 109 at 56.60 | +0.82R |
+| Target at 2R | Day 118 at 59.89 | +2.00R |
+| Target at 4R | Day 147 at 65.45 | +4.00R |
+| Close below the 10-day low | Day 238 at 78.31 | +8.63R |
+| Trailing stop 3 ATR below the highest close | Day 254 at 78.04 | +8.53R |
+
+*ATR is the 20-day average true range. Before costs.*
+
+One entry, and results from −0.70R to +8.63R. The two trailing stops use the same idea with a slightly different distance: the tighter one was shaken out by the first dip, and the looser one rode the whole trend.
+
+It would be a mistake to conclude that wide exits are best. This chart contains a long trend, which rewards patience. In a sideways market the 2R target would have been reached and the slow exits would have given the gain back. The lesson is that **the exit has to match the idea**. A trend-following trade needs room to run. A bet on a bounce back to average should end when price gets there.
+
+## The exit types compared
+
+| Exit | Strength | Weakness |
+| --- | --- | --- |
+| Fixed target | Locks in a known gain; many wins | Cuts off the rare very large winners |
+| Trailing stop | Lets gains run and follows price up | Gives back part of every gain; the distance is hard to choose |
+| Rule-based (such as the 10-day low) | Tied to market structure | Can be far away when price has moved quickly |
+| Time exit | Frees money from trades that go nowhere | Ignores price, so it can leave just before a move |
+| End of session | No overnight gaps | Costs are paid every day |
+
+Many strategies combine two: a protective stop that is always there, plus one planned way of taking gains. More than that becomes hard to test and hard to follow.
+
+## Partial exits
+
+Selling half at a first target and holding the rest is popular because it feels better: part of the gain is safe. The arithmetic is just an average.
+
+<Example title="Half at 2R, half at the 10-day low">
+Using the trade above, half the position exits at +2.00R and half at +8.63R. The result is (2.00 + 8.63) ÷ 2 = **+5.32R**. On the winners that run, partial exits cost money compared with holding everything. On the trades that reach 2R and then fail, they save some. Which effect is larger depends on the strategy, so test it before assuming that it helps.
+</Example>
+
+## Rules for changing your mind
+
+Once the trade is on, only two changes are allowed by most written plans:
+
+- **Move the stop closer** in line with the rule, never further away.
+- **Exit early if the reason for the trade disappears,** for example when the news that drove it is corrected.
+
+"It feels heavy" is not a rule. If you find yourself wanting to leave early again and again, write the feeling down in the journal and check later whether those exits helped.
+
+## Key points
+
+- Decide the invalidation point first. It sets the stop, and the stop sets the size.
+- An entry rule needs a condition, a trigger and an order type.
+- The same entry produced results from −0.70R to +8.63R depending only on the exit rule.
+- Match the exit to the idea: room to run for trends, a target at the average for reversion trades.
+- After entry, tighten the stop by rule or leave it alone. Never widen it.

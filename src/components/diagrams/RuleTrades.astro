@@ -1,0 +1,138 @@
+---
+/**
+ * Every trade an example rule set makes on a simulated chart, worked out at build time from the
+ * rule itself (src/data/strategy-rules.ts), with the total in R. Use it under a <CandleChart> of the
+ * same scenario.
+ */
+import { ruleTrades, totalR, type RuleId } from '../../data/strategy-rules';
+import { scenarioBars } from '../../data/chart-scenarios';
+import { tradeStats } from '../../lib/risk';
+
+interface Props {
+  rule: RuleId;
+  scenario: string;
+  caption: string;
+  /** How bars are named: "Day" counts from 1; "time" shows the clock for a 5-minute session from 9:30. */
+  unit?: 'Day' | 'Bar' | 'time';
+  digits?: number;
+}
+const { rule, scenario, caption, unit = 'Day', digits = 2 } = Astro.props;
+const bars = scenarioBars(scenario);
+const trades = ruleTrades(rule, scenario);
+const clock = (i: number) => {
+  const m = 9 * 60 + 30 + i * 5;
+  return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+};
+const when = (i: number) => (unit === 'time' ? clock(i) : `${unit} ${i + 1}`);
+const price = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}R`;
+const why = { stop: 'Stop', target: 'Target', rule: 'Exit rule', end: unit === 'time' ? 'Session close' : 'Chart ends' };
+const total = totalR(trades);
+const stats = trades.length > 1 ? tradeStats(trades.map((t) => t.r)) : null;
+const exitAt = (t: (typeof trades)[number]) => (t.reason === 'end' && unit === 'time' ? clock(bars.length) : when(t.exit));
+---
+
+<figure class="rule-trades">
+  <div class="scroll" tabindex="0" role="region" aria-label={caption}>
+    <table>
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Trade</th>
+          <th scope="col">Entry</th>
+          <th scope="col">Stop</th>
+          <th scope="col">Exit</th>
+          <th scope="col">Reason</th>
+          <th scope="col">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          trades.map((t, k) => (
+            <tr>
+              <th scope="row">
+                {k + 1}. {t.side === 1 ? 'Buy' : 'Sell short'}
+              </th>
+              <td>
+                {price(t.entryPrice)} <span class="when">{when(t.entry)}</span>
+              </td>
+              <td>{price(t.stop)}</td>
+              <td>
+                {price(t.exitPrice)} <span class="when">{exitAt(t)}</span>
+              </td>
+              <td>{why[t.reason]}</td>
+              <td class={t.r > 0 ? 'gain' : t.r < 0 ? 'loss' : ''}>{signed(t.r)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+      {
+        stats && (
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="5">
+                {stats.wins} of {stats.trades} trades won
+              </th>
+              <td class={total > 0 ? 'gain' : 'loss'}>{signed(total)}</td>
+            </tr>
+          </tfoot>
+        )
+      }
+    </table>
+  </div>
+  <figcaption>
+    Signals come from the closing price and fill at the next bar's open. Before commissions and slippage. Simulated prices;
+    not a real market.
+  </figcaption>
+</figure>
+
+<style>
+  .rule-trades {
+    margin-inline: 0;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  .scroll:focus-visible {
+    outline: 2px solid var(--focus, var(--brand));
+    outline-offset: 2px;
+  }
+  .scroll table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    font-weight: 650;
+    padding-bottom: var(--s-2);
+  }
+  tbody th,
+  tfoot th {
+    font-weight: 600;
+    text-align: left;
+  }
+  td,
+  th {
+    white-space: nowrap;
+  }
+  .when {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  .gain {
+    color: var(--gain);
+    font-weight: 650;
+  }
+  .loss {
+    color: var(--loss);
+    font-weight: 650;
+  }
+  figcaption {
+    margin-top: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+</style>

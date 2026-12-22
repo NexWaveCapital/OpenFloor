@@ -7,25 +7,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const section = sections.tools;
 const planned = [
-  'Risk-reward and expectancy calculator',
-  'Options Greeks and Black-Scholes explorer',
-  'Drawdown and losing-streak simulator',
   'Margin and leverage calculator',
-  'Compound growth and recovery calculator',
   'Simulated chart practice with synthetic prices',
 ];
 ---
 
 <BaseLayout
   title={section.title}
-  description="Free trading calculators that run in your browser: position sizing, option payoff diagrams and futures contract math."
+  description="Free trading calculators and templates: position sizing, option payoffs, futures contract math, a drawdown simulator, a trading journal and a pre-trade checklist."
   current="tools"
   searchSection={section.title}
   crumbs={[{ label: section.title }]}
 >
   <PageHero
     title="Trading Tools"
-    lead="Free calculators that turn the arithmetic in our lessons into something you can try with your own numbers. They run entirely in your browser: nothing to install, no account, no data sent anywhere."
+    lead="Free calculators, a simulator and printable templates that put the lessons to work with your own numbers. They run entirely in your browser: nothing to install, no account, no data sent anywhere."
     icon="tools"
     tone="brand"
     stats={[{ value: tools.length, label: 'tools available' }]}

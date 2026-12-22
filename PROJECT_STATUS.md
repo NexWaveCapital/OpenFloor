@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-21 · Phase 4 complete and released to Production; Phase 5 next · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-22 · Phase 5 complete; Phase 6 (advanced tracks) in progress · Name: OpenFloor Academy (decided 2026-12-20)
 
 ## Production release 1 (2026-12-21)
 
@@ -17,6 +17,66 @@ request.
 
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
+
+## Milestone report: Phase 5, strategies, psychology and practice (complete 2026-12-22)
+
+### 1. What was completed
+
+- **44 new lessons**, which complete three sections of the syllabus:
+  - **Trading Strategies: 17 of 17.** Building blocks, trend, breakout, pullback, range, mean reversion,
+    momentum, opening range, VWAP and gap strategies, then plans, backtests, forward tests, metrics and
+    overfitting.
+  - **Risk Management: 16 of 16** (11 new). Expectancy, win rate and payoff, drawdowns, daily limits,
+    correlation, portfolio heat, gaps, slippage, events, tail risk and risk of ruin.
+  - **Trading Psychology: 16 of 16.** Discipline, emotions, biases, routines, the journal, losing streaks
+    and process over outcome.
+- **Self-check quizzes on every published lesson:** 604 questions on 201 lessons, scored in the browser,
+  with an explanation for each answer.
+- **Three new tools (9 in total):** drawdown simulator (2,000 simulated accounts), trading journal template
+  (spreadsheet with formulas and a printable sheet) and pre-trade checklist (interactive and printable).
+- **Progress file:** the Learning Center can save completed lessons and quiz scores to a file and load them
+  on another device. A new beginner path, "Steady decisions", puts the psychology lessons in order.
+- **Glossary: 378 terms** (from 328), with new Strategy and Psychology categories.
+- **Example rules are run by code.** Every trade result in the strategy lessons comes from a rule that the
+  site runs on its own simulated charts, including the losing trades. Each lesson says that these examples
+  show how a rule behaves and prove nothing about profit.
+- Sources (checked 2026-12-22): SEC and Investor.gov, FINRA, CFTC, CME Group, the Federal Reserve, and
+  published research on trend following, momentum, day trading, overtrading and decision biases.
+
+### 2. Files created or modified
+
+- `src/content/lessons/strategies/**` (17), `psychology/**` (16), `risk-management/**` (11 new).
+- `src/data/`: `strategy-rules.ts`, `testing-examples.ts`, `data-charts.ts`, `checklist.ts`, `quizzes/**`
+  (new); `glossary.ts`, `paths.ts`, `tools.ts`, `chart-scenarios.ts`.
+- `src/lib/`: `backtest.ts`, `risk.ts`, `quiz.ts`, `simulator.ts`, `journal-template.ts` (new);
+  `linechart.ts`.
+- `src/components/`: `diagrams/DataChart`, `diagrams/RuleTrades`, `learning/LessonQuiz` (new).
+- `src/pages/`: `tools/drawdown-simulator`, `tools/trading-journal-template`, `tools/pre-trade-checklist`,
+  `downloads/openfloor-trading-journal.csv` (new); Learning Center, Tools, Privacy and lesson pages.
+- `tests/`: `backtest`, `risk`, `strategy-rules`, `testing-examples`, `quizzes`, `progress`, `tools` (new).
+
+### 3. What is functional
+
+- `npm run qa` passes: 0 type errors, 1,029 unit and content tests, 229 pages built, 31,301 internal links
+  resolve. A published lesson without a quiz fails the build.
+- Accessibility checks (axe, WCAG 2.2 AA) report no violations on the 49 lessons of the three sections, the
+  new tools, the hubs and the Learning Center, on desktop in light mode and on a phone in dark mode. No page
+  scrolls sideways. Wide tables can now be reached and scrolled with the keyboard.
+- The journal's formulas were recalculated in a spreadsheet program with a long, a short and a futures trade.
+
+### 4. What remains
+
+- Phase 6, the advanced tracks: Stocks Advanced (13), Options Advanced (12), Futures Instruments (13) and
+  Futures Advanced (20).
+- Phases 7 to 9: video and podcast library, public launch checks, translations.
+
+### 5. Issues requiring your decision
+
+No new decisions.
+
+### 6. Next task
+
+Phase 6: advanced stocks and options lessons.
 
 ## Milestone report: Phase 4, technical analysis and futures market structure (complete 2026-12-21)
 
@@ -361,3 +421,4 @@ tracks.
 | 2026-12-21 | All 19 options strategy lessons; glossary at 229 terms. |
 | 2026-12-21 | Expected move calculator, time decay explorer, before-expiration chart in the payoff calculator; Phase 3 done. |
 | 2026-12-21 | Licenses decided and applied: CC BY-NC-SA 4.0 for content, MIT for code. |
+| 2026-12-22 | Phase 5 complete: 44 lessons on strategies, risk and psychology; quizzes on every lesson; drawdown simulator, journal template and pre-trade checklist; progress file; glossary at 378 terms. |

@@ -21,8 +21,11 @@ where the two differ, the code wins and this file should be fixed.
 │   └── /<section>/<topic>/        Lessons in each of the five core-skill sections
 ├── /tools/                        Trading Tools
 │   ├── /tools/position-size-calculator/
-│   ├── /tools/option-payoff-calculator/
-│   └── /tools/futures-contract-calculator/
+│   ├── /tools/option-payoff-calculator/  (and three more option tools)
+│   ├── /tools/futures-contract-calculator/
+│   ├── /tools/drawdown-simulator/
+│   ├── /tools/trading-journal-template/   Also /downloads/openfloor-trading-journal.csv
+│   └── /tools/pre-trade-checklist/
 ├── /learn/                        Learning Center (paths by level, progress on this device)
 ├── /media/                        Videos & Podcasts (standards and official resources; library in preparation)
 ├── /glossary/                     Glossary (filter, categories, A–Z)
@@ -133,17 +136,22 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
     │   ├── example-company.ts    "Riverbend Tools", the fictional company in the fundamentals lessons
     │   ├── orderflow.ts    Simulated order books, a trade tape and footprint bars
     │   ├── forward-curves.ts     Hypothetical futures curves (contango and backwardation)
+    │   ├── strategy-rules.ts     Example trading rules, run on the simulated charts
+    │   ├── testing-examples.ts   Backtest, overfitting and account examples quoted in lessons
+    │   ├── data-charts.ts  Named line charts built from those examples
+    │   ├── quizzes/        Self-check questions, one file per section
+    │   ├── checklist.ts    The pre-trade checklist
     │   └── navigation.ts   Header menus and footer columns
     ├── lib/                Pure logic: content queries, option pricing, chart maths, indicators,
-    │                       fundamentals, order flow, futures fair value, position sizing
-    ├── scripts/            Browser code: search, lesson progress
+    │                       fundamentals, order flow, futures fair value, position sizing, risk, backtests
+    ├── scripts/            Browser code: search, lesson progress, quizzes
     ├── styles/             tokens, global, prose, charts
     ├── components/
     │   ├── layout/         Header, Footer, Breadcrumbs, SearchDialog, ThemeToggle, Logo
     │   ├── learning/       Hero, track lists, lesson/tool/path cards, level jump bar
     │   ├── diagrams/       PayoffChart, StrategySummary, HorizonChart, DecayChart, CandleChart,
     │   │                   TpoChart, CandleAnatomy, FinancialStatement, DomLadder, TimeAndSales,
-    │   │                   FootprintChart, ForwardCurve, HeroChart
+    │   │                   FootprintChart, ForwardCurve, DataChart, RuleTrades, HeroChart
     │   └── ui/             Icon, LevelBadge, Callout, Example
     ├── layouts/            BaseLayout, DocLayout (lessons and text pages), ToolLayout
     └── pages/              Routes (file-based); [section]/[lesson].astro renders every lesson
@@ -160,8 +168,14 @@ There is no database and none is needed for Phase 1–3. Content is files in Git
   `src/content.config.ts`; the build also fails if a file's folder or name does not match a curriculum
   topic, or if a lesson's `related`, `keyTerms` or `tools` point to something that does not exist.
 - **Glossary, paths, tools, contracts:** typed data files, referenced by id.
+- **Quizzes** (`src/data/quizzes/<section>.ts`): three or more questions per lesson, keyed by slug. Write
+  the right answer in `a`, two or three wrong ones in `x` and the explanation in `why`;
+  `src/lib/quiz.ts` mixes the order the same way on every build. `tests/quizzes.test.ts` fails if a
+  published lesson has no quiz.
 - **Reader state:** only in the reader's browser (`localStorage` keys `theme`, `ofa:completed`,
-  `ofa:tool:*`). Nothing is sent anywhere.
+  `ofa:quiz`, `ofa:tool:*`). Nothing is sent anywhere. The Learning Center can save completed lessons and
+  quiz scores to a JSON file and load it on another device; loading combines both sets and keeps the best
+  score (`src/scripts/progress.ts`).
 
 ### Adding a lesson
 
@@ -169,7 +183,8 @@ There is no database and none is needed for Phase 1–3. Content is files in Git
 2. Create `src/content/lessons/<section>/<slug>.mdx` with the front matter fields in `content.config.ts`
    (copy an existing lesson). Cite every source you relied on in `sources`.
 3. Write original text. Use `<Callout>`, `<Example>` and, for options, `<PayoffChart>`.
-4. Run `npm run qa`. The topic now links from its hub, paths, search and "Recently added".
+4. Add its quiz to `src/data/quizzes/<section>.ts`.
+5. Run `npm run qa`. The topic now links from its hub, paths, search and "Recently added".
 
 Every options strategy lesson must cover the 12 points in section 3.4 of the instructions; the Options hub
 states that standard publicly. `npm run new-lesson -- options "<strategy>"` scaffolds the 12 headings from
@@ -195,7 +210,15 @@ computed from the same data, so text and chart cannot disagree.
   ratios and valuation come from `src/lib/fundamentals.ts`, and tests check that its statements tie.
 - **Futures pricing:** `src/lib/futures.ts` (cost-of-carry fair value, basis, curve shape, roll return)
   and `<ForwardCurve>` with `src/data/forward-curves.ts`.
-- **Tests:** `tests/chart-scenarios.test.ts` rejects any invalid bar; `tests/indicators.test.ts`,
+- **Trading rules:** `src/data/strategy-rules.ts` holds the example rules (trend, pullback, breakout, mean
+  reversion, range, opening range, VWAP). `src/lib/backtest.ts` runs them on a chart scenario: signals fill
+  at the next bar's open, a gap through a stop fills at the open, and the stop comes first when a bar
+  touches both stop and target. `<RuleTrades rule="…" scenario="…">` prints every trade in R.
+- **Account risk:** `src/lib/risk.ts` (expectancy, drawdown, losing streaks, risk of ruin, correlation,
+  seeded account simulations) feeds the Risk Management lessons and the drawdown simulator
+  (`src/lib/simulator.ts`). `<DataChart name="…">` draws named results from `src/data/data-charts.ts`.
+- **Tests:** `tests/strategy-rules.test.ts` and `tests/testing-examples.test.ts` pin the strategy and risk
+  figures the lessons quote; `tests/chart-scenarios.test.ts` rejects any invalid bar; `tests/indicators.test.ts`,
   `tests/orderflow.test.ts` and `tests/fundamentals.test.ts` pin the figures the lessons quote.
 
 To add a chart, add a scenario (or reuse one), compute the figures you plan to quote with the library

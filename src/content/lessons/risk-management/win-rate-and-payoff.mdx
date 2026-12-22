@@ -1,0 +1,106 @@
+---
+title: Win rate and payoff
+description: How often you win and how much you win are two halves of one number. See the break-even curve, compare strategies with the same expectancy and very different paths, and choose a profile you can live with.
+section: risk-management
+level: intermediate
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Read the break-even curve for any payoff ratio.
+  - Explain why win rate and payoff usually move in opposite directions.
+  - Compare losing streaks and drawdowns of strategies with equal expectancy.
+  - Identify small changes that improve one half without damaging the other.
+keyTerms: [win-rate, payoff-ratio, expectancy, r-multiple, drawdown, risk-reward-ratio]
+related: [risk-management/expectancy, risk-management/risk-reward-ratio, risk-management/drawdowns-and-recovery, psychology/handling-losing-streaks]
+tools: [/tools/drawdown-simulator/]
+sources:
+  - title: "Are Investors Reluctant to Realize Their Losses? (Odean, Journal of Finance, 1998)"
+    publisher: University of California, Berkeley
+    url: https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+The **win rate** is the share of trades that make money. The **payoff ratio** is the average win divided by the average loss. Beginners ask about the first. Experienced traders ask about both, because either one alone says nothing about profit.
+
+## The break-even curve
+
+For each payoff ratio, there is a win rate at which the wins exactly pay for the losses.
+
+<DataChart
+  id="wr-curve"
+  name="break-even-win-rate"
+  title="Win rate needed to break even at each payoff ratio"
+  desc="A falling curve. At a payoff ratio of 0.5 the break-even win rate is about 67 percent, at 1 it is 50 percent, at 2 it is 33 percent, at 3 it is 25 percent and at 5 it is 17 percent."
+  caption="Above the curve a strategy makes money. Below it, it loses."
+/>
+
+Two strategies on opposite ends of this curve can be equally good. A trend-following system that wins 32% of the time with a payoff of 4.4, like the one in [Strategy performance metrics](/strategies/strategy-performance-metrics/), sits comfortably above it. So does a mean reversion system that wins 75% of the time with a payoff of 0.6.
+
+Costs lift the whole curve. The effect is largest on the left side, where the average win is small.
+
+## They pull against each other
+
+Changing a rule usually raises one number and lowers the other.
+
+| Change | Win rate | Payoff |
+| --- | --- | --- |
+| Move the target closer | Up | Down |
+| Move the target further away | Down | Up |
+| Widen the stop, same size in dollars at risk | Up | Down |
+| Tighten the stop | Down | Up |
+| Sell half at 1R, then hold the rest | Up | Down |
+| Move the stop to the entry price early | Down, with many trades at zero | Slightly up |
+
+None of these is an improvement by itself. An improvement moves the **expectancy**, and only a test can show whether it did.
+
+## Same expectancy, different lives
+
+Here are four strategies. The first two have exactly the same expectancy of +0.20R. We simulated 5,000 accounts for each, with 250 trades at 1% risk.
+
+| Win rate and payoff | Expectancy | Longest losing streak, typical and bad case | Largest drawdown, typical and bad case |
+| --- | --- | --- | --- |
+| 75% at 0.6R | +0.20R | 4 and 5 | 5% and 8% |
+| 50% at 1.4R | +0.20R | 7 and 11 | 10% and 17% |
+| 40% at 2.0R | +0.20R | 9 and 14 | 13% and 23% |
+| 30% at 3.0R | +0.20R | 13 and 20 | 17% and 29% |
+
+*"Typical" is the median account. "Bad case" is the worst 1 in 20. Simulated results.*
+
+The average outcome is the same in every row. The experience is not. Someone who trades the last row should expect 13 losses in a row at some point in the 250 trades, and must still take trade number 14.
+
+That makes the high win rate look better in every way. The table leaves out one thing: these simulations assume that every loss is exactly 1R. Strategies that win often tend to have rare losses that are far larger than planned, because they fade moves, sell options or hold without a close stop. See [Tail risk](/risk-management/tail-risk/).
+
+## Why people prefer to be right
+
+Winning feels good and losing hurts, so most of us drift toward a higher win rate even when it costs money. Terrance Odean examined 10,000 accounts at a discount broker and found that investors were more willing to sell their winners than their losers. Selling a winner locks in "being right". Holding a loser keeps the hope of being right alive.
+
+In your own numbers, that habit appears as an average win that is smaller than planned and an average loss that is larger.
+
+<Example title="How small habits bend the numbers">
+A trader's plan is 45% wins at 2.0R with losses of 1.0R: 0.45 × 2.0 − 0.55 × 1.0 = **+0.35R**.
+
+In practice they take profits early, at 1.4R on average, and let some losers run past the stop, to 1.3R on average. Because of the early exits, 50% of trades now win.
+
+- Expectancy: 0.50 × 1.4 − 0.50 × 1.3 = **+0.05R**.
+
+The win rate improved, and six sevenths of the profit disappeared.
+</Example>
+
+## Choosing a profile
+
+Ask which kind of discomfort you handle better.
+
+- **Low win rate, high payoff:** long losing streaks, and patience to hold winners. You must take every signal, since missing one big win can undo a month.
+- **High win rate, low payoff:** frequent small rewards, and occasional losses that erase weeks. You must respect the stop every single time.
+
+Then check your records. If the win rate is what you expected and the payoff is lower, look at your exits. If the payoff is right and the win rate is low, look at your entries or at the kind of market you are trading in.
+
+## Key points
+
+- Win rate and payoff only mean something together. Their break-even point is 1 ÷ (1 + payoff).
+- Most rule changes raise one and lower the other.
+- With equal expectancy, a lower win rate brings longer losing streaks and deeper drawdowns.
+- High win rates often hide rare, very large losses.
+- Cutting winners and holding losers raises the win rate and lowers the profit.

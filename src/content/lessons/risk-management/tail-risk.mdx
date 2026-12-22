@@ -1,0 +1,111 @@
+---
+title: Tail risk
+description: Extreme moves happen far more often than the bell curve predicts. See how markets have broken their own records, how to spot strategies that hide this risk behind a smooth record, and how to stress test a portfolio.
+section: risk-management
+level: advanced
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Explain what fat tails are and why the normal curve understates them.
+  - Identify strategies with small regular gains and rare large losses.
+  - Run a simple stress test on open positions.
+  - Choose practical limits against extreme moves.
+keyTerms: [tail-risk, fat-tails, standard-deviation, leverage, correlation, uncovered-option]
+related: [risk-management/risk-of-ruin, risk-management/correlation-risk, options/protective-puts, risk-management/leverage-and-margin-risk]
+tools: [/tools/option-payoff-calculator/]
+sources:
+  - title: "Stock Market Crash of 1987"
+    publisher: Federal Reserve History
+    url: https://www.federalreservehistory.org/essays/stock_market_crash_of_1987
+  - title: "CFTC Staff Publishes Interim Report on NYMEX WTI Crude Contract Trading on and around April 20, 2020"
+    publisher: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/PressRoom/PressReleases/8315-20
+  - title: The Swiss National Bank Removes the Franc's Cap
+    publisher: Congressional Research Service
+    url: https://www.everycrsreport.com/reports/IN10230.html
+---
+
+If you draw a chart of a market's daily changes, most days fall in the middle: small gains and small losses. The rare, extreme days sit at the ends, in the **tails**. **Tail risk** is the danger of a loss from one of those days.
+
+They are rare. They are also much more common than the usual formulas suggest, and a single one can undo years of results.
+
+## The bell curve is wrong at the edges
+
+Many risk tools assume that daily changes follow a normal distribution, the bell curve. It describes ordinary days well enough. For extreme days it fails badly.
+
+For a market whose typical daily move (one standard deviation) is 1%, the normal curve says:
+
+| Daily fall of at least | Expected frequency under the normal curve |
+| --- | --- |
+| 3% | Once in about 3 years |
+| 4% | Once in about 125 years |
+| 5% | Once in about 13,800 years |
+
+Anyone who has followed stock indexes for a couple of decades has seen several days in the lower rows. Real markets have **fat tails**: extreme days come far more often than the curve allows. They also come in clusters, because volatility rises first and stays high.
+
+## Three days that were "impossible"
+
+- **October 19, 1987.** The Dow Jones Industrial Average fell 22.6% in one session. No normal curve with ordinary volatility gives that any realistic chance in the lifetime of the universe.
+- **January 15, 2015.** The Swiss franc rose by more than 30% against the euro at one point within the day, after its central bank dropped a cap without notice.
+- **April 20, 2020.** The May contract for WTI crude oil settled at **minus $37.63** a barrel. Until then, many traders had assumed that zero was the lowest price a commodity could reach.
+
+Each had an explanation afterwards. None appeared in the risk models used the day before.
+
+## Strategies that hide it
+
+Some strategies collect small, steady gains and pay for them with a rare large loss. Their track records look wonderful until the loss arrives.
+
+<Example title="A record that says nothing">
+A fund sells out-of-the-money options. In 95% of months it gains 2%. In the other 5% it loses 30%.
+
+- Average month: 0.95 × 2% − 0.05 × 30% = 1.9% − 1.5% = **+0.4%**.
+- Chance of 24 months without a loss: 0.95²⁴ = **29%**.
+
+Now suppose the bad month costs 40% instead of 30%. The average becomes 1.9% − 2.0% = **−0.1%**, a losing strategy. The chance of a perfect two-year record is still 29%, and during those two years nobody can tell the two funds apart.
+</Example>
+
+Typical members of this family:
+
+- selling uncovered options or very wide credit spreads,
+- mean reversion without a stop,
+- adding to losing positions, or doubling after losses,
+- high leverage on a "stable" relationship between two markets,
+- collecting high interest on a currency or bond that is held up by a promise.
+
+The question to ask about any smooth record is: **what kind of day would cause the big loss, and has it occurred during this record?**
+
+## A stress test you can do on paper
+
+Forget probabilities. Pick shocks that have happened before, apply them to what you hold now and look at the total.
+
+<Example title="Stress test on a $100,000 account">
+
+| Position | Value controlled | Index −10% | Index −20% |
+| --- | --- | --- | --- |
+| Stocks | $60,000 | −$6,000 | −$12,000 |
+| Index futures, long | $150,000 | −$15,000 | −$30,000 |
+| 50 shares of a gold fund | $10,000 | $0 | $0 |
+| **Total** | **$220,000** | **−$21,000 (−21%)** | **−$42,000 (−42%)** |
+
+The futures needed only a small margin deposit, so the account looked lightly used. The stress test shows that it is more than twice the size of its capital. The gold position is counted at zero change because you cannot be sure that it will help.
+</Example>
+
+If you cannot accept a number in the last column, reduce positions until you can. For options, use a payoff calculator and move the price by 20%, not by 5%. For short options, remember that implied volatility would jump too, so losses before expiration are larger than the payoff diagram shows.
+
+## Practical limits
+
+1. **Cap total exposure.** Total value controlled, as a multiple of the account, is the simplest measure of tail risk. At one times the account, a 20% crash costs 20%. At five times, it ends the account.
+2. **Prefer defined risk.** Buy the further option when you sell one. The maximum loss is then a known number.
+3. **Keep money outside.** Funds in a separate account cannot be lost in a broker failure or a margin call.
+4. **Consider a small permanent hedge.** Puts far below the market lose a little most of the time. They are insurance, and the premium is a real cost.
+5. **Expect help to fail.** In a crash, correlations rise, spreads widen, and platforms slow down. A plan that depends on acting quickly in a panic is a weak plan.
+
+The aim is modest: that no single day, however strange, can put you out of the game.
+
+## Key points
+
+- Extreme market days occur far more often than a normal curve predicts, and they cluster.
+- Crashes of 20% or more in a day, and even negative prices, have happened.
+- A smooth record can hide a rare large loss. Ask which day would cause it.
+- Stress test with 10% and 20% moves on the full value controlled, including futures and options.
+- Limit total exposure and use defined-risk positions, so that one day cannot end your trading.

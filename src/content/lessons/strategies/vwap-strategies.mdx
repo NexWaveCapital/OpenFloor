@@ -1,0 +1,114 @@
+---
+title: VWAP strategies
+description: Two opposite ways to trade around the volume-weighted average price, joining a trend at VWAP and fading stretches away from it, each shown on a day that suited it and a day that did not.
+section: strategies
+level: intermediate
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Write a VWAP pullback rule for trending sessions.
+  - Write a VWAP reversion rule for balanced sessions.
+  - Tell the two kinds of session apart while the day is still in progress.
+  - Limit the damage when the day turns out to be the other kind.
+keyTerms: [vwap, standard-deviation, pullback, mean-reversion, day-trading, anchored-vwap]
+related: [technical-analysis/vwap-explained, stocks/vwap, strategies/mean-reversion, strategies/opening-range-breakouts]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: "CQG Primer: Volume-Weighted Average Price"
+    publisher: CQG
+    url: https://news.cqg.com/workspaces/2025/09/cqg-primer-volume-weighted-average-price
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+**VWAP** is the average price of everything traded so far in the session, weighted by volume. [VWAP explained](/technical-analysis/vwap-explained/) covers the calculation. Large institutions use it as a yardstick for their own fills, so many eyes are on it, and traders have built two families of strategy around it.
+
+They are opposites. One uses VWAP as a place to **join** a move. The other uses it as a place that price will **return** to.
+
+## Strategy 1: the VWAP pullback
+
+On a trending day, price stays on one side of VWAP and comes back to it now and then. The rule buys such a dip.
+
+- **Condition:** at least nine of the last twelve five-minute closes are above VWAP.
+- **Dip:** in the last three bars, a low came within a quarter of an ATR of VWAP.
+- **Trigger:** a close above VWAP and above the previous bar's high. Buy the next open.
+- **Stop:** one tick below the lowest low of the last four bars.
+- **Exit:** a close back below VWAP, or the end of the session.
+
+<CandleChart
+  id="vs-pull"
+  scenario="session-5m"
+  indicators={['vwap']}
+  digits={2}
+  markers={[{ i: 18, label: 'Buy', at: 'low' }]}
+  levels={[{ price: 4505, label: 'Stop 4,505.00', kind: 'support', from: 12, to: 40, labelAt: 'end' }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="A dip to VWAP on a day that drifts higher"
+  desc="Five-minute candles from 9:30 a.m. to 4:00 p.m. with VWAP. Price opens at 4,499.25, rises above 4,512, dips close to VWAP near 10:45, and the rule buys at 4,511.25 at 11:00 with a stop at 4,505.00. Price climbs to 4,533.25 at 3:25 p.m. and closes at 4,518.25. It never closes below VWAP after the entry."
+/>
+
+The trade bought at 4,511.25, risked 6.25 points and was still open at the close: **+1.12R**. At its best, near 3:25 p.m., it was ahead by more than 3R. The rule had no target, so it gave most of that back. A target or a trailing stop would have kept more on this day and cost something on others.
+
+**When it fails.** On the "rally that fades" session, where price climbed all morning and rolled over in the afternoon, the same rule bought a dip at 1:30 p.m. and was stopped out at 3:10 p.m. for **−1R**. The condition was met. The trend was simply over.
+
+## Strategy 2: VWAP reversion
+
+On a balanced day, price swings back and forth around VWAP. The rule sells stretches above it and buys stretches below it.
+
+- **Stretch:** a five-minute close more than two standard deviations from VWAP, using the volume-weighted bands.
+- **Entry:** the next open, toward VWAP. No signals in the first hour, when the bands are still very narrow.
+- **Stop:** a further 1.5 standard deviations away.
+- **Exit:** a close at or beyond VWAP, or the end of the session.
+
+<CandleChart
+  id="vs-rev"
+  scenario="balanced-5m"
+  indicators={['vwap', 'vwap-bands:2@VWAP with 2 standard deviation bands']}
+  digits={2}
+  markers={[
+    { i: 26, label: 'Buy', at: 'low' },
+    { i: 38, label: 'Sell', at: 'high' },
+    { i: 56, label: 'Buy', at: 'low' },
+  ]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="Three stretches away from VWAP on a balanced day"
+  desc="Five-minute candles that swing around VWAP near 5,201 with bands two standard deviations away. The rule buys at 5,196.50 at 11:40, sells short at 5,206.00 at 12:40 and buys at 5,194.00 at 2:10 p.m. Each time price returns to VWAP within about an hour."
+/>
+
+<RuleTrades rule="vwap-reversion" scenario="balanced-5m" unit="time" caption="VWAP reversion on the balanced day" />
+
+Three trades, three winners, **+5.07R**. Now the same rule on the gap-and-go session, where the stock trended up all day:
+
+<RuleTrades rule="vwap-reversion" scenario="gap-and-go-5m" unit="time" caption="The same rule on a trending day" />
+
+Four losses in a row, all of them selling a market that kept rising. The total was −3.82R. Each stretch above VWAP looked more extreme than the last, and each was followed by a higher price.
+
+## Which kind of day is it?
+
+Everything depends on this question, and the answer is only certain after the close. Some clues appear earlier:
+
+| Clue | Trending day | Balanced day |
+| --- | --- | --- |
+| Crosses of VWAP | Few. The gap-and-go session had 2 all day | More. The balanced session had 6 |
+| Slope of VWAP | Clearly rising or falling | Flat |
+| Opening range | Broken once, with follow-through | Broken on both sides, or not at all |
+| News | An earnings report, or data that surprised | None |
+
+A flat VWAP late in the morning favors reversion. A sloping one favors pullbacks. When the clues disagree, not trading is a valid choice.
+
+Whichever you pick, a **daily stop** matters more than the signal. Two losses in a row on a reversion strategy are strong evidence that you are on the wrong kind of day. Stopping there would have limited the example above to −2R. See [Daily loss limits](/risk-management/daily-loss-limits/).
+
+## Practical limits
+
+- **Early in the session** VWAP moves with every trade and means little. Late in the session it hardly moves at all.
+- **Overnight markets.** Futures traders must choose whether VWAP starts at the evening open or at 9:30 a.m. The two can differ by several points. Choose once.
+- **Thin stocks.** One large print can shift VWAP, and the bands lose their meaning.
+- **It is an average, with no power of its own.** Price turns at VWAP when enough traders act there, and on many days they do not.
+
+## Key points
+
+- VWAP pullbacks join a trend. VWAP reversion fades a stretch. Never run both on the same signal.
+- Pullback rules suit sloping VWAP and few crosses. Reversion rules suit flat VWAP and many crosses.
+- The reversion rule made +5.07R on a balanced day and lost 3.82R on a trending one.
+- A daily limit of two losses is the simplest protection against being on the wrong kind of day.

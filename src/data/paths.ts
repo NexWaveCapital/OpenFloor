@@ -85,6 +85,23 @@ export const learningPaths: LearningPath[] = [
     tool: '/tools/futures-contract-calculator/',
   },
   {
+    id: 'steady-decisions',
+    title: 'Steady decisions',
+    level: 'beginner',
+    icon: 'mind',
+    tone: 'brand',
+    summary: 'The mistakes nearly every new trader makes, and the habits that prevent them.',
+    steps: [
+      'psychology/trading-discipline',
+      'psychology/emotional-decision-making',
+      'psychology/fomo',
+      'psychology/revenge-trading',
+      'psychology/overtrading',
+      'psychology/keeping-a-trading-journal',
+    ],
+    tool: '/tools/pre-trade-checklist/',
+  },
+  {
     id: 'reading-price-and-volume',
     title: 'Reading price and volume',
     level: 'intermediate',
@@ -131,7 +148,7 @@ export const learningPaths: LearningPath[] = [
       'risk-management/drawdowns-and-recovery',
       'psychology/keeping-a-trading-journal',
     ],
-    tool: '/tools/position-size-calculator/',
+    tool: '/tools/drawdown-simulator/',
   },
   {
     id: 'order-flow',
@@ -178,5 +195,6 @@ export const learningPaths: LearningPath[] = [
       'strategies/overfitting-and-curve-fitting',
       'strategies/forward-testing-and-paper-trading',
     ],
+    tool: '/tools/trading-journal-template/',
   },
 ];

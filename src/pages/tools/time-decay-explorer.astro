@@ -111,14 +111,12 @@ const d = (n: number) => `$${n.toFixed(2)}`;
       <h2 id="how-title">How it works</h2>
       <p>
         Each point is a Black-Scholes value for the same option with fewer days left, while the underlying price,
-        volatility and interest rate stay as entered. That isolates time decay, the loss of
-        <a href="/options/intrinsic-and-extrinsic-value/">extrinsic value</a> as expiration approaches. "Lost since today"
+        volatility and interest rate stay as entered. That isolates time decay, the loss of <a href="/options/intrinsic-and-extrinsic-value/">extrinsic value</a> as expiration approaches. "Lost since today"
         compares each value with today's model value.
       </p>
       <p>
         At-the-money options lose value fastest near the end, because their value grows roughly with the square root of
-        the time left. Out-of-the-money options lose most of their value earlier. The
-        <a href="/options/time-decay/">time decay lesson</a> works through both patterns.
+        the time left. Out-of-the-money options lose most of their value earlier. The <a href="/options/time-decay/">time decay lesson</a> works through both patterns.
       </p>
       <p>
         In real markets the stock price and implied volatility change every day, so actual option prices will not follow

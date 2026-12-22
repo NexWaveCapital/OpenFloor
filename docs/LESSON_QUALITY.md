@@ -46,6 +46,14 @@ Drafts are never published.
 - [ ] Invented prices, margins, costs and account sizes are labeled hypothetical or illustrative.
 - [ ] Examples include losing outcomes and costs, not only winners.
 
+## Quiz
+
+- [ ] At least three questions in `src/data/quizzes/<section>.ts`, each with three or four different
+      options and an explanation. **(automated)**
+- [ ] Every question can be answered from the lesson, and only one option is right.
+- [ ] Wrong options are mistakes a reader could really make. At least one question asks for a
+      calculation or a decision, when the topic allows it.
+
 ## Language and principles
 
 - [ ] Plain English, short paragraphs, one idea per section, and a "Key takeaways" list.

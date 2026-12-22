@@ -1,0 +1,118 @@
+---
+title: Correlation risk
+description: Five positions that move together are close to one large position. Measure how much diversification you really have, see how it fades when markets fall, and size groups of related trades as one.
+section: risk-management
+level: intermediate
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Explain how correlation changes the risk of several positions held together.
+  - Estimate the number of independent positions in a portfolio.
+  - Describe how correlations tend to change in falling markets.
+  - Set a risk limit for a group of related trades.
+keyTerms: [correlation, diversification, portfolio-heat, standard-deviation, hedge]
+related: [foundations/asset-class-correlations, risk-management/portfolio-heat, risk-management/tail-risk, risk-management/position-sizing]
+sources:
+  - title: "Asymmetric Correlations of Equity Portfolios (Ang and Chen, Journal of Financial Economics, 2002)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/eee/jfinec/v63y2002i3p443-494.html
+  - title: "Investor Bulletin: Behavioral Patterns of U.S. Investors"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-72
+---
+
+You buy five stocks and risk 1% on each. Is your risk 5%, or something less because they will not all fail at once?
+
+The answer depends on **correlation**: how closely the positions move together. If the five are all semiconductor companies, one bad headline can stop out all of them on the same morning.
+
+[Asset-class correlations](/foundations/asset-class-correlations/) explains how the number is measured. Here we use it to judge risk.
+
+## One bet or five?
+
+Take five equal positions and measure the swings of the whole group, in units of one position's swing.
+
+<DataChart
+  id="co-spread"
+  name="correlation-spread"
+  title="Swings of five equal positions as their correlation rises"
+  desc="A rising curve. With zero correlation, five positions together swing 2.2 times as much as one. At a correlation of 0.5 they swing 3.9 times as much, at 0.7 they swing 4.4 times as much, and at 1 they swing 5 times as much."
+/>
+
+| Correlation between positions | Group swing (one position = 1) | Equivalent number of independent positions |
+| --- | --- | --- |
+| 0 | 2.2 | 5.0 |
+| 0.3 | 3.3 | 2.3 |
+| 0.5 | 3.9 | 1.7 |
+| 0.7 | 4.4 | 1.3 |
+| 0.9 | 4.8 | 1.1 |
+| 1.0 | 5.0 | 1.0 |
+
+At a correlation of 0.7, which is ordinary for stocks in the same industry, five positions give you the diversification of **1.3**. You took five sets of trading costs and five sets of decisions for the variety of little more than one.
+
+Adding names hardly helps. Ten positions at 0.7 are equivalent to 1.4 independent ones.
+
+**Equivalent positions = n ÷ (1 + (n − 1) × correlation)**, for equal positions with the same correlation between each pair.
+
+## Correlations rise when it hurts
+
+The numbers above assume that correlation is stable. It is not. Andrew Ang and Joseph Chen found that correlations between U.S. stocks and the market are much greater for downside moves, especially extreme ones.
+
+In a calm market, stocks move for their own reasons. In a panic, investors sell whatever they can, and nearly everything falls together. A portfolio that looked well spread in June can behave like one position in the week it matters.
+
+So use a **higher** correlation than you measured when you plan for bad days. For stocks held long, assuming close to 1 in a crash is reasonable.
+
+## Hidden links
+
+Correlation is not only about sectors. Trades can share a driver without looking alike:
+
+| Positions | Shared driver |
+| --- | --- |
+| Long Nasdaq futures, long technology stocks, short puts on a chip maker | Technology prices |
+| Long airline stock, short crude oil | Oil price |
+| Long home builders, long Treasury futures, long utilities | Falling interest rates |
+| Long several small caps with different businesses | Appetite for risk |
+| Five different strategies that all buy dips | A market that keeps bouncing |
+
+The last row is easy to miss. Strategies can be correlated even when they trade different markets.
+
+Ask of each new trade: **what single piece of news would hurt this position and the ones I already hold?**
+
+## Correlation with a minus sign
+
+A long and a short position in related markets partly cancel. That is the principle of [hedging](/glossary/#hedge) and of spread trading. It lowers the swings of the pair, and it creates another risk: the relationship can break. A pair that has moved together for years can separate for good after a merger or a scandal, and then both legs can lose at the same time.
+
+## A practical rule
+
+You do not need a spreadsheet of correlations. Most traders can manage with groups.
+
+<Example title="Group limits on a $50,000 account">
+Rules: 1% risk per trade, at most **2%** in any one group, at most **5%** in total.
+
+| Position | Group | Risk |
+| --- | --- | --- |
+| Long chip maker A | Technology | 1.0% |
+| Long Micro Nasdaq future | Technology | 1.0% |
+| Long oil producer | Energy | 1.0% |
+| Long gold miner | Metals | 0.5% |
+| **Total** | | **3.5%** |
+
+A new signal appears in chip maker B. The technology group is already at its 2% limit. The choices are to skip it, or to split the 1% that A now uses between A and B.
+
+</Example>
+
+Splitting is often the best answer. If two stocks give the same signal at the same time in the same industry, half a position in each carries nearly the same market risk as one full position, and less risk from a surprise at one company.
+
+## Common mistakes
+
+- **Counting tickers.** Ten technology stocks are still one sector.
+- **Trusting short samples.** Thirty days of data in a calm market say little about a crash.
+- **Adding "safe" positions that share the driver.** Dividend stocks fall in a crash too.
+- **Confusing correlation with size of movement.** Two markets can be perfectly correlated while one moves three times as much.
+
+## Key points
+
+- Positions that move together add up to nearly their full combined risk.
+- Five positions with a correlation of 0.7 diversify about as well as 1.3 independent ones.
+- Correlations between stocks rise in falling markets, when you need diversification most.
+- Look for shared drivers: rates, oil, the dollar, technology, appetite for risk.
+- Limit the risk of each group, and split a position instead of doubling it.

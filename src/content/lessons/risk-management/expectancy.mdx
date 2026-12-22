@@ -1,0 +1,116 @@
+---
+title: Expectancy
+description: Expectancy is the average result of a trade over many trades. Work it out from your own record, subtract costs, combine it with how often you trade, and learn how far to trust it.
+section: risk-management
+level: intermediate
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Calculate expectancy in R from a list of trades.
+  - Compare two strategies by expectancy, frequency and cost.
+  - Explain why position sizing cannot rescue a negative expectancy.
+  - Estimate the uncertainty around a measured expectancy.
+keyTerms: [expectancy, r-multiple, win-rate, payoff-ratio, standard-error, edge]
+related: [risk-management/win-rate-and-payoff, risk-management/risk-reward-ratio, strategies/strategy-performance-metrics, risk-management/risk-of-ruin]
+tools: [/tools/trading-journal-template/, /tools/drawdown-simulator/]
+sources:
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+  - title: "Trading Is Hazardous to Your Wealth (Barber and Odean, Journal of Finance, 2000)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html
+---
+
+**Expectancy** is what a strategy makes or loses on an average trade. No single trade will match it, in the same way that no family has 1.9 children. Over a few hundred trades it decides whether an account grows or shrinks.
+
+[Risk-reward ratio](/risk-management/risk-reward-ratio/) introduced the formula. This lesson uses it on a sample record, then asks how much the answer can be trusted.
+
+## From a trade list
+
+Record every trade in [R](/glossary/#r-multiple), the multiple of what you planned to lose. Ten trades from a hypothetical journal:
+
+| Trade | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Result in R | −1.0 | +2.1 | −1.0 | −0.4 | +1.6 | −1.1 | −1.0 | +3.0 | −1.0 | +0.5 |
+
+<Example title="Two ways to the same answer">
+**The short way.** Add the results and divide by the number of trades: 1.7 ÷ 10 = **+0.17R**.
+
+**The informative way.**
+- Win rate: 4 of 10 = 40%. Average win: (2.1 + 1.6 + 3.0 + 0.5) ÷ 4 = 1.80R.
+- Loss rate: 60%. Average loss: (1.0 + 1.0 + 0.4 + 1.1 + 1.0 + 1.0) ÷ 6 = 0.917R.
+- Expectancy: (0.40 × 1.80) − (0.60 × 0.917) = 0.72 − 0.55 = **+0.17R**.
+</Example>
+
+The second way shows where the result comes from. This trader loses more often than they win, and one +3.0R trade supplies most of the profit. Trade 6 lost slightly more than planned because of slippage, and trade 4 was closed early.
+
+With $200 risked per trade, +0.17R is an average of **$34 per trade**.
+
+## Costs come off every trade
+
+Expectancy before costs is a number for textbooks. If a round trip costs $15 and you risk $100, each trade pays 0.15R, win or lose. The +0.17R above would shrink to +0.02R.
+
+The same $15 on a trade that risks $500 costs only 0.03R. That is why very short-term strategies, with small stops, need a much larger advantage before costs.
+
+Research on real accounts shows the effect. Barber and Odean studied 66,465 households at a U.S. discount broker from 1991 to 1996. The households that traded most earned 11.4% a year after costs while the market returned 17.9%.
+
+## Expectancy times opportunity
+
+A strategy also needs enough trades.
+
+| Measure | Strategy A | Strategy B |
+| --- | --- | --- |
+| Expectancy before costs | +0.50R | +0.12R |
+| Trades per year | 20 | 250 |
+| Total per year before costs | +10R | +30R |
+| Cost per trade | 0.03R | 0.08R |
+| **Total per year after costs** | **+9.4R** | **+10R** |
+
+Before costs, B looks three times better. After costs the two are nearly equal, and B takes 230 more decisions a year to get there. A small rise in costs, or a slightly worse fill, would wipe B out.
+
+## No sizing method rescues a losing strategy
+
+If the average trade loses, the account loses in the long run, whatever sizes you use. Sizing changes how fast it happens and what the path looks like.
+
+The best-known attempt is **doubling after every loss**, so that one win recovers everything. It feels as if it works, because most sequences do end in a small gain.
+
+<Example title="Doubling after losses">
+A trader starts with a $100 risk on even-money trades and doubles after each loss.
+
+- After seven losses in a row, the total lost is $100 + $200 + … + $6,400 = **$12,700**.
+- The next trade must risk **$12,800** to come out $100 ahead.
+- In 100 trades at a 50% win rate, the chance of at least one run of seven losses is **32%**. In 500 trades it is **86%**.
+</Example>
+
+The method turns many small wins into one loss that ends the account. Adding to a losing trade to "improve the average price" has the same shape.
+
+## How sure can you be?
+
+Ten trades cannot establish an expectancy. The results above vary by about 1.5R from trade to trade, so the standard error after ten trades is about 0.5R. An average of +0.17R, plus or minus twice 0.5R, could easily belong to a losing strategy.
+
+Rough guide for a strategy whose results vary by about 1.3R per trade:
+
+| Trades | Standard error | What you can say |
+| --- | --- | --- |
+| 10 | 0.41R | Almost nothing |
+| 50 | 0.18R | Large advantages or large flaws become visible |
+| 100 | 0.13R | An average above 0.26R is unlikely to be luck alone |
+| 400 | 0.07R | Small advantages can be detected |
+
+More in [Forward testing and paper trading](/strategies/forward-testing-and-paper-trading/).
+
+## Using it well
+
+- **Calculate it per setup.** One combined figure can hide a good setup that pays for a bad one.
+- **Include every trade,** also the ones you regret. The impulsive trades are part of your real expectancy.
+- **Recalculate every 20 to 30 trades,** not after each one.
+- **Look at the parts.** A falling win rate and a shrinking average win have different causes and different cures.
+
+## Key points
+
+- Expectancy is the average result per trade. In R, it is the sum of all results divided by their number.
+- Costs reduce every trade, and they weigh most on strategies with small stops.
+- Yearly results depend on expectancy after costs multiplied by the number of trades.
+- Position sizing, including doubling after losses, cannot turn a losing average into a winning one.
+- Ten or twenty trades say very little. Work out the standard error before trusting the number.

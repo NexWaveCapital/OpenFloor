@@ -1,0 +1,103 @@
+---
+title: Overfitting and curve fitting
+description: Try enough settings and something will look brilliant by chance. A search through 80 rules on a purely random market shows how it happens, how to notice it, and which habits protect you.
+section: strategies
+level: advanced
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Explain why the best of many tests overstates future performance.
+  - Compare in-sample and out-of-sample results.
+  - Recognize warning signs of an overfitted strategy.
+  - Apply practical safeguards such as holdout data and parameter plateaus.
+keyTerms: [overfitting, out-of-sample, walk-forward, backtesting, sharpe-ratio, random-walk]
+related: [strategies/backtesting-basics, strategies/forward-testing-and-paper-trading, strategies/strategy-performance-metrics, technical-analysis/moving-averages-explained]
+sources:
+  - title: "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance"
+    publisher: Notices of the American Mathematical Society (Bailey, Borwein, López de Prado and Zhu)
+    url: https://scholarworks.wmich.edu/math_pubs/40/
+  - title: The Sharpe Ratio (William F. Sharpe)
+    publisher: Stanford University
+    url: https://web.stanford.edu/~wfsharpe/art/sr/sr.htm
+---
+
+**Overfitting**, or curve fitting, means shaping a rule so closely to past data that it describes the accidents of that data instead of anything that will repeat. An overfitted strategy has a wonderful past and an ordinary future.
+
+It rarely comes from dishonesty. It comes from trying things until one works, which feels exactly like research.
+
+## Finding a pattern where none exists
+
+Here is an experiment. We built ten years of prices as a **pure random walk**: each day's move was drawn by chance, with no trend, no memory and no pattern at all. By construction, no rule can have an edge in it.
+
+Then we did what a strategy developer might do. We tested 80 moving average pairs, with the fast average from 5 to 50 days and the slow one from 60 to 200, holding long above and short below. We scored each on the first part of the data and picked the best.
+
+<DataChart
+  id="of-split"
+  name="overfit"
+  title="The best of 80 rules on random prices, before and after it was chosen"
+  desc="Growth of $10,000 following the 50 and 140 day pair on random prices. In the first four years, the period used to choose the rule, the account more than doubles. In the second part, after the dashed vertical line, it falls by almost a fifth."
+  caption="The dashed line marks the end of the data used to choose the rule."
+/>
+
+| Measure | First part (used to choose) | Second part (never seen) |
+| --- | --- | --- |
+| Sharpe ratio of the best pair, 50 and 140 days | **1.15** | **−0.19** |
+
+A Sharpe ratio of 1.15 over four years would impress most people. We know it is worthless, because we know how the prices were made. With real prices, nobody tells you.
+
+In that first part, 57 of the 80 pairs made money and 23 had a Sharpe ratio above 0.5. The pairs are close relatives, so if one gets lucky, its neighbors do too.
+
+To check that this was no fluke, we repeated the search on 300 random markets. The best pair in each had an average Sharpe ratio of 0.61 in the first part. In the second part the average was 0.01, which is nothing.
+
+## Why more testing makes it worse
+
+One test of a useless rule has some chance of looking good. A hundred tests of useless rules will almost surely contain a few that look excellent. If you report only the winner, the reader sees one brilliant test. The researchers behind the first source below showed that high backtest performance is easy to reach after trying a fairly small number of variations, and argued that a backtest means little unless the number of trials is disclosed.
+
+The count includes more than you might think:
+
+- every indicator setting you tried,
+- every filter you added and removed,
+- every market you tested before choosing "the one where it works",
+- every start date,
+- every strategy you read about because somebody else's search had already picked it.
+
+## Warning signs
+
+| Sign | Why it matters |
+| --- | --- |
+| Odd, exact settings such as a 17-day average with a 2.35 multiplier | Someone searched until the number fit |
+| Results collapse when a setting moves slightly | The good result is an isolated spike |
+| Many conditions, few trades | Each condition removed a loser that was already known |
+| Works on one market and one period only | The rule describes that period |
+| An unusually smooth equity line | Losses were filtered out in hindsight, or there is an error |
+| No reason why it should work | There is nothing to suggest it will continue |
+
+<Example title="How filters buy a perfect record">
+A rule produces 40 trades: 18 winners and 22 losers. You notice that seven losers came on Mondays, so you skip Mondays. Five more came when volume was light, so you add a volume filter. Four came in August.
+
+The record now shows 18 winners and 6 losers, a win rate of 75%. No new insight about the market was gained. Sixteen known losers were removed one group at a time, and the next 40 trades will arrive with losers on Tuesdays.
+</Example>
+
+## Safeguards
+
+1. **Decide first.** Write the idea and the reason for it before testing. "Funds rebalance at the end of the month" is a reason. "It tested well" is not one.
+2. **Keep data back.** Choose on one part and check once on another. After you have looked at the second part and changed the rule, it is no longer unseen.
+3. **Prefer a plateau to a peak.** If 40, 50 and 60 days all give similar results, the exact choice does not matter much, which is what you want. Pick from the middle.
+4. **Keep rules few.** Two or three conditions with round settings are harder to fit to noise than ten.
+5. **Use walk-forward testing.** Choose settings on years 1 to 4, test on year 5, then choose on years 2 to 5 and test on year 6, and so on. Judge only the joined-up test years.
+6. **Count your trials** and write the number next to the result. The more you tried, the higher the bar should be.
+7. **Try it on random data.** If your whole search process finds "winners" in random prices as good as your real one, the real one is not evidence.
+
+After all of that comes the forward test, on prices that nobody has seen. See [Forward testing](/strategies/forward-testing-and-paper-trading/).
+
+## Buying a strategy
+
+The same logic protects you from sellers. A vendor can run thousands of variations and show you one. A signal service can start ten accounts and advertise the survivor. Without the number of trials and a long live record after publication, a beautiful chart is no evidence at all.
+
+## Key points
+
+- The best of many tests always overstates what comes next.
+- On random prices, the best of 80 rules scored a Sharpe ratio of 1.15, then −0.19 on unseen data.
+- Exact settings, many filters and few trades are warning signs.
+- Hold data back, prefer stable ranges of settings, keep rules few and count every trial.
+- A strategy needs a reason to work, as well as a result.

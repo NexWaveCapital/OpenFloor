@@ -1,0 +1,39 @@
+---
+/** A named line chart from src/data/data-charts.ts, in a wide and a compact version with a legend. */
+import { DATA_CHARTS } from '../../data/data-charts';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+
+interface Props {
+  id: string;
+  name: string;
+  title: string;
+  /** What the chart shows, for screen readers. */
+  desc: string;
+  caption?: string;
+}
+const { id, name, title, desc, caption } = Astro.props;
+const make = DATA_CHARTS[name];
+if (!make) throw new Error(`${id}: unknown data chart "${name}"`);
+const { series, note, ...rest } = make();
+const chart = { title, desc, ...rest };
+const svg = lineSvg(series, { ...chart, id });
+const svgSm = lineSvg(series, { ...chart, id: `${id}-sm`, width: 400, height: 300 });
+---
+
+<figure class="chart-figure">
+  <div class="chart-lg"><Fragment set:html={svg} /></div>
+  <div class="chart-sm"><Fragment set:html={svgSm} /></div>
+  <ul class="lc-legend" aria-hidden="true">
+    {
+      series.map((s, i) => (
+        <li>
+          <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+            <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i % SERIES_CLASSES.length]}`} />
+          </svg>
+          {s.label}
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption>{caption ? `${caption} ` : ''}{note}</figcaption>
+</figure>

@@ -1,0 +1,124 @@
+---
+title: Backtesting basics
+description: How to test a rule on past prices, from the first question to the final table. A worked moving average test on ten years of simulated prices shows what costs and one common coding error do to the result.
+section: strategies
+level: intermediate
+minutes: 12
+published: 2026-12-22
+objectives:
+  - List the steps of a backtest from question to conclusion.
+  - Compare a strategy with a simple benchmark after costs.
+  - Recognize look-ahead, survivorship and other common errors.
+  - State what a backtest can and cannot tell you.
+keyTerms: [backtesting, look-ahead-bias, survivorship-bias, benchmark, slippage, out-of-sample]
+related: [strategies/overfitting-and-curve-fitting, strategies/strategy-performance-metrics, strategies/forward-testing-and-paper-trading, strategies/entry-exit-and-invalidation-rules]
+tools: [/tools/drawdown-simulator/]
+sources:
+  - title: "17 CFR 4.41: Advertising by commodity pool operators and commodity trading advisors"
+    publisher: Electronic Code of Federal Regulations
+    url: https://www.ecfr.gov/current/title-17/chapter-I/part-4/subpart-D/section-4.41
+  - title: "Investment Adviser Marketing: A Small Entity Compliance Guide"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/investment-adviser-marketing
+  - title: Pseudo-Mathematics and Financial Charlatanism (Bailey, Borwein, López de Prado and Zhu)
+    publisher: Notices of the American Mathematical Society
+    url: https://scholarworks.wmich.edu/math_pubs/40/
+---
+
+A **backtest** applies a trading rule to past prices and records what would have happened. Done carefully, it is a cheap way to discard bad ideas. Done carelessly, it is a machine for producing confidence.
+
+A backtest needs a rule that a computer, or a patient person with a chart, could follow without judgment. If yours is not at that stage, start with [Entry, exit and invalidation rules](/strategies/entry-exit-and-invalidation-rules/).
+
+## Six steps
+
+1. **Write the question first.** For example: "Does holding this index only when its 10-day average is above its 50-day average give a better result than holding it all the time, after costs?"
+2. **Fix the rules and the data.** Write down the market, the dates, the bar size and every rule before you see any result.
+3. **Set aside data you will not look at.** Keep the last third, or more, for one final check.
+4. **Simulate the trades as they would really happen.** A signal at today's close is filled at the next price, with costs.
+5. **Compare with a benchmark.** Buying and holding is the usual one.
+6. **Record everything,** including the versions that failed and how many you tried.
+
+## A worked test
+
+The rule: own the index while the 10-day simple moving average is above the 50-day, and hold cash otherwise. The market is ten years of simulated daily prices that switch between rising and falling phases. Each change of position costs 0.10%.
+
+<DataChart
+  id="bt-a"
+  name="backtest-a"
+  title="Growth of $10,000 under the rule and under buy and hold"
+  desc="Two lines over ten simulated years, both starting at $10,000. Buy and hold ends at $13,585 after a deep fall on the way. The crossover rule after costs ends at $15,625 with a smaller fall."
+  caption="Simulated prices. Cash is assumed to earn nothing."
+/>
+
+| Measure | Buy and hold | Rule, no costs | Rule, after costs |
+| --- | --- | --- | --- |
+| Final value of $10,000 | $13,585 | $16,525 | $15,625 |
+| Return per year | 3.2% | 5.3% | 4.7% |
+| Volatility per year | 16.4% | 11.6% | 11.6% |
+| Sharpe ratio (zero interest) | 0.27 | 0.50 | 0.45 |
+| Largest drawdown | 46% | 35% | 37% |
+| Position changes | 0 | 56 | 56 |
+
+The rule did better than holding, with less volatility and a smaller drawdown. It is still too early to celebrate:
+
+- **The market was built with long trends.** A trend rule should do well there. The test shows that the rule captures trends, which we knew.
+- **There were only 28 trades.** Their average result was +2.4%, with a standard error of 2.9%. The data cannot tell that average from zero.
+- **A 37% drawdown is painful.** Many people would have stopped following the rule partway through.
+
+## Costs can reverse the answer
+
+A faster version of the rule, using 3-day and 15-day averages, looks just as good before costs.
+
+| Averages used | Before costs | After costs | Position changes |
+| --- | --- | --- | --- |
+| 10 and 50 days | 5.3% a year | 4.7% a year | 56 |
+| 3 and 15 days | 5.3% a year | 3.0% a year | 213 |
+
+The faster rule traded almost four times as often. Costs took 2.3 percentage points a year from it, and it ended up behind buy and hold. Many published strategies fail at exactly this step.
+
+## The most common coding error
+
+**Look-ahead bias** means using information that was not available at the time. The classic version is a one-line mistake: the rule uses today's closing price to decide the position held **during** today.
+
+<DataChart
+  id="bt-look"
+  name="look-ahead"
+  title="The same rule with and without a one-day look-ahead error"
+  desc="Three lines over ten simulated years, all starting at $10,000. The correct test of the 3 and 15 day rule ends at $16,546 before costs and $13,371 after costs. The version with the error climbs steadily and ends at $58,894."
+  caption="All three lines use the 3-day and 15-day rule. The version with the error has no costs."
+/>
+
+With the error, the fast rule appears to earn 19.8% a year with a largest drawdown of 13%. The correct figure is 5.3% with a drawdown of 33%. The code differs by one day.
+
+A smooth, steep equity line should therefore make you look for the mistake. Real results are lumpy.
+
+## Other traps
+
+| Trap | What happens | How to avoid it |
+| --- | --- | --- |
+| **Survivorship bias** | The data holds only companies that still exist, so the failures are missing | Use data that includes delisted stocks |
+| **Unrealistic fills** | Every limit order fills at the best price of the day | Fill at the next open, and assume limits fill only if price trades through them |
+| **Unadjusted data** | A stock split or a futures rollover looks like a crash or a jump | Use adjusted prices, and check large moves by hand |
+| **Restated data** | Company figures are used in their corrected form, before the correction was published | Use figures as first reported, with their release dates |
+| **Overfitting** | Settings are chosen because they worked on this data | See [Overfitting](/strategies/overfitting-and-curve-fitting/) |
+| **One kind of market** | Every year in the test was a bull market | Include declines and quiet stretches |
+
+## By hand is fine
+
+You do not need code. Scroll a chart back a year, hide the right side, move forward one bar at a time, and write down each trade in a spreadsheet with its entry, stop, exit and result in R. Fifty trades take an evening or two, and you will learn a great deal about how the rule feels to follow.
+
+The danger of manual testing is a quiet kind of cheating: skipping "obviously bad" signals because you can see what comes next. Record every signal.
+
+## Hypothetical results have limits
+
+U.S. rules recognize that backtests flatter. When a commodity trading advisor advertises hypothetical results, regulation 4.41 requires a warning that such results have inherent limitations, were prepared with the benefit of hindsight, and do not involve financial risk. The SEC restricts how investment advisers may advertise hypothetical performance too.
+
+Apply the same caution to your own tests and to anything a seller shows you. If a chart of past performance comes without the number of trades, the costs, the dates and the drawdown, it is an advertisement.
+
+## Key points
+
+- Write the question, the rules and the dates before looking at a result.
+- Fill signals at the next available price, subtract costs and compare with buy and hold.
+- In the example, costs of 0.10% per change left the slow rule ahead and pushed the fast rule behind holding.
+- A one-day look-ahead error turned 5.3% a year into 19.8%.
+- A backtest can reject an idea. It cannot promise that an idea will work.

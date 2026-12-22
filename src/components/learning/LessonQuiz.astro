@@ -1,0 +1,163 @@
+---
+/**
+ * Self-check quiz at the end of a lesson. Marked in the browser; the best score is kept in this
+ * browser only (src/scripts/quiz.ts). Without JavaScript the answers are listed under a disclosure.
+ */
+import { quizFor } from '../../data/quizzes';
+
+interface Props {
+  lessonId: string;
+}
+const { lessonId } = Astro.props;
+const questions = quizFor(lessonId);
+---
+
+{
+  questions.length > 0 && (
+    <section class="quiz no-print" aria-labelledby="quiz-title" data-quiz={lessonId} data-pagefind-ignore>
+      <h2 id="quiz-title">Check your understanding</h2>
+      <p class="small muted">
+        {questions.length} questions, marked in your browser. <span data-quiz-best />
+      </p>
+      <form novalidate>
+        <ol role="list">
+          {questions.map((q, n) => (
+            <li>
+              <fieldset data-answer={q.answer}>
+                <legend>
+                  <span class="num">{n + 1}.</span> {q.question}
+                </legend>
+                {q.options.map((o, k) => (
+                  <label>
+                    <input type="radio" name={`q${n}`} value={k} />
+                    <span>{o}</span>
+                  </label>
+                ))}
+                <p class="why" data-why hidden>
+                  <strong data-verdict /> {q.why}
+                </p>
+              </fieldset>
+            </li>
+          ))}
+        </ol>
+        <div class="actions">
+          <button type="submit" class="btn btn--primary" data-quiz-check hidden>
+            Check answers
+          </button>
+          <button type="button" class="btn" data-quiz-retry hidden>
+            Try again
+          </button>
+          <p class="score" role="status" data-quiz-score />
+        </div>
+      </form>
+      <noscript>
+        <details>
+          <summary>Show the answers</summary>
+          <ol>
+            {questions.map((q) => (
+              <li>
+                {q.options[q.answer]} {q.why}
+              </li>
+            ))}
+          </ol>
+        </details>
+      </noscript>
+    </section>
+  )
+}
+
+<style>
+  .quiz {
+    max-width: var(--prose);
+    margin-top: var(--s-12);
+    padding: var(--s-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--s-1);
+  }
+  ol[role='list'] {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-5);
+    display: grid;
+    gap: var(--s-6);
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  legend {
+    padding: 0;
+    margin-bottom: var(--s-2);
+    font-weight: 650;
+  }
+  .num {
+    color: var(--ink-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  label {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  label:hover {
+    border-color: var(--brand);
+  }
+  label:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  label:has(input:checked) {
+    border-color: var(--brand);
+    background: var(--surface-2);
+  }
+  input {
+    margin: 0.3em 0 0;
+    accent-color: var(--brand);
+    flex: none;
+  }
+  label[data-mark='right'] {
+    border-color: var(--gain);
+    box-shadow: inset 3px 0 0 var(--gain);
+  }
+  label[data-mark='wrong'] {
+    border-color: var(--loss);
+    box-shadow: inset 3px 0 0 var(--loss);
+  }
+  .why {
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    font-size: var(--text-sm);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+    margin-top: var(--s-6);
+  }
+  .score {
+    font-weight: 650;
+  }
+  details {
+    margin-top: var(--s-4);
+  }
+</style>
+
+<script>
+  import { startQuizzes } from '../../scripts/quiz';
+  startQuizzes();
+</script>

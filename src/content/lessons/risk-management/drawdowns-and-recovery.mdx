@@ -1,0 +1,134 @@
+---
+title: Drawdowns and recovery
+description: A 50% loss needs a 100% gain to repair. See how risk per trade shapes drawdowns, what a normal drawdown looks like for a good strategy, and how to plan your response before one arrives.
+section: risk-management
+level: intermediate
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Calculate the gain needed to recover from any drawdown.
+  - Relate risk per trade to the drawdowns you should expect.
+  - Distinguish a normal drawdown from a warning sign.
+  - Write a drawdown plan with levels and actions.
+keyTerms: [drawdown, risk-per-trade, expectancy, position-sizing, leverage]
+related: [risk-management/risk-per-trade, risk-management/risk-of-ruin, risk-management/daily-loss-limits, psychology/handling-losing-streaks]
+tools: [/tools/drawdown-simulator/, /tools/position-size-calculator/]
+sources:
+  - title: The 2% Rule
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/trade-and-risk-management/the-2-percent-rule.html
+  - title: "Stock Market Crash of 1987"
+    publisher: Federal Reserve History
+    url: https://www.federalreservehistory.org/essays/stock_market_crash_of_1987
+---
+
+A **drawdown** is the fall from an account's highest value to its lowest value afterwards. Every strategy has them, including the best ones. What differs is how deep they go, and depth is mostly decided by how much you risk on each trade.
+
+## The arithmetic of recovery
+
+Losses and gains are not symmetrical. After losing 20%, you have less money to work with, so gaining 20% does not bring you back.
+
+**Gain needed = drawdown ÷ (1 − drawdown)**
+
+<DataChart
+  id="dr-curve"
+  name="recovery-curve"
+  title="The gain needed to recover from a drawdown"
+  desc="A curve that rises slowly and then steeply. A 10 percent drawdown needs an 11 percent gain, 25 percent needs 33 percent, 50 percent needs 100 percent and 75 percent needs 300 percent."
+/>
+
+| Drawdown | Gain needed to recover |
+| --- | --- |
+| 5% | 5.3% |
+| 10% | 11.1% |
+| 20% | 25.0% |
+| 30% | 42.9% |
+| 40% | 66.7% |
+| 50% | 100.0% |
+| 75% | 300.0% |
+
+Up to about 20%, the extra work is modest. Beyond 30% it grows quickly. That bend in the curve is the main argument for small risk per trade.
+
+## The same trades at three sizes
+
+Below, one strategy takes one sequence of 250 trades. It wins 45% of the time and makes 1.6R when it wins, so it has a real advantage of +0.17R per trade. Only the size changes.
+
+<DataChart
+  id="dr-same"
+  name="same-trades"
+  title="One sequence of 250 trades at 1%, 2% and 5% risk"
+  desc="Three lines starting at $10,000. At 1 percent risk the account ends at $14,404 with a gentle path. At 2 percent it ends at $19,901. At 5 percent it ends at $41,079 after swings that take away nearly half of the account."
+/>
+
+| Risk per trade | Final value of $10,000 | Largest drawdown on the way |
+| --- | --- | --- |
+| 1% | $14,404 | 11% |
+| 2% | $19,901 | 21% |
+| 5% | $41,079 | 47% |
+
+The 5% line ends highest, and most people would never have reached the end of it. Somewhere on the way, the account lost 47% of its value while the trader did nothing wrong. This was also a lucky sequence. The next table shows a full range of them.
+
+## What to expect
+
+We ran the same strategy through 5,000 different sequences.
+
+| Risk per trade | Typical largest drawdown | Bad case (1 in 20) | Accounts that fell by half at some point |
+| --- | --- | --- | --- |
+| 0.5% | 6% | 11% | None |
+| 1% | 12% | 21% | None |
+| 2% | 23% | 38% | 0.5% |
+| 5% | 49% | 73% | 45% |
+| 10% | 78% | 95% | 99% |
+
+*Simulated: 250 trades, 45% wins at 1.6R. Losses are exactly 1R, which real losses are not.*
+
+Two lessons follow:
+
+- **Drawdowns grow in step with risk.** Doubling the risk roughly doubles the drawdown until it becomes very large.
+- **A drawdown can be normal.** At 1% risk, falling 12% from the peak is the typical experience of this winning strategy. Abandoning it at −12% would mean abandoning it almost every time.
+
+CME Group's education material describes a common rule of risking no more than 2% of the account on one trade. For a strategy like this one, that would still mean a typical drawdown of more than 20%, so many traders choose less.
+
+## Time matters too
+
+Depth is only half of the experience. The other half is **time under water**: how long until the account makes a new high. A 12% drawdown that lasts eight months is harder to sit through than one that lasts three weeks.
+
+Long recoveries are common even in good strategies, because the market conditions they need come and go. Record the date of each new high in your journal, so that you can see how long previous recoveries took.
+
+## Normal or broken?
+
+| More likely normal | More likely a problem |
+| --- | --- |
+| Depth is within what testing or simulation showed | Depth is well beyond the worst case tested |
+| Losses are about 1R each | Several losses are 2R or more |
+| You followed the rules | You find skipped, added or moved orders in the journal |
+| The market is in a phase where the strategy has always struggled | The strategy is losing in conditions where it used to win |
+
+## A plan for the next one
+
+Decide while you are calm. A simple version:
+
+<Example title="A written drawdown plan">
+
+| Drawdown from the peak | Action |
+| --- | --- |
+| 5% | Review the last 20 trades for rule breaks. Continue |
+| 10% | Cut risk per trade in half. Continue |
+| 15% | Stop live trading for two weeks. Review the strategy and trade on paper |
+| 20% | Stop. Restart only at the smallest size, after writing down what has changed |
+
+Return to full size after the account has recovered half of the drawdown.
+
+</Example>
+
+Cutting size has a cost: the recovery is slower. It also buys time, and it lowers the pressure to win everything back at once, which is where the worst decisions are made. See [Revenge trading](/psychology/revenge-trading/).
+
+**Percentage risk helps by itself.** If you always risk 1% of the current balance, the dollar amount shrinks as the account falls. Ten losses in a row at 1% cost 9.6%, slightly less than 10%.
+
+## Key points
+
+- Recovering from a drawdown takes a larger percentage gain than the loss itself. At 50% it takes 100%.
+- Risk per trade is the main control over how deep drawdowns get.
+- A strategy with a real advantage still has drawdowns, and at 5% risk nearly half of the simulated accounts lost half their value at some point.
+- Compare a drawdown with what testing showed before deciding that something is broken.
+- Write down the levels and actions in advance.
