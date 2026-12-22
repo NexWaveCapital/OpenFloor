@@ -1,0 +1,118 @@
+---
+title: Trend following
+description: Trend followers buy strength, cut losses quickly and hold winners for as long as the trend lasts. See every trade of one simple rule on a trending chart and on a sideways one, and why most of the trades lose.
+section: strategies
+level: intermediate
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Write a complete trend-following rule with an entry, a stop and an exit.
+  - Explain why a trend strategy can lose most of its trades and still make money.
+  - Recognize whipsaw losses in a sideways market and plan for them.
+  - Say what research on trends across futures markets has and has not shown.
+keyTerms: [trend-following, trend, whipsaw, average-true-range, donchian-channel, r-multiple]
+related: [technical-analysis/trend-identification, strategies/entry-exit-and-invalidation-rules, strategies/pullback-trading, risk-management/win-rate-and-payoff]
+tools: [/tools/drawdown-simulator/]
+sources:
+  - title: Time Series Momentum (Moskowitz, Ooi and Pedersen, Journal of Financial Economics, 2012)
+    publisher: Copenhagen Business School Research Portal
+    url: https://research.cbs.dk/en/publications/time-series-momentum/
+  - title: Trend and Continuation Patterns
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/trend-and-continuation-patterns.html
+  - title: Understanding Moving Averages
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/understanding-moving-averages.html
+---
+
+**Trend following** buys markets that have been rising, sells or shorts markets that have been falling, and stays until the move ends. It makes no attempt to pick the bottom or the top. A trend follower gives up the first part and the last part of a move in exchange for the middle.
+
+## A complete rule
+
+Many versions exist. This one uses price alone:
+
+- **Entry:** buy at the next open after a close above the highest high of the previous 20 days.
+- **Stop:** two times the 20-day average true range (ATR) below the signal day's close.
+- **Exit:** sell at the next open after a close below the lowest low of the previous 10 days.
+- **Size:** the same dollar risk on every trade.
+
+The band between the highest high and the lowest low of the last *n* days is called a **Donchian channel**, after Richard Donchian, an early trader of futures funds. A moving-average crossover, such as the 10-day average crossing above the 50-day, expresses the same idea in another form.
+
+## Every trade on a trending chart
+
+<CandleChart
+  id="tf-trend"
+  scenario="trend-cycle"
+  title="The 20-day breakout rule through chop, a trend and a reversal"
+  desc="Daily candles over 280 days. For the first 90 days price swings between about 48 and 55. The rule buys on day 33 and is stopped out on day 38, buys on day 57 and exits on day 66, then buys at 54.33 on day 89. Price climbs in steps to a peak near 82 around day 247. The third trade exits on day 238 at 78.31. A fourth trade bought on day 248 is stopped out on day 250 as price turns down to about 67."
+  markers={[
+    { i: 32, label: 'Buy 1', at: 'high' },
+    { i: 56, label: 'Buy 2', at: 'low' },
+    { i: 88, label: 'Buy 3', at: 'low' },
+    { i: 237, label: 'Out 3', at: 'low' },
+    { i: 247, label: 'Buy 4', at: 'high' },
+  ]}
+/>
+
+<RuleTrades rule="trend-20-10" scenario="trend-cycle" caption="All four trades of the 20-day breakout rule on the trending chart" />
+
+Three of the four trades lost. The total was still **+5.86R**, because one winner made 8.63R and no loss was larger than 1R.
+
+This lopsided pattern is normal for trend following. It wins less than half the time, and a small number of trades pays for everything else. Two consequences follow:
+
+- **Skipping a trade is expensive.** Someone who stopped after the first two losses missed the only trade that mattered.
+- **Taking profits early breaks the strategy.** Capping that winner at 2R would have turned the total from +5.86R into −0.77R.
+
+## The same rule in a range
+
+<CandleChart
+  id="tf-range"
+  scenario="range-then-breakdown"
+  to={125}
+  title="The same rule in a sideways market"
+  desc="Daily candles over 126 days swinging between about 80 and 90. The rule buys near the top of the range on days 33, 56, 82 and 105, and each time price turns down and hits the stop within two weeks."
+  markers={[
+    { i: 32, label: 'Buy 1', at: 'high' },
+    { i: 55, label: 'Buy 2', at: 'high' },
+    { i: 81, label: 'Buy 3', at: 'high' },
+    { i: 104, label: 'Buy 4', at: 'high' },
+  ]}
+/>
+
+<RuleTrades rule="trend-20-10" scenario="range-then-breakdown" caption="The same rule in a sideways market" />
+
+Four trades, four full losses. In a range, a 20-day high is the top of the range, so the rule buys at the worst possible place every time. This is called a **whipsaw**, and there is no reliable way to know in advance that a market is about to range.
+
+A rule that also sold short would have done better at the end of this chart, when price broke down. Many trend strategies trade both directions for that reason.
+
+## Living with the losses
+
+At 1% risk per trade, the sideways chart costs about 4% of the account. In practice trend followers handle these stretches in three ways:
+
+1. **Many markets at once.** Trends rarely appear everywhere together. Professional trend followers trade dozens of futures markets so that a trend in one can pay for ranges in others.
+2. **Small, equal risk.** No single trade is large enough to matter, because nobody knows which one will be the big winner.
+3. **Slower rules.** A 50-day or 100-day breakout trades less often and ignores small swings, at the price of entering later and giving back more at the end.
+
+<Callout type="note" title="Giving back open profit is part of the design">
+In the trending chart, price peaked near 82 while the third trade was sold at 78.31. A trend follower always exits after the top, because the exit rule needs a decline to trigger. If that feels unbearable, the strategy may be sound and still wrong for you.
+</Callout>
+
+## What the research says
+
+The best-known academic study looked at 58 liquid futures and forward contracts on stock indexes, currencies, commodities and bonds. It found that a market's own past return tended to persist for one to twelve months and then partly reverse. A portfolio spread across all of them did best in extreme markets.
+
+That supports the idea in general. It does not show that a particular rule on a particular stock makes money after your costs. The study covers diversified portfolios of futures, run systematically, over decades, and the results include long flat stretches.
+
+## Common mistakes
+
+- **Adding a filter after each loss.** Each new condition removes a past loser, and eventually the future winners too. See [Overfitting](/strategies/overfitting-and-curve-fitting/).
+- **Trading one market only.** The strategy depends on catching rare large moves. One market may not produce any for a year or more.
+- **Moving the stop to break even at once.** Early trends often retest the entry. On this chart, a 2 ATR trailing stop would have ended the big trade on day 97 for a loss, as shown in [Entry, exit and invalidation rules](/strategies/entry-exit-and-invalidation-rules/).
+
+## Key points
+
+- Trend following enters in the direction of an existing move, cuts losses at a fixed stop and holds until a trailing rule says the move is over.
+- Most trades can lose. The result depends on a few large winners.
+- Sideways markets produce repeated whipsaw losses, and they cannot be predicted reliably.
+- Diversification across markets and small equal risk make the losing stretches survivable.
+- Research finds persistence of one to twelve months across many futures markets, which supports the idea but not any single rule.

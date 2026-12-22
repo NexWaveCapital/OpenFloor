@@ -1,0 +1,116 @@
+---
+title: Momentum trading
+description: Momentum compares markets with each other and buys the recent leaders. Learn how a ranking rule works, what turnover costs, what research has found over many decades, and why momentum can crash.
+section: strategies
+level: intermediate
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Distinguish relative momentum from trend following.
+  - Build a simple ranking rule with a lookback, a holding period and a rebalancing date.
+  - Estimate how much turnover costs a momentum strategy each year.
+  - Describe when momentum crashes have happened and why.
+keyTerms: [momentum, relative-strength, rebalancing, turnover, short-position, drawdown]
+related: [strategies/trend-following, technical-analysis/rsi-and-macd, risk-management/tail-risk, stocks/trend-analysis]
+sources:
+  - title: "Profitability of Momentum Strategies: An Evaluation of Alternative Explanations (Jegadeesh and Titman, Working Paper 7159)"
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/papers/w7159
+  - title: Momentum Crashes (Daniel and Moskowitz, Working Paper 20439)
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/papers/w20439
+  - title: "Investor Bulletin: Behavioral Patterns of U.S. Investors"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-72
+---
+
+**Momentum** strategies buy what has performed best recently and avoid, or sell short, what has performed worst. The comparison is what sets the approach apart. [Trend following](/strategies/trend-following/) asks whether a market is rising. Momentum asks whether it is rising **more than the others**.
+
+The difference shows in a falling market. A trend follower may hold nothing. A pure momentum strategy still holds the stocks that have fallen least.
+
+## Leaders and the index
+
+<CandleChart
+  id="mo-leader"
+  scenario="leader-stock"
+  panel="rs:index-daily"
+  title="A stock that holds up while the index falls"
+  desc="Daily candles of a stock over 100 days with a relative strength line below. The stock rises from 40 to about 44 by day 36, moves sideways near 43 to 44 until day 61 and then climbs to 51.26 by day 100. The relative strength line against the index rises from 100 to about 112 by day 61 and about 121 by day 100."
+  caption="The lower line divides the stock by a simulated index and starts at 100."
+/>
+
+Over the first 60 days of this chart, the stock gained 9.4% while the index it is compared with lost 2.5%. The relative strength line rose even during the weeks when the stock itself went sideways, because the index was falling. Over the next 39 days, the stock added 17.1% and the index 8.9%.
+
+One stock proves nothing, and this chart was drawn to show the pattern. The line in the lower panel is the useful part: it turns "this looks strong" into a number that can be ranked.
+
+## A ranking rule
+
+A basic rule for a list of stocks or sector funds needs four choices:
+
+1. **Universe:** a fixed list, such as ten sector funds.
+2. **Lookback:** how far back to measure performance. Three to twelve months is the range most studies use.
+3. **Selection:** how many to hold, such as the top three.
+4. **Rebalancing:** when to rank again, such as the last trading day of each month.
+
+<Example title="Ranking eight funds on six-month returns">
+
+| Fund | Six-month return | Rank | Held last month? | Action |
+| --- | --- | --- | --- | --- |
+| A | +18.2% | 1 | Yes | Keep |
+| B | +14.6% | 2 | No | Buy |
+| C | +11.9% | 3 | Yes | Keep |
+| D | +11.1% | 4 | Yes | Sell |
+| E | +6.3% | 5 | No | None |
+| F | +1.0% | 6 | No | None |
+| G | −4.8% | 7 | No | None |
+| H | −9.5% | 8 | No | None |
+
+Fund D is sold although it is up 11.1%, because three others did better. Personal opinion about any of the funds plays no part.
+
+</Example>
+
+Many versions add a **cash rule**: hold a selected fund only if its own return is also positive. That borrows from trend following and reduces losses in broad declines.
+
+## The cost of turnover
+
+Momentum portfolios change often. If one of three holdings is replaced each month, a third of the portfolio is sold and a third is bought.
+
+<Example title="A year of turnover">
+Each month, one third of the portfolio is replaced. Each replacement is a sale and a purchase, and each side costs 0.10% in spread and slippage.
+
+- Cost per month: 1/3 × 2 × 0.10% = 0.067%.
+- Cost per year: 12 × 0.067% = **0.8%**.
+
+With thinly traded small stocks at 0.50% per side, the same turnover costs **4% a year**, which can be more than the whole expected advantage. In a taxable account in the U.S., frequent sales also turn gains into short-term gains. That is general information, not tax advice.
+</Example>
+
+## What the research shows
+
+Momentum is one of the most studied patterns in finance.
+
+- **The basic finding.** Jegadeesh and Titman reported in 1993 that U.S. stocks with high returns over the past 3 to 12 months went on to do better, on average, than stocks with low returns over the same period. Their later study found the effect continued in the 1990s, which argues against pure luck.
+- **It does not last.** The same work looks at longer horizons and finds that part of the gain reverses in later years. Momentum positions need to be refreshed.
+- **It can crash.** Daniel and Moskowitz studied U.S. data from 1927 to 2013. The worst month for the winners-minus-losers portfolio was August 1932, at −74%. In March to May 2009, past losers rose 163% while past winners gained 8%.
+
+The crashes share a pattern. They follow large market declines, when volatility is high, and arrive as the market rebounds. The stocks that fell most bounce hardest, and a strategy that is short those stocks is on the wrong side. An investor who only buys the winners avoids that short-side loss but still lags badly in the rebound.
+
+The SEC lists momentum investing among the common behavior patterns that can hurt investors. There is no contradiction with the research. Buying last month's most talked-about stock on impulse is a different activity from ranking a whole universe by rule, holding many positions and accepting long poor stretches.
+
+## Momentum over minutes
+
+Day traders use the word for something else: stocks making fast moves on heavy volume, usually after news. That style depends on quick execution, very tight risk limits and stocks where spreads can widen in seconds. The academic evidence above is about months, and says nothing about it. The SEC's warning about severe losses among new day traders does apply.
+
+## Common mistakes
+
+- **Chasing without a rule.** By the time a move is in the headlines, the ranking date has often passed.
+- **Holding too few positions.** Three stocks from one industry is an industry bet.
+- **Switching to it after a great year.** Momentum itself goes through strong and weak stretches.
+- **Ignoring size after volatile periods.** Risk per position should shrink when volatility rises, which is exactly when momentum tends to break.
+
+## Key points
+
+- Momentum ranks markets against each other. Trend following judges each one on its own.
+- A rule needs a universe, a lookback, a number of holdings and a rebalancing date.
+- Turnover is part of the design, so costs decide whether the strategy is worth running.
+- Research over many decades supports momentum at horizons of 3 to 12 months, with partial reversal later.
+- The worst losses came in rebounds after large declines, when the past losers rose fastest.

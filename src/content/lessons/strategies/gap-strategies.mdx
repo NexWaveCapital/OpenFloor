@@ -1,0 +1,107 @@
+---
+title: Gap strategies
+description: How to classify a gap by size and cause, then trade it with a follow-through rule or a fade rule. Two simulated sessions show what confirmation costs and what it saves.
+section: strategies
+level: intermediate
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Measure a gap in percent and in multiples of average true range.
+  - Write a gap follow-through rule and a gap fade rule.
+  - Compare fading at the open with waiting for confirmation.
+  - Explain why "most gaps fill" is not a trading plan.
+keyTerms: [gap, gap-fill, average-true-range, opening-range, earnings-release, vwap]
+related: [stocks/gap-trading, technical-analysis/gaps, strategies/opening-range-breakouts, risk-management/gap-and-overnight-risk]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: "Extended-Hours Trading: Know the Facts"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/extended-hours-trading
+  - title: Guardrails for Market Volatility
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/guardrails-market-volatility
+---
+
+A gap leaves a trader two choices: go with it or bet against it. [Gap trading](/stocks/gap-trading/) describes how the first hour of a gap day unfolds in a stock. This lesson is about the rules: how to decide which gaps to trade, on which side, and at what moment.
+
+## Measure the gap first
+
+A 3% gap is dramatic in a utility company and an ordinary morning in a small biotech stock. Divide the gap by the stock's 14-day [ATR](/technical-analysis/volatility-indicators/) to put it on a common scale.
+
+<CandleChart
+  id="gs-daily"
+  scenario="gaps"
+  volume
+  title="A large gap that holds and a smaller one that fills"
+  desc="Daily candles over 60 days. After three weeks near 31, price gaps up on day 21 from a close of 30.88 to an open of 33.08 on more than five times normal volume and never returns to the old close. On day 41 it gaps down from 36.46 to 35.20 and trades back up through 36.46 on day 50."
+  markers={[{ i: 20, label: 'Gap up 7.1%', at: 'low' }, { i: 40, label: 'Gap down 3.5%', at: 'low' }]}
+/>
+
+| Gap | Previous close | Open | Size | In ATRs | Filled? |
+| --- | --- | --- | --- | --- | --- |
+| Day 21, up | 30.88 | 33.08 | 7.1% | 4.3 | No, not by day 60 |
+| Day 41, down | 36.46 | 35.20 | 3.5% | 2.2 | Yes, on day 50 |
+
+A gap of several ATRs on heavy volume usually means that new information has arrived. A gap of less than one ATR with no news is mostly noise, and it is often gone by lunchtime.
+
+## Sort before you trade
+
+| Type | Typical signs | Approach that fits |
+| --- | --- | --- |
+| News gap | Earnings, a deal or guidance; several ATRs; very heavy volume | Follow-through |
+| Market gap | The whole market opens higher or lower | Trade the index or leave it alone |
+| Noise gap | No news, light volume, under one ATR | Fade, or ignore |
+| Exhaustion gap | Comes after a long run in the same direction | Fade, only after it has failed |
+
+Sorting depends on finding the cause. If you cannot find out why a stock has gapped, treat it as a reason to stay out, because someone else probably knows.
+
+## Rule 1: follow-through
+
+- **Filter:** the gap is at least two ATRs, with news.
+- **Trigger:** a five-minute close beyond the 30-minute opening range, in the direction of the gap.
+- **Stop:** the other side of the opening range.
+- **Exit:** the end of the session.
+
+## Rule 2: fade
+
+- **Filter:** no major news, or a gap that has already failed to hold its opening range.
+- **Trigger:** a five-minute close beyond the opening range, **against** the gap.
+- **Stop:** the other side of the opening range.
+- **Target:** the previous day's close, where the gap is filled.
+
+Two stocks closed at 50.00 the day before. One opened at 53.40 and kept rising. The other opened at 52.60 and gave everything back.
+
+| Rule | Gap-and-go session | Gap-fade session |
+| --- | --- | --- |
+| Follow-through | Buy 54.12, stop 52.94, out 56.29: **+1.84R** | No signal |
+| Fade, after confirmation | No signal | Sell 52.36, stop 53.13, target 50.00: **+3.06R** |
+| Fade at the open, 1.5% stop | Sell 53.40, stop 54.20: **−1.00R** | Sell 52.60, stop 53.39, target 50.00: **+3.29R** |
+
+The last row shows what confirmation is worth. Selling at the open earned slightly more on the day that faded, and it lost a full unit on the day that did not. Waiting for the range to break gave up a little on the good day and avoided the bad trade entirely.
+
+These are two sessions, built to contrast with each other. On real days, the confirmation rule also produces false signals.
+
+## "Gaps always fill"
+
+You will hear that most gaps fill. It is true in a loose sense and not much use as a plan:
+
+- **There is no deadline.** A gap that fills in six months counts as filled, long after a trade against it would have been stopped out.
+- **Small gaps make up the numbers.** Tiny gaps fill constantly and inflate the statistic. The large news gaps, which are the tempting ones to fade, fill much less often within the day.
+- **The losers are bigger.** When a gap fails to fill, price can run for days. A strategy that wins often and loses a lot when it is wrong needs the arithmetic in [Win rate and payoff](/risk-management/win-rate-and-payoff/).
+
+If you want to use a fill rate, measure it yourself: for one market, one size of gap and one deadline.
+
+## Risks that are special to gaps
+
+- **Wide spreads.** The first minutes are the most expensive of the day. Extended-hours prices can be set by very few trades.
+- **Pauses.** Stocks that move sharply can hit the limit up-limit down bands and pause for five minutes. A stop order does nothing during a pause.
+- **Second waves.** After earnings, the conference call can reverse the first reaction.
+- **Short selling.** Fading a gap up means selling short. Shares may be hard or expensive to borrow, and losses on a short position have no upper limit.
+
+## Key points
+
+- Measure gaps in ATRs so that you can compare one stock with another.
+- News gaps suit follow-through rules. Fades fit small gaps without news, or gaps that have already failed.
+- Waiting for a break of the opening range costs a little on good days and avoids some full losses.
+- "Gaps fill" ignores time, size and the cost of the ones that do not.
+- The open brings wide spreads, trading pauses and fast reversals. Reduce size accordingly.

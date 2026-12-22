@@ -1,0 +1,103 @@
+---
+title: Daily loss limits
+description: A daily loss limit is the amount at which you stop for the day, whatever the market is doing. Learn how to set one, what it costs a disciplined trader, what it saves everyone else, and how to make it hold.
+section: risk-management
+level: intermediate
+minutes: 8
+published: 2026-12-22
+objectives:
+  - Set a daily loss limit in R and in dollars.
+  - Explain what a limit costs and when it pays for itself.
+  - Add weekly and monthly limits that fit together.
+  - Use account settings that enforce the limit for you.
+keyTerms: [daily-loss-limit, r-multiple, risk-per-trade, drawdown, day-trading]
+related: [risk-management/drawdowns-and-recovery, psychology/revenge-trading, psychology/overtrading, strategies/writing-a-trading-plan]
+tools: [/tools/pre-trade-checklist/, /tools/trading-journal-template/]
+sources:
+  - title: "Do Behavioral Biases Affect Prices? (Coval and Shumway, Journal of Finance, 2005)"
+    publisher: IDEAS/RePEc
+    url: https://ideas.repec.org/a/bla/jfinan/v60y2005i1p1-34.html
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+A stop order limits one trade. A **daily loss limit** covers the day: when losses reach a set amount, you close everything and stop until the next session.
+
+It is a rule about the trader more than about the market. After several losses, most people trade differently, and usually worse.
+
+## Setting the number
+
+Express the limit in R first, then convert it to money.
+
+- **Two to three R** is a common choice for someone who takes a few trades a day.
+- It should allow a normal bad day. If you take three trades a day at 1R each, a limit of 1R ends the day after a single loss.
+- It should be small enough that one good day can repair it.
+
+<Example title="A limit in dollars">
+Account $25,000. Risk per trade 0.5%, or $125. Daily limit 3R.
+
+- Daily limit: 3 × $125 = **$375**, or 1.5% of the account.
+- Four limit days in a row would cost $1,500, or 6%. That hurts, and the account survives it.
+
+Count open positions too. If the day's closed trades stand at −2R and an open trade risks 1R, you are already at the limit. No new trade is allowed.
+</Example>
+
+## What it costs and what it saves
+
+A limit has a price, and it is better to know it. We simulated 100,000 trading days for the example strategy of this section (45% wins at 1.6R, average +0.17R), with up to eight trades a day.
+
+| Trader and rule | Average day | Days of −5R or worse | Worst day |
+| --- | --- | --- | --- |
+| Perfect discipline, no limit | +1.36R | 6% | −8.0R |
+| Perfect discipline, stop at −3R | +1.19R | 0% | −3.4R |
+| Judgment slips after −3R, no limit | +1.09R | 12% | −8.0R |
+| Judgment slips after −3R, stop at −3R | +1.19R | 0% | −3.4R |
+
+*"Judgment slips" means the win rate falls from 45% to 30% once the day is down 3R. The worst day with the limit is −3.4R because a day can go from −2.4R to −3.4R in one trade.*
+
+For a machine, the limit costs a little: it skips some trades that would have been profitable. For a person whose decisions get worse when losing, it pays for itself and removes the terrible days as well.
+
+Which one are you? Your journal knows. Compare your average result on the first two trades of the day with your average result after you were already down 2R.
+
+Even professionals change their behavior. Coval and Shumway studied proprietary traders at the Chicago Board of Trade and found that those who had lost money in the morning took above-average risk in the afternoon.
+
+## Weekly and monthly limits
+
+Daily limits can still add up. A simple set that fits together:
+
+| Period | Limit | Action |
+| --- | --- | --- |
+| Day | 3R | Stop until tomorrow |
+| Week | 6R | Stop until Monday, review the week |
+| Month | 10R | Stop, then restart at half size |
+
+With 0.5% risk per trade, those are 1.5%, 3% and 5% of the account.
+
+You can also limit things other than money: no more than five trades a day, or no new trade after three losses in a row. For traders who tend to overtrade, a limit on the number of trades often works better than one on losses.
+
+## Making it hold
+
+A rule you can break in the moment will be broken in the moment. In order of strength:
+
+1. **Let software enforce it.** Many trading platforms offer a daily loss setting that closes positions and blocks new orders until the next session. Look under risk settings, and check whether it includes open losses.
+2. **Remove the means.** Log out, close the platform and leave the room.
+3. **Tell someone.** A message to a friend saying "limit hit, done for today" is surprisingly effective.
+4. **Write the plan as if-then.** "If my day reaches −3R, then I close the platform and go for a walk."
+
+Do not raise a limit during the day. Changes apply from the next week.
+
+<Callout type="warn" title="A limit is not a guarantee">
+Gaps and fast markets can take a day's loss past the limit, just as they can take a trade past its stop. Software that closes positions uses market orders, and those can slip.
+</Callout>
+
+## What about a profit limit?
+
+Some traders also stop after a very good day, to avoid giving it back. There is no mathematical reason to do so if your trades are independent and your judgment is unchanged. There may be a personal one: check whether your trades after a +4R morning are any good. If they are poor, a profit stop is justified.
+
+## Key points
+
+- A daily loss limit ends the day at a set amount, often 2R to 3R, counting open risk.
+- For perfectly disciplined trading it costs a little. For trading that gets worse under stress, it pays.
+- Weekly and monthly limits keep a run of bad days from becoming a large drawdown.
+- Use platform settings to enforce the limit, and never raise it during the session.

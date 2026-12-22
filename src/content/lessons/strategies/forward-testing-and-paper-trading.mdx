@@ -1,0 +1,103 @@
+---
+title: Forward testing and paper trading
+description: Trying a strategy on prices that did not exist when you designed it. Learn what paper trading can show, what it hides, how many trades you need before the average means anything, and how to move to real money in stages.
+section: strategies
+level: intermediate
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Explain what a forward test adds to a backtest.
+  - Estimate how uncertain an average result is after a given number of trades.
+  - List what paper trading leaves out.
+  - Plan a staged move from paper to small to full size.
+keyTerms: [forward-testing, paper-trading, expectancy, standard-error, out-of-sample, slippage]
+related: [strategies/backtesting-basics, strategies/strategy-performance-metrics, risk-management/expectancy, psychology/keeping-a-trading-journal]
+tools: [/tools/trading-journal-template/, /tools/drawdown-simulator/]
+sources:
+  - title: "17 CFR 4.41: Advertising by commodity pool operators and commodity trading advisors"
+    publisher: Electronic Code of Federal Regulations
+    url: https://www.ecfr.gov/current/title-17/chapter-I/part-4/subpart-D/section-4.41
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+A backtest uses prices you may already have seen. A **forward test** uses prices that have not happened yet, so there is no way to fit the rules to them. You fix the rules, then follow them day by day and record the results.
+
+**Paper trading** is the usual first form: the trades are recorded, or placed in a simulator, with no money at risk.
+
+## What it adds
+
+- **Fresh data.** If the backtest was overfitted, the forward test tends to show it.
+- **A check on the rules.** Gaps in the wording appear quickly. What if two signals come at once? What if the signal bar closes exactly on the line?
+- **A check on you.** Can you be at the screen when signals occur? Did you take every one?
+- **Real quotes.** You see the actual spread at the moment of the signal.
+
+## What it leaves out
+
+- **Fear and greed.** Holding a losing position is easy when the money is imaginary. That is the largest difference and the hardest to measure.
+- **Your place in the queue.** Simulators often fill a limit order as soon as price touches it. In the market, others were ahead of you.
+- **Slippage in fast moments.** Stops in a simulator may fill at the exact stop price.
+- **Consequences.** A simulator lets you restart after losing everything.
+
+Treat a paper result as the best case. If a strategy is only slightly profitable on paper, it is probably unprofitable with real fills.
+
+## How many trades are enough?
+
+Usually more than people expect. Consider a strategy that wins 45% of the time and makes 1.6R when it wins, for an average of +0.17R per trade. Here are the running averages of four traders who all follow it perfectly:
+
+<DataChart
+  id="ft-avg"
+  name="running-average"
+  title="Four traders, one strategy, very different first months"
+  desc="Four lines showing the average result per trade in R as trades accumulate up to 300. They swing widely in the first 20 to 30 trades, between losses and large gains, and slowly draw closer to the true average of 0.17R. At 20 trades they show 0.17, 0.17, 0.04 and minus 0.09. At 300 trades they show 0.23, 0.20, 0.08 and minus 0.01."
+  caption="All four follow the same rule. Its true average is +0.17R."
+/>
+
+After 20 trades, one trader was losing money with a good strategy. After 300 trades the four had moved closer together, and one was still slightly below zero.
+
+The uncertainty has a formula. The **standard error** is the standard deviation of the results divided by the square root of the number of trades. For this strategy, one trade has a standard deviation of 1.29R.
+
+| Trades | Standard error of the average | Chance that a good strategy (+0.17R) shows a loss | Chance that a losing strategy (−0.09R) shows a profit |
+| --- | --- | --- | --- |
+| 30 | 0.24R | 23% | 35% |
+| 50 | 0.18R | 20% | 27% |
+| 100 | 0.13R | 10% | 23% |
+| 200 | 0.09R | 3% | 17% |
+
+The losing strategy in the last column wins 35% of the time at the same 1.6R. Read its first row again: after 30 trades, one losing strategy in three still looks profitable. **Thirty good trades prove very little.**
+
+It would take about 230 trades for the average of the good strategy to reach two standard errors above zero.
+
+## What a small sample can show
+
+You may not have 230 trades for years. A forward test of 30 to 50 trades is still useful if you ask it the right questions:
+
+- Did I follow the rules on every trade? How many did I skip, and why?
+- Were the fills close to what the backtest assumed?
+- Is the share of winners roughly in line with the backtest?
+- Was the largest losing streak within what the simulation suggested?
+- Could I live with this schedule for a year?
+
+If the answers are poor, there is no need to wait for more trades.
+
+## Moving to real money in stages
+
+1. **Paper,** for at least 30 trades or two months, whichever is longer. Pass if you followed the rules on 95% of them.
+2. **Smallest possible size,** for the next 30 to 50 trades. One share or one Micro contract is enough. The aim is to feel real money and measure real fills.
+3. **Quarter size,** only if fills and rule-following held up.
+4. **Full planned size,** after another block of trades. Full size still means a small percentage of the account per trade.
+
+Write down the conditions for moving **down** a stage too. For example: "If the drawdown exceeds 1.5 times the worst drawdown in the backtest, return to the smallest size and review."
+
+<Callout type="note" title="Do not restart the clock">
+Changing a rule during the test means the trades before the change no longer count. Collect ideas in a list and test them together, later, as a new version.
+</Callout>
+
+## Key points
+
+- A forward test uses new prices, so the rules cannot have been fitted to them.
+- Paper trading checks the rules and your routine. It hides emotion, queue position and slippage.
+- With 30 trades, a good strategy often shows a loss and a losing strategy often shows a profit.
+- Use small samples to judge how well you followed the rules, and large ones to judge the strategy.
+- Move to real money in stages, with written conditions for going up and for going down.

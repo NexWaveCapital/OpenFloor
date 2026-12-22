@@ -103,3 +103,36 @@ export function runningAverages(seeds: number[], trades = 300): number[][] {
     });
   });
 }
+
+export interface TradingDaySpec {
+  /** Most trades allowed in one day. */
+  maxTrades: number;
+  /** Stop for the day once the day's result is this many R or worse. Infinity for no limit. */
+  limit: number;
+  /** Win rate once the day is down 3R or more, for a trader whose judgment slips. */
+  winRateWhenDown?: number;
+}
+
+/** Many trading days of the example strategy, for the daily loss limit lesson. Results are in R. */
+export function tradingDays({ maxTrades, limit, winRateWhenDown = EXAMPLE.winRate }: TradingDaySpec, days = 100_000, seed = 5) {
+  const rand = rng(seed);
+  const eps = 1e-9;
+  let total = 0;
+  let worst = 0;
+  let fiveOrMore = 0;
+  let downThree = 0;
+  for (let d = 0; d < days; d++) {
+    let result = 0;
+    let reached = false;
+    for (let t = 0; t < maxTrades && result > -limit + eps; t++) {
+      const winRate = result <= -3 + eps ? winRateWhenDown : EXAMPLE.winRate;
+      result += rand() < winRate ? EXAMPLE.payoff : -1;
+      if (result <= -3 + eps) reached = true;
+    }
+    total += result;
+    worst = Math.min(worst, result);
+    if (reached) downThree++;
+    if (result <= -5 + eps) fiveOrMore++;
+  }
+  return { average: total / days, worst, downThree: downThree / days, fiveOrMore: fiveOrMore / days };
+}

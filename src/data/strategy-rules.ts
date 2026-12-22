@@ -186,3 +186,8 @@ export function ruleTrades(rule: RuleId, scenario: string): Trade[] {
   }
   return hit;
 }
+
+/** Sum of the results as they are printed (two decimals), so that a table adds up for the reader. */
+export function totalR(trades: Trade[]): number {
+  return trades.reduce((sum, t) => sum + Math.round(t.r * 100), 0) / 100;
+}

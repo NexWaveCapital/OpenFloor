@@ -1,8 +1,8 @@
 /** Pins the figures quoted in the backtesting, overfitting and account-risk lessons. */
 import { describe, expect, it } from 'vitest';
 import { DATA_CHARTS } from '../src/data/data-charts';
-import { backtestA, bestInSample, OVERFIT_SEED, randomMarket, runningAverages, sameTrades, searchGrid, slowTrades } from '../src/data/testing-examples';
-import { maxDrawdown, simulateMany } from '../src/lib/risk';
+import { backtestA, bestInSample, OVERFIT_SEED, randomMarket, runningAverages, sameTrades, searchGrid, slowTrades, tradingDays } from '../src/data/testing-examples';
+import { maxDrawdown, portfolioSpread, effectiveBets, simulateMany, streakProbability } from '../src/lib/risk';
 
 const pct = (n: number, d = 1) => Number((n * 100).toFixed(d));
 
@@ -53,6 +53,48 @@ describe('account simulations', () => {
   it('running averages settle slowly', () => {
     expect(runningAverages([1, 2, 3, 4]).map((r) => Number(r[19]!.toFixed(2)))).toEqual([0.17, 0.17, 0.04, -0.09]);
     expect(runningAverages([1, 2, 3, 4]).map((r) => Number(r[299]!.toFixed(2)))).toEqual([0.23, 0.2, 0.08, -0.01]);
+  });
+});
+
+describe('figures in the risk and psychology lessons', () => {
+  const many = (winRate: number, payoff: number, risk: number) => simulateMany({ winRate, payoff, risk, trades: 250 }, { runs: 5000, seed: 7 });
+  it('a strategy with a slightly smaller edge', () => {
+    const rows = [0.01, 0.02, 0.05].map((risk) => many(0.4, 1.6, risk)).map((s) => [pct(s.ruined), pct(s.losing)]);
+    expect(rows).toEqual([[0, 33.1], [9.2, 37.7], [84, 47.8]]);
+  });
+  it('median result and share of losing accounts by risk', () => {
+    const rows = [0.005, 0.01, 0.02, 0.05, 0.1].map((risk) => many(0.45, 1.6, risk)).map((s) => [Number(s.final.median.toFixed(2)), pct(s.losing)]);
+    expect(rows).toEqual([[1.24, 2.2], [1.52, 2.2], [2.21, 3], [5.31, 5.2], [10.35, 12.9]]);
+  });
+  it('four strategies with the same expectancy', () => {
+    const rows = [[0.75, 0.6], [0.5, 1.4], [0.4, 2], [0.3, 3]].map(([winRate, payoff]) => {
+      const s = simulateMany({ winRate: winRate!, payoff: payoff!, risk: 0.01, trades: 250 }, { runs: 5000, seed: 9 });
+      return [pct(s.drawdown.median, 0), pct(s.drawdown.high, 0), s.streak.median, s.streak.high];
+    });
+    expect(rows).toEqual([[5, 8, 4, 5], [10, 17, 7, 11], [13, 23, 9, 14], [17, 29, 13, 20]]);
+  });
+  it('daily loss limits', () => {
+    const row = (spec: Parameters<typeof tradingDays>[0]) => {
+      const d = tradingDays(spec);
+      return [Number(d.average.toFixed(2)), pct(d.fiveOrMore), Number(d.worst.toFixed(1))];
+    };
+    expect(row({ maxTrades: 8, limit: Infinity })).toEqual([1.36, 6.5, -8]);
+    expect(row({ maxTrades: 8, limit: 3 })).toEqual([1.19, 0, -3.4]);
+    expect(row({ maxTrades: 8, limit: Infinity, winRateWhenDown: 0.3 })).toEqual([1.09, 11.6, -8]);
+    expect(row({ maxTrades: 8, limit: 3, winRateWhenDown: 0.3 })).toEqual([1.19, 0, -3.4]);
+  });
+  it('losing streaks within 100 trades', () => {
+    const row = (winRate: number) => [4, 6, 8, 10].map((n) => pct(streakProbability(1 - winRate, 100, n)));
+    expect(row(0.35).slice(1)).toEqual([95.7, 69, 36.8]);
+    expect(row(0.45)).toEqual([99.4, 72.9, 30.7, 10.1]);
+    expect(row(0.55)).toEqual([91.5, 36.3, 8.4, 1.7]);
+    expect(row(0.65)).toEqual([63, 10.9, 1.4, 0.2]);
+    expect([pct(streakProbability(0.5, 100, 7)), pct(streakProbability(0.5, 500, 7))]).toEqual([31.8, 86.4]);
+  });
+  it('five positions by correlation', () => {
+    expect([0, 0.3, 0.5, 0.7, 0.9, 1].map((c) => Number(portfolioSpread(5, c).toFixed(2)))).toEqual([2.24, 3.32, 3.87, 4.36, 4.8, 5]);
+    expect(effectiveBets(5, 0.7)).toBeCloseTo(1.32, 2);
+    expect(effectiveBets(10, 0.7)).toBeCloseTo(1.37, 2);
   });
 });
 

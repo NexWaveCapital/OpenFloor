@@ -1,0 +1,107 @@
+---
+title: Portfolio heat
+description: Portfolio heat is the total you would lose if every open stop were hit today. Learn to calculate it, set a ceiling, update it as stops move, and allow for the losses that stops do not control.
+section: risk-management
+level: intermediate
+minutes: 8
+published: 2026-12-22
+objectives:
+  - Calculate portfolio heat from open positions and their stops.
+  - Set a ceiling that fits the largest drawdown you accept.
+  - Adjust heat as stops move and as positions grow.
+  - Add a gap allowance for positions held overnight.
+keyTerms: [portfolio-heat, risk-per-trade, correlation, stop-order, drawdown, trailing-stop]
+related: [risk-management/correlation-risk, risk-management/risk-per-trade, risk-management/gap-and-overnight-risk, risk-management/drawdowns-and-recovery]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: The 2% Rule
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/trade-and-risk-management/the-2-percent-rule.html
+  - title: "Stop, Stop-Limit, and Trailing Stop Orders: Investor Bulletin"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15
+---
+
+Risking 1% per trade sounds safe. With eight trades open, a bad morning can still cost 8%.
+
+**Portfolio heat**, also called total open risk, is what you would lose if every stop were hit at the same time. It answers the question that risk per trade leaves open: how much is on the table right now?
+
+## Calculating it
+
+**Heat = sum of (current price − stop) × quantity × point value**, divided by account value.
+
+For shorts, reverse the subtraction. Traders use two versions, and they answer different questions:
+
+- **From the entry price:** how much of the original capital can still be lost.
+- **From the current price:** how much of today's account value can be lost, including open profit.
+
+The second is stricter. It is the one that matches the drawdown you will see on the screen.
+
+<Example title="Heat on a $100,000 account">
+
+| Position | Entry | Now | Stop | Quantity | Risk from entry | Risk from current price |
+| --- | --- | --- | --- | --- | --- | --- |
+| Stock A | 50.00 | 56.00 | 52.00 | 400 | $0 (profit locked in) | $1,600 |
+| Stock B | 80.00 | 79.00 | 76.00 | 250 | $1,000 | $750 |
+| Stock C, short | 30.00 | 29.00 | 31.00 | 900 | $900 | $1,800 |
+| 2 Micro E-mini S&P 500 | 6,000 | 6,010 | 5,980 | 2 × $5 | $200 | $300 |
+| **Total** | | | | | **$2,100, or 2.1%** | **$4,450, or 4.5%** |
+
+</Example>
+
+Stock A can no longer lose any of the original capital, because its stop is above the entry. A fall to the stop would still take $1,600 from the account's current value.
+
+## Choosing a ceiling
+
+Start from the drawdown you are willing to accept and work backwards. If all your positions are stopped out together, which happens in market-wide sell-offs, you lose your whole heat in one day.
+
+| Heat ceiling | One bad day | Three such days in a row |
+| --- | --- | --- |
+| 3% | −3% | about −9% |
+| 6% | −6% | about −17% |
+| 10% | −10% | about −27% |
+
+Many swing traders work with a ceiling between 4% and 6%. Whatever you choose, it should fit with two other limits: the risk per trade, and the limit per related group from [Correlation risk](/risk-management/correlation-risk/).
+
+A consistent set could be: **1% per trade, 2% per group, 5% in total.**
+
+## Heat changes every day
+
+- **Trailing stops** reduce heat measured from the entry, and make room for new trades.
+- **Rising prices with fixed stops** increase heat measured from the current price. A winner that runs far above its stop can become your largest risk without any decision on your part.
+- **Adding to a position** raises heat, and the average entry is now closer to the stop.
+- **A falling account** raises heat as a percentage, because the same dollars are divided by less.
+
+Check it once a day, at a fixed time. Five minutes with a small table is enough.
+
+## When the ceiling is reached
+
+A new signal appears and there is no room. There are three sound options:
+
+1. **Skip it.** The simplest choice, and usually fine.
+2. **Make room.** Tighten a stop or close the weakest position, if your rules allow it.
+3. **Take it smaller,** so that it fits.
+
+Raising the ceiling "just this once" is the option to rule out in advance. Signals cluster at the end of long moves, when many stocks look good at the same time. That is when a sudden reversal hits everything.
+
+## What heat does not cover
+
+Heat assumes that stops are filled at their price. The SEC's bulletin on stop orders is clear that the stop price is not the guaranteed execution price. A stock that closes at 56 and opens at 48 passes a stop at 52 without trading there.
+
+So add a **gap allowance** for anything held overnight. For example, count each stock position at the larger of its stop risk and 10% of its value.
+
+<Example title="The same account with a gap allowance">
+Stock A is worth 400 × $56 = $22,400, so 10% is $2,240 instead of $1,600. Stock B is worth $19,750, so 10% is $1,975 instead of $750. Stock C is worth $26,100, so 10% is $2,610 instead of $1,800. The two Micro contracts have a notional value of $60,100, and we use 3% for an index: $1,803 instead of $300.
+
+Stress total: 2,240 + 1,975 + 2,610 + 1,803 = **$8,628, or 8.6%** of the account.
+
+It is unlikely that all four gap against the trader on one night, and the short would normally gain when the longs fall. The figure tells you what kind of night the account could have.
+</Example>
+
+## Key points
+
+- Heat is the loss if every open stop were hit at once, as a percentage of the account.
+- Measure it from current prices to see the drawdown you are exposed to today.
+- Set a ceiling that fits your limits per trade and per group.
+- Heat moves with prices, trailing stops and additions, so check it daily.
+- Stops can be jumped. Keep a gap allowance for overnight positions.

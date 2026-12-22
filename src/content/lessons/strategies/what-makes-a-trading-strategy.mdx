@@ -1,0 +1,107 @@
+---
+title: What makes a trading strategy
+description: A strategy is a complete set of written rules for what to trade, when to enter, when to exit and how much to risk. See why complete rules matter, where an edge can come from, and why no rule works in every market.
+section: strategies
+level: beginner
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Name the five decisions every trading strategy has to make in advance.
+  - Rewrite a vague trading idea as a rule that can be tested.
+  - Explain what an edge is and name three places one can come from.
+  - Show with an example why the same rule can win in one market and lose in another.
+keyTerms: [trading-strategy, edge, expectancy, trend, trading-range, position-sizing]
+related: [strategies/writing-a-trading-plan, strategies/entry-exit-and-invalidation-rules, risk-management/risk-reward-ratio, strategies/backtesting-basics]
+featured: true
+sources:
+  - title: Building a Trade Plan
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/building-a-trade-plan.html
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+"Buy good stocks on dips" is an idea. It leaves open which stocks, how big a dip, when to give up and how much to buy. Two people following it would make completely different trades, and one person following it would make different trades on Monday and on Friday.
+
+A **trading strategy** closes those gaps. It is a set of rules complete enough that someone else could follow them and take the same trades.
+
+## The five decisions
+
+| Decision | The question it answers | Example rule |
+| --- | --- | --- |
+| Market and timeframe | What do I trade, and on which bars? | Large U.S. stocks, daily bars |
+| Setup and entry | What has to happen before I buy or sell? | The close is above the highest high of the last 20 days |
+| Exit when wrong | Where is the idea proven wrong? | A stop two average true ranges below the entry signal's close |
+| Exit when right | How do I take a gain? | Sell after a close below the 10-day low |
+| Size | How much do I risk? | 1% of the account, divided by the stop distance |
+
+A strategy also needs a sixth line that many people leave out: **when not to trade**. Examples are the day before an earnings release, the first five minutes of the session, or after a daily loss limit has been reached.
+
+If any of the five is missing, the gap gets filled during the trade, when money is at stake and judgment is worst.
+
+## From idea to rule
+
+A rule is testable when two people reading it would mark the same bars on a chart.
+
+| Vague | Testable |
+| --- | --- |
+| Buy strength | Buy when the close is above the highest high of the previous 20 days |
+| Buy a pullback in an uptrend | The 50-day average is rising, price touched the 20-day average in the last three days, and today closed above yesterday's high |
+| Get out if it looks weak | Sell at the next open after a close below the lowest low of the previous 10 days |
+| Trade small when it is choppy | Halve the risk per trade after three losses in a row |
+
+Writing the rule down does not make it good. It makes it possible to find out whether it is good, which a vague idea never allows.
+
+## Where an edge comes from
+
+An **edge** is a reason to expect a positive average result per trade after costs. [Risk-reward ratio](/risk-management/risk-reward-ratio/) shows how to calculate that average, called [expectancy](/risk-management/expectancy/). The harder question is why the average should be positive at all, when every trade has someone on the other side.
+
+Three explanations come up most often:
+
+- **Behavior.** Investors react slowly to news, chase what has gone up, and hold losing positions too long. Habits shared by many people can leave patterns in prices.
+- **Payment for taking risk.** Some positions pay because others want to be rid of them. An option seller earns a premium for accepting losses in a crash.
+- **Structure.** Some participants must trade for reasons other than price: index funds rebalance, hedgers roll futures contracts, and margin calls force sales.
+
+If you cannot name any reason that a rule should keep working, the likeliest explanation for its good record is luck. [Overfitting and curve fitting](/strategies/overfitting-and-curve-fitting/) shows how easily luck looks like skill.
+
+Edges also shrink. Once a pattern is well known, traders act on it earlier, and the gain is competed away. A strategy that worked for years can stop without any announcement.
+
+## No rule works everywhere
+
+Take three simple rule sets that later lessons explain in full, and run each on the same two simulated charts. One chart has a long uptrend. The other swings sideways between two levels and then breaks down.
+
+| Rule set | Trending chart | Sideways chart |
+| --- | --- | --- |
+| [Trend following](/strategies/trend-following/): buy 20-day highs, exit at 10-day lows | +5.86R in 4 trades | −4.00R in 4 trades |
+| [Pullback](/strategies/pullback-trading/): buy dips to the 20-day average in an uptrend | +4.16R in 8 trades | −2.00R in 2 trades |
+| [Mean reversion](/strategies/mean-reversion/): buy closes below the lower band | −0.46R in 4 trades | +3.67R in 5 trades |
+
+*R is the amount risked on each trade. Simulated prices, before costs.*
+
+The rules that profit from trends lose in a range, and the rule that profits from a range loses in a trend. Neither group is better. Each is a bet on how the market will behave, and it pays only while the market behaves that way.
+
+This has two practical consequences. First, every strategy has losing periods that are part of the design and do not mean it is broken. Second, a strategy that shows no losing periods at all in its history deserves suspicion.
+
+## Strategy, setup, signal and system
+
+These words are often mixed up:
+
+- A **setup** is the condition that makes a trade possible, such as a pullback to the 20-day average.
+- A **signal** is the event that triggers it, such as a close above the previous day's high.
+- A **strategy** is the full rule set, including exits and size.
+- A **system** usually means a strategy precise enough for a computer to run.
+
+Most material sold to new traders covers setups and signals, because they are the visible part. Exits and size decide most of the result.
+
+<Callout type="warn" title="Be careful with strategies for sale">
+The SEC tells day traders not to believe claims of easy profits and to be wary of hot tips and expert advice. A seller who shows only winning examples has told you nothing about the losing ones. Ask for every trade, over several years, after costs.
+</Callout>
+
+## Key points
+
+- A strategy answers five questions in advance: what to trade, when to enter, when to exit if wrong, when to exit if right, and how much to risk.
+- A rule is testable when two people would mark the same bars on the chart.
+- An edge is a positive average result per trade after costs, and it should have a reason behind it.
+- Rules that suit trends lose in ranges and the reverse, so losing periods are part of every strategy.
+- Exits and size matter at least as much as the entry signal.

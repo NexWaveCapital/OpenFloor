@@ -3,7 +3,7 @@
  * its series from the shared maths, so a chart always matches the figures in the text.
  */
 import type { LineSeries } from '../lib/linechart';
-import { breakEvenWinRate, recoveryNeeded } from '../lib/risk';
+import { breakEvenWinRate, portfolioSpread, recoveryNeeded } from '../lib/risk';
 import { crossoverPosition, holdSignal } from '../lib/backtest';
 import { backtestA, bestInSample, GRID, OVERFIT_SEED, randomMarket, runningAverages, sameTrades, searchGrid } from './testing-examples';
 
@@ -41,6 +41,12 @@ export const DATA_CHARTS: Record<string, () => DataChartSpec> = {
     series: [{ label: 'Win rate needed to break even, before costs', points: range(0.5, 5, 0.1).map((p) => [Number(p.toFixed(1)), breakEvenWinRate(p) * 100]) }],
     xLabel: 'Payoff ratio (average win ÷ average loss)',
     yFormat: pct,
+    note: HYPOTHETICAL,
+  }),
+  'correlation-spread': () => ({
+    series: [{ label: 'Swing of five equal positions together (one position = 1)', points: range(0, 1, 0.05).map((r) => [Number(r.toFixed(2)), portfolioSpread(5, r)]) }],
+    xLabel: 'Correlation between each pair of positions',
+    yFormat: (n) => n.toFixed(1),
     note: HYPOTHETICAL,
   }),
   'same-trades': () => {
@@ -82,7 +88,7 @@ export const DATA_CHARTS: Record<string, () => DataChartSpec> = {
     const best = bestInSample(searchGrid(closes));
     const run = holdSignal(closes, crossoverPosition(closes, best.fast, best.slow, true), { from: GRID.from, to: GRID.to });
     return {
-      series: [{ label: `Best of 80 pairs on the first half: ${best.fast}/${best.slow}-day averages`, points: thin(run.equity, 5, 10_000, years) }],
+      series: [{ label: `Best of 80 pairs on the first part: ${best.fast}/${best.slow}-day averages`, points: thin(run.equity, 5, 10_000, years) }],
       xLabel: 'Years (the dashed line marks where the search stopped)',
       yFormat: dollars,
       includeZero: false,

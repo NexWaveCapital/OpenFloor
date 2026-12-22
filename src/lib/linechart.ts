@@ -70,12 +70,14 @@ export function lineSvg(series: LineSeries[], o: LineChartOptions): string {
   const sy = (y: number) => pad.top + (1 - (y - yMin) / (yMax - yMin)) * h;
   const f = (n: number) => n.toFixed(1);
 
+  // Adding 0.1 repeatedly drifts (0.30000000000000004), so ticks are rounded before they are printed.
+  const tidy = (n: number) => Number(n.toPrecision(12));
   const xStep = niceStep(xMax - xMin, Math.max(3, Math.round(w / 80)));
   const xTicks: number[] = [];
-  for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax + 1e-9; x += xStep) xTicks.push(x);
+  for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax + 1e-9; x += xStep) xTicks.push(tidy(x));
   const yStep = niceStep(yMax - yMin, 5);
   const yTicks: number[] = [];
-  for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax + 1e-9; y += yStep) yTicks.push(Math.abs(y) < 1e-9 ? 0 : y);
+  for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax + 1e-9; y += yStep) yTicks.push(Math.abs(y) < 1e-9 ? 0 : tidy(y));
 
   const paths = series
     .map((s, i) => {

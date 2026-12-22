@@ -1,0 +1,121 @@
+---
+title: Gap and overnight risk
+description: Stops do nothing while a market is closed, so an overnight position can lose far more than planned. Learn to estimate gap losses, cap position value, and choose between holding, trimming and hedging.
+section: risk-management
+level: advanced
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Explain why a stop order cannot limit a gap loss.
+  - Calculate the loss in R when a position opens beyond its stop.
+  - Use a position value cap alongside a risk limit.
+  - Compare ways to reduce overnight risk and what each one costs.
+keyTerms: [gap, overnight-risk, stop-order, position-sizing, protective-put, earnings-release]
+related: [strategies/gap-strategies, stocks/gap-trading, risk-management/event-risk, risk-management/portfolio-heat]
+tools: [/tools/position-size-calculator/, /tools/expected-move-calculator/]
+sources:
+  - title: "Stop, Stop-Limit, and Trailing Stop Orders: Investor Bulletin"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15
+  - title: "Extended-Hours Trading: Know the Facts"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/extended-hours-trading
+---
+
+The regular U.S. stock session lasts six and a half hours. For the other seventeen and a half, companies report earnings, governments publish decisions and foreign markets trade. On a normal weekend, regular trading is closed for more than 65 hours in a row.
+
+If the news is bad, the stock opens lower. A stop order placed at a price in between is triggered at the open, and it is filled where the market is, not where the stop was.
+
+## What a gap does to a planned loss
+
+<CandleChart
+  id="go-gap"
+  scenario="gaps"
+  title="A stop at 35.90 is filled at 35.20"
+  desc="Daily candles over 60 days. Price closes at 36.46 on day 40. The stop is at 35.90, below the lows of the previous days. On day 41 price opens at 35.20, below the stop, and closes at 34.58."
+  markers={[{ i: 40, label: 'Opens at 35.20', at: 'low' }]}
+  levels={[{ price: 35.9, label: 'Stop 35.90', kind: 'support', from: 30, to: 46 }]}
+/>
+
+<Example title="The loss in R">
+A trader buys near the close on day 40 at 36.46 with a stop at 35.90.
+
+- Planned risk: 36.46 − 35.90 = $0.56 per share, or 1R.
+- The next open is 35.20, and the stop becomes a market order there.
+- Actual loss: 36.46 − 35.20 = $1.26 per share, or **2.25R**.
+
+The gap was 3.5%. That is an ordinary size for a single stock.
+</Example>
+
+The tighter the stop, the worse this gets when measured in R. The same gap against a stop $2.00 away would not have reached the stop at all.
+
+## The hidden size problem
+
+Tight stops allow large positions, because [position size](/risk-management/position-sizing/) is risk divided by stop distance. Overnight, that works against you.
+
+<Example title="Two positions with the same planned risk">
+Account $50,000, planned risk 1% = $500, stock at $36.46.
+
+| Measure | Tight stop, $0.56 | Wide stop, $2.00 |
+| --- | --- | --- |
+| Shares | 892 | 250 |
+| Position value | $32,522 (65% of the account) | $9,115 (18%) |
+| Loss if the stock opens 10% lower | $3,252, or **6.5%** | $912, or **1.8%** |
+| Loss if it opens 25% lower | $8,131, or **16.3%** | $2,279, or **4.6%** |
+
+On paper both trades risk 1%.
+</Example>
+
+So overnight positions need a second limit: a **cap on position value**. For example, no single stock may exceed 15% or 20% of the account when held overnight, whatever the stop distance allows. The smaller of the two sizes applies.
+
+## How large can a gap be?
+
+| Situation | Rough guide |
+| --- | --- |
+| Large company, no scheduled news | Usually under 2% |
+| Broad index, ordinary night | Usually under 1% |
+| Large company, earnings | Often 4% to 10%, sometimes far more |
+| Small company, earnings or trial results | 20% to 60% is possible |
+| Takeover offer against a short position | 20% to 50% upward, sometimes more |
+
+These are illustrations, not limits. For stocks with options, the [expected move](/tools/expected-move-calculator/) shows what the market is pricing for a known event. Real moves exceed it regularly.
+
+## Futures and round-the-clock markets
+
+Index futures trade nearly 24 hours on weekdays, so a stop can work at 3 a.m. That helps, and it does not remove the risk:
+
+- There is a daily maintenance break and a weekend. Sunday evening opens can gap.
+- Overnight liquidity is thinner, so a stop may slip more.
+- Leverage makes a small percentage gap large. On $2,500 of margin, one Micro E-mini S&P 500 contract with a notional value of $30,000 loses $600, or 24% of the margin, on a 2% gap.
+
+Extended-hours trading in stocks is not a full answer either. FINRA lists lower liquidity, wider spreads and higher volatility among its risks, and most brokers do not trigger ordinary stop orders outside regular hours.
+
+## Ways to reduce it
+
+| Choice | What it does | What it costs |
+| --- | --- | --- |
+| Close before the end of the day | Removes the risk | You miss favorable gaps as well |
+| Cut the position in half | Halves the risk | Half of the gain |
+| Avoid holding through earnings | Removes the largest single risk | Some of the biggest moves happen then |
+| Buy a protective put | Sets a floor at the strike, gap or no gap | The premium, which is higher before events |
+| Spread across unrelated positions | One gap hurts less | More positions to manage |
+| Use a wider stop and a smaller size | Fewer stops hit by noise, lower value at risk | Smaller gain per point |
+
+A [protective put](/options/protective-puts/) is the only one of these that truly limits the loss while keeping the full position.
+
+A **stop-limit** order does not help. It prevents a bad fill by not filling at all, which leaves you holding a falling stock.
+
+## A checklist before the close
+
+1. What do I hold overnight, and what is the total value?
+2. Is any earnings report, central bank decision or economic release due before the next open?
+3. What would a 10% gap against each stock, and a 3% gap in the index, cost me?
+4. If that number is more than I can accept, what do I close or cut now?
+
+## Key points
+
+- A stop becomes a market order. After a gap, it fills at the open, however far that is.
+- Tight stops create large positions, and those suffer most from a gap.
+- Use two limits for overnight positions: planned risk and total position value.
+- Scheduled news causes the largest gaps, and you can see it on a calendar in advance.
+- Closing, trimming or buying a put reduces the risk. A stop-limit order does not.

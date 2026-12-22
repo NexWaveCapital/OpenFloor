@@ -1,9 +1,9 @@
 /** Pins the trade results quoted in the Trading Strategies lessons to the rules that produce them. */
 import { describe, expect, it } from 'vitest';
-import { ruleTrades, type RuleId } from '../src/data/strategy-rules';
+import { ruleTrades, totalR, type RuleId } from '../src/data/strategy-rules';
 
 const r = (rule: RuleId, scenario: string) => ruleTrades(rule, scenario).map((t) => Number(t.r.toFixed(2)));
-const total = (rule: RuleId, scenario: string) => Number(ruleTrades(rule, scenario).reduce((s, t) => s + t.r, 0).toFixed(2));
+const total = (rule: RuleId, scenario: string) => totalR(ruleTrades(rule, scenario));
 
 describe('daily rules', () => {
   it('trend following', () => {
@@ -19,7 +19,7 @@ describe('daily rules', () => {
   it('mean reversion', () => {
     expect(r('mean-reversion', 'range-then-breakdown')).toEqual([0.98, 0.97, 1.38, 1.34, -1]);
     expect(total('mean-reversion', 'range-then-breakdown')).toBe(3.67);
-    expect(total('mean-reversion', 'trend-cycle')).toBe(-0.47);
+    expect(total('mean-reversion', 'trend-cycle')).toBe(-0.46);
     expect(total('mean-reversion-short', 'trend-cycle')).toBe(-5.13);
     expect(ruleTrades('mean-reversion-short', 'trend-cycle')).toHaveLength(9);
   });
@@ -38,10 +38,14 @@ describe('session rules', () => {
     const sessions = ['session-5m', 'futures-ib-5m', 'futures-delta-5m', 'gap-and-go-5m', 'gap-fade-5m', 'balanced-5m'];
     expect(sessions.map((s) => r('orb-far', s))).toEqual([[0.39], [-1, 1.58], [0.11], [1.84], [3.13], [-1, -1]]);
     expect(sessions.map((s) => r('orb-mid', s))).toEqual([[-1, 0.97], [-1, 3], [0.21], [3.68], [4.92], [-1, -1]]);
+    const all = (rule: RuleId) => sessions.reduce((sum, s) => sum + total(rule, s), 0);
+    expect(all('orb-far')).toBeCloseTo(4.05, 5);
+    expect(all('orb-mid')).toBeCloseTo(8.78, 5);
   });
   it('VWAP rules', () => {
     expect(r('vwap-reversion', 'balanced-5m')).toEqual([1.41, 1.45, 2.21]);
     expect(r('vwap-reversion', 'gap-and-go-5m')).toEqual([-1, -1, -1, -1, 0.18]);
+    expect([total('vwap-reversion', 'balanced-5m'), total('vwap-reversion', 'gap-and-go-5m')]).toEqual([5.07, -3.82]);
     expect(r('vwap-pullback', 'session-5m')).toEqual([1.12]);
     expect(r('vwap-pullback', 'futures-delta-5m')).toEqual([-1]);
   });

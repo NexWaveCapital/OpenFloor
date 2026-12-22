@@ -1,0 +1,118 @@
+---
+title: Slippage and liquidity risk
+description: The price you plan and the price you get are different things. Measure slippage, see how order size and market depth create it, and check that you could leave a position when everyone else wants to leave too.
+section: risk-management
+level: advanced
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Calculate the average fill of an order that uses several price levels.
+  - Express slippage in R and include it in position sizing.
+  - Estimate how long it would take to exit a position.
+  - Describe how liquidity can vanish in stressed markets.
+keyTerms: [slippage, liquidity, market-depth, spread, market-order, limit-order]
+related: [foundations/bid-ask-spread-and-liquidity, futures/market-depth, options/liquidity-and-spreads-in-options, risk-management/gap-and-overnight-risk]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Findings Regarding the Market Events of May 6, 2010
+    publisher: Staffs of the CFTC and SEC
+    url: https://www.sec.gov/files/marketevents-report.pdf
+  - title: Executing an Order
+    publisher: Investor.gov (SEC)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order
+  - title: "Stop Orders: Factors to Consider During Volatile Markets"
+    publisher: FINRA
+    url: https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets
+---
+
+**Slippage** is the difference between the price you expected and the price you received. **Liquidity risk** is the chance that you cannot get out at a reasonable price at all. The first is a cost on almost every trade. The second is rare, and it can end an account.
+
+## Where slippage comes from
+
+An order to buy 2,000 shares takes whatever is offered, starting with the cheapest.
+
+| Price offered | Shares available | Shares you take | Cost |
+| --- | --- | --- | --- |
+| $20.02 | 300 | 300 | $6,006 |
+| $20.03 | 500 | 500 | $10,015 |
+| $20.05 | 700 | 700 | $14,035 |
+| $20.08 | 1,000 | 500 | $10,040 |
+| **Total** | | **2,000** | **$40,096** |
+
+The average price is $40,096 ÷ 2,000 = **$20.048**. The screen showed $20.02. With a best bid of $20.00, the fair middle price was $20.01, so the order paid about 3.8 cents per share above it, or **$76**.
+
+Four causes add up:
+
+- **The spread.** Half of it is paid each way.
+- **Depth.** Large orders use up several price levels, as above.
+- **Delay.** The market moves between your decision and the fill.
+- **Pressure.** Many orders pushing the same way, for example when a cluster of stops is triggered.
+
+## Put it in R
+
+A cost of 3.8 cents sounds small. Compare it with what you plan to risk.
+
+<Example title="Slippage against the stop">
+The 2,000 shares above have a stop 30 cents away, so the planned risk is $600.
+
+- Slippage in and out: 2 × $76 = $152.
+- $152 ÷ $600 = **0.25R** per trade.
+
+A strategy with an expectancy of +0.20R before slippage now loses money. With a stop $1.50 away and 400 shares, the planned risk is again $600. The order is small enough to fill mostly at the first two prices, so slippage would be about $10 to $12 in and out, or 0.02R.
+</Example>
+
+## Measure your own
+
+Add two columns to your journal: **planned price** and **filled price**, for entries and for exits. After 30 trades, work out the averages separately for:
+
+- limit entries, market entries and stop exits,
+- quiet times and the first half hour,
+- each market.
+
+Stop exits are usually the worst, because they are market orders sent while price is moving against you. Use your measured figure in backtests in place of a guess, and add it to the stop distance when you size a position.
+
+## Can you get out?
+
+For a small account in large stocks or index futures, the answer is always yes. It becomes a real question in small companies, far-dated or far out-of-the-money options, and any market outside its busy hours.
+
+<Example title="Days to exit">
+A stock trades 400,000 shares on an average day. To avoid moving the price much, you plan to be no more than 10% of the volume: 40,000 shares a day.
+
+- A position of 4,000 shares takes a fraction of a day.
+- A position of 200,000 shares takes **five days**, and on a bad day volume may come entirely from other sellers.
+
+Practical limits for individual traders: keep a stock position under 1% of its average daily volume, and keep an options position well below the open interest and typical daily volume of the contract.
+</Example>
+
+Average volume is a fair-weather number. When a small stock collapses, buyers step away, and the volume you counted on is all on your side of the market.
+
+## When liquidity vanishes
+
+On the afternoon of **May 6, 2010**, major U.S. stock indexes, already down for the day, fell a further 5% to 6% within minutes and then rebounded almost as fast. The joint report by the staffs of the CFTC and the SEC describes what happened to individual stocks and funds:
+
+- Liquidity "completely evaporated" in a number of them.
+- More than 20,000 trades in over 300 securities were executed at prices more than 60% away from their values moments before.
+- Some trades took place at a penny or less, and others at up to $100,000.
+
+Anyone with a plain stop order in one of those names could have been sold out at an absurd price. Exchanges canceled many of the most extreme trades. The less extreme ones stood.
+
+Regulators have since added limit up-limit down bands, which pause trading in a stock after a sharp move, and market-wide circuit breakers. These reduce the danger of absurd prices. They also mean that you may be **unable to trade** for minutes, or for the rest of the day.
+
+## How to limit it
+
+1. **Trade liquid markets.** Check the spread, the depth and the average volume before the chart.
+2. **Use limit orders to enter.** You decide the worst price, and accept that some orders will not fill.
+3. **Avoid the first minutes** after the open and around data releases, unless your strategy depends on them.
+4. **Split large orders,** or trade smaller.
+5. **Add slippage to the plan.** If your stop is $0.50 away and stops slip by $0.05 on average, size for $0.55.
+6. **Do not concentrate.** Several illiquid positions can all become impossible to sell on the same day.
+
+FINRA points out a further problem with stops in volatile markets: a brief drop can trigger the order, and the price can recover right after you have been sold out. No order type solves everything. A stop order gives certainty of leaving, a limit order gives certainty of price, and nothing gives both.
+
+## Key points
+
+- Slippage comes from the spread, thin depth, delay and one-sided pressure.
+- Compare it with the stop distance. A few cents can use up a quarter of the planned risk.
+- Record planned and filled prices, and use your own average in tests and sizing.
+- Size positions by how quickly you could leave on a bad day, using average volume with caution.
+- In a crisis, liquidity can disappear for minutes. Small positions and liquid markets are the best protection.

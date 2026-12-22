@@ -1,0 +1,126 @@
+---
+title: Opening range breakouts
+description: One opening range breakout rule applied to six simulated sessions with two different stops, showing how the stop choice changes the result, why failed breaks are part of the approach and what costs do to it.
+section: strategies
+level: intermediate
+minutes: 10
+published: 2026-12-22
+objectives:
+  - Write an opening range breakout rule with a range length, trigger, stop and exit.
+  - Compare a stop at the far side of the range with a stop at its middle.
+  - Identify the kind of day on which the rule loses twice.
+  - Convert commissions and slippage into R for a day trade.
+keyTerms: [opening-range, breakout, false-breakout, initial-balance, day-trading, slippage]
+related: [futures/opening-range, stocks/gap-trading, strategies/vwap-strategies, risk-management/daily-loss-limits]
+tools: [/tools/futures-contract-calculator/, /tools/position-size-calculator/]
+sources:
+  - title: Futures Order Types
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types.html
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+An **opening range breakout** buys when price leaves the first part of the session upward and sells short when it leaves downward. The idea is that the first minutes set a temporary balance, and a clear move out of it shows which side has more to do that day.
+
+[Opening range](/futures/opening-range/) explains the range itself. This lesson tests a rule based on it.
+
+## The rule
+
+- **Range:** the high and low of the first 30 minutes, 9:30 to 10:00 a.m. Eastern.
+- **Trigger:** a five-minute close outside the range. Enter at the next bar's open.
+- **Stop, version A:** one tick beyond the far side of the range.
+- **Stop, version B:** the middle of the range.
+- **Exit:** the stop, or the close of the session. Nothing is held overnight.
+- **Limits:** no more than two trades a day, and none signalled after 3:00 p.m.
+
+## A day that worked
+
+<CandleChart
+  id="orb-ib"
+  scenario="futures-ib-5m"
+  digits={2}
+  spans={[{ from: 0, to: 5, label: 'Opening range' }]}
+  levels={[
+    { price: 6016.75, label: 'Range high 6,016.75', kind: 'resistance', labelAt: 'end' },
+    { price: 6012.75, label: 'Range low 6,012.75', kind: 'support', labelAt: 'end' },
+  ]}
+  markers={[{ i: 8, label: 'Failed break', at: 'low' }, { i: 15, label: 'Buy 6,017.25', at: 'low' }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="A failed break down, then a break up that ran"
+  desc="Five-minute candles of a stock index future from 9:30 a.m. to 4:00 p.m. The opening range is 6,012.75 to 6,016.75. Price closes below it at 10:05, reaches 6,008.75 and returns. At 10:40 it closes above the range, and the rule buys at 6,017.25. Price reaches 6,029.00 at 1:30 p.m. and closes at 6,024.75."
+/>
+
+<RuleTrades rule="orb-far" scenario="futures-ib-5m" unit="time" caption="Version A: stop beyond the far side of the range" />
+
+The first trade was a **failed break**. Price closed below the range, the rule sold short, and within 35 minutes price had crossed the whole range and stopped the trade out. The second signal went the other way and paid for it. A trader who quit after the first loss would have ended the day at −1R. With both trades the day made +0.58R.
+
+## A day that did not
+
+<CandleChart
+  id="orb-balanced"
+  scenario="balanced-5m"
+  digits={2}
+  spans={[{ from: 0, to: 5, label: 'Opening range' }]}
+  levels={[
+    { price: 5206, label: 'Range high 5,206.00', kind: 'resistance', labelAt: 'end' },
+    { price: 5199.25, label: 'Range low 5,199.25', kind: 'support', labelAt: 'end' },
+  ]}
+  markers={[{ i: 10, label: 'Sell 5,198', at: 'low' }, { i: 38, label: 'Buy 5,206.75', at: 'high' }]}
+  xTitle="Eastern Time, 5-minute bars"
+  title="A balanced day breaks both sides of the range and goes nowhere"
+  desc="Five-minute candles that swing around 5,201 all day. The opening range is 5,199.25 to 5,206.00. Price closes below it at 10:15, returns, closes above it at 12:40, and returns again. The session closes at 5,202.25."
+/>
+
+This is the bad case for the strategy: price pokes out of both sides and comes back both times. Version A lost 1R twice. The two-trade limit is what kept the day at −2R.
+
+## Six sessions, two stops
+
+Here is the same rule on every regular-session chart in this course.
+
+| Session | Range width | Version A: far side | Version B: middle |
+| --- | --- | --- | --- |
+| Slow drift up | 10.00 | +0.39R | −1.00R, then +0.97R |
+| Failed break, then trend | 4.00 | −1.00R, then +1.58R | −1.00R, then +3.00R |
+| Rally that fades late | 6.50 | +0.11R | +0.21R |
+| Gap and go (stock) | 1.15 | +1.84R | +3.68R |
+| Gap fade (stock) | 0.54 | +3.13R | +4.92R |
+| Balanced day | 6.75 | −1.00R, then −1.00R | −1.00R, then −1.00R |
+| **Total** | | **+4.05R** | **+8.78R** |
+
+Version B looks twice as good. Before preferring it, look at why. Its stop is about half as far away, so the same move counts for about twice as many R. It pays for that with an extra loss on the first session, where price dipped to the middle of the range and went back up.
+
+Both totals come mainly from two stock sessions with large gaps, and these six days were drawn to show different patterns. They illustrate how the rule behaves. They cannot tell you whether it makes money. For that you need hundreds of real sessions, including the many dull ones.
+
+## Costs matter more with a close stop
+
+<Example title="The same costs, two stops">
+One Micro E-mini S&P 500 contract is worth $5 per point. Assume $3.00 for a round trip, including fees and one tick of slippage on the way in.
+
+- **Version A** in the first example risked 6,017.25 − 6,012.50 = 4.75 points, or $23.75. Costs are 3.00 ÷ 23.75 = **0.13R** per trade.
+- **Version B** risked 6,017.25 − 6,014.75 = 2.50 points, or $12.50. Costs are 3.00 ÷ 12.50 = **0.24R** per trade.
+
+Over the nine trades of version B, costs at that rate would take more than 2R from the total.
+</Example>
+
+## Filters that traders test
+
+- **Range width.** A very wide opening range has often used up much of the day's normal movement. A very narrow one breaks easily, in both directions.
+- **Direction of the larger trend.** Take only breaks in the direction of the daily trend.
+- **Volume or news.** Trade only on days when something is happening, such as a stock with earnings.
+- **Time.** Ignore breaks that come after midday.
+
+Each filter is reasonable, and each cuts the number of trades. Adding all four to six sessions of data would leave one or two trades and a perfect record that means nothing.
+
+<Callout type="warn" title="Fast markets at the open">
+Stop orders become market orders when they trigger. In the first half hour, and around 10:00 a.m. data releases, the fill can be several ticks from the price you planned. Test with worse fills than you expect.
+</Callout>
+
+## Key points
+
+- The rule needs a range length, a trigger, a stop, an exit and a maximum number of trades.
+- Failed breaks are common. A second signal in the other direction is part of the strategy.
+- A closer stop makes winners larger in R and also adds losing trades and raises the cost per R.
+- Balanced days lose on both sides, so a daily trade limit is essential.
+- Six illustrative sessions show behavior and prove nothing about profit.

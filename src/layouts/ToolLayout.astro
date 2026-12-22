@@ -6,8 +6,14 @@ import BaseLayout from './BaseLayout.astro';
 interface Props {
   tool: Tool;
   intro: string;
+  /** Replaces the standard note under the tool. */
+  note?: string;
 }
-const { tool, intro } = Astro.props;
+const {
+  tool,
+  intro,
+  note = 'Runs entirely in your browser; nothing you type is sent anywhere. Results are arithmetic for education, ignore commissions, fees and slippage, and are not trading advice.',
+} = Astro.props;
 ---
 
 <BaseLayout
@@ -18,16 +24,15 @@ const { tool, intro } = Astro.props;
   crumbs={[{ label: 'Trading Tools', href: '/tools/' }, { label: tool.title }]}
 >
   <div class={`container tool-page tone-${tool.tone}`}>
-    <header class="tool-head">
+    <header class="tool-head no-print">
       <div>
         <h1 class="display h2">{tool.title}</h1>
         <p class="lead">{intro}</p>
       </div>
     </header>
     <slot />
-    <p class="tool-note small" data-pagefind-ignore>
-      <Icon name="info" size={16} /> Runs entirely in your browser; nothing you type is sent anywhere. Results are
-      arithmetic for education, ignore commissions, fees and slippage, and are not trading advice.
+    <p class="tool-note small no-print" data-pagefind-ignore>
+      <Icon name="info" size={16} /> {note}
     </p>
   </div>
   <slot name="after" />
@@ -36,6 +41,11 @@ const { tool, intro } = Astro.props;
 <style>
   .tool-page {
     padding-block: var(--s-6) var(--s-16);
+  }
+  @media print {
+    .tool-page {
+      padding: 0;
+    }
   }
   .tool-head {
     display: flex;

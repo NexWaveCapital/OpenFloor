@@ -1,0 +1,99 @@
+---
+title: Mean reversion
+description: Mean reversion buys unusual weakness and sells unusual strength, expecting a return to average. See why it wins often, why its losses arrive when a trend begins, and why it needs a stop more than any other approach.
+section: strategies
+level: intermediate
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Write a mean-reversion rule with a trigger, an exit at the average and a stop.
+  - Explain why a high win rate can hide a large risk.
+  - Show what happens to the approach when a market starts to trend.
+  - Describe what long-run studies say about reversion in stock prices.
+keyTerms: [mean-reversion, bollinger-bands, oversold, overbought, average-true-range, tail-risk]
+related: [technical-analysis/volatility-indicators, technical-analysis/rsi-and-macd, strategies/range-trading, risk-management/tail-risk]
+tools: [/tools/drawdown-simulator/]
+sources:
+  - title: "Mean Reversion in Stock Prices: Evidence and Implications (Poterba and Summers, Working Paper 2343)"
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/papers/w2343
+  - title: "Day Trading: Your Dollars at Risk"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/files/investor/pubs/daytips.htm
+---
+
+Prices often overshoot. A stock falls hard on a day with little news, buyers step in, and it drifts back to where it was. **Mean reversion** strategies try to earn that return trip. They buy when price is unusually far below its recent average and sell when it gets back, or the reverse for shorts.
+
+It is the opposite bet to [trend following](/strategies/trend-following/). One says that a move will continue, the other that it has gone too far.
+
+## The rule
+
+- **Average:** the 20-day simple moving average.
+- **Unusual:** a close below the lower [Bollinger Band](/technical-analysis/volatility-indicators/), two standard deviations under that average.
+- **Entry:** buy at the next open.
+- **Exit:** sell at the next open after a close back above the 20-day average.
+- **Stop:** two times the 14-day ATR below the signal day's close.
+
+## Every trade in a range
+
+<CandleChart
+  id="mr-range"
+  scenario="range-then-breakdown"
+  indicators={['bb:20:2']}
+  title="Buying below the lower band in a range that finally breaks"
+  desc="Daily candles over 150 days with Bollinger Bands. Price swings between about 80 and 90 five times. The rule buys near 82 on days 21 and 44, near 81 on days 69 and 94, and near 80 on day 117. The first four trades exit near 85 at the middle band. After the fifth, price keeps falling to about 70 and the trade is stopped at 77.74 on day 126."
+  markers={[
+    { i: 20, label: 'Buy 1', at: 'low' },
+    { i: 43, label: 'Buy 2', at: 'low' },
+    { i: 68, label: 'Buy 3', at: 'low' },
+    { i: 93, label: 'Buy 4', at: 'low' },
+    { i: 116, label: 'Buy 5', at: 'low' },
+  ]}
+/>
+
+<RuleTrades rule="mean-reversion" scenario="range-then-breakdown" caption="All five mean-reversion trades in the ranging market" />
+
+Four wins in a row, then a loss: 80% winners and **+3.67R**. The trades are short, seven or eight days for each winner, and the exit comes at a price that the market visits often. This is what makes the approach attractive.
+
+## What the last trade teaches
+
+By day 116 the rule had worked every time. Price closed below the band again, exactly as before, and this time it kept going.
+
+- **With the stop:** out at 77.74, a loss of 2.70 per share, or 1R.
+- **Without a stop:** still holding on day 150 at 70.73, down 9.71 per share, or **3.6R**, and still waiting for a return to the average.
+
+The four gains add up to 4.67R. Without the stop, one trade would have wiped out most of them. That is the shape of the risk: frequent small wins, and an occasional loss with no natural limit, because the further price falls, the more attractive the trade looks by its own logic. A falling price makes a mean-reversion trader want to buy more just as the idea is failing.
+
+<Callout type="warn" title="Averaging down is how these strategies blow up">
+Doubling the position every time price falls further produces an almost perfect record until the day it does not. If you scale in, decide the maximum size and the final stop before the first order, and count the full size when you calculate the risk.
+</Callout>
+
+## The same idea in a trend
+
+Now run the mirror image on the trending chart: sell short each close above the upper band, cover at the average.
+
+<RuleTrades rule="mean-reversion-short" scenario="trend-cycle" caption="Selling strength in a strong uptrend" />
+
+The first two trades worked while the market was still moving sideways. Then the trend began, and seven shorts in a row were stopped out, leaving a total of **−5.13R**. In a strong trend, price closes outside the band again and again. "Overbought" describes how far price has moved. It says nothing about when the move will end.
+
+## Making it safer
+
+- **Trade it only with the larger trend.** Buying dips below the band while the 200-day average is rising avoids many of the worst cases. This comes close to [pullback trading](/strategies/pullback-trading/).
+- **Add a time stop.** If price has not returned within, say, ten days, the overshoot explanation is getting weaker.
+- **Avoid news.** A drop caused by an earnings miss or a lawsuit is a new price, so there is less reason to expect the old average to return.
+- **Use broad instruments.** A single company can go to zero. An index of hundreds of companies very rarely moves on one piece of news.
+- **Limit the number of positions.** In a market-wide fall, every stock on your list will be below its band on the same day, and ten positions become one large bet. See [Correlation risk](/risk-management/correlation-risk/).
+
+## What the evidence says
+
+A well-known study of U.S. returns from 1871 to 1986, with data from 17 other countries, found that stock returns were positively correlated over short horizons and negatively correlated over long ones: some continuation over months, some reversal over years. Later work has questioned how strong the long-run effect is, since a century contains only a few dozen independent multi-year periods.
+
+For a trader, the message is that both continuation and reversal exist, on different horizons, and neither is large or steady enough to rely on without testing. Reversion over a few days in single stocks also faces a practical problem: the effect is small, trades are frequent, and costs can absorb it.
+
+## Key points
+
+- Mean reversion buys unusual weakness and exits when price returns to its average.
+- It wins often and earns a little each time. Its losses come when a range turns into a trend.
+- A stop is essential, because the strategy's own logic says to hold or buy more as the loss grows.
+- "Overbought" and "oversold" can persist for weeks in a trend. Seven shorts in a row failed in the example.
+- Filters for trend, news and time reduce the worst losses but do not remove them.

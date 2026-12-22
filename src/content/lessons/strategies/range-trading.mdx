@@ -1,0 +1,103 @@
+---
+title: Range trading
+description: How to confirm a range, trade from its edges with a stop outside it, use the middle as a no-trade zone, and handle the breakout that ends every range. Includes four trades on an hourly chart.
+section: strategies
+level: intermediate
+minutes: 9
+published: 2026-12-22
+objectives:
+  - Decide whether a market is in a range and mark its edges as zones.
+  - Plan trades from both edges with stops outside the range and targets inside it.
+  - Calculate whether a range is wide enough to be worth trading.
+  - Accept the final losing trade when the range breaks, and stop.
+keyTerms: [trading-range, support, resistance, false-breakout, sideways-market, risk-reward-ratio]
+related: [technical-analysis/support-and-resistance-levels, technical-analysis/supply-and-demand, strategies/mean-reversion, strategies/breakout-trading]
+tools: [/tools/position-size-calculator/]
+sources:
+  - title: Support and Resistance
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance.html
+  - title: Types of Orders
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders
+---
+
+Markets spend a good part of their time going nowhere. In a **trading range**, buyers appear near one price and sellers near another, and price travels between them. Range traders buy near the bottom, sell near the top and do nothing in between.
+
+[Mean reversion](/strategies/mean-reversion/) uses a moving average and a statistical band. Range trading uses two fixed price areas that the market has already respected. When the area breaks, the trade is wrong, which makes the stop easy to place.
+
+## Confirm the range first
+
+Two touches of each side are a sensible minimum. Before that, you are guessing at levels that may not exist.
+
+- **Mark zones, not lines.** Highs at 124.54 and 124.98 define a resistance area around 124.40 to 125.00.
+- **Look for a flat middle.** If a moving average through the range slopes clearly, it is a slow trend.
+- **Check the reason.** Ranges are common before a scheduled event, because nobody wants to commit. That kind ends at a known date and time.
+
+## Four trades
+
+On this hourly chart, resistance near 124.40 is tested on bars 10 and 32, and support near 120.40 on bars 19 and 43. Only then does the rule start.
+
+- **Buy** when an hourly bar dips into the support zone (below 120.80) and closes up, back above 120.40. **Stop** at 119.60, below the lowest low so far, 119.73. **Target** 124.10, just under resistance.
+- **Sell short** when a bar reaches the resistance zone (above 124.00) and closes down, below 124.40. **Stop** at 125.20. **Target** 120.70, just above support.
+
+<CandleChart
+  id="rt-hourly"
+  scenario="range-hourly"
+  volume
+  title="Trading both edges of an hourly range until it breaks"
+  desc="Hourly candles over 110 bars. Price moves between a support zone near 120.4 and a resistance zone near 124.4. The rule buys at 120.65 on bar 45, sells short at 124.14 on bar 74, buys at 121.19 on bar 83 and sells short at 123.85 on bar 94. The first three trades reach the opposite side. On bar 98 price breaks above the range on rising volume and the last short is stopped out at 125.20 before price reaches about 128."
+  zones={[
+    { from: 0, to: 97, top: 125, bottom: 124.4, label: 'Resistance', kind: 'supply' },
+    { from: 0, to: 97, top: 120.6, bottom: 119.8, label: 'Support', kind: 'demand', labelBelow: true },
+  ]}
+  markers={[
+    { i: 44, label: 'Buy', at: 'low' },
+    { i: 73, label: 'Sell', at: 'high' },
+    { i: 82, label: 'Buy', at: 'low' },
+    { i: 93, label: 'Sell', at: 'high' },
+  ]}
+  xTitle="Hourly bars, seven per session"
+/>
+
+<RuleTrades rule="range" scenario="range-hourly" unit="Bar" caption="Four trades from the edges of the range" />
+
+Three trades crossed the range and one was stopped when it broke: **+7.37R** in total. The third trade earned less, 1.83R, because its entry at 121.19 was further from the edge. In range trading the entry price decides most of the reward, so chasing a bounce that has already started is rarely worthwhile.
+
+## Is the range wide enough?
+
+The potential reward is the width of the range, less a margin at each side. Compare it with the stop and the costs.
+
+<Example title="A wide range and a narrow one">
+**Wide:** buy 120.65, target 124.10, stop 119.60. Reward 3.45, risk 1.05: about **3.3 to 1**.
+
+**Narrow:** a range from 50.00 to 51.00. Buy 50.20, target 50.90, stop 49.80. Reward 0.70, risk 0.40: 1.75 to 1. With round-trip costs of 0.06, the reward falls to 0.64 and the risk grows to 0.46: about **1.4 to 1**. The trade now needs to win 42% of the time to break even, up from 36% before costs.
+</Example>
+
+A practical test: if the reward after costs is not at least twice the risk, leave the range alone and wait for the breakout.
+
+## The middle is a no-trade zone
+
+Halfway across the range, the distance to the target and to the stop are about equal, and no level supports the trade. Most losses in range trading come from entries made there out of boredom. Mark the middle third of the range on the chart and treat it as closed.
+
+## Every range ends
+
+The last trade in a range is a loser almost by definition: you sell resistance one more time and it breaks. In the example it cost 1R after three gains of 1.83R or more. Three habits keep that final loss small:
+
+1. **Honor the stop** outside the range. Do not give it "a bit more room" because it worked last time.
+2. **Do not sell again higher up.** Once the range is broken, the levels that defined the trade are gone.
+3. **Watch for signs of pressure.** Dips that no longer reach support, or tests of resistance that come closer together, suggest one side is gaining. Rising volume into an edge says the same.
+
+Some traders reverse and join the breakout. That is a separate strategy with its own rules, covered in [Breakout trading](/strategies/breakout-trading/). Decide beforehand whether you trade both.
+
+## False breaks
+
+Ranges also produce short trips outside the edge that fail. A stop placed exactly at the obvious level will be hit by many of them. A stop placed far outside makes the reward too small. One ATR or a little less beyond the zone is a common compromise. In this example the stops sit 0.80 beyond the edge, about one hourly ATR.
+
+## Key points
+
+- Wait for at least two touches of each side before treating a market as a range.
+- Enter near the edge, put the stop outside the range and take gains just before the other side.
+- The reward is limited by the width, so check that it is at least twice the risk after costs.
+- Do nothing in the middle.
+- The range will break one day. Take the planned loss and stop trading the old levels.

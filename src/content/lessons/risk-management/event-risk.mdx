@@ -1,0 +1,105 @@
+---
+title: Event risk
+description: Earnings, central bank decisions and economic data arrive on known dates and can move prices past any stop. Build a calendar, size for the event instead of the chart, and decide in advance whether to hold.
+section: risk-management
+level: advanced
+minutes: 9
+published: 2026-12-22
+objectives:
+  - List the scheduled events that matter for each market and where to find their dates.
+  - Size a position for the expected move instead of the stop distance.
+  - Compare holding, reducing, hedging and closing before an event.
+  - Recognize that unscheduled events need permanent safeguards.
+keyTerms: [event-risk, earnings-release, expected-move, implied-volatility, gap, volatility-crush]
+related: [risk-management/gap-and-overnight-risk, options/volatility-crush, options/expected-move, foundations/economic-indicators]
+tools: [/tools/expected-move-calculator/, /tools/pre-trade-checklist/]
+sources:
+  - title: "FOMC: Meeting calendars and information"
+    publisher: Board of Governors of the Federal Reserve System
+    url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  - title: Schedule of Releases for the Employment Situation
+    publisher: U.S. Bureau of Labor Statistics
+    url: https://www.bls.gov/schedule/news_release/empsit.htm
+  - title: The Swiss National Bank Removes the Franc's Cap
+    publisher: Congressional Research Service
+    url: https://www.everycrsreport.com/reports/IN10230.html
+---
+
+Most trading days are ordinary. A few are different, because information that matters will be published at a known minute. **Event risk** is the danger of holding a position through such a moment.
+
+Two things change around an event. The size of possible moves grows, and the ability of a stop to control the loss shrinks. Price can jump from one level to another with nothing traded in between.
+
+## Know the calendar
+
+| Event | Typical time (Eastern) | Affects most |
+| --- | --- | --- |
+| Employment report | 8:30 a.m., usually monthly on a Friday | Everything: rates, indexes, currencies |
+| Consumer Price Index | 8:30 a.m., monthly | Rates, indexes, gold |
+| Federal Reserve decision | 2:00 p.m., eight scheduled meetings a year, press conference follows | Everything |
+| Company earnings | Before the open or after the close, quarterly | The stock and its close competitors |
+| Weekly oil inventories | Usually 10:30 a.m. on Wednesdays | Crude oil and fuels |
+| Crop reports | Noon, monthly | Grains |
+| Options and futures expiration | Set dates each month and quarter | The contract itself, sometimes the underlying |
+
+The Federal Reserve and the Bureau of Labor Statistics publish their schedules far in advance. Company dates are on investor relations pages, and they can change. Check on the day.
+
+Make it part of the morning: look up the day's releases and write them at the top of your plan. See [Pre-market routines](/psychology/pre-market-routines/).
+
+## Size for the event
+
+The chart may say that your stop belongs $2.00 away. If the company reports tonight, the chart has nothing to say about tomorrow's open. Use the size of move that the event can cause.
+
+<Example title="The same stock, with and without earnings">
+Stock at $80. Account $50,000, risk 1% = $500. Options imply a move of about 8%, or $6.40, for the earnings report.
+
+- **Sized by the chart:** stop $2.00 away, 250 shares. An 8% move against you costs 250 × $6.40 = **$1,600, or 3.2R**. A move twice as large costs 6.4R.
+- **Sized by the event:** $500 ÷ $6.40 = **78 shares**. An 8% move costs $499, about 1R as planned. A move twice as large costs 2R.
+</Example>
+
+The second position is less than a third of the size. If that seems too small to bother with, that is a reasonable argument for not holding through the report at all.
+
+## Four choices
+
+**Close.** The simplest. You give up the chance of a favorable surprise, and you sleep.
+
+**Reduce.** Cut to a size where a bad surprise costs about 1R. This suits longer-term positions that you would like to keep.
+
+**Hedge.** Buy a [protective put](/options/protective-puts/) or build a [collar](/options/collar-strategies/). It works, but options are expensive before events because everyone knows the date, and implied volatility drops right afterwards. See [Volatility crush](/options/volatility-crush/).
+
+**Hold everything.** Sensible only if the position was sized for this from the start.
+
+Decide which one applies **before** you enter any trade that could last until the event.
+
+## Trading the release itself
+
+In the seconds after a major release, spreads widen, depth disappears, and price can jump in both directions before choosing one. Stops slip. A trader reading headlines competes with machines that reacted before the page loaded.
+
+A common rule for day traders: no new positions in the five minutes before a major release, and none until the first few minutes have passed. If you hold a position into it, assume the stop will slip.
+
+## Events nobody scheduled
+
+On **January 15, 2015**, the Swiss National Bank removed its cap on the value of the franc without warning. The franc rose by more than 30% against the euro at one point during the day and ended about 15% higher. For traders using high leverage against the franc, stops were worthless because there were almost no prices in between. One large U.S. retail currency broker reported that its clients owed it $225 million in losses beyond their deposits, and it needed an emergency loan.
+
+Many of those positions had looked safe for years, because a central bank was promising to hold the line.
+
+You cannot put this kind of event on a calendar. Protection has to be permanent:
+
+- Keep leverage low enough to survive a move ten times larger than usual.
+- Never depend on one level holding, whoever promises to defend it.
+- Cap the value of any single position.
+- Know whether you can lose more than you deposit in the product you trade.
+
+## Common mistakes
+
+- **Finding out about the event from the price.** A two-minute check each morning prevents this.
+- **Treating a quiet approach as safety.** Markets are often calm before a decision because everyone is waiting.
+- **Guessing the news.** Even with the right guess about the number, the reaction can go the other way, because the price already contained the expectation.
+- **Forgetting related companies.** When a large chip maker reports, the others move too.
+
+## Key points
+
+- Scheduled events come with dates and times. Check them every day, before trading.
+- Around events, size by the move that is possible, not by the distance to a chart stop.
+- Choose between closing, reducing, hedging and holding before you enter the trade.
+- After a release, spreads widen and stops slip. Waiting a few minutes costs little.
+- Unscheduled shocks happen. Low leverage and position caps are the only defense that is always on.

@@ -4,7 +4,7 @@
  * rule itself (src/data/strategy-rules.ts), with the total in R. Use it under a <CandleChart> of the
  * same scenario.
  */
-import { ruleTrades, type RuleId } from '../../data/strategy-rules';
+import { ruleTrades, totalR, type RuleId } from '../../data/strategy-rules';
 import { scenarioBars } from '../../data/chart-scenarios';
 import { tradeStats } from '../../lib/risk';
 
@@ -27,7 +27,7 @@ const when = (i: number) => (unit === 'time' ? clock(i) : `${unit} ${i + 1}`);
 const price = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}R`;
 const why = { stop: 'Stop', target: 'Target', rule: 'Exit rule', end: unit === 'time' ? 'Session close' : 'Chart ends' };
-const total = trades.reduce((s, t) => s + t.r, 0);
+const total = totalR(trades);
 const stats = trades.length > 1 ? tradeStats(trades.map((t) => t.r)) : null;
 const exitAt = (t: (typeof trades)[number]) => (t.reason === 'end' && unit === 'time' ? clock(bars.length) : when(t.exit));
 ---
@@ -97,7 +97,8 @@ const exitAt = (t: (typeof trades)[number]) => (t.reason === 'end' && unit === '
     outline: 2px solid var(--focus, var(--brand));
     outline-offset: 2px;
   }
-  table {
+  .scroll table {
+    display: table;
     width: 100%;
     margin: 0;
     font-variant-numeric: tabular-nums;

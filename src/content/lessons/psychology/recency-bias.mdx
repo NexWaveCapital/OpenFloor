@@ -1,0 +1,85 @@
+---
+title: Recency bias
+description: The last few trades and the last few weeks feel like the whole truth. Learn how recent events distort expectations, sizing and strategy choice, and how to keep a longer view in front of you.
+section: psychology
+level: intermediate
+minutes: 8
+published: 2026-12-22
+objectives:
+  - Explain why recent results get too much weight.
+  - Distinguish recency bias from the gambler's fallacy.
+  - Show how switching strategies after bad periods lowers results.
+  - Keep long-run statistics visible while trading.
+keyTerms: [recency-bias, gamblers-fallacy, expectancy, sideways-market, trading-journal]
+related: [psychology/handling-losing-streaks, psychology/confirmation-bias, strategies/forward-testing-and-paper-trading, foundations/bull-bear-and-sideways-markets]
+tools: [/tools/trading-journal-template/, /tools/drawdown-simulator/]
+sources:
+  - title: "Expectations of Returns and Expected Returns (Greenwood and Shleifer, Working Paper 18686)"
+    publisher: National Bureau of Economic Research
+    url: https://www.nber.org/papers/w18686
+  - title: "The Gambler's Fallacy and the Hot Hand: Empirical Data from Casinos (Croson and Sundali, 2005)"
+    publisher: Journal of Risk and Uncertainty, copy at University of California, Berkeley
+    url: https://www.stat.berkeley.edu/~aldous/157/Papers/croson.pdf
+  - title: "Investor Bulletin: Behavioral Patterns of U.S. Investors"
+    publisher: U.S. Securities and Exchange Commission (Investor.gov)
+    url: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-72
+---
+
+After three winning trades, the next setup looks excellent. After three losers, the same setup looks doubtful. Nothing about the setup has changed. **Recency bias** gives the latest events far more weight than they deserve, because they are the easiest to remember.
+
+## Whole markets do it
+
+Robin Greenwood and Andrei Shleifer compared six different surveys of investors' expectations, covering 1963 to 2011. After the stock market had risen, investors expected high returns. After it had fallen, they expected low ones. Their expectations followed the recent past, and they were, if anything, wrong: high expectations tended to come before lower returns.
+
+The SEC warns about the same thing in simple form. Many people choose funds by looking at last year's performance, and that is a poor guide to next year's.
+
+## How it affects a trader
+
+| Recent experience | The feeling | The mistake |
+| --- | --- | --- |
+| Several wins | "I have figured it out" | Bigger size, weaker setups |
+| Several losses | "It has stopped working" | Skipping valid signals, changing rules |
+| A quiet month | "Volatility is gone" | Stops too tight, too many contracts |
+| A crash | "It will happen again tomorrow" | Staying out of a normal market for a year |
+| A long rally | "Dips always recover" | Buying every dip, without a stop |
+
+The volatility row is easy to overlook. Position sizes based on the last two calm weeks are too large when normal movement returns.
+
+## The mirror image: "it is due"
+
+Sometimes people make the opposite error. After five losses, a win must be "due". That is the **gambler's fallacy**. Rachel Croson and James Sundali studied video of roulette tables in a casino and found that after a run of five or more of the same outcome, such as red, players bet against the streak significantly more often than with it. The wheel, of course, does not remember.
+
+Both errors look at a short sequence and believe that it says something about the next event. If your trades are roughly independent, the chance that the next one wins is the same after five losses as after five wins: your long-run win rate.
+
+## What it costs to follow the recent past
+
+<Example title="Switching to whatever worked last">
+Two strategies each make +20R in good half-years and −8R in bad ones. When one does well, the other does poorly, and they trade places every six months.
+
+- **Holding either one** for two years: 20 − 8 + 20 − 8 = **+24R**.
+- **Trading both at half size:** 6R every half-year, or **+24R**, with a much smoother path.
+- **Switching at the end of each period** to the one that has just done well: you always arrive for its bad half-year, and get −8 × 4 = **−32R**.
+
+Real strategies do not alternate so neatly. The direction of the effect is real enough: changing after a bad stretch means leaving at the low and joining at the high.
+</Example>
+
+## Keeping the long view
+
+1. **Put the base rate where you can see it.** A note on the screen: "Wins 45%. Six losses in a row are normal. Average +0.17R over 212 trades."
+2. **Size by formula,** with a volatility measure that looks back at least 14 to 20 periods. Look at a longer one too, so that a calm fortnight does not fool you.
+3. **Review in blocks.** Judge the last 20 or 30 trades together, not the last three.
+4. **Compare with history.** When a run of losses worries you, look up the longest run in your test. [Handling losing streaks](/psychology/handling-losing-streaks/) has a table.
+5. **Study other market types.** If you have only traded a rising market, go through charts of 2008, 2015 and 2022 to see how your setup would have looked.
+6. **Read old journal pages.** Your notes from six months ago show how certain you were of things that did not happen.
+
+## When recent data should count
+
+Ignoring everything new would be a mistake too. Conditions do change. A useful rule: recent results count when there are **enough of them** and when there is a **reason**. Fifty trades far below expectation, together with a visible change such as doubled volatility, deserve a review. Four losing trades do not.
+
+## Key points
+
+- Recent events are easy to remember, so they feel more important than they are.
+- Surveys show investors expecting the most after markets have already risen.
+- "It is due" is the same mistake turned around. Independent trades have no memory.
+- Switching to last quarter's winner tends to buy high and sell low in strategies.
+- Keep long-run statistics visible, and judge results in blocks of 20 or more.

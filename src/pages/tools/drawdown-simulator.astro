@@ -1,0 +1,222 @@
+---
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+import { axisDollars, runSimulator } from '../../lib/simulator';
+
+const tool = tools.find((t) => t.href === '/tools/drawdown-simulator/')!;
+
+// First paint uses the default inputs, so the page shows a real result before any script runs.
+const first = runSimulator({ winRate: 0.45, payoff: 1.6, risk: 0.01, trades: 250, ruinAt: 0.5, account: 10_000, seed: 1 });
+const opts = { title: first.title, desc: first.desc, xLabel: 'Trades', yFormat: axisDollars };
+const chart =
+  `<div class="chart-lg">${lineSvg(first.series, { ...opts, id: 'dd' })}</div>` +
+  `<div class="chart-sm">${lineSvg(first.series, { ...opts, id: 'dd-sm', width: 400, height: 300 })}</div>`;
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Enter how often a strategy wins, how much it wins and how much you risk. The simulator plays it through 2,000 accounts and shows the drawdowns and losing streaks that come with it."
+  note="Runs entirely in your browser; nothing you type is sent anywhere. The simulation assumes independent trades and losses of exactly 1R. Real losses can be larger, and real streaks longer. Not trading advice."
+>
+  <div class="calc calc--split">
+    <form class="calc-panel" data-sim-form novalidate>
+      <h2>The strategy</h2>
+      <div class="calc-fields">
+        <div class="field">
+          <label for="dd-win">Win rate (%)</label>
+          <input id="dd-win" class="input" name="winRate" type="number" inputmode="decimal" min="1" max="99" step="any" value="45" />
+          <span class="hint">Use your own record, not a guess.</span>
+        </div>
+        <div class="field">
+          <label for="dd-payoff">Average win (in R)</label>
+          <input id="dd-payoff" class="input" name="payoff" type="number" inputmode="decimal" min="0.1" max="20" step="any" value="1.6" />
+          <span class="hint">Losses count as 1R.</span>
+        </div>
+        <div class="field">
+          <label for="dd-risk">Risk per trade (%)</label>
+          <input id="dd-risk" class="input" name="risk" type="number" inputmode="decimal" min="0.05" max="50" step="any" value="1" />
+          <span class="hint">Share of the current balance.</span>
+        </div>
+        <div class="field">
+          <label for="dd-trades">Number of trades</label>
+          <input id="dd-trades" class="input" name="trades" type="number" inputmode="numeric" min="10" max="1000" step="1" value="250" />
+          <span class="hint">10 to 1,000.</span>
+        </div>
+        <div class="field">
+          <label for="dd-ruin">Ruin level: drawdown of (%)</label>
+          <input id="dd-ruin" class="input" name="ruinAt" type="number" inputmode="decimal" min="5" max="95" step="any" value="50" />
+          <span class="hint">The loss at which you would stop.</span>
+        </div>
+        <div class="field">
+          <label for="dd-account">Starting account ($)</label>
+          <input id="dd-account" class="input" name="account" type="number" inputmode="decimal" min="1" step="any" value="10000" />
+        </div>
+      </div>
+      <p class="calc-error" role="alert" data-error hidden></p>
+      <p class="dd-again">
+        <button type="button" class="btn btn--sm" data-again>Run again with new random trades</button>
+      </p>
+    </form>
+
+    <section class="calc-panel" aria-labelledby="dd-results-title" data-pagefind-ignore>
+      <h2 id="dd-results-title">What to expect</h2>
+      <dl class="calc-results" aria-live="polite">
+        <div class="result result--main">
+          <dt>Typical largest drawdown</dt>
+          <dd data-out="typicalDrawdown">{first.out.typicalDrawdown}</dd>
+          <dd class="sub" data-out="recovery">{first.out.recovery}</dd>
+        </div>
+        <div class="result">
+          <dt>Bad case, 1 account in 20</dt>
+          <dd class="loss-text" data-out="badDrawdown">{first.out.badDrawdown}</dd>
+          <dd class="sub">or more</dd>
+        </div>
+        <div class="result">
+          <dt>Reached a <span data-out="ruinLabel">{first.out.ruinLabel}</span> drawdown</dt>
+          <dd data-out="ruined">{first.out.ruined}</dd>
+          <dd class="sub">of accounts</dd>
+        </div>
+        <div class="result">
+          <dt>Longest losing streak</dt>
+          <dd data-out="streak">{first.out.streak}</dd>
+          <dd class="sub" data-out="badStreak">{first.out.badStreak}</dd>
+        </div>
+        <div class="result">
+          <dt>Expectancy per trade</dt>
+          <dd data-out="expectancy">{first.out.expectancy}</dd>
+          <dd class="sub">before costs</dd>
+        </div>
+        <div class="result">
+          <dt>Median final balance</dt>
+          <dd data-out="median">{first.out.median}</dd>
+          <dd class="sub"><span data-out="losing">{first.out.losing}</span> of accounts lost money</dd>
+        </div>
+      </dl>
+      <figure class="dd-figure">
+        <div data-chart set:html={chart} />
+        <ul class="lc-legend" aria-hidden="true">
+          {
+            first.series.map((s, i) => (
+              <li>
+                <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+                  <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i]}`} />
+                </svg>
+                {s.label}
+              </li>
+            ))
+          }
+        </ul>
+      </figure>
+      <p class="explain" data-out="explain">{first.explain}</p>
+    </section>
+  </div>
+
+  <section slot="after" class="section section--subtle" aria-labelledby="how-title">
+    <div class="container prose">
+      <h2 id="how-title">How to use it</h2>
+      <p>
+        Start with your own numbers from a <a href="/tools/trading-journal-template/">trading journal</a>. Then change one
+        thing at a time. Raise the risk per trade from 1% to 2% and to 5%, and watch the typical drawdown grow. Then put the
+        risk back and lower the win rate by five points, because your true win rate may well be lower than your record so far
+        suggests.
+      </p>
+      <p>
+        For each account, the simulator draws every trade at random: a win of the size you entered or a loss of 1R. The amount
+        risked is a fixed share of the current balance, so it shrinks during a drawdown. "Typical" is the median account.
+        "Bad case" is the level that one account in 20 reached or passed.
+      </p>
+      <p>
+        The result depends on two assumptions that flatter it. Trades are independent, while real losses tend to come in
+        clusters. And no loss is larger than 1R, while <a href="/risk-management/gap-and-overnight-risk/">gaps</a> and <a href="/risk-management/slippage-and-liquidity-risk/">slippage</a> make some of them larger. The lessons on <a href="/risk-management/drawdowns-and-recovery/">drawdowns</a> and <a href="/risk-management/risk-of-ruin/">risk of ruin</a> explain how to read the numbers.
+      </p>
+    </div>
+  </section>
+</ToolLayout>
+
+<style>
+  .dd-figure {
+    margin: var(--s-5) 0 0;
+  }
+  .dd-again {
+    margin-top: var(--s-4);
+  }
+</style>
+
+<script>
+  import { lineSvg } from '../../lib/linechart';
+  import { axisDollars, runSimulator } from '../../lib/simulator';
+
+  const form = document.querySelector<HTMLFormElement>('[data-sim-form]')!;
+  const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const chart = document.querySelector<HTMLElement>('[data-chart]')!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const KEY = 'ofa:tool:drawdown';
+  const names = ['winRate', 'payoff', 'risk', 'trades', 'ruinAt', 'account'];
+  let seed = 1;
+
+  const num = (v: string) => (v.trim() === '' ? NaN : Number(v));
+
+  function update() {
+    const v = Object.fromEntries(names.map((n) => [n, num(el(n).value)])) as Record<string, number>;
+    const within = (n: string, min: number, max: number) => v[n]! >= min && v[n]! <= max;
+    const valid: Record<string, boolean> = {
+      winRate: within('winRate', 1, 99),
+      payoff: within('payoff', 0.1, 20),
+      risk: within('risk', 0.05, 50),
+      trades: within('trades', 10, 1000) && Number.isInteger(v.trades),
+      ruinAt: within('ruinAt', 5, 95),
+      account: v.account! > 0 && v.account! <= 1e9,
+    };
+    for (const [k, ok] of Object.entries(valid)) el(k).setAttribute('aria-invalid', String(!ok));
+    if (Object.values(valid).includes(false)) {
+      error.hidden = false;
+      error.textContent =
+        'Check the highlighted fields: win rate 1 to 99%, average win 0.1 to 20R, risk 0.05 to 50%, trades 10 to 1,000, ruin level 5 to 95%.';
+      return;
+    }
+    error.hidden = true;
+
+    const r = runSimulator({
+      winRate: v.winRate! / 100,
+      payoff: v.payoff!,
+      risk: v.risk! / 100,
+      trades: v.trades!,
+      ruinAt: v.ruinAt! / 100,
+      account: v.account!,
+      seed,
+    });
+    for (const [key, text] of Object.entries({ ...r.out, explain: r.explain })) {
+      const node = document.querySelector<HTMLElement>(`[data-out="${key}"]`);
+      if (node) node.textContent = text;
+    }
+    const opts = { title: r.title, desc: r.desc, xLabel: 'Trades', yFormat: axisDollars };
+    chart.innerHTML =
+      `<div class="chart-lg">${lineSvg(r.series, { ...opts, id: 'dd' })}</div>` +
+      `<div class="chart-sm">${lineSvg(r.series, { ...opts, id: 'dd-sm', width: 400, height: 300 })}</div>`;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved && typeof saved === 'object') for (const n of names) if (typeof saved[n] === 'string') el(n).value = saved[n];
+  } catch {
+    /* ignore unreadable storage */
+  }
+
+  let timer = 0;
+  form.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(update, 150);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, el(n).value]))));
+    } catch {
+      /* storage unavailable */
+    }
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.querySelector('[data-again]')!.addEventListener('click', () => {
+    seed++;
+    update();
+  });
+  update();
+</script>

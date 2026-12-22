@@ -1,0 +1,109 @@
+---
+title: Strategy performance metrics
+description: The numbers used to judge a strategy, from win rate and profit factor to drawdown and the Sharpe ratio, all calculated from one set of 28 trades so that you can see what each one shows and hides.
+section: strategies
+level: intermediate
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Calculate expectancy, payoff ratio and profit factor from a list of trades.
+  - Explain what drawdown and the Sharpe ratio measure.
+  - Combine metrics so that one flattering number cannot mislead you.
+  - Judge whether a result could be luck.
+keyTerms: [expectancy, win-rate, payoff-ratio, profit-factor, drawdown, sharpe-ratio, standard-error]
+related: [risk-management/expectancy, risk-management/win-rate-and-payoff, risk-management/drawdowns-and-recovery, strategies/backtesting-basics]
+tools: [/tools/trading-journal-template/, /tools/drawdown-simulator/]
+sources:
+  - title: The Sharpe Ratio (William F. Sharpe)
+    publisher: Stanford University
+    url: https://web.stanford.edu/~wfsharpe/art/sr/sr.htm
+  - title: "Investment Adviser Marketing: A Small Entity Compliance Guide"
+    publisher: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/investment-adviser-marketing
+---
+
+No single number describes a strategy. A 90% win rate can lose money. A high return can hide a drawdown that would have made anyone quit. This lesson works through the usual measures on one example, so you can see how they fit together.
+
+The example is the 10-day and 50-day moving average rule from [Backtesting basics](/strategies/backtesting-basics/): ten simulated years, 28 completed trades, 0.10% cost for each change of position.
+
+## From the list of trades
+
+| Measure | How it is calculated | Example |
+| --- | --- | --- |
+| Win rate | Winning trades ÷ all trades | 9 ÷ 28 = **32%** |
+| Average win | Mean of the winners | **+14.5%** |
+| Average loss | Mean of the losers | **−3.3%** |
+| Payoff ratio | Average win ÷ average loss | 14.45 ÷ 3.26 = **4.4** |
+| Expectancy | Mean of all trades | **+2.4%** per trade |
+| Profit factor | Sum of wins ÷ sum of losses | **2.1** |
+| Longest losing streak | Most losses in a row | **8** |
+
+Expectancy can also be built from the pieces above it:
+
+**Expectancy = (Win rate × Average win) − (Loss rate × Average loss)**
+
+Here that is (0.321 × 14.45%) − (0.679 × 3.26%) = 4.64% − 2.21% = 2.43%.
+
+Two readings follow at once. This rule loses two times out of three, so anyone who needs to be right often will dislike it. And nine trades carry the whole result, so missing two of the big ones would change everything.
+
+## From the equity curve
+
+The list of trades hides what happened in between. The equity curve shows it.
+
+- **Return per year.** 4.7%, against 3.2% for buying and holding.
+- **Volatility.** The yearly standard deviation of daily returns: 11.6%, against 16.4%.
+- **Maximum drawdown.** The largest fall from a peak to a later low: 37%, against 46%. See [Drawdowns and recovery](/risk-management/drawdowns-and-recovery/).
+- **Time under water.** How long it took to make a new high. Long recoveries end more strategies than deep drops do.
+
+## The Sharpe ratio
+
+The **Sharpe ratio** divides the average return above a risk-free rate by the volatility of that return. It answers one question: how much return did each unit of variation bring?
+
+**Sharpe ratio = (Average yearly return − Risk-free rate) ÷ Yearly standard deviation**
+
+| Measure | Buy and hold | Rule after costs |
+| --- | --- | --- |
+| Sharpe ratio, risk-free rate of zero | 0.27 | 0.45 |
+
+William Sharpe introduced the measure in 1966 and later wrote about how to use it properly. Points to keep in mind:
+
+- **The risk-free rate matters.** These examples use zero. If cash pays 4%, a strategy that returns 4.7% has added very little.
+- **It treats up and down moves alike.** A strategy with rare huge gains is penalized for them.
+- **It can be gamed.** Selling far out-of-the-money options produces small steady gains and a high Sharpe ratio, until the one bad month. See [Tail risk](/risk-management/tail-risk/).
+- **It needs a period.** A Sharpe ratio of 2 over three months means little.
+
+## Could it be luck?
+
+The average trade made 2.43%. The trades varied so much that the standard error of that average is 2.87%. The average is less than one standard error above zero, so these 28 trades cannot show that the rule works.
+
+<Example title="A quick test for your own record">
+1. Work out the average result per trade in R, and the standard deviation.
+2. Divide the standard deviation by the square root of the number of trades. That is the standard error.
+3. Divide the average by the standard error.
+
+Say your last 64 trades averaged +0.20R with a standard deviation of 1.2R. The standard error is 1.2 ÷ 8 = 0.15R, and 0.20 ÷ 0.15 = **1.3**. A common rule of thumb asks for at least 2, and more if you tried several versions before this one.
+</Example>
+
+## Numbers that mislead when they stand alone
+
+| Claim | What to ask |
+| --- | --- |
+| "80% win rate" | How large is the average loss? At 0.25R per win, an 80% win rate only breaks even |
+| "Up 40% this year" | At what drawdown, with what leverage, and what did the index do? |
+| "Profit factor of 5" | Over how many trades? |
+| "Sharpe ratio of 3" | Over what period, after which costs? |
+| "Average trade +0.4R" | Does that include every trade that was signalled? |
+
+## A useful minimum
+
+For any strategy you consider, write down seven figures on one line: **number of trades, win rate, payoff ratio, expectancy in R after costs, maximum drawdown, longest losing streak and the dates tested.** If someone selling a strategy cannot supply all seven, you have learned something about the seller.
+
+The SEC's marketing rule for investment advisers points in the same direction. It requires net performance to be shown wherever gross performance is, and it restricts hypothetical results.
+
+## Key points
+
+- Win rate means nothing without the payoff ratio. Expectancy combines the two.
+- Drawdown and losing streaks tell you whether you could have kept going.
+- The Sharpe ratio compares return with variation and says nothing about rare disasters.
+- Divide the average trade by its standard error before you believe it.
+- Ask for the number of trades, the costs, the drawdown and the dates every time.

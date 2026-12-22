@@ -59,4 +59,28 @@ export const tools: Tool[] = [
     tone: 'futures',
     markets: ['Futures'],
   },
+  {
+    title: 'Drawdown simulator',
+    href: '/tools/drawdown-simulator/',
+    summary: 'Run 2,000 simulated accounts to see the drawdowns, losing streaks and risk of ruin behind any win rate and risk per trade.',
+    icon: 'chart',
+    tone: 'brand',
+    markets: ['All markets'],
+  },
+  {
+    title: 'Trading journal template',
+    href: '/tools/trading-journal-template/',
+    summary: 'A free journal to print or open in a spreadsheet. The spreadsheet works out each result in R and your expectancy.',
+    icon: 'book',
+    tone: 'brand',
+    markets: ['All markets'],
+  },
+  {
+    title: 'Pre-trade checklist',
+    href: '/tools/pre-trade-checklist/',
+    summary: 'Twelve yes-or-no questions to answer before every order, with room for your own rules. Use it on screen or print it.',
+    icon: 'checkCircle',
+    tone: 'brand',
+    markets: ['All markets'],
+  },
 ];

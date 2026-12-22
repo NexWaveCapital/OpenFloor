@@ -1,0 +1,242 @@
+---
+import { site } from '../../config/site';
+import { preTradeChecklist } from '../../data/checklist';
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+
+const tool = tools.find((t) => t.href === '/tools/pre-trade-checklist/')!;
+const total = preTradeChecklist.reduce((n, g) => n + g.items.length, 0);
+let n = 0;
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Go through the list before every order. If one box stays empty, there is no trade. It takes about a minute."
+  note="Ticks are not saved. Your own rules are kept only in this browser. A complete checklist does not make a trade profitable or suitable for you, and nothing here is trading advice."
+>
+  <form class="ck" data-checklist>
+    <div class="ck-head">
+      <h2>Before I place this order</h2>
+      <p class="ck-lines">Date ______________ &nbsp; Market ______________ &nbsp; Setup ____________________</p>
+    </div>
+    <div class="ck-groups">
+      {
+        preTradeChecklist.map((g) => (
+          <fieldset class="ck-group">
+            <legend>{g.title}</legend>
+            {g.items.map((item) => {
+              n += 1;
+              return (
+                <div class="ck-item">
+                  <input type="checkbox" id={`ck-${n}`} name="item" />
+                  <div>
+                    <label for={`ck-${n}`}>{item.text}</label>
+                    {item.href && (
+                      <a class="ck-link no-print" href={item.href}>
+                        {item.lesson}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </fieldset>
+        ))
+      }
+      <fieldset class="ck-group" data-own hidden>
+        <legend>My own rules</legend>
+        <div data-own-items></div>
+      </fieldset>
+    </div>
+    <p class="ck-status no-print" role="status" data-status>0 of {total} checked.</p>
+    <div class="ck-actions no-print">
+      <button type="reset" class="btn">Clear for the next trade</button>
+      <button type="button" class="btn" data-print>Print the checklist</button>
+    </div>
+    <p class="ck-foot">{site.name} · free to copy and share under CC BY-NC-SA 4.0</p>
+  </form>
+
+  <section class="calc-panel own no-print" aria-labelledby="own-title">
+    <h2 id="own-title">Add your own rules</h2>
+    <div class="field">
+      <label for="own-rules">One rule per line, up to eight</label>
+      <textarea id="own-rules" class="input" rows="4" maxlength="800" placeholder="Example: No new trades after 3:00 p.m." data-own-text></textarea>
+      <span class="hint">Your journal shows which mistakes you repeat. Turn each one into a line here.</span>
+    </div>
+  </section>
+
+  <section slot="after" class="section section--subtle no-print" aria-labelledby="how-title">
+    <div class="container prose">
+      <h2 id="how-title">Why a checklist?</h2>
+      <p>
+        Most bad trades break a rule that the trader already knew. A checklist puts the rules between the impulse and the
+        order. It also slows you down for a minute, and few good trades disappear in a minute.
+      </p>
+      <p>
+        If you trade so quickly that you cannot finish the list, prepare most of it before the session with a <a href="/psychology/pre-market-routines/">pre-market routine</a> and keep a short version of three or four lines
+        for the moment of entry.
+      </p>
+      <p>
+        Record trades that you skipped because of the list. After a month, compare their results with the trades you took. See <a href="/psychology/trading-discipline/">Trading discipline</a> for how to measure whether you follow your own rules.
+      </p>
+    </div>
+  </section>
+</ToolLayout>
+
+<style is:global>
+  .ck {
+    padding: var(--s-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .ck-head h2 {
+    font-size: var(--text-lg);
+  }
+  .ck-lines {
+    display: none;
+  }
+  .ck-groups {
+    display: grid;
+    gap: var(--s-6) var(--s-8);
+    margin-top: var(--s-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    align-items: start;
+  }
+  .ck-group {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .ck-group legend {
+    padding: 0;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .ck-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-3);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--border);
+  }
+  .ck-item input {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--brand);
+  }
+  .ck-item label {
+    display: block;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .ck-link {
+    font-size: var(--text-sm);
+  }
+  .ck-status {
+    margin-top: var(--s-5);
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    font-weight: 600;
+  }
+  .ck-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-4);
+  }
+  .ck-foot {
+    margin-top: var(--s-4);
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  .own {
+    margin-top: var(--s-6);
+  }
+  .own textarea {
+    width: 100%;
+    resize: vertical;
+  }
+  @media print {
+    .ck {
+      border: 0;
+      padding: 0;
+    }
+    .ck-lines {
+      display: block;
+      margin-top: 8pt;
+    }
+    .ck-groups {
+      display: block;
+    }
+    .ck-group {
+      margin-bottom: 12pt;
+      break-inside: avoid;
+    }
+    .ck-item {
+      padding-block: 5pt;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-checklist]')!;
+  const status = form.querySelector<HTMLElement>('[data-status]')!;
+  const own = form.querySelector<HTMLElement>('[data-own]')!;
+  const ownItems = form.querySelector<HTMLElement>('[data-own-items]')!;
+  const text = document.querySelector<HTMLTextAreaElement>('[data-own-text]')!;
+  const KEY = 'ofa:tool:checklist';
+
+  function count() {
+    const boxes = [...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    const done = boxes.filter((b) => b.checked).length;
+    status.textContent =
+      done === boxes.length ? `All ${done} checked. The trade fits your plan.` : `${done} of ${boxes.length} checked. An empty box means no trade.`;
+  }
+
+  function showOwn() {
+    const rules = text.value
+      .split('\n')
+      .map((r) => r.trim())
+      .filter(Boolean)
+      .slice(0, 8);
+    own.hidden = rules.length === 0;
+    ownItems.replaceChildren(
+      ...rules.map((rule, i) => {
+        const row = document.createElement('div');
+        row.className = 'ck-item';
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.id = `ck-own-${i}`;
+        const label = document.createElement('label');
+        label.htmlFor = box.id;
+        label.textContent = rule;
+        row.append(box, label);
+        return row;
+      }),
+    );
+    count();
+  }
+
+  try {
+    text.value = localStorage.getItem(KEY) ?? '';
+  } catch {
+    /* storage unavailable */
+  }
+  text.addEventListener('input', () => {
+    showOwn();
+    try {
+      localStorage.setItem(KEY, text.value);
+    } catch {
+      /* storage unavailable */
+    }
+  });
+  form.addEventListener('change', count);
+  form.addEventListener('reset', () => setTimeout(count));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.querySelector('[data-print]')!.addEventListener('click', () => window.print());
+  showOwn();
+</script>

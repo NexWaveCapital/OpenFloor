@@ -1,0 +1,190 @@
+---
+import { site } from '../../config/site';
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { JOURNAL_ROWS, journalColumns } from '../../lib/journal-template';
+
+const tool = tools.find((t) => t.href === '/tools/trading-journal-template/')!;
+const columns = journalColumns.flatMap((c) => (c.print ? [c.print] : []));
+const rows = Array.from({ length: 12 }, (_, i) => i + 1);
+const questions = [
+  'Trades this week, total R, and how many followed the plan',
+  'Which rule broke, and in what situation?',
+  'Best and worst trade: were they by the plan?',
+  'One thing I will do differently next week, as “If … then I …”',
+];
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Record every trade the same way, on paper or in a spreadsheet. The columns match the lesson on keeping a trading journal."
+  note="Your journal stays with you: the spreadsheet is an ordinary file on your device, and nothing is sent to this site. Educational use only, not trading advice."
+>
+  <div class="tj-actions no-print">
+    <a class="btn btn--primary" href="/downloads/openfloor-trading-journal.csv" download>Download the spreadsheet (CSV)</a>
+    <button type="button" class="btn" data-print>Print the sheet below</button>
+  </div>
+
+  <section class="sheet" aria-labelledby="sheet-title">
+    <header class="sheet-head">
+      <h2 id="sheet-title">Trading journal</h2>
+      <p>Week of ______________ &nbsp; Risk per trade ____________ &nbsp; Daily limit ____________</p>
+    </header>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Journal sheet">
+      <table class="table sheet-table">
+        <caption class="visually-hidden">Blank journal with one row for each trade</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            {columns.map((c) => <th scope="col">{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((n) => (
+              <tr>
+                <th scope="row">{n}</th>
+                {columns.map(() => (
+                  <td />
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <h3>Weekly review</h3>
+    <ol class="review">
+      {questions.map((q) => <li>{q}<span class="line" aria-hidden="true" /></li>)}
+    </ol>
+    <p class="sheet-foot">{site.name} · free to copy and share under CC BY-NC-SA 4.0 · Result in R = result after costs ÷ planned risk</p>
+  </section>
+
+  <section slot="after" class="section section--subtle no-print" aria-labelledby="how-title">
+    <div class="container prose">
+      <h2 id="how-title">Using the spreadsheet</h2>
+      <p>
+        The file is a CSV with {JOURNAL_ROWS} ready-made rows. It opens in Excel, Google Sheets, LibreOffice and Numbers. You fill in the plan, the
+        actual prices and the costs. Formulas work out the planned risk, the result in dollars and the result in <a href="/glossary/#r-multiple">R</a>.
+      </p>
+      <ul>
+        <li>A summary at the top shows your number of trades, win rate, total R and expectancy.</li>
+        <li>It also compares trades that followed the plan with trades that did not. That is often the most useful pair of numbers in the file.</li>
+        <li>For futures, enter the contract’s <a href="/futures/point-value/">point value</a>. For stocks, leave it at 1.</li>
+        <li>After opening the file, save it in your program’s own format, such as .xlsx, to keep column widths and any formatting you add.</li>
+        <li>If you see text in place of results, your program probably expects a different separator for your region. Importing the file into Google Sheets usually solves it.</li>
+      </ul>
+      <p>
+        The lesson <a href="/psychology/keeping-a-trading-journal/">Keeping a trading journal</a> explains each column and how
+        to review the results. <a href="/risk-management/expectancy/">Expectancy</a> shows what the summary means.
+      </p>
+    </div>
+  </section>
+</ToolLayout>
+
+<style>
+  .tj-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-bottom: var(--s-6);
+  }
+  .sheet {
+    padding: var(--s-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .sheet-head {
+    margin-bottom: var(--s-4);
+  }
+  .sheet-head h2,
+  .sheet h3 {
+    font-size: var(--text-lg);
+  }
+  .sheet-head p {
+    margin-top: var(--s-2);
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+  }
+  .sheet-table th,
+  .sheet-table td {
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.5rem;
+  }
+  .sheet-table td {
+    height: 2.2rem;
+    min-width: 3.4rem;
+  }
+  .sheet h3 {
+    margin-top: var(--s-6);
+  }
+  .review {
+    margin-top: var(--s-3);
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .line {
+    display: block;
+    height: 1.9rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .sheet-foot {
+    margin-top: var(--s-5);
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+  @media print {
+    .sheet {
+      border: 0;
+      padding: 0;
+    }
+    .sheet .table-wrap {
+      overflow: visible;
+      border-radius: 0;
+    }
+    .sheet-table {
+      font-size: 9pt;
+    }
+    .sheet-table thead th {
+      white-space: normal;
+    }
+    .sheet-table th,
+    .sheet-table td {
+      border-color: #888;
+      padding: 3pt 4pt;
+    }
+    .sheet-table td {
+      min-width: 0;
+      height: 20pt;
+    }
+    .sheet h3 {
+      margin-top: 10pt;
+    }
+    .review {
+      grid-template-columns: 1fr 1fr;
+      gap: 4pt 24pt;
+      font-size: 10pt;
+    }
+    .sheet-foot {
+      margin-top: 8pt;
+    }
+    .line {
+      height: 20pt;
+    }
+  }
+</style>
+
+<style is:global>
+  @media print {
+    @page {
+      size: landscape;
+      margin: 12mm;
+    }
+  }
+</style>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>

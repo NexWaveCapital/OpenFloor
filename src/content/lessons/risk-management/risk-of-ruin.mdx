@@ -1,0 +1,116 @@
+---
+title: Risk of ruin
+description: The chance that a string of losses takes an account past the point of no return, even with a winning strategy. Learn what drives it, compare risk levels in simulation and see where the Kelly criterion fits.
+section: risk-management
+level: advanced
+minutes: 11
+published: 2026-12-22
+objectives:
+  - Define ruin for your own account.
+  - Explain how edge, payoff and risk per trade drive the risk of ruin.
+  - Read simulation results for several risk levels.
+  - Describe what the Kelly criterion says and why traders use only a fraction of it.
+keyTerms: [risk-of-ruin, risk-per-trade, expectancy, drawdown, kelly-criterion, edge]
+related: [risk-management/drawdowns-and-recovery, risk-management/expectancy, risk-management/tail-risk, risk-management/position-sizing]
+tools: [/tools/drawdown-simulator/]
+sources:
+  - title: "The Gambler's Ruin (Mathematics for Computer Science, Lehman, Leighton and Meyer)"
+    publisher: Engineering LibreTexts
+    url: https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Mathematics_for_Computer_Science_(Lehman_Leighton_and_Meyer)/04%3A_Probability/20%3A_Random_Walks/20.01%3A_Gamblers_Ruin
+  - title: "A New Interpretation of Information Rate (Kelly, 1956)"
+    publisher: Bell System Technical Journal, copy at Scuola Normale Superiore
+    url: https://homepage.sns.it/marmi/esameIUE/kelly.pdf
+  - title: The 2% Rule
+    publisher: CME Group
+    url: https://www.cmegroup.com/education/courses/trade-and-risk-management/the-2-percent-rule.html
+---
+
+A strategy can have a real advantage and still destroy the account that trades it. If you risk too much, an ordinary run of losses is enough. **Risk of ruin** is the probability of that happening.
+
+## Define ruin first
+
+Losing everything is the textbook definition. For a trader, ruin comes much earlier. It is the point at which you stop: because the account is too small to trade, because a drawdown limit is reached or because you cannot stand it any more.
+
+A loss of **50%** is a common working definition. Recovering from it takes a 100% gain. Choose your own figure and write it down. For many people it is closer to 25%.
+
+## The classic formula
+
+The oldest version of the problem is called the gambler's ruin. A player makes even-money bets of one fixed unit and wins with probability *p*. If *p* is above one half, the chance of ever losing all *n* units is:
+
+**Risk of ruin = ((1 − p) ÷ p)ⁿ**
+
+If *p* is one half or less, ruin is certain, given enough bets.
+
+| Win rate on even-money bets | 10 units (10% risk) | 20 units (5% risk) | 50 units (2% risk) |
+| --- | --- | --- | --- |
+| 50% | 100% | 100% | 100% |
+| 52% | 45% | 20% | 1.8% |
+| 55% | 13% | 1.8% | Under 0.01% |
+| 60% | 1.7% | 0.03% | Under 0.01% |
+
+The table contains most of what matters about this subject:
+
+- **Without an edge, size does not save you.** It only sets how long it takes.
+- **With a small edge, size decides everything.** At a 52% win rate, going from 2% risk to 10% raises the danger from about 1 in 55 to nearly 1 in 2.
+- **A better edge helps, and smaller bets help more.** Halving the bet squares the probability.
+
+The formula is a simplification. Real trades are not all even money, and most people risk a percentage of the current balance, so the bet shrinks as the account falls. For that, simulation is more useful.
+
+## What simulation shows
+
+The next table follows a strategy that wins 45% of the time at 1.6R (+0.17R per trade) through 250 trades, in 5,000 simulated accounts per row. The risk is a percentage of the current balance.
+
+| Risk per trade | Median final balance (start = 1.00) | Accounts that lost money | Accounts that fell 50% at some point |
+| --- | --- | --- | --- |
+| 0.5% | 1.24 | 2.2% | None |
+| 1% | 1.52 | 2.2% | None |
+| 2% | 2.21 | 3.0% | 0.5% |
+| 5% | 5.31 | 5.2% | 45% |
+| 10% | 10.35 | 13% | 99% |
+
+Look at the last two columns together. At 10% risk, the typical account ended more than ten times larger, and 99% of the accounts had lost half of their peak value somewhere along the way. Hardly any human being would have kept trading. On paper that is the best row in the table, and in practice nobody completes it.
+
+Now lower the win rate by five points, to 40%. The strategy still has a small advantage, +0.04R.
+
+| Risk per trade | Accounts that lost money | Accounts that fell 50% at some point |
+| --- | --- | --- |
+| 1% | 33% | Fewer than 1 in 1,000 |
+| 2% | 38% | 9% |
+| 5% | 48% | 84% |
+
+This is the more important table, because **you do not know your true win rate**. You have an estimate from a limited number of trades, and markets change. Risk that is comfortable for the strategy you believe you have may be ruinous for the one you actually have.
+
+You can try your own figures in the [drawdown simulator](/tools/drawdown-simulator/).
+
+## The Kelly criterion
+
+In 1956 John Kelly, a researcher at Bell Labs, worked out which fraction of capital makes money grow fastest in the long run when the odds are known exactly. For a bet that wins *b* times the stake with probability *p*:
+
+**Kelly fraction = p − (1 − p) ÷ b**
+
+For the strategy above: 0.45 − 0.55 ÷ 1.6 = 0.106, or **10.6% per trade**. That is close to the last row of the first table, where 99% of accounts fell by half.
+
+So Kelly is best understood as an upper limit that you should stay far below:
+
+- **Beyond the full Kelly fraction, growth falls** while risk keeps rising. There is no reason to go there.
+- **It assumes you know p and b.** If your estimates are too high, your "Kelly" bet is above the real one.
+- **It ignores comfort.** The fastest growth comes with drawdowns that few people can live with.
+
+Traders who use it usually take a quarter of Kelly or less. For this example that is 2.6%, still more than many professionals risk.
+
+## How to keep it low
+
+1. **Risk a small, fixed percentage,** 0.25% to 1% for most active traders. CME Group's education material describes 2% as a common upper limit.
+2. **Trade only with evidence of an edge.** With none, the risk of ruin is 100% over time.
+3. **Reduce risk in drawdowns,** by plan. See [Drawdowns and recovery](/risk-management/drawdowns-and-recovery/).
+4. **Count related trades as one.** Five correlated trades at 1% behave more like one trade at 4%.
+5. **Plan for losses beyond 1R.** Gaps and slippage are missing from every table above, so the real risk is higher.
+6. **Never risk money you need.** Ruin in a trading account should not mean ruin outside it.
+
+## Key points
+
+- Ruin is the point where you stop, often a loss of 25% to 50%, long before zero.
+- Without an edge, ruin is certain in the long run. With an edge, risk per trade decides.
+- In simulation, 5% risk per trade cut 45% of accounts in half at some point, although the strategy was profitable.
+- If your true win rate is a little lower than you think, the danger at larger sizes rises sharply.
+- The Kelly fraction is an upper bound for people who know their odds exactly. Traders do not.
