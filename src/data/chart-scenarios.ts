@@ -447,6 +447,70 @@ export const SCENARIOS: Record<string, Scenario> = {
       labels: clockLabels(9 * 60 + 30, 5, 12),
     },
   },
+
+  /** Four months of chop, a long advance with pullbacks, then a turn down: for trend-following rules. */
+  'trend-cycle': {
+    spec: {
+      seed: 127,
+      bars: 280,
+      path: [
+        [0, 50], [10, 52], [20, 49.4], [31, 53.4], [36, 52.2], [44, 48.6], [58, 54], [64, 52.4], [74, 49.6], [90, 54.6], [96, 53.2], [118, 60.5],
+        [128, 58.8], [152, 67], [164, 64.8], [190, 74], [202, 72.2], [226, 80.5], [236, 78.8], [246, 81.2], [262, 73.5], [279, 68],
+      ],
+      noise: 0.7,
+      wick: 0.6,
+      volume: 1_800_000,
+      labels: day(25),
+    },
+  },
+  /** Seven swings between two levels, then a break down that does not come back: for mean reversion. */
+  'range-then-breakdown': {
+    spec: {
+      seed: 131,
+      bars: 150,
+      path: [
+        [0, 85], [8, 89], [20, 81.2], [32, 88.6], [44, 81.4], [56, 88.8], [68, 81], [80, 88.2], [92, 81.6], [103, 87.6], [114, 81.4], [120, 79.4],
+        [128, 76.5], [138, 72.8], [149, 70.5],
+      ],
+      noise: 0.8,
+      wick: 0.7,
+      volume: 1_600_000,
+      volumeBoosts: [[115, 124, 1.8]],
+      labels: day(15),
+    },
+  },
+  /** Hourly bars in a flat, well-tested range that finally breaks upward: for range trading. */
+  'range-hourly': {
+    spec: {
+      seed: 137,
+      bars: 110,
+      path: [
+        [0, 121], [8, 124.4], [18, 120.3], [30, 124.6], [42, 120.2], [52, 122.4], [58, 120.4], [70, 124.5], [82, 120.4], [91, 124.2], [94, 123.7], [98, 125.8],
+        [102, 127], [105, 126.2], [109, 128],
+      ],
+      noise: 0.35,
+      wick: 0.35,
+      volume: 140_000,
+      volumeBoosts: [[96, 101, 2]],
+      labels: (i) => (i % 14 === 0 ? `Day ${i / 7 + 1}` : undefined),
+    },
+  },
+  /** A quiet regular session that swings around its average price all day: for VWAP reversion. */
+  'balanced-5m': {
+    spec: {
+      seed: 139,
+      bars: 78,
+      path: [
+        [0, 5200], [4, 5206], [10, 5197], [17, 5205], [25, 5195.5], [33, 5203], [40, 5208], [48, 5201], [55, 5194.5], [63, 5201.5], [70, 5206], [77, 5201],
+      ],
+      noise: 1.3,
+      wick: 1.1,
+      tick: 0.25,
+      volume: 11_000,
+      volumeBoosts: [[0, 5, 2.2], [6, 12, 1.3], [30, 54, 0.7], [70, 77, 1.5]],
+      labels: clockLabels(9 * 60 + 30, 5, 12),
+    },
+  },
 };
 
 const cache = new Map<string, Bar[]>();
