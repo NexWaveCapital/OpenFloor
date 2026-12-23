@@ -67,13 +67,15 @@ A trademark search on the name before wider promotion is still advised (Phase 8)
 ### 2. Files created or modified
 
 - `src/data/media/**`, `src/components/media/**`, `src/scripts/media-player.ts`, `src/pages/media/[item].astro`,
-  `scripts/explainers/**`, `public/explainers/**`, `tests/media.test.ts`, `tests/explainers.test.ts` (new).
+  `scripts/explainers/**`, `public/explainers/**`, `functions/explainers/[file].js` (lets iPhones play our videos),
+  `tests/media.test.ts`, `tests/explainers.test.ts`, `tests/video-ranges.test.ts` (new).
+- Eight lessons: five source links that had stopped working now point to working pages.
 - `src/pages/`: Videos & Podcasts, home, lesson page, privacy, licensing, about. `public/_headers` (only three
   outside player addresses are allowed). `scripts/check-sources.mjs` (now checks the library too).
 
 ### 3. What is functional
 
-- `npm run qa` passes: 0 type errors, 1,427 tests, 352 pages, all internal links resolve.
+- `npm run qa` passes: 0 type errors, 1,435 tests, 352 pages, all internal links resolve.
 - All 33 YouTube videos reported "OK" and "playable in embed" on 2026-12-23. One more was private and was left
   out. The five podcast episodes that play here are published and free. The other 21 items open on the
   publisher's page.

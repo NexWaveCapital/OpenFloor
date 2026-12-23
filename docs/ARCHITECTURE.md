@@ -119,6 +119,7 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
 .
 ├── astro.config.mjs        Site URL, integrations, DEPLOY_ENV schema
 ├── public/                 Copied as-is: icons, link preview picture, _headers (security and cache headers)
+├── functions/explainers/   The one Cloudflare Pages function: sends parts of our videos, which iPhones need
 ├── scripts/check-links.mjs Fails the build check if any internal link, #anchor or link preview is broken
 ├── scripts/share-image/    Source of the link preview picture and phone icon, and the script that draws them
 ├── scripts/explainers/     Draws our own explainer videos in public/explainers/ (scripts, scenes, renderer)
@@ -266,6 +267,9 @@ run `node scripts/explainers/render.mjs --stills <folder>` to look at one pictur
 `node scripts/explainers/render.mjs <id>` to draw the video. `tests/explainers.test.ts` recalculates the figures
 and fails if a video is not as long as its script. The videos are silent on purpose: every line is on the screen,
 so they work with the sound off, for people who cannot hear, and without a paid voice service.
+
+Cloudflare Pages does not answer requests for part of a static file, and iPhones do not play a video without
+them. `functions/explainers/[file].js` adds that for `/explainers/*`. It is the only code that runs on a server.
 
 ### How players load
 
