@@ -1,6 +1,14 @@
 # Project status
 
-Last updated: 2026-12-23 · Phases 1 to 6 lessons released to Production: all 259 syllabus topics have a lesson · Phase 7, the video and podcast library, is complete on Development and waits for approval for Production · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-23 · Phases 1 to 7 released to Production: all 259 syllabus topics have a lesson, and the video and podcast library is live · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 6 (2026-12-23)
+
+Phase 7, approved by the product owner on 2026-12-23, moved from `develop` (3cd9537) to `main` by pull
+request 6 (f22acf2): the video and podcast library with 65 items, six explainer videos of our own, "Watch or
+listen" boxes in 138 lessons, and working sources in place of five dead links. After the deployment every page of
+`https://openfloor.nexwavecapital.net` loaded. On the live site an explainer played, one YouTube, one Libsyn and
+one Simplecast player opened, and the filters and search worked.
 
 ## Production release 5 (2026-12-22)
 
@@ -45,7 +53,7 @@ request.
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
 
-## Milestone report: Phase 7, video and podcast library (complete on Development 2026-12-23)
+## Milestone report: Phase 7, video and podcast library (complete, in Production since 2026-12-23)
 
 ### 1. What was completed
 
@@ -86,17 +94,16 @@ A trademark search on the name before wider promotion is still advised (Phase 8)
 
 ### 4. What remains
 
-- Production release of this phase, after approval.
 - Phase 6: downloadable practice data for the backtesting lessons.
 - Phases 8 and 9: public launch checks, translations.
 
 ### 5. Issues requiring your decision
 
-- Release Phase 7 to Production?
+- None. The release to Production was approved on 2026-12-23.
 
 ### 6. Next task
 
-After the release: the practice data left from Phase 6, then the Phase 8 launch checks.
+The practice data left from Phase 6, then the Phase 8 launch checks.
 
 ## Milestone report: Phase 6b, advanced stocks and options (complete 2026-12-22)
 

@@ -68,7 +68,7 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done (2026-12-22): Stocks Advanced (13) and Options Advanced (12). All 259 syllabus topics have a lesson.
 - Still open: downloadable, synthetic practice data for the backtesting lessons.
 
-## Phase 7: Videos and podcasts library (done on Development, 2026-12-23)
+## Phase 7: Videos and podcasts library (done, in Production since 2026-12-23)
 
 - Done: 59 free items from eight official publishers (central banks, universities, FINRA, CME Group and the
   Options Industry Council), each checked against its transcript or lesson where one exists.
