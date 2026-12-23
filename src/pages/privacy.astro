@@ -3,7 +3,7 @@ import { site } from '../config/site';
 import DocLayout from '../layouts/DocLayout.astro';
 ---
 
-<DocLayout title="Privacy" description={`What ${site.name} stores and what it does not.`} updated="December 22, 2026">
+<DocLayout title="Privacy" description={`What ${site.name} stores and what it does not.`} updated="December 23, 2026">
   <p>
     {site.name} is designed to collect as little as possible. There are no accounts, no sign-up forms, no advertising and
     no analytics or tracking scripts.
@@ -20,7 +20,7 @@ import DocLayout from '../layouts/DocLayout.astro';
   <p>
     You can remove all of them at any time by clearing this site’s data in your browser. “Reset progress” in the Learning
     Center removes lesson progress and quiz scores. “Save to a file” there puts a copy of your progress in a file on your own
-    device, and “Load a file” reads it back; the file is never sent to us. The site sets no cookies.
+    device, and “Load a file” reads it back; the file is never sent to us. The site itself sets no cookies.
   </p>
   <h2>Calculators and search</h2>
   <p>
@@ -33,10 +33,22 @@ import DocLayout from '../layouts/DocLayout.astro';
     and browser type in order to send you the page. Our hosting provider may keep this in short-term logs for security and
     reliability. We do not combine it with any other data or use it to identify you.
   </p>
+  <h2 id="players">Videos and audio</h2>
+  <p>
+    The <a href="/media/">Videos & Podcasts</a> library plays items through the publisher’s own player. Until you press play,
+    the page holds only a link and nothing is requested from YouTube, Libsyn or Simplecast.
+  </p>
+  <p>
+    When you press play, your browser connects to that company. It receives your IP address and browser details, learns that you
+    came from this site, and may set cookies or store data under its own privacy policy. For YouTube we use the
+    privacy-enhanced player at youtube-nocookie.com. YouTube says that what you watch there does not affect what it shows you
+    elsewhere on YouTube. If you would rather avoid this, do not press play; the matching lesson covers the same ground.
+  </p>
   <h2>Fonts and third parties</h2>
   <p>
-    Fonts and all other files are served from this site. Pages do not load scripts, fonts or images from advertising or
-    analytics companies. External links, such as to regulators, take you to sites with their own privacy policies.
+    Fonts and all other files are served from this site. Apart from a player you start yourself, pages do not load anything
+    from other companies, and never from advertising or analytics companies. External links, such as to regulators, take you
+    to sites with their own privacy policies.
   </p>
   <h2>Changes</h2>
   <p>If this ever changes, for example if privacy-respecting statistics are added, this page will be updated first.</p>

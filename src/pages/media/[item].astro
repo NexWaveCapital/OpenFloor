@@ -1,0 +1,288 @@
+---
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaPlayer from '../../components/media/MediaPlayer.astro';
+import Callout from '../../components/ui/Callout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import LevelBadge from '../../components/ui/LevelBadge.astro';
+import {
+  checkText,
+  formatMinutes,
+  kindLabel,
+  media,
+  mediaChecked,
+  mediaInOrder,
+  mediaSection,
+  publishers,
+  toSeconds,
+  type MediaItem,
+} from '../../data/media';
+import { sections } from '../../data/sections';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getTopic } from '../../lib/content';
+
+export function getStaticPaths() {
+  return media.map((item) => ({ params: { item: item.id }, props: { item } }));
+}
+
+interface Props {
+  item: MediaItem;
+}
+const { item } = Astro.props;
+const section = sections[mediaSection(item)];
+const publisher = publishers[item.publisher];
+const lessons = await Promise.all(item.lessons.map(getTopic));
+for (const l of lessons) if (!l.href) throw new Error(`Media ${item.id}: lesson "${l.section}/${l.slug}" is not published.`);
+const verb = item.kind === 'video' ? 'watch' : 'listen';
+const chapters = item.chapters ?? [];
+const playsHere = item.player.type !== 'page';
+/** Only YouTube takes a start time; elsewhere the times are a guide. */
+const canJump = item.player.type === 'youtube';
+const related = mediaInOrder.filter((m) => m !== item && mediaSection(m) === mediaSection(item));
+const at = related.findIndex((m) => mediaInOrder.indexOf(m) > mediaInOrder.indexOf(item));
+// The three that follow in library order, wrapping round to the start of the subject.
+const more = at < 0 ? related.slice(0, 3) : [...related.slice(at), ...related.slice(0, at)].slice(0, 3);
+const description = item.summary.length <= 200 ? item.summary : `${item.summary.slice(0, item.summary.lastIndexOf(' ', 197))}…`;
+---
+
+<BaseLayout
+  title={`${item.title} (${kindLabel[item.kind].toLowerCase()})`}
+  description={description}
+  current="media"
+  searchSection={sections.media.title}
+  crumbs={[
+    { label: sections.media.title, href: sections.media.href },
+    { label: section.title, href: `${sections.media.href}#${section.id}` },
+    { label: item.title },
+  ]}
+>
+  <article class={`container item tone-${section.tone}`}>
+    <header class="head">
+      <div class="cluster meta">
+        <span class="kind"><Icon name={item.kind === 'video' ? 'play' : 'headphones'} size={16} /> {kindLabel[item.kind]}</span>
+        <LevelBadge level={item.level} />
+        {item.minutes && <span class="small muted inline"><Icon name="clock" size={15} /> {formatMinutes(item.minutes)}</span>}
+        {item.year && <span class="small muted">{item.year}</span>}
+      </div>
+      <h1 class="display h1">{item.title}</h1>
+      <p class="muted">
+        {item.presenter && <>{item.presenter} · </>}<a href={publisher.href} rel="noopener">{publisher.name}</a>{item.series && <> · {item.series}</>}
+      </p>
+    </header>
+
+    <div class="layout">
+      <div class="main">
+        <div data-pagefind-ignore><MediaPlayer item={item} /></div>
+
+        <div class="prose notes">
+          <h2>What it covers</h2>
+          <p>{item.summary}</p>
+          <h2>What to {verb} for</h2>
+          <ul>
+            {item.points.map((p) => <li>{p}</li>)}
+          </ul>
+          {
+            item.note && (
+              <Callout type="warn" title={`Before you ${verb}`}>
+                <p>{item.note}</p>
+              </Callout>
+            )
+          }
+        </div>
+
+        {
+          chapters.length > 0 && (
+            <section class="chapters" aria-labelledby="chapters-title" data-pagefind-ignore>
+              <h2 id="chapters-title">{canJump ? 'Jump to a part' : 'Where things are'}</h2>
+              <ol role="list" style={`--time-width: ${Math.max(...chapters.map(([time]) => time.length))}ch`}>
+                {chapters.map(([time, label]) => (
+                  <li>
+                    {canJump ? (
+                      <button type="button" data-media-start={toSeconds(time)} disabled>
+                        <span class="time num">{time}</span> {label}
+                      </button>
+                    ) : (
+                      <span class="row"><span class="time num">{time}</span> {label}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        <section class="credit small" aria-labelledby="credit-title" data-pagefind-ignore>
+          <h2 id="credit-title">Credit and checks</h2>
+          <p>
+            Made and published by {publisher.name}{publisher.license ? <> under a <a href={publisher.license.url} rel="noopener">{publisher.license.label}</a> license</> : ', which owns the rights to it'}. {playsHere ? 'It plays here through the publisher’s own player.' : 'We link to it on the publisher’s page.'} The summary and notes on this page are ours.
+          </p>
+          <p>{checkText[item.checked]} Last checked {formatDate(mediaChecked)}.</p>
+          <p>
+            <a href={item.page} rel="noopener" target="_blank">
+              Official page at {publisher.name} <Icon name="external" size={14} />
+              <span class="visually-hidden">(opens in a new tab)</span>
+            </a>
+          </p>
+        </section>
+      </div>
+
+      <aside class="side" aria-label="About this item" data-pagefind-ignore>
+        <section class="box">
+          <h2>{lessons.length === 1 ? 'Read the lesson' : 'Read the lessons'}</h2>
+          <ul role="list">
+            {lessons.map((l) => (
+              <li>
+                <a href={l.href}>{l.title}</a>
+                <span class="small muted">{sections[l.section].title}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section class="box">
+          <h2>About the publisher</h2>
+          <p class="small muted">{publisher.about}</p>
+        </section>
+      </aside>
+    </div>
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="section section--subtle" aria-labelledby="more-title" data-pagefind-ignore>
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="more-title">More on {section.title.toLowerCase()}</h2>
+            </div>
+            <a class="btn" href={`${sections.media.href}#${section.id}`}>See all <Icon name="arrowRight" size={16} /></a>
+          </div>
+          <div class="grid grid--3">
+            {more.map((m) => <MediaCard item={m} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .item {
+    padding-block: var(--s-6) var(--s-16);
+  }
+  .head {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 860px;
+    margin-bottom: var(--s-8);
+  }
+  .meta {
+    --cluster-gap: var(--s-3);
+  }
+  .kind,
+  .inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .kind {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--tone);
+  }
+  .layout {
+    display: grid;
+    gap: var(--s-10);
+  }
+  .main {
+    min-width: 0;
+    max-width: 860px;
+  }
+  .notes {
+    margin-top: var(--s-8);
+  }
+  .chapters,
+  .credit {
+    max-width: var(--prose);
+    margin-top: var(--s-10);
+  }
+  .chapters h2,
+  .credit h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--s-3);
+  }
+  .chapters ol {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .chapters li {
+    border-bottom: 1px solid var(--border);
+  }
+  .chapters button,
+  .row {
+    display: flex;
+    gap: var(--s-4);
+    align-items: baseline;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem var(--s-2);
+    border: 0;
+    background: none;
+    text-align: left;
+    font-size: 1rem;
+  }
+  .chapters button:not(:disabled):hover {
+    background: var(--bg-subtle);
+  }
+  .chapters button:disabled {
+    color: inherit;
+    cursor: default;
+  }
+  .time {
+    flex: none;
+    min-width: var(--time-width);
+    font-weight: 650;
+    color: var(--brand);
+  }
+  .credit {
+    display: grid;
+    gap: var(--s-2);
+    color: var(--ink-muted);
+  }
+  .credit h2 {
+    color: var(--ink);
+    margin-bottom: 0;
+  }
+  .side {
+    display: grid;
+    gap: var(--s-5);
+    align-content: start;
+  }
+  .box {
+    padding: var(--s-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .box h2 {
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+    margin-bottom: var(--s-3);
+  }
+  .box ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .box li {
+    display: grid;
+  }
+  .box a {
+    font-weight: 600;
+  }
+  @media (min-width: 1080px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+  }
+</style>

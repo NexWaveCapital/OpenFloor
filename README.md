@@ -27,7 +27,7 @@ npm run dev        # http://localhost:4321
 | `npm run check:links` | Verifies every internal link and anchor in `dist/` |
 | `npm run qa` | All of the above, in order. Run before every pull request. |
 | `npm run new-lesson -- <section> "<topic>"` | Creates a draft lesson for a syllabus topic |
-| `npm run check:sources` | Checks that every external source cited by a lesson still resolves (runs monthly in CI) |
+| `npm run check:sources` | Checks that every source cited by a lesson and every item in the media library is still online (runs monthly in CI) |
 
 ## Environments
 

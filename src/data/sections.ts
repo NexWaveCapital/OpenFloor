@@ -144,7 +144,7 @@ export const sections: Record<SectionId, Section> = {
     short: 'Videos & Podcasts',
     href: '/media/',
     icon: 'play',
-    summary: 'A curated library of free video and audio, held to the same standards as our lessons.',
+    summary: 'Free video and audio from central banks, universities, regulators and exchanges, each with our notes and a matching lesson.',
     tone: 'brand',
   },
   glossary: {

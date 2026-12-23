@@ -1,4 +1,5 @@
-# Monthly check that the regulator, exchange and other sources cited by lessons still resolve.
+# Monthly check that the regulator, exchange and other sources cited by lessons still resolve, and that
+# every video and episode in the media library is still online and can still be played from this site.
 # A broken source (404, 410 or a missing host) fails the run; sources that refuse automated requests
 # are listed in the run summary to check by hand. Needs no secrets and only reads the repository.
 name: Source links

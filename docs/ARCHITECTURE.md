@@ -27,7 +27,8 @@ where the two differ, the code wins and this file should be fixed.
 │   ├── /tools/trading-journal-template/   Also /downloads/openfloor-trading-journal.csv
 │   └── /tools/pre-trade-checklist/
 ├── /learn/                        Learning Center (paths by level, progress on this device)
-├── /media/                        Videos & Podcasts (standards and official resources; library in preparation)
+├── /media/                        Videos & Podcasts (filter by subject, level and type; ?subject=&level=&type=)
+│   └── /media/<item>/             One video or episode: player, our notes, chapters, credit, matching lessons
 ├── /glossary/                     Glossary (filter, categories, A–Z)
 ├── /search/                       Full search page (?q=)
 ├── /about/                        About
@@ -76,7 +77,7 @@ In order, mapping to section 3.1 of the instructions:
 4. **Featured learning paths.**
 5. **Start-here lessons** (the popular-lessons slot until there is real traffic data; there is no analytics).
 6. **Interactive tools.**
-7. **Videos and podcasts:** standards and official resources; honest "in preparation" status.
+7. **Videos and podcasts:** three featured items, a link to the library and a link to audio only.
 8. **Recently added:** newest lessons by publish or update date.
 9. **Search everything.**
 10. **Core skills** links and the **education-only disclaimer**.
@@ -131,6 +132,7 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
     │   ├── curriculum.ts   Every track and topic from the project instructions (259 topics)
     │   ├── paths.ts        Learning paths (ordered topic lists per level)
     │   ├── glossary.ts     Glossary terms
+    │   ├── media/          Video and podcast library: publishers, items, shows to follow, checking rules
     │   ├── tools.ts        Tool registry
     │   ├── futures-contracts.ts  Contract specs with the date they were checked
     │   ├── chart-scenarios.ts    Seeded, simulated price series used by every price chart
@@ -151,7 +153,7 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
     ├── lib/                Pure logic: content queries, option pricing, chart maths, indicators,
     │                       fundamentals, order flow, futures fair value, position sizing, risk, portfolios,
     │                       backtests
-    ├── scripts/            Browser code: search, lesson progress, quizzes
+    ├── scripts/            Browser code: search, lesson progress, quizzes, click-to-load media players
     ├── styles/             tokens, global, prose, charts
     ├── components/
     │   ├── layout/         Header, Footer, Breadcrumbs, SearchDialog, ThemeToggle, Logo
@@ -159,6 +161,7 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
     │   ├── diagrams/       PayoffChart, StrategySummary, HorizonChart, DecayChart, CandleChart,
     │   │                   TpoChart, CandleAnatomy, FinancialStatement, DomLadder, TimeAndSales,
     │   │                   FootprintChart, ForwardCurve, DataChart, RuleTrades, HeroChart
+    │   ├── media/          MediaPlayer (loads nothing until play is pressed), MediaCard
     │   └── ui/             Icon, LevelBadge, Callout, Example
     ├── layouts/            BaseLayout, DocLayout (lessons and text pages), ToolLayout
     └── pages/              Routes (file-based); [section]/[lesson].astro renders every lesson
@@ -240,6 +243,22 @@ functions, and only then write the text.
 Only if a future feature needs shared server state, for example optional cross-device progress sync or
 community Q&A. Both would be optional and would never gate lessons. A free option at that point would be
 Cloudflare D1 (SQLite), which keeps everything on one provider.
+
+### Adding a video or episode
+
+1. Find it on the publisher's own site. The publisher must be in `src/data/media/publishers.ts`; add one only
+   after reading its terms of use, and state any interest it has in people trading.
+2. Copy the player ID from the embed on that official page. If the publisher has no player for other sites,
+   use `{ type: 'page' }` and the item opens on its page. Never download, re-upload or cut a recording.
+3. Read the transcript, or the written lesson printed beside it, and write our own summary and listening
+   points. Set `checked` to what you read. Put anything old, simplified or one-sided in `note`.
+4. List the lessons it supports; the first decides its subject, and each of them then shows it under "Watch or
+   listen".
+5. Run `npm run qa`. `tests/media.test.ts` checks the entry, and `npm run check:sources` asks YouTube whether
+   the video still exists and may be embedded.
+
+No player loads before the reader presses play (`src/scripts/media-player.ts`). A new player host has to be
+added to `frame-src` in `public/_headers`, to `embedUrl` in `src/data/media/index.ts` and to the privacy page.
 
 ## 7. Environments and deployment
 

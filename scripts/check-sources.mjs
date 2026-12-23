@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
  * Checks that the external sources cited by lessons still resolve: every `url:` in lesson
- * front matter and every external Markdown link in lesson bodies. Run monthly by
- * .github/workflows/source-links.yml, or by hand with `npm run check:sources`.
+ * front matter and every external Markdown link in lesson bodies. Also checks the video and
+ * podcast library: each item's official page, and that each YouTube video still exists and still
+ * allows other sites to play it. Run monthly by .github/workflows/source-links.yml, or by hand
+ * with `npm run check:sources`.
  *
  * Results:
- *   broken      404, 410 or a host that no longer exists. The job fails; fix or replace the source.
+ *   broken      404, 410 or a host that no longer exists, or a video that was removed or can no
+ *               longer be embedded. The job fails; fix or replace the source.
  *   unverified  401, 403, 429, 5xx, timeouts. Some regulator and exchange sites refuse automated
  *               requests, so these are listed for a manual check but do not fail the job.
  */
@@ -24,6 +27,10 @@ const HEADERS = {
 
 /** url -> lesson ids that cite it */
 const citations = new Map();
+const add = (url, id) => {
+  if (!citations.has(url)) citations.set(url, new Set());
+  citations.get(url).add(id);
+};
 
 for (const section of await readdir(lessonsDir)) {
   for (const name of await readdir(path.join(lessonsDir, section))) {
@@ -35,12 +42,22 @@ for (const section of await readdir(lessonsDir)) {
       ...[...text.matchAll(/^\s+url:\s*(https?:\/\/\S+)\s*$/gm)].map((m) => m[1]),
       ...[...text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]),
     ];
-    for (const url of urls) {
-      if (!citations.has(url)) citations.set(url, new Set());
-      citations.get(url).add(id);
-    }
+    for (const url of urls) add(url, id);
   }
 }
+
+// The library's data files are plain TypeScript with type-only imports, which Node runs as they are.
+const OEMBED = 'https://www.youtube.com/oembed?format=json&url=';
+const { coreMedia } = await import('../src/data/media/core.ts');
+const { derivativesMedia } = await import('../src/data/media/derivatives.ts');
+const { shows } = await import('../src/data/media/shows.ts');
+for (const item of [...coreMedia, ...derivativesMedia]) {
+  add(item.page, `media/${item.id}`);
+  if (item.player.type === 'youtube') {
+    add(`${OEMBED}${encodeURIComponent(`https://www.youtube.com/watch?v=${item.player.id}`)}`, `media/${item.id}`);
+  }
+}
+for (const show of shows) add(show.href, 'media');
 
 async function request(url, method) {
   const controller = new AbortController();
@@ -67,6 +84,11 @@ async function check(url) {
   }
   const { status, error } = result;
   if (status >= 200 && status < 400) return { url, state: 'ok', detail: String(status) };
+  // YouTube's oEmbed service answers 400 or 404 for a missing video and 401 or 403 for one that
+  // is private or may not be embedded. Either way the player on our page would show an error.
+  if (url.startsWith(OEMBED) && [400, 401, 403].includes(status)) {
+    return { url, state: 'broken', detail: `${status}, video removed or not embeddable` };
+  }
   if (status === 404 || status === 410) return { url, state: 'broken', detail: String(status) };
   if (error === 'ENOTFOUND') return { url, state: 'broken', detail: 'host not found' };
   return { url, state: 'unverified', detail: error ?? String(status) };
@@ -89,7 +111,7 @@ const broken = results.filter((r) => r.state === 'broken');
 const unverified = results.filter((r) => r.state === 'unverified');
 const cite = (url) => [...citations.get(url)].join(', ');
 
-console.log(`Checked ${results.length} source URLs cited by lessons.`);
+console.log(`Checked ${results.length} source URLs cited by lessons and the media library.`);
 for (const r of broken) console.log(`✗ broken (${r.detail}) ${r.url}\n    cited by ${cite(r.url)}`);
 for (const r of unverified) console.log(`? unverified (${r.detail}) ${r.url}\n    cited by ${cite(r.url)}`);
 if (!broken.length) console.log(`✓ No broken sources. ${unverified.length} could not be verified automatically.`);
@@ -97,7 +119,7 @@ if (!broken.length) console.log(`✓ No broken sources. ${unverified.length} cou
 if (process.env.GITHUB_STEP_SUMMARY) {
   const rows = (list) => list.map((r) => `| ${r.detail} | ${r.url} | ${cite(r.url)} |`).join('\n');
   const summary = [
-    `## Lesson sources: ${results.length} checked`,
+    `## Lesson and media sources: ${results.length} checked`,
     '',
     `- Broken: **${broken.length}**`,
     `- Could not be verified automatically (check by hand): **${unverified.length}**`,
