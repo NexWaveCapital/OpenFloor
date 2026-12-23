@@ -1,59 +1,134 @@
 ---
 import PageHero from '../../components/learning/PageHero.astro';
-import Callout from '../../components/ui/Callout.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
 import Icon from '../../components/ui/Icon.astro';
+import { levelLabels } from '../../config/site';
+import { media, mediaChecked, mediaInOrder, mediaSection, mediaSections, publishers } from '../../data/media';
+import { shows } from '../../data/media/shows';
 import { sections } from '../../data/sections';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../lib/content';
 
 const section = sections.media;
+const videos = media.filter((m) => m.kind === 'video').length;
+const audio = media.length - videos;
+const ours = media.filter((m) => m.publisher === 'openfloor').length;
+const usedPublishers = Object.values(publishers).filter((p) => p.id !== 'openfloor' && media.some((m) => m.publisher === p.id));
+const groups = mediaSections.map((id) => ({ section: sections[id], items: mediaInOrder.filter((m) => mediaSection(m) === id) }));
 
 const standards = [
-  { title: 'Free to watch or listen', text: 'No paywalls, no email gates, no trials. If it costs money to finish, it is not listed.' },
-  { title: 'Official players only', text: 'Videos play through their publisher’s own embed, in privacy-enhanced mode where available. Nothing is re-uploaded.' },
-  { title: 'Credited and linked', text: 'Every item names its creator and links to the original, so the creator keeps the audience.' },
+  { title: 'Free to watch or listen', text: 'No paywall, no sign-up and no trial. If finishing it costs money, it is not listed.' },
+  { title: 'The publisher’s own player', text: 'Items from others play through the official player or open on the official page. We never copy or re-upload them.' },
+  { title: 'Credited and linked', text: 'Every item names who made it and links to the original, along with any interest the publisher has in the subject.' },
   { title: 'No selling', text: 'Nothing that promotes paid courses, trade signals, brokers, prop-firm challenges or affiliate offers.' },
-  { title: 'Checked for accuracy', text: 'Reviewed against the same standard as our lessons. Profit claims and guarantees disqualify an item.' },
-  { title: 'Paired with a lesson', text: 'Each item is attached to the written lesson it supports, so you can read and watch together.' },
-];
-
-const official = [
-  { name: 'Investor.gov', by: 'U.S. Securities and Exchange Commission', href: 'https://www.investor.gov/', text: 'Investor education on stocks, funds, options and fraud.' },
-  { name: 'Basics of Futures Trading', by: 'U.S. Commodity Futures Trading Commission', href: 'https://www.cftc.gov/LearnAndProtect/EducationCenter/FuturesMarketBasics/index.htm', text: 'How futures work, who regulates them and how to avoid fraud.' },
-  { name: 'Options Disclosure Document', by: 'The Options Clearing Corporation', href: 'https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document', text: 'The official risk disclosure for U.S. listed options.' },
+  { title: 'Checked before listing', text: 'We compare each item with the publisher’s transcript or written lesson and flag anything old or one-sided. Where neither exists, the item says so.' },
+  { title: 'Paired with a lesson', text: 'Each item belongs to at least one written lesson, so you can read, watch and then take the quiz.' },
 ];
 ---
 
 <BaseLayout
   title={section.title}
-  description="How the academy chooses free educational videos and podcasts, and official free investor-education resources to use in the meantime."
+  description={`${media.length} free videos and audio lessons on stocks, options, futures and markets from central banks, universities, regulators and exchanges, each with our own notes and a matching lesson.`}
   current="media"
   searchSection={section.title}
   crumbs={[{ label: section.title }]}
 >
   <PageHero
     title="Videos & Podcasts"
-    lead="A curated library of free video and audio is in preparation. Rather than fill this page with links we have not reviewed, here are the standards every item must meet, and official resources you can use today."
+    lead={`Free videos and audio from central banks, universities, regulators and exchanges, plus ${ours} short explainers of our own. Each comes with notes, a warning about anything out of date, and the lesson it goes with.`}
     icon="play"
     tone="brand"
+    stats={[
+      { value: videos, label: 'videos' },
+      { value: audio, label: 'audio episodes' },
+      { value: usedPublishers.length, label: 'outside publishers' },
+    ]}
   />
 
-  <section class="section section--tight" aria-labelledby="status-title">
-    <div class="container narrow">
-      <Callout title="Library status: in preparation">
-        <p id="status-title">
-          No videos or podcasts are listed yet. Items will be added once each has been reviewed against the standards below
-          and paired with a lesson. Nothing on this page is a placeholder link.
-        </p>
-      </Callout>
+  <section class="container library" aria-label="Library">
+    <form class="filters" data-media-filters data-pagefind-ignore hidden>
+      <div class="field">
+        <label for="f-subject">Subject</label>
+        <select id="f-subject" name="subject" class="select">
+          <option value="">All subjects</option>
+          {groups.map((g) => <option value={g.section.id}>{g.section.title}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-level">Level</label>
+        <select id="f-level" name="level" class="select">
+          <option value="">All levels</option>
+          {Object.entries(levelLabels).map(([id, label]) => <option value={id}>{label}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-kind">Type</label>
+        <select id="f-kind" name="type" class="select">
+          <option value="">Video and audio</option>
+          <option value="video">Video</option>
+          <option value="audio">Audio</option>
+        </select>
+      </div>
+      <p class="count small muted" role="status" data-media-count>{media.length} items</p>
+    </form>
+
+    {
+      groups.map((g) => (
+        <section class="group" id={g.section.id} aria-labelledby={`${g.section.id}-title`} data-media-group>
+          <div class="group-head">
+            <h2 id={`${g.section.id}-title`} class="display">{g.section.title}</h2>
+            <a href={g.section.href}>All {g.section.title.toLowerCase()} lessons</a>
+          </div>
+          <ul class="grid grid--3" role="list">
+            {g.items.map((m) => (
+              <li data-media-item data-subject={g.section.id} data-level={m.level} data-kind={m.kind}>
+                <MediaCard item={m} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="empty" hidden data-media-empty>
+      Nothing matches all three choices. <button type="button" class="btn btn--sm" data-media-reset>Show everything</button>
+    </p>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="shows-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="shows-title">Podcasts to follow</h2>
+          <p>Free shows that add new episodes. We have not checked every episode, so each comes with a note on what to expect.</p>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {
+          shows.map((s) => (
+            <article class="card card--link">
+              <h3>
+                <a class="card-link" href={s.href} rel="noopener" target="_blank">
+                  {s.title}
+                  <Icon name="external" size={16} />
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </h3>
+              <p class="by">{s.by}</p>
+              <p>{s.text}</p>
+              <p class="small">{s.note}</p>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <section class="section section--tight" aria-labelledby="standards-title">
+  <section class="section" aria-labelledby="standards-title">
     <div class="container">
       <div class="section-head">
         <div>
           <h2 id="standards-title">What it takes to be listed</h2>
-          <p>Six rules, applied to every video and episode before it appears here.</p>
+          <p>Six rules for every video and episode. The whole library was last checked on {formatDate(mediaChecked)}.</p>
         </div>
       </div>
       <ol class="standards" role="list">
@@ -72,40 +147,75 @@ const official = [
     </div>
   </section>
 
-  <section class="section section--subtle" aria-labelledby="official-title">
+  <section class="section section--subtle" aria-labelledby="publishers-title">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2 id="official-title">Free official resources to use now</h2>
-          <p>Published by U.S. regulators and clearing organizations, free and without advertising.</p>
+          <h2 id="publishers-title">Who made these</h2>
+          <p>Apart from our own explainers, the library comes from these publishers. None of them pays us, and none has reviewed or endorsed this site. Some earn money when people trade, so we say which.</p>
         </div>
       </div>
-      <div class="grid grid--3">
+      <dl class="publishers">
         {
-          official.map((o) => (
-            <article class="card card--link">
-              <span class="icon-tile">
-                <Icon name="external" size={20} />
-              </span>
-              <h3>
-                <a class="card-link" href={o.href} rel="noopener" target="_blank">
-                  {o.name}
-                  <span class="visually-hidden">(opens in a new tab)</span>
-                </a>
-              </h3>
-              <p class="by">{o.by}</p>
-              <p>{o.text}</p>
-            </article>
+          usedPublishers.map((p) => (
+            <div>
+              <dt>
+                <a href={p.href} rel="noopener">{p.name}</a>
+                <span class="small muted">{p.kind}</span>
+              </dt>
+              <dd>{p.about}</dd>
+            </div>
           ))
         }
-      </div>
+      </dl>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .narrow {
-    max-width: calc(820px + 2 * var(--gutter));
+  .library {
+    padding-block: var(--s-8) var(--section-y);
+  }
+  .filters {
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    align-items: end;
+    padding-bottom: var(--s-6);
+    border-bottom: 1px solid var(--border);
+  }
+  .count {
+    padding-bottom: 0.75rem;
+  }
+  .group {
+    padding-top: var(--s-10);
+    scroll-margin-top: var(--header-h);
+  }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+    margin-bottom: var(--s-5);
+  }
+  .group-head h2 {
+    font-size: var(--text-3xl);
+  }
+  .group-head a {
+    font-weight: 600;
+  }
+  .group ul {
+    list-style: none;
+    padding: 0;
+  }
+  .empty {
+    padding-block: var(--s-10);
+  }
+  .by {
+    font-size: var(--text-sm) !important;
+    font-weight: 600;
+    color: var(--ink) !important;
   }
   .standards {
     list-style: none;
@@ -124,7 +234,7 @@ const official = [
     width: 36px;
     height: 36px;
     flex: none;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     background: var(--brand-soft);
     color: var(--brand);
     font-weight: 700;
@@ -135,9 +245,78 @@ const official = [
   .standards p {
     color: var(--ink-muted);
   }
-  .by {
-    font-size: var(--text-sm) !important;
-    font-weight: 600;
-    color: var(--ink) !important;
+  .publishers {
+    display: grid;
+    gap: var(--s-6) var(--s-10);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  }
+  .publishers dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-3);
+    font-weight: 650;
+  }
+  .publishers dd {
+    margin: var(--s-1) 0 0;
+    color: var(--ink-muted);
+    font-size: 1rem;
   }
 </style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-media-filters]')!;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-media-item]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-media-group]'));
+  const count = document.querySelector<HTMLElement>('[data-media-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-media-empty]')!;
+  const fields = { subject: 'subject', level: 'level', type: 'kind' } as const;
+  type Field = keyof typeof fields;
+  const select = (name: Field) => form.elements.namedItem(name) as HTMLSelectElement;
+
+  function apply() {
+    let shown = 0;
+    for (const item of items) {
+      const visible = (Object.keys(fields) as Field[]).every((name) => {
+        const value = select(name).value;
+        return !value || item.dataset[fields[name]] === value;
+      });
+      item.hidden = !visible;
+      if (visible) shown++;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('[data-media-item]:not([hidden])');
+    count.textContent = `${shown} item${shown === 1 ? '' : 's'}`;
+    empty.hidden = shown > 0;
+  }
+
+  /** Keeps the choices in the address, so a filtered list can be shared or reloaded. */
+  function remember() {
+    const url = new URL(location.href);
+    for (const name of Object.keys(fields)) {
+      const { value } = select(name as Field);
+      if (value) url.searchParams.set(name, value);
+      else url.searchParams.delete(name);
+    }
+    url.hash = '';
+    history.replaceState(null, '', url);
+  }
+
+  const params = new URLSearchParams(location.search);
+  for (const name of Object.keys(fields) as Field[]) {
+    const value = params.get(name) ?? '';
+    if ([...select(name).options].some((o) => o.value === value)) select(name).value = value;
+  }
+  form.hidden = false;
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('change', () => {
+    apply();
+    remember();
+  });
+  document.querySelector('[data-media-reset]')?.addEventListener('click', () => {
+    form.reset();
+    apply();
+    remember();
+    select('subject').focus();
+  });
+  apply();
+</script>

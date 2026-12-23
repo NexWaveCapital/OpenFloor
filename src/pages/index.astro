@@ -2,11 +2,13 @@
 import HeroChart from '../components/diagrams/HeroChart.astro';
 import LessonCard from '../components/learning/LessonCard.astro';
 import PathCard from '../components/learning/PathCard.astro';
+import MediaCard from '../components/media/MediaCard.astro';
 import SkillLinks from '../components/learning/SkillLinks.astro';
 import ToolCard from '../components/learning/ToolCard.astro';
 import Icon from '../components/ui/Icon.astro';
 import { site, levelLabels, type Level } from '../config/site';
 import { curricula } from '../data/curriculum';
+import { media, mediaById } from '../data/media';
 import { learningPaths } from '../data/paths';
 import { sections } from '../data/sections';
 import { tools } from '../data/tools';
@@ -16,6 +18,8 @@ import { formatDate, getLessons, getSectionStats, lessonHref } from '../lib/cont
 const lessons = await getLessons();
 const featured = lessons.filter((l) => l.data.featured).slice(0, 6);
 const recent = lessons.slice(0, 5);
+/** One of our own explainers, one podcast episode and one university lecture. All for beginners. */
+const featuredMedia = ['how-a-market-order-fills', 'ai-and-investment-fraud', 'behavioral-finance-and-psychology'].map(mediaById);
 const totalTopics = Object.values(curricula).reduce((n, c) => n + c.tracks.reduce((m, t) => m + t.topics.length, 0), 0);
 
 const markets = await Promise.all(
@@ -208,20 +212,21 @@ const jsonLd = {
   </section>
 
   <section class="section section--subtle" aria-labelledby="media-title">
-    <div class="container media-band">
-      <div class="media-copy">
-        <h2 id="media-title" class="display h2">Videos and podcasts</h2>
-        <p class="lead">
-          We are building a curated library of free video and audio lessons. Every item will be free to watch, credited to
-          its creator and played through its official player, held to the same accuracy standard as our lessons.
-        </p>
-        <a class="btn btn--primary" href="/media/">See how we choose media <Icon name="arrowRight" size={16} /></a>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="media-title">Videos and podcasts</h2>
+          <p>
+            {media.length} free videos and audio episodes from central banks, universities, regulators and exchanges, and from us.
+            Each has notes and a matching lesson.
+          </p>
+        </div>
+        <a class="btn" href="/media/">Open the library <Icon name="arrowRight" size={16} /></a>
       </div>
-      <ul class="media-points" role="list">
-        <li><Icon name="play" size={22} /><span><strong>Video lessons.</strong> Concept walkthroughs paired with the written lesson.</span></li>
-        <li><Icon name="headphones" size={22} /><span><strong>Audio.</strong> Interviews and explainers you can learn from away from a screen.</span></li>
-        <li><Icon name="shield" size={22} /><span><strong>No promotions.</strong> Nothing that sells courses, signals or brokers.</span></li>
-      </ul>
+      <div class="grid grid--3">
+        {featuredMedia.map((m) => <MediaCard item={m} />)}
+      </div>
+      <p class="media-more"><a href="/media/?type=audio">Audio only</a>, for learning away from a screen.</p>
     </div>
   </section>
 
@@ -508,39 +513,8 @@ const jsonLd = {
   }
 
   /* Media */
-  .media-band {
-    display: grid;
-    gap: var(--s-10);
-    align-items: center;
-  }
-  .media-copy {
-    display: grid;
-    gap: var(--s-5);
-    justify-items: start;
-  }
-  .media-points {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--s-4);
-  }
-  .media-points li {
-    display: flex;
-    gap: var(--s-4);
-    align-items: flex-start;
-    padding: var(--s-5);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    border: 1px solid var(--border);
-  }
-  .media-points :global(.icon) {
-    color: var(--brand);
-    margin-top: 2px;
-  }
-  @media (min-width: 900px) {
-    .media-band {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
+  .media-more {
+    margin-top: var(--s-5);
   }
 
   /* Recent */

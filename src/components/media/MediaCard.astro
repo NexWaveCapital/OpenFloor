@@ -1,0 +1,67 @@
+---
+import LevelBadge from '../ui/LevelBadge.astro';
+import Icon from '../ui/Icon.astro';
+import { formatMinutes, kindLabel, mediaHref, mediaSection, playsAt, publishers, type MediaItem } from '../../data/media';
+import { sections } from '../../data/sections';
+
+interface Props {
+  item: MediaItem;
+}
+const { item } = Astro.props;
+const section = sections[mediaSection(item)];
+const publisher = publishers[item.publisher];
+---
+
+<article class={`card card--link media-card tone-${section.tone}`}>
+  <p class="meta">
+    <Icon name={item.kind === 'video' ? 'play' : 'headphones'} size={16} />
+    <span>{kindLabel[item.kind]}{item.minutes && `, ${formatMinutes(item.minutes)}`}</span>
+    <LevelBadge level={item.level} />
+  </p>
+  <h3><a class="card-link" href={mediaHref(item)}>{item.title}</a></h3>
+  <p class="text">{item.summary}</p>
+  <p class="by">
+    {publisher.name}{item.player.type === 'page' && ` · Opens at ${playsAt(item)}`}
+  </p>
+</article>
+
+<style>
+  .media-card {
+    height: 100%;
+  }
+  .media-card .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--tone);
+  }
+  .media-card .meta :global(.badge) {
+    margin-left: auto;
+  }
+  .media-card h3 {
+    font-size: 1.1875rem;
+  }
+  .media-card .text {
+    font-size: 0.975rem;
+  }
+  /* The full summary is on the item's own page; on phones a long list needs shorter cards. */
+  @media (max-width: 639px) {
+    .media-card .text {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
+  }
+  .media-card .by {
+    margin-top: auto;
+    padding-top: var(--s-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+</style>

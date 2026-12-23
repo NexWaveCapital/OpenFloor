@@ -1,6 +1,13 @@
 # Project status
 
-Last updated: 2026-12-22 · Phases 1 to 5 and 6a released to Production; Phase 6b (advanced stocks and options) complete on Development, all 259 syllabus topics have a lesson · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-23 · Phases 1 to 6 lessons released to Production: all 259 syllabus topics have a lesson · Phase 7, the video and podcast library, is complete on Development and waits for approval for Production · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 5 (2026-12-22)
+
+Phase 6b, approved by the product owner on 2026-12-22, moved from `develop` (4faa4a9) to `main` by pull
+request 5 (7c0d0ad): 13 advanced stock lessons and 12 advanced options lessons with quizzes, 32 glossary terms
+and a stock portfolio path. This completes the written syllabus. After the deployment every page of
+`https://openfloor.nexwavecapital.net` loaded, and a quiz and search were tried on the live site.
 
 ## Production release 4 (2026-12-22)
 
@@ -37,6 +44,59 @@ request.
 
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
+
+## Milestone report: Phase 7, video and podcast library (complete on Development 2026-12-23)
+
+### 1. What was completed
+
+- **A library of 65 free items** at `/media/`: 59 videos and 6 audio episodes, with filters for subject, level
+  and type.
+  - 59 come from eight official publishers: CME Group (20), the Options Industry Council (12), Open Yale
+    Courses (9), MIT OpenCourseWare (7), Federal Reserve Education (6), the Bank of England (2), FINRA (2) and
+    the Chicago Fed (1).
+  - **6 are our own short explainers:** how a market order fills, how a candle forms, a long call at expiration,
+    time decay, daily futures settlement, and recovering from losses. They are silent, with every line on the
+    screen and the full text on the page, and may be shared under the content license.
+- **Each item has its own page** with our summary, what to look for, a warning about anything old, simplified or
+  one-sided, credit, any interest the publisher has in people trading, and the lessons it goes with.
+- **138 lessons have a "Watch or listen" box**, and the home page features three items.
+- **Nothing is copied.** Videos and audio from others play in the publisher's own player, or open on the
+  publisher's page. No request goes to another company before the reader presses play.
+- Privacy, licensing and about pages explain this.
+
+### 2. Files created or modified
+
+- `src/data/media/**`, `src/components/media/**`, `src/scripts/media-player.ts`, `src/pages/media/[item].astro`,
+  `scripts/explainers/**`, `public/explainers/**`, `functions/explainers/[file].js` (lets iPhones play our videos),
+  `tests/media.test.ts`, `tests/explainers.test.ts`, `tests/video-ranges.test.ts` (new).
+- Eight lessons: five source links that had stopped working now point to working pages.
+- `src/pages/`: Videos & Podcasts, home, lesson page, privacy, licensing, about. `public/_headers` (only three
+  outside player addresses are allowed). `scripts/check-sources.mjs` (now checks the library too).
+
+### 3. What is functional
+
+- `npm run qa` passes: 0 type errors, 1,435 tests, 352 pages, all internal links resolve.
+- All 33 YouTube videos reported "OK" and "playable in embed" on 2026-12-23. One more was private and was left
+  out. The five podcast episodes that play here are published and free. The other 21 items open on the
+  publisher's page.
+- Accessibility checks (axe, WCAG 2.2 AA) report no problems on 12 pages, on desktop in light mode and on a phone
+  in dark mode. No page scrolls sideways.
+- What was read before listing: 27 items against the full transcript, 20 against the publisher's written lesson,
+  and 12 against the description and chapter list only, because nothing more is published. Each page says which.
+
+### 4. What remains
+
+- Production release of this phase, after approval.
+- Phase 6: downloadable practice data for the backtesting lessons.
+- Phases 8 and 9: public launch checks, translations.
+
+### 5. Issues requiring your decision
+
+- Release Phase 7 to Production?
+
+### 6. Next task
+
+After the release: the practice data left from Phase 6, then the Phase 8 launch checks.
 
 ## Milestone report: Phase 6b, advanced stocks and options (complete 2026-12-22)
 

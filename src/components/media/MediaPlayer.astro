@@ -1,0 +1,171 @@
+---
+/**
+ * The publisher's own player, loaded only when the reader presses play. Until then this is a plain
+ * link to the publisher's page and nothing is requested from another site (src/scripts/media-player.ts).
+ * Our own explainers are files on this site and use the browser's video player.
+ */
+import Icon from '../ui/Icon.astro';
+import { embedUrl, kindLabel, playsAt, publishers, type MediaItem } from '../../data/media';
+
+interface Props {
+  item: MediaItem;
+}
+const { item } = Astro.props;
+const publisher = publishers[item.publisher];
+const src = embedUrl(item.player);
+const verb = item.kind === 'video' ? 'Watch' : 'Listen';
+const host = playsAt(item);
+---
+
+{
+  item.player.type === 'file' ? (
+    <div class="player player--file" data-media-player>
+      <video controls playsinline preload="none" width="1920" height="1080" poster={item.player.poster} aria-label={item.title} aria-describedby="player-note">
+        <source src={item.player.src} type="video/mp4" />
+        <a href={item.player.src}>Download the video</a>
+      </video>
+    </div>
+  ) : (
+    <div class:list={['player', `player--${item.kind}`, `player--${item.player.type}`, { 'player--link': !src }]} data-media-player>
+      <a
+        class="poster"
+        href={item.page}
+        rel="noopener"
+        target="_blank"
+        data-media-src={src}
+        data-media-title={`${item.title}, ${publisher.name}`}
+        aria-describedby="player-note"
+      >
+        <span class="poster-by">{publisher.name}</span>
+        <span class="poster-title">{item.title}</span>
+        <span class="poster-play">
+          <Icon name={src ? (item.kind === 'video' ? 'play' : 'headphones') : 'external'} size={24} />
+          <span data-media-label data-embed-label={src ? `Play ${kindLabel[item.kind].toLowerCase()}` : undefined}>
+            {verb} at {publisher.name}
+          </span>
+          <span class="visually-hidden" data-media-newtab>(opens in a new tab)</span>
+        </span>
+      </a>
+    </div>
+  )
+}
+<p class="player-note small muted" id="player-note">
+  {
+    item.player.type === 'file' ? (
+      <>This video has no sound. Its full text is on this page.</>
+    ) : src ? (
+      <>
+        Nothing loads from {host} until you press play. After that, {host} receives your IP address and may store data in your
+        browser. <a href="/privacy/#players">How players work here</a>
+      </>
+    ) : (
+      <>{publisher.name} offers no player for other sites, so this opens on its own page. It is free and needs no account.</>
+    )
+  }
+</p>
+
+<style>
+  .player {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--brand-band);
+  }
+  .poster {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--s-2);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    color: #fff;
+    text-decoration: none;
+  }
+  .player--video:not(.player--link) .poster {
+    aspect-ratio: 16 / 9;
+  }
+  .poster:hover {
+    color: #fff;
+  }
+  .poster:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+  }
+  .poster-by {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .poster-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.375rem, 1rem + 2vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    max-width: 24ch;
+  }
+  .poster-play {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--s-2);
+    min-height: 48px;
+    margin-top: var(--s-3);
+    padding: 0.5rem 1.25rem 0.5rem 1rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 650;
+  }
+  .poster:hover .poster-play {
+    background: color-mix(in srgb, var(--accent) 88%, #000);
+  }
+  .player :global(iframe) {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: var(--brand-band);
+  }
+  .player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .player--file {
+    border: 1px solid var(--border);
+  }
+  .player--video :global(iframe) {
+    aspect-ratio: 16 / 9;
+  }
+  .player--audio :global(iframe) {
+    height: 200px;
+  }
+  .player--libsyn :global(iframe) {
+    height: 90px;
+  }
+  .player-note {
+    margin-top: var(--s-3);
+    max-width: var(--prose);
+  }
+  @media (max-width: 479px) {
+    .player--video:not(.player--link) .poster {
+      aspect-ratio: auto;
+      min-height: 220px;
+    }
+  }
+  @media print {
+    .player {
+      background: none;
+      border: 1px solid;
+    }
+    .poster,
+    .poster-by {
+      color: inherit;
+    }
+  }
+</style>
+
+<script>
+  import { setUpMediaPlayers } from '../../scripts/media-player';
+  setUpMediaPlayers();
+</script>
