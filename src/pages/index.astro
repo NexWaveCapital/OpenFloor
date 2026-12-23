@@ -18,8 +18,8 @@ import { formatDate, getLessons, getSectionStats, lessonHref } from '../lib/cont
 const lessons = await getLessons();
 const featured = lessons.filter((l) => l.data.featured).slice(0, 6);
 const recent = lessons.slice(0, 5);
-/** One video per kind of publisher, and one audio episode. All for beginners. */
-const featuredMedia = ['why-do-financial-markets-matter', 'ai-and-investment-fraud', 'behavioral-finance-and-psychology'].map(mediaById);
+/** One of our own explainers, one podcast episode and one university lecture. All for beginners. */
+const featuredMedia = ['how-a-market-order-fills', 'ai-and-investment-fraud', 'behavioral-finance-and-psychology'].map(mediaById);
 const totalTopics = Object.values(curricula).reduce((n, c) => n + c.tracks.reduce((m, t) => m + t.topics.length, 0), 0);
 
 const markets = await Promise.all(
@@ -217,8 +217,8 @@ const jsonLd = {
         <div>
           <h2 id="media-title">Videos and podcasts</h2>
           <p>
-            {media.length} free videos and audio episodes from central banks, universities, regulators and exchanges, each with
-            our own notes and a matching lesson.
+            {media.length} free videos and audio episodes from central banks, universities, regulators and exchanges, and from us.
+            Each has notes and a matching lesson.
           </p>
         </div>
         <a class="btn" href="/media/">Open the library <Icon name="arrowRight" size={16} /></a>

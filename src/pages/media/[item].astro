@@ -35,8 +35,9 @@ for (const l of lessons) if (!l.href) throw new Error(`Media ${item.id}: lesson 
 const verb = item.kind === 'video' ? 'watch' : 'listen';
 const chapters = item.chapters ?? [];
 const playsHere = item.player.type !== 'page';
-/** Only YouTube takes a start time; elsewhere the times are a guide. */
-const canJump = item.player.type === 'youtube';
+/** YouTube and our own videos take a start time; elsewhere the times are a guide. */
+const canJump = item.player.type === 'youtube' || item.player.type === 'file';
+const file = item.player.type === 'file' ? item.player.src : undefined;
 const related = mediaInOrder.filter((m) => m !== item && mediaSection(m) === mediaSection(item));
 const at = related.findIndex((m) => mediaInOrder.indexOf(m) > mediaInOrder.indexOf(item));
 // The three that follow in library order, wrapping round to the start of the subject.
@@ -92,7 +93,8 @@ const description = item.summary.length <= 200 ? item.summary : `${item.summary.
         {
           chapters.length > 0 && (
             <section class="chapters" aria-labelledby="chapters-title" data-pagefind-ignore>
-              <h2 id="chapters-title">{canJump ? 'Jump to a part' : 'Where things are'}</h2>
+              <h2 id="chapters-title">{file ? 'Text of the video' : canJump ? 'Jump to a part' : 'Where things are'}</h2>
+              {file && <p class="muted chapters-note">The captions, in order. Choose a line to play the video from there.</p>}
               <ol role="list" style={`--time-width: ${Math.max(...chapters.map(([time]) => time.length))}ch`}>
                 {chapters.map(([time, label]) => (
                   <li>
@@ -112,16 +114,29 @@ const description = item.summary.length <= 200 ? item.summary : `${item.summary.
 
         <section class="credit small" aria-labelledby="credit-title" data-pagefind-ignore>
           <h2 id="credit-title">Credit and checks</h2>
-          <p>
-            Made and published by {publisher.name}{publisher.license ? <> under a <a href={publisher.license.url} rel="noopener">{publisher.license.label}</a> license</> : ', which owns the rights to it'}. {playsHere ? 'It plays here through the publisher’s own player.' : 'We link to it on the publisher’s page.'} The summary and notes on this page are ours.
-          </p>
+          {
+            file ? (
+              <p>
+                Made for this site by {publisher.name} under a <a href={publisher.license!.url} rel="license noopener">{publisher.license!.label}</a> license. You may show or share it for non-commercial use, with credit.
+              </p>
+            ) : (
+                <p>
+                  Made and published by {publisher.name}{publisher.license ? <> under a <a href={publisher.license.url} rel="noopener">{publisher.license.label}</a> license</> : ', which owns the rights to it'}. {playsHere ? 'It plays here through the publisher’s own player.' : 'We link to it on the publisher’s page.'} The summary and notes on this page are ours.
+                </p>
+            )
+          }
           <p>{checkText[item.checked]} Last checked {formatDate(mediaChecked)}.</p>
-          <p>
-            <a href={item.page} rel="noopener" target="_blank">
-              Official page at {publisher.name} <Icon name="external" size={14} />
-              <span class="visually-hidden">(opens in a new tab)</span>
-            </a>
-          </p>
+          {file && <p><a href={file} download>Download the video (MP4)</a></p>}
+          {
+            item.page && (
+              <p>
+                <a href={item.page} rel="noopener" target="_blank">
+                  Official page at {publisher.name} <Icon name="external" size={14} />
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </p>
+            )
+          }
         </section>
       </div>
 
@@ -207,6 +222,9 @@ const description = item.summary.length <= 200 ? item.summary : `${item.summary.
   .chapters h2,
   .credit h2 {
     font-size: var(--text-xl);
+    margin-bottom: var(--s-3);
+  }
+  .chapters-note {
     margin-bottom: var(--s-3);
   }
   .chapters ol {

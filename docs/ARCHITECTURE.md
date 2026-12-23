@@ -121,6 +121,7 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
 ├── public/                 Copied as-is: icons, link preview picture, _headers (security and cache headers)
 ├── scripts/check-links.mjs Fails the build check if any internal link, #anchor or link preview is broken
 ├── scripts/share-image/    Source of the link preview picture and phone icon, and the script that draws them
+├── scripts/explainers/     Draws our own explainer videos in public/explainers/ (scripts, scenes, renderer)
 ├── tests/                  Vitest unit tests for calculator maths
 ├── docs/                   ASSESSMENT.md, ARCHITECTURE.md
 └── src/
@@ -256,6 +257,17 @@ Cloudflare D1 (SQLite), which keeps everything on one provider.
    listen".
 5. Run `npm run qa`. `tests/media.test.ts` checks the entry, and `npm run check:sources` asks YouTube whether
    the video still exists and may be embedded.
+
+### Changing one of our own explainers
+
+The script of each short video is in `src/data/media/explainers.ts` and its picture in
+`scripts/explainers/scenes.js`. The page prints the same script as the text version of the video. After a change,
+run `node scripts/explainers/render.mjs --stills <folder>` to look at one picture per line, then
+`node scripts/explainers/render.mjs <id>` to draw the video. `tests/explainers.test.ts` recalculates the figures
+and fails if a video is not as long as its script. The videos are silent on purpose: every line is on the screen,
+so they work with the sound off, for people who cannot hear, and without a paid voice service.
+
+### How players load
 
 No player loads before the reader presses play (`src/scripts/media-player.ts`). A new player host has to be
 added to `frame-src` in `public/_headers`, to `embedUrl` in `src/data/media/index.ts` and to the privacy page.

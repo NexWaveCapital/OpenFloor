@@ -12,12 +12,13 @@ import { formatDate } from '../../lib/content';
 const section = sections.media;
 const videos = media.filter((m) => m.kind === 'video').length;
 const audio = media.length - videos;
-const usedPublishers = Object.values(publishers).filter((p) => media.some((m) => m.publisher === p.id));
+const ours = media.filter((m) => m.publisher === 'openfloor').length;
+const usedPublishers = Object.values(publishers).filter((p) => p.id !== 'openfloor' && media.some((m) => m.publisher === p.id));
 const groups = mediaSections.map((id) => ({ section: sections[id], items: mediaInOrder.filter((m) => mediaSection(m) === id) }));
 
 const standards = [
   { title: 'Free to watch or listen', text: 'No paywall, no sign-up and no trial. If finishing it costs money, it is not listed.' },
-  { title: 'The publisher’s own player', text: 'Items play through the official player or open on the official page. We never copy or re-upload them.' },
+  { title: 'The publisher’s own player', text: 'Items from others play through the official player or open on the official page. We never copy or re-upload them.' },
   { title: 'Credited and linked', text: 'Every item names who made it and links to the original, along with any interest the publisher has in the subject.' },
   { title: 'No selling', text: 'Nothing that promotes paid courses, trade signals, brokers, prop-firm challenges or affiliate offers.' },
   { title: 'Checked before listing', text: 'We compare each item with the publisher’s transcript or written lesson and flag anything old or one-sided. Where neither exists, the item says so.' },
@@ -34,13 +35,13 @@ const standards = [
 >
   <PageHero
     title="Videos & Podcasts"
-    lead="Free videos and audio from central banks, universities, regulators and exchanges. Each one comes with our own notes, a warning about anything out of date, and the lesson it goes with."
+    lead={`Free videos and audio from central banks, universities, regulators and exchanges, plus ${ours} short explainers of our own. Each comes with notes, a warning about anything out of date, and the lesson it goes with.`}
     icon="play"
     tone="brand"
     stats={[
       { value: videos, label: 'videos' },
       { value: audio, label: 'audio episodes' },
-      { value: usedPublishers.length, label: 'publishers' },
+      { value: usedPublishers.length, label: 'outside publishers' },
     ]}
   />
 
@@ -151,7 +152,7 @@ const standards = [
       <div class="section-head">
         <div>
           <h2 id="publishers-title">Who made these</h2>
-          <p>None of them pays us, and none has reviewed or endorsed this site. Some earn money when people trade, so we say which.</p>
+          <p>Apart from our own explainers, the library comes from these publishers. None of them pays us, and none has reviewed or endorsed this site. Some earn money when people trade, so we say which.</p>
         </div>
       </div>
       <dl class="publishers">

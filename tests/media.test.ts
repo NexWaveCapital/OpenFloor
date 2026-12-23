@@ -16,7 +16,7 @@ const duplicates = (list: string[]) => list.filter((x, i) => list.indexOf(x) !==
 describe('media library', () => {
   it('has unique addresses, pages and players', () => {
     expect(duplicates(media.map((m) => m.id))).toEqual([]);
-    expect(duplicates(media.map((m) => m.page))).toEqual([]);
+    expect(duplicates(media.flatMap((m) => m.page ?? []))).toEqual([]);
     expect(duplicates(media.flatMap((m) => ('id' in m.player ? [m.player.id] : [])))).toEqual([]);
     for (const m of media) expect(m.id, m.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
@@ -34,7 +34,8 @@ describe('media library', () => {
 
   it('links to the official page of a listed publisher', () => {
     for (const m of media) {
-      const url = new URL(m.page);
+      if (m.player.type === 'file') continue;
+      const url = new URL(m.page!);
       expect(url.protocol, m.id).toBe('https:');
       expect(publishers[m.publisher].hosts, m.id).toContain(url.hostname);
     }
@@ -64,6 +65,10 @@ describe('media library', () => {
     }
   });
 
+  it('gives the running time of everything that plays on this site', () => {
+    expect(media.filter((m) => m.player.type !== 'page' && !m.minutes).map((m) => m.id)).toEqual([]);
+  });
+
   it('embeds only from hosts that the security policy allows', () => {
     const policy = readFileSync(path.join(root, 'public/_headers'), 'utf8');
     const allowed = policy.match(/frame-src ([^;\n]+)/)![1]!.trim().split(/\s+/);
@@ -76,7 +81,8 @@ describe('media library', () => {
       const times = (m.chapters ?? []).map(([t]) => toSeconds(t));
       expect([...times].sort((a, b) => a - b), m.id).toEqual(times);
       expect(new Set(times).size, m.id).toBe(times.length);
-      if (m.minutes && times.length) expect(times.at(-1), m.id).toBeLessThan(m.minutes * 60);
+      // Running times are rounded to the minute, so allow half a minute.
+      if (m.minutes && times.length) expect(times.at(-1), m.id).toBeLessThan(m.minutes * 60 + 30);
     }
   });
 

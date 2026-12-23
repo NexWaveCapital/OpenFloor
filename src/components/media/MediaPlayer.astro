@@ -2,6 +2,7 @@
 /**
  * The publisher's own player, loaded only when the reader presses play. Until then this is a plain
  * link to the publisher's page and nothing is requested from another site (src/scripts/media-player.ts).
+ * Our own explainers are files on this site and use the browser's video player.
  */
 import Icon from '../ui/Icon.astro';
 import { embedUrl, kindLabel, playsAt, publishers, type MediaItem } from '../../data/media';
@@ -16,30 +17,43 @@ const verb = item.kind === 'video' ? 'Watch' : 'Listen';
 const host = playsAt(item);
 ---
 
-<div class:list={['player', `player--${item.kind}`, { 'player--link': !src }]} data-media-player>
-  <a
-    class="poster"
-    href={item.page}
-    rel="noopener"
-    target="_blank"
-    data-media-src={src}
-    data-media-title={`${item.title}, ${publisher.name}`}
-    aria-describedby="player-note"
-  >
-    <span class="poster-by">{publisher.name}</span>
-    <span class="poster-title">{item.title}</span>
-    <span class="poster-play">
-      <Icon name={src ? (item.kind === 'video' ? 'play' : 'headphones') : 'external'} size={24} />
-      <span data-media-label data-embed-label={src ? `Play ${kindLabel[item.kind].toLowerCase()}` : undefined}>
-        {verb} at {publisher.name}
-      </span>
-      <span class="visually-hidden" data-media-newtab>(opens in a new tab)</span>
-    </span>
-  </a>
-</div>
+{
+  item.player.type === 'file' ? (
+    <div class="player player--file" data-media-player>
+      <video controls playsinline preload="none" width="1920" height="1080" poster={item.player.poster} aria-label={item.title} aria-describedby="player-note">
+        <source src={item.player.src} type="video/mp4" />
+        <a href={item.player.src}>Download the video</a>
+      </video>
+    </div>
+  ) : (
+    <div class:list={['player', `player--${item.kind}`, `player--${item.player.type}`, { 'player--link': !src }]} data-media-player>
+      <a
+        class="poster"
+        href={item.page}
+        rel="noopener"
+        target="_blank"
+        data-media-src={src}
+        data-media-title={`${item.title}, ${publisher.name}`}
+        aria-describedby="player-note"
+      >
+        <span class="poster-by">{publisher.name}</span>
+        <span class="poster-title">{item.title}</span>
+        <span class="poster-play">
+          <Icon name={src ? (item.kind === 'video' ? 'play' : 'headphones') : 'external'} size={24} />
+          <span data-media-label data-embed-label={src ? `Play ${kindLabel[item.kind].toLowerCase()}` : undefined}>
+            {verb} at {publisher.name}
+          </span>
+          <span class="visually-hidden" data-media-newtab>(opens in a new tab)</span>
+        </span>
+      </a>
+    </div>
+  )
+}
 <p class="player-note small muted" id="player-note">
   {
-    src ? (
+    item.player.type === 'file' ? (
+      <>This video has no sound. Its full text is on this page.</>
+    ) : src ? (
       <>
         Nothing loads from {host} until you press play. After that, {host} receives your IP address and may store data in your
         browser. <a href="/privacy/#players">How players work here</a>
@@ -111,11 +125,23 @@ const host = playsAt(item);
     border: 0;
     background: var(--brand-band);
   }
+  .player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .player--file {
+    border: 1px solid var(--border);
+  }
   .player--video :global(iframe) {
     aspect-ratio: 16 / 9;
   }
   .player--audio :global(iframe) {
     height: 200px;
+  }
+  .player--libsyn :global(iframe) {
+    height: 90px;
   }
   .player-note {
     margin-top: var(--s-3);

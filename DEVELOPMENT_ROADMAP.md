@@ -68,11 +68,14 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done (2026-12-22): Stocks Advanced (13) and Options Advanced (12). All 259 syllabus topics have a lesson.
 - Still open: downloadable, synthetic practice data for the backtesting lessons.
 
-## Phase 7: Videos and podcasts library
+## Phase 7: Videos and podcasts library (done on Development, 2026-12-23)
 
-- Curated, licence-checked list of free official resources (regulators, exchanges, the OCC, central banks).
-- Embeds through official players only, loaded on click; original summaries and notes beside each item.
-- Optional: original short explainer videos made from the site's own diagrams.
+- Done: 59 free items from eight official publishers (central banks, universities, FINRA, CME Group and the
+  Options Industry Council), each checked against its transcript or lesson where one exists.
+- Done: official players only, loaded on click; our own summary, listening points and warnings beside each item;
+  a "Watch or listen" box in the matching lessons.
+- Done: six short explainer videos of our own, drawn from the site's examples and pricing code.
+- Later, if wanted: more explainers, and SEC and CFTC videos once their player addresses can be confirmed.
 
 ## Phase 8: Public launch on Production
 
@@ -90,6 +93,8 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 
 ## Ongoing
 
+- Media library re-checked monthly by `npm run check:sources` (pages online, videos still playable here); notes and
+  `mediaChecked` in `src/data/media/index.ts` updated when an item changes.
 - Contract specifications re-checked against exchange pages every quarter (`contractsChecked` date in
   `src/data/futures-contracts.ts`).
 - Every lesson shows its published and updated dates; factual changes update the date.

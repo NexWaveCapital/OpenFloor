@@ -1,6 +1,7 @@
 import { sections, type CurriculumSectionId } from '../sections';
 import { coreMedia } from './core';
 import { derivativesMedia } from './derivatives';
+import { explainers } from './explainers';
 import { publishers } from './publishers';
 import type { MediaCheck, MediaItem, MediaPlayer } from './types';
 
@@ -22,7 +23,8 @@ export const mediaSections: CurriculumSectionId[] = [
   'psychology',
 ];
 
-export const media: MediaItem[] = [...coreMedia, ...derivativesMedia];
+/** Our own explainers come first within their level, because they are the shortest way in. */
+export const media: MediaItem[] = [...explainers, ...coreMedia, ...derivativesMedia];
 
 const byId = new Map(media.map((m) => [m.id, m]));
 
@@ -63,6 +65,7 @@ export function playsAt(item: MediaItem): string {
     case 'simplecast':
       return 'Simplecast';
     case 'page':
+    case 'file':
       return publishers[item.publisher].name;
   }
 }
@@ -77,6 +80,7 @@ export function embedUrl(player: MediaPlayer): string | undefined {
     case 'simplecast':
       return `https://player.simplecast.com/${player.id}?dark=false`;
     case 'page':
+    case 'file':
       return undefined;
   }
 }
@@ -85,6 +89,7 @@ export const checkText: Record<MediaCheck, string> = {
   transcript: 'Checked against the publisher’s full transcript.',
   lesson: 'Checked against the written lesson the publisher prints beside it.',
   outline: 'The publisher gives no transcript, so this was checked against its description and chapter list only.',
+  own: 'Automatic tests recalculate every figure in it.',
 };
 
 /** "1:09:20" or "5:50" to seconds. */

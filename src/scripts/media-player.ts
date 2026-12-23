@@ -26,8 +26,27 @@ function load(box: HTMLElement, src: string, title: string, start: number) {
   frame.focus();
 }
 
+/** Turns on the "jump to a part" buttons, which ship disabled because they do nothing without scripts. */
+function setUpJumps(root: ParentNode, box: HTMLElement, play: (start: number) => void) {
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-media-start]')) {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      play(Number(button.dataset.mediaStart));
+      box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
+}
+
 export function setUpMediaPlayers(root: ParentNode = document) {
   const box = root.querySelector<HTMLElement>('[data-media-player]');
+  const video = box?.querySelector('video');
+  if (box && video) {
+    setUpJumps(root, box, (start) => {
+      video.currentTime = start;
+      void video.play();
+    });
+    return;
+  }
   const link = box?.querySelector<HTMLAnchorElement>('[data-media-src]');
   const src = link?.dataset.mediaSrc;
   if (!box || !link || !src) return;
@@ -50,11 +69,5 @@ export function setUpMediaPlayers(root: ParentNode = document) {
     load(box, src, title, 0);
   });
 
-  for (const chapter of root.querySelectorAll<HTMLButtonElement>('[data-media-start]')) {
-    chapter.disabled = false;
-    chapter.addEventListener('click', () => {
-      load(box, src, title, Number(chapter.dataset.mediaStart));
-      box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
-  }
+  setUpJumps(root, box, (start) => load(box, src, title, start));
 }

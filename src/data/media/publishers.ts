@@ -1,6 +1,15 @@
 import type { Publisher, PublisherId } from './types';
 
 export const publishers: Record<PublisherId, Publisher> = {
+  openfloor: {
+    id: 'openfloor',
+    name: 'OpenFloor Academy',
+    kind: 'This site',
+    href: '/about/',
+    hosts: [],
+    about: 'Our own short, silent explainers, drawn from the same examples and calculations as the lessons.',
+    license: { label: 'CC BY-NC-SA 4.0', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+  },
   'fed-education': {
     id: 'fed-education',
     name: 'Federal Reserve Education',

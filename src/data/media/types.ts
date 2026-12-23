@@ -2,7 +2,7 @@ import type { Level } from '../../config/site';
 import type { CurriculumSectionId } from '../sections';
 
 /** Organizations whose videos and audio may be listed. Add one only after reading its terms of use. */
-export type PublisherId = 'fed-education' | 'chicago-fed' | 'bank-of-england' | 'finra' | 'oic' | 'cme' | 'yale' | 'mit';
+export type PublisherId = 'fed-education' | 'chicago-fed' | 'bank-of-england' | 'finra' | 'oic' | 'cme' | 'yale' | 'mit' | 'openfloor';
 
 export interface Publisher {
   id: PublisherId;
@@ -21,20 +21,23 @@ export interface Publisher {
 /**
  * How an item plays. Embeds use the publisher's own player, taken from the embed on its official page.
  * `page` means the publisher has no player for other sites, so the item opens on the publisher's page.
+ * `file` is only for videos we made ourselves (explainers.ts).
  */
 export type MediaPlayer =
   | { type: 'youtube'; id: string }
   | { type: 'libsyn'; id: string }
   | { type: 'simplecast'; id: string }
-  | { type: 'page' };
+  | { type: 'page' }
+  | { type: 'file'; src: string; poster: string };
 
 /**
  * What the item was checked against before it was listed:
  *   transcript  the publisher's full transcript
  *   lesson      the written lesson the publisher prints beside the video
  *   outline     the publisher's description and chapter list only, because it publishes no transcript
+ *   own         made by us; tests/explainers.test.ts recalculates its figures
  */
-export type MediaCheck = 'transcript' | 'lesson' | 'outline';
+export type MediaCheck = 'transcript' | 'lesson' | 'outline' | 'own';
 
 export interface MediaItem {
   /** Page address: /media/<id>/ */
@@ -46,8 +49,8 @@ export interface MediaItem {
   /** Course or show it belongs to. */
   series?: string;
   presenter?: string;
-  /** The official page the item was found on. */
-  page: string;
+  /** The official page the item was found on. Only our own videos have none. */
+  page?: string;
   player: MediaPlayer;
   /** Running time in minutes, rounded. Left out when it has not been confirmed. */
   minutes?: number;

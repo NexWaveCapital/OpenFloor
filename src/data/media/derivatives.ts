@@ -10,6 +10,7 @@ export const derivativesMedia: MediaItem[] = [
     publisher: 'oic',
     page: 'https://www.optionseducation.org/videolibrary/what-are-options-rights,-obligations,-calls-puts-explained',
     player: { type: 'youtube', id: 'ppzk1NkiAyw' },
+    minutes: 5,
     level: 'beginner',
     lessons: ['options/what-are-options', 'options/calls-and-puts', 'options/option-buyers-and-sellers'],
     summary:
@@ -28,6 +29,7 @@ export const derivativesMedia: MediaItem[] = [
     publisher: 'oic',
     page: 'https://www.optionseducation.org/videolibrary/the-basics-of-options-exercise',
     player: { type: 'youtube', id: 'FAeLjZ0xKRQ' },
+    minutes: 4,
     level: 'beginner',
     lessons: ['options/exercise-and-assignment', 'options/itm-atm-and-otm', 'options/premium'],
     summary:
@@ -83,6 +85,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Robert Shiller',
     page: 'https://oyc.yale.edu/economics/econ-252-11/lecture-17',
     player: { type: 'youtube', id: 'VkUEWUxI6u0' },
+    minutes: 72,
     year: 2011,
     level: 'intermediate',
     lessons: ['options/option-pricing-models', 'options/put-call-parity', 'options/historical-volatility', 'options/option-chains'],
@@ -113,6 +116,7 @@ export const derivativesMedia: MediaItem[] = [
     publisher: 'oic',
     page: 'https://www.optionseducation.org/videolibrary/put-call-parity-explained',
     player: { type: 'youtube', id: 'Xc713OWFveA' },
+    minutes: 5,
     level: 'intermediate',
     lessons: ['options/put-call-parity', 'options/synthetic-positions'],
     summary:
@@ -131,6 +135,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Mat Cashman',
     page: 'https://www.optionseducation.org/videolibrary/probability-i-delta-as-a-probability-metric',
     player: { type: 'youtube', id: 'IeqCeNyjxFQ' },
+    minutes: 63,
     level: 'intermediate',
     lessons: ['options/delta', 'options/probability-of-profit', 'options/portfolio-greeks'],
     summary:
@@ -158,6 +163,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Mat Cashman',
     page: 'https://www.optionseducation.org/videolibrary/volatility-i-options-pricing-vega-and-implied-1',
     player: { type: 'youtube', id: 'dJ4wnV2d9JM' },
+    minutes: 64,
     level: 'intermediate',
     lessons: ['options/implied-volatility', 'options/vega', 'options/historical-volatility', 'options/skew-and-term-structure'],
     summary:
@@ -182,6 +188,7 @@ export const derivativesMedia: MediaItem[] = [
     publisher: 'oic',
     page: 'https://www.optionseducation.org/videolibrary/implied-volatility-and-post-earning-volatility-risk',
     player: { type: 'youtube', id: 'HcRJU558JbI' },
+    minutes: 2,
     level: 'intermediate',
     lessons: ['options/volatility-crush', 'options/earnings-strategies-and-risks', 'options/expected-move'],
     summary:
@@ -208,6 +215,7 @@ export const derivativesMedia: MediaItem[] = [
     publisher: 'oic',
     page: 'https://www.optionseducation.org/videolibrary/the-covered-call-options-strategy',
     player: { type: 'youtube', id: '5fRa78w8f0k' },
+    minutes: 57,
     level: 'intermediate',
     lessons: ['options/covered-calls'],
     summary:
@@ -229,6 +237,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Ken Keating',
     page: 'https://www.optionseducation.org/videolibrary/a-cash-secured-put-example',
     player: { type: 'youtube', id: '27xf6yYMoZc' },
+    minutes: 4,
     level: 'intermediate',
     lessons: ['options/cash-secured-puts'],
     summary:
@@ -248,6 +257,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Roma Colwell',
     page: 'https://www.optionseducation.org/videolibrary/protective-put-example-breakeven-and-maximum-loss',
     player: { type: 'youtube', id: 'l-JABBjl-lo' },
+    minutes: 5,
     level: 'intermediate',
     lessons: ['options/protective-puts', 'options/long-puts', 'options/hedging-with-options', 'stocks/hedging-a-stock-portfolio'],
     summary:
@@ -276,6 +286,7 @@ export const derivativesMedia: MediaItem[] = [
     publisher: 'oic',
     page: 'https://www.optionseducation.org/videolibrary/understanding-option-collars',
     player: { type: 'youtube', id: 'vSZJ1Zmfleg' },
+    minutes: 59,
     level: 'intermediate',
     lessons: ['options/collar-strategies', 'options/covered-calls', 'options/protective-puts', 'options/backspreads'],
     summary:
@@ -301,6 +312,7 @@ export const derivativesMedia: MediaItem[] = [
     publisher: 'oic',
     page: 'https://www.optionseducation.org/videolibrary/credit-spread-trading-strategies-explained',
     player: { type: 'youtube', id: 'BmIkSGcrYX8' },
+    minutes: 64,
     level: 'intermediate',
     lessons: ['options/bull-put-spreads', 'options/bear-call-spreads', 'options/iron-condors'],
     summary:
@@ -320,6 +332,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Mark Benzaquen',
     page: 'https://www.optionseducation.org/videolibrary/iron-condor',
     player: { type: 'youtube', id: '2LqHVUwralQ' },
+    minutes: 8,
     level: 'intermediate',
     lessons: ['options/iron-condors', 'options/multi-leg-strategy-analysis'],
     summary:
@@ -337,30 +350,6 @@ export const derivativesMedia: MediaItem[] = [
       ['5:33', 'The example at expiration'],
     ],
   },
-  {
-    id: 'effects-of-the-greeks-on-diagonals',
-    title: 'The Effects of the Greeks',
-    kind: 'video',
-    publisher: 'oic',
-    page: 'https://www.optionseducation.org/videolibrary/the-effects-of-the-greeks',
-    player: { type: 'youtube', id: 'WtZgzBvhf9k' },
-    level: 'advanced',
-    lessons: ['options/diagonal-spreads', 'options/calendar-spreads', 'options/theta'],
-    summary:
-      'A short clip on what theta and vega do to a diagonal spread, where the two options expire on different dates and so lose time value at different speeds.',
-    points: [
-      'The short option decays faster than the long one, and that is what the position relies on.',
-      'Assignment on the short option can arrive before you expect it.',
-    ],
-    note: 'It assumes you already know how a diagonal spread is built. Read the lesson first.',
-    checked: 'outline',
-    chapters: [
-      ['0:06', 'Assignment and exercise'],
-      ['0:43', 'Comparing time decay'],
-      ['2:00', 'The Greeks at different prices'],
-      ['2:27', 'Summary'],
-    ],
-  },
 
   // ---------- Options: advanced ----------
   {
@@ -372,6 +361,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Vasily Strela',
     page: 'https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/lecture-19-black-scholes-formula-risk-neutral-valuation/',
     player: { type: 'youtube', id: 'TnS8kI_KuJc' },
+    minutes: 50,
     year: 2013,
     level: 'advanced',
     lessons: ['options/option-pricing-models', 'options/delta'],
@@ -585,6 +575,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Robert Shiller',
     page: 'https://oyc.yale.edu/economics/econ-252-11/lecture-15',
     player: { type: 'youtube', id: 'rxHu93YzHpc' },
+    minutes: 73,
     year: 2011,
     level: 'intermediate',
     lessons: [
@@ -624,6 +615,7 @@ export const derivativesMedia: MediaItem[] = [
     presenter: 'Andrew Lo',
     page: 'https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/part-i-of-forward-and-futures-contracts/',
     player: { type: 'youtube', id: 'i_pLF9J3QPE' },
+    minutes: 79,
     year: 2008,
     level: 'intermediate',
     lessons: ['futures/hedging-with-futures', 'futures/standardized-contracts', 'futures/mark-to-market', 'futures/leverage'],
