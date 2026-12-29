@@ -61,13 +61,13 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done: drawdown and risk-of-ruin simulator.
 - Done: progress export and import as a file, so learners can move devices without an account.
 
-## Phase 6: Advanced tracks (done, 2026-12-29)
+## Phase 6: Advanced tracks (done, in Production since 2026-12-29)
 
 - Done (2026-12-22): Futures Instruments (13) and Futures Advanced (20), including backtesting and statistical
   validation.
 - Done (2026-12-22): Stocks Advanced (13) and Options Advanced (12). All 259 syllabus topics have a lesson.
 - Done (2026-12-29): downloadable, synthetic practice data for the backtesting lessons: nine CSV files, a Python
-  starter and ten exercises with an answer checker. On Development; waits for approval to go to Production.
+  starter and ten exercises with an answer checker.
 
 ## Phase 7: Videos and podcasts library (done, in Production since 2026-12-23)
 

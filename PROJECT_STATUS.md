@@ -1,6 +1,14 @@
 # Project status
 
-Last updated: 2026-12-29 · Phases 1 to 7 are complete. Production has everything except the backtesting practice data, which is on Development and waits for approval · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-29 · Phases 1 to 7 are complete and in Production · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 7 (2026-12-29)
+
+The practice data for the backtesting lessons, approved by the product owner on 2026-12-29, moved from `develop`
+(251ed8d) to `main` by pull request 7 (f2028f2): nine data files, a Python starter, one ZIP and ten exercises with
+an answer checker. After the deployment all 351 pages in the sitemap of `https://openfloor.nexwavecapital.net`
+loaded, every download matched the tested build, the answer checker worked, and five lessons linked to the page.
+One file returned 404 in the first minutes and then loaded.
 
 ## Production release 6 (2026-12-23)
 
@@ -53,7 +61,7 @@ request.
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
 
-## Milestone report: Phase 6c, practice data for the backtesting lessons (complete 2026-12-29, on Development)
+## Milestone report: Phase 6c, practice data for the backtesting lessons (complete, in Production since 2026-12-29)
 
 ### 1. What was completed
 
@@ -93,7 +101,7 @@ A trademark search on the name before wider promotion is still advised (Phase 8)
 
 ### 5. Issues requiring your decision
 
-- Approval to release this to Production.
+- None. The release to Production was approved on 2026-12-29.
 
 ### 6. Next task
 
