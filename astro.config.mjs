@@ -25,6 +25,8 @@ export default defineConfig({
         values: ['production', 'development', 'local'],
         default: 'local',
       }),
+      // Cloudflare Web Analytics site token. It is public (it appears in the page). Empty: no page counts.
+      ANALYTICS_TOKEN: envField.string({ context: 'server', access: 'public', optional: true }),
     },
   },
 });

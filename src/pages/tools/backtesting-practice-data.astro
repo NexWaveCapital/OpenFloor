@@ -400,6 +400,7 @@ const lastRow = datasetById.get('trend')!.rows.length + 1;
 </style>
 
 <script>
+  import { markInvalid } from '../../scripts/fields';
   import { judge, parseAnswer, type KnownResult } from '../../lib/answer-check';
 
   const checks = JSON.parse(document.querySelector('[data-practice-checks]')!.textContent!) as Record<string, { right: KnownResult; mistakes: KnownResult[]; hint: string }>;
@@ -436,7 +437,7 @@ const lastRow = datasetById.get('trend')!.rows.length + 1;
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const value = parseAnswer(input.value);
-      input.setAttribute('aria-invalid', String(value === null));
+      markInvalid(input, value === null, result);
       if (value === null) {
         say('unknown', 'Enter one number.', 'Currency signs, commas and percent signs are fine.');
         input.focus();

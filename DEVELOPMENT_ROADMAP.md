@@ -61,13 +61,13 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done: drawdown and risk-of-ruin simulator.
 - Done: progress export and import as a file, so learners can move devices without an account.
 
-## Phase 6: Advanced tracks (done, 2026-12-29)
+## Phase 6: Advanced tracks (done, in Production since 2026-12-29)
 
 - Done (2026-12-22): Futures Instruments (13) and Futures Advanced (20), including backtesting and statistical
   validation.
 - Done (2026-12-22): Stocks Advanced (13) and Options Advanced (12). All 259 syllabus topics have a lesson.
 - Done (2026-12-29): downloadable, synthetic practice data for the backtesting lessons: nine CSV files, a Python
-  starter and ten exercises with an answer checker. On Development; waits for approval to go to Production.
+  starter and ten exercises with an answer checker.
 
 ## Phase 7: Videos and podcasts library (done, in Production since 2026-12-23)
 
@@ -78,11 +78,14 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done: six short explainer videos of our own, drawn from the site's examples and pricing code.
 - Later, if wanted: more explainers, and SEC and CFTC videos once their player addresses can be confirmed.
 
-## Phase 8: Public launch on Production
+## Phase 8: Public launch on Production (built 2026-12-29, waiting for release approval)
 
-- Legal review of disclaimers and positioning; trademark search on the chosen name.
-- Full accessibility audit (keyboard, screen reader, contrast) and performance budget.
-- Decision on privacy-respecting, cookieless analytics (or none).
+- Done: terms of use, fuller disclaimer and privacy notice, contact address, license texts of shipped software.
+- Done: accessibility audit of every page, fixes, public statement and an automatic check on every push
+  (`docs/ACCESSIBILITY.md`).
+- Done: page size budget (`npm run check:budget`).
+- Done: cookieless page counts with Cloudflare Web Analytics, chosen by the product owner on 2026-12-29.
+- Open: an attorney's reading of the legal pages, and a repeat of the name search after 2027-02-25.
 - Production has run at `openfloor.nexwavecapital.net` since 2026-12-21 (first release, owner-approved); this phase
   finishes the checks above before the academy is promoted.
 

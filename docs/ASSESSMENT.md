@@ -97,7 +97,8 @@ These are the points I would want a securities or media lawyer to confirm before
    (for example YouTube's embed), never re-hosted, and only from sources that allow embedding. Embeds will load
    on click, so no third-party request happens until the reader asks for it.
 7. **Privacy.** No cookies, no analytics, no accounts, no external requests. The privacy page says so. If
-   analytics are ever added, prefer a cookieless, self-hostable tool and update the page first.
+   analytics are ever added, prefer a cookieless, self-hostable tool and update the page first. (Update,
+   2026-12-29: the product owner chose Cloudflare Web Analytics, cookieless page counts.)
 8. **Content license (decided 2026-12-21: CC BY-NC-SA 4.0).** Teachers and non-profits can reuse and adapt
    lessons with credit; nobody can resell them. The grant cannot be withdrawn for copies already shared.
    See `LICENSE-CONTENT.md`.

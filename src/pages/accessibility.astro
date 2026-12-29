@@ -1,0 +1,47 @@
+---
+import { site } from '../config/site';
+import DocLayout from '../layouts/DocLayout.astro';
+---
+
+<DocLayout title="Accessibility" description={`How ${site.name} is built and tested for people with disabilities, what still falls short, and how to get help.`} updated="December 29, 2026">
+  <p>
+    We want everyone to be able to use {site.name}, whatever their eyesight, hearing, movement or way of reading. Our target
+    is the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
+  </p>
+  <h2>What you can count on</h2>
+  <ul>
+    <li>Every page, menu, quiz and tool works with a keyboard alone, and the item in focus has a visible outline.</li>
+    <li>Pages can be enlarged to 400% and read on a narrow phone without scrolling sideways. Wide tables scroll inside their own frame.</li>
+    <li>Text and chart labels have strong contrast in the light and the dark theme. Results are given in words, never by color alone.</li>
+    <li>Every chart has a written description for screen readers, and lessons state the numbers a chart shows.</li>
+    <li>Animation stops if your device asks for reduced motion.</li>
+    <li>Our own explainer videos have no sound, and their full text is on the page.</li>
+  </ul>
+  <p>
+    Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on a Mac) on any page to search. There are no single-key
+    shortcuts that could clash with your own software.
+  </p>
+  <h2>How it is tested</h2>
+  <p>
+    Before every release an automated check (axe-core) tests all pages in the light theme on a computer screen and in the
+    dark theme on a phone screen. In December 2026 we also went through each type of page by hand: keyboard only, enlarged
+    text, wider text spacing, reduced motion, and what the browser reports to screen readers. This is our own assessment. No
+    outside auditor has reviewed the site, and it has not yet been tested by people who use a screen reader every day.
+  </p>
+  <h2>Known limits</h2>
+  <ul>
+    <li>
+      <strong>Players from other companies.</strong> YouTube, Libsyn and Simplecast build their own players and captions, and
+      some captions are made by software. Every recording goes with a written lesson that covers the same ground.
+    </li>
+    <li>
+      <strong>Dense tables.</strong> The futures order book, footprint and market profile examples hold many numbers and are
+      slow to read with a screen reader. The lesson text explains what each one shows.
+    </li>
+  </ul>
+  <h2>If something does not work for you</h2>
+  <p>
+    Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> with the address of the page, what went wrong and, if
+    you can, the browser or assistive software you use. If you need a lesson in another form, ask for it.
+  </p>
+</DocLayout>

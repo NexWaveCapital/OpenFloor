@@ -127,7 +127,7 @@ const defaultTimeChart =
       </section>
       <section class="calc-panel" aria-labelledby="op-sum-title">
         <h2 id="op-sum-title">Summary</h2>
-        <dl class="calc-results" aria-live="polite">
+        <dl class="calc-results" data-announce>
           <div class="result"><dt>Maximum profit</dt><dd class="gain-text" data-out="maxProfit">{initial.maxProfit}</dd></div>
           <div class="result"><dt>Maximum loss</dt><dd class="loss-text" data-out="maxLoss">{initial.maxLoss}</dd></div>
           <div class="result"><dt>Breakeven</dt><dd data-out="be">{initial.breakevens}</dd></div>
@@ -340,6 +340,7 @@ const defaultTimeChart =
 </style>
 
 <script>
+  import { markInvalid, showError } from '../../scripts/fields';
   import { decodeLegs, describe, money, payoffSvg, priceRange, type Leg, type LegKind, type Side } from '../../lib/options';
   import { defaultHorizons, horizonSeries } from '../../lib/horizon';
   import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
@@ -465,7 +466,7 @@ const defaultTimeChart =
         premium: !(get('premium').value.trim() !== '' && premium >= 0),
         quantity: !(Number.isInteger(quantity) && quantity > 0),
       };
-      for (const [k, v] of Object.entries(bad)) get(k).setAttribute('aria-invalid', String(v));
+      for (const [k, v] of Object.entries(bad)) markInvalid(get(k), v, error);
       if (bad.strike || bad.premium || bad.quantity) ok = false;
       legs.push({ side: get('side').value as Side, kind: get('kind').value as LegKind, strike, premium, quantity });
     }
@@ -476,11 +477,10 @@ const defaultTimeChart =
     addButton.disabled = tbody.children.length >= MAX_LEGS;
     const legs = readLegs();
     if (!legs || legs.length === 0) {
-      error.hidden = false;
-      error.textContent = legs ? 'Add at least one leg.' : 'Check the highlighted fields: prices must be above zero and quantities whole numbers.';
+      showError(error, legs ? 'Add at least one leg.' : 'Check the highlighted fields: prices must be above zero and quantities whole numbers.');
       return;
     }
-    error.hidden = true;
+    showError(error, null);
     const [min, max] = priceRange(legs);
     const width = Math.max(320, Math.round(chart.clientWidth || 640));
     chart.innerHTML = payoffSvg(legs, { min, max, id: 'calc', width, height: Math.round(Math.min(380, width * 0.6)) });
@@ -523,13 +523,12 @@ const defaultTimeChart =
       vol: !(t.vol > 0) || t.vol > 500,
       rate: !Number.isFinite(t.rate) || Math.abs(t.rate) > 50,
     };
-    for (const [k, bad] of Object.entries(invalid)) timeField(k).setAttribute('aria-invalid', String(bad));
+    for (const [k, bad] of Object.entries(invalid)) markInvalid(timeField(k), bad, timeError);
     if (Object.values(invalid).some(Boolean)) {
-      timeError.hidden = false;
-      timeError.textContent = 'Check the highlighted fields: days a whole number from 1 to 730, volatility above 0 and up to 500%.';
+      showError(timeError, 'Check the highlighted fields: days a whole number from 1 to 730, volatility above 0 and up to 500%.');
       return null;
     }
-    timeError.hidden = true;
+    showError(timeError, null);
     const hasOptions = legs.some((l) => l.kind !== 'stock');
     timeFigure.hidden = !hasOptions;
     timeNote.textContent = hasOptions ? TIME_NOTE : 'Add an option leg to see how time and volatility change the position.';

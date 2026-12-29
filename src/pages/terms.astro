@@ -1,0 +1,71 @@
+---
+import { site } from '../config/site';
+import DocLayout from '../layouts/DocLayout.astro';
+---
+
+<DocLayout title="Terms of use" description={`The terms that apply when you use ${site.name}, its tools and its downloads.`} updated="December 29, 2026">
+  <p>
+    {site.name} is published by {site.operator}, a Pennsylvania limited liability company (“we”). These terms cover this
+    website, its tools and its downloads. By using them you agree to these terms, as far as the law where you live allows. If
+    you do not agree, please do not use the site.
+  </p>
+  <h2>Education, not advice</h2>
+  <p>
+    Everything here is general education. Nothing is advice, a recommendation or an offer to buy or sell anything. You make
+    your own decisions and you carry their risk. The <a href="/disclaimer/">educational disclaimer</a> is part of these terms.
+  </p>
+  <h2>Using the site</h2>
+  <p>The site is free and needs no account. When you use it, please do not:</p>
+  <ul>
+    <li>break the law, or try to get into systems or data that are not yours to use;</li>
+    <li>overload the site, disrupt it or add harmful code to it;</li>
+    <li>present yourself as {site.name} or {site.operator}, or suggest that we endorse you, your product or a trade.</li>
+  </ul>
+  <h2>Reusing lessons and code</h2>
+  <p>
+    Lessons and diagrams are licensed under{' '}
+    <a href={site.contentLicense.url} rel="license noopener">{site.contentLicense.label}</a> and the source code under the{' '}
+    <a href={site.codeLicense.url} rel="noopener">{site.codeLicense.name}</a>. Those licenses decide what you may do with them, and
+    nothing on this page takes away a right they give you. The {site.name} name and logo are not covered. The details are
+    under <a href="/licensing/">sources and licensing</a>.
+  </p>
+  <h2>Tools, downloads and saved progress</h2>
+  <p>
+    Calculators do arithmetic on the numbers you enter, and models such as option pricing rest on assumptions that real
+    markets break. Check a result before you rely on it. Your progress is kept in your own browser, so clearing your
+    browser’s data deletes it. Save a copy from the <a href="/learn/">Learning Center</a> if you want to keep it.
+  </p>
+  <h2>Other people’s websites and recordings</h2>
+  <p>
+    Links, videos and podcasts from other publishers are there for reference. They belong to those publishers and have
+    their own terms and privacy policies. A link does not mean that we endorse a site or that it endorses us.
+  </p>
+  <h2>No warranty</h2>
+  <p>
+    We work to keep the site accurate and available, but we provide it “as is” and “as available”. To the fullest extent the
+    law allows, we give no warranties of any kind, including that the content is complete, current or free of errors, or that
+    it suits a particular purpose.
+  </p>
+  <h2>Limit of liability</h2>
+  <p>
+    To the fullest extent the law allows, {site.operator} is not liable for trading or investment losses, or for any indirect or
+    consequential loss, that arises from using the site or relying on it. Nothing in these terms limits liability that the
+    law does not allow to be limited, or takes away consumer rights that cannot be waived.
+  </p>
+  <h2>Copyright concerns</h2>
+  <p>
+    If you believe something here uses your work without permission, write to{' '}
+    <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> with the address of the page and a description of your work. We
+    will look into it and remove or correct what should not be there.
+  </p>
+  <h2>Governing law</h2>
+  <p>
+    The laws of the Commonwealth of Pennsylvania and applicable U.S. federal law govern these terms. This does not take away
+    protections that the law of your own country or state gives you and that cannot be set aside by agreement.
+  </p>
+  <h2>Changes and contact</h2>
+  <p>
+    We may update these terms as the site changes; the date at the top shows the current version. Questions go to{' '}
+    <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+  </p>
+</DocLayout>

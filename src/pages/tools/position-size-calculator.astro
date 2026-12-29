@@ -52,7 +52,7 @@ const contracts = futuresContracts.map((c) => ({ symbol: c.symbol, name: c.name,
 
     <section class="calc-panel" aria-labelledby="ps-results-title" data-pagefind-ignore>
       <h2 id="ps-results-title">Result</h2>
-      <dl class="calc-results" aria-live="polite">
+      <dl class="calc-results" data-announce>
         <div class="result result--main">
           <dt>Position size</dt>
           <dd><span data-out="units">125</span> <span class="sub" data-out="unitLabel">shares</span></dd>
@@ -103,6 +103,7 @@ const contracts = futuresContracts.map((c) => ({ symbol: c.symbol, name: c.name,
 </ToolLayout>
 
 <script>
+  import { markInvalid, showError } from '../../scripts/fields';
   import { futuresContracts as contracts } from '../../data/futures-contracts';
   import { money } from '../../lib/options';
   import { positionSize } from '../../lib/sizing';
@@ -127,19 +128,17 @@ const contracts = futuresContracts.map((c) => ({ symbol: c.symbol, name: c.name,
 
     for (const [k, v] of Object.entries(values)) {
       const bad = !Number.isFinite(v) || v <= 0 || (k === 'risk' && v > 100);
-      el(k).setAttribute('aria-invalid', String(bad));
+      markInvalid(el(k), bad, error);
     }
     const result = positionSize({ accountSize: values.account, riskPercent: values.risk, entry: values.entry, stop: values.stop, pointValue });
     const singular = isFutures ? 'contract' : 'share';
     out('unitSingular').textContent = singular;
 
     if (!result || values.risk > 100) {
-      error.hidden = false;
-      error.textContent =
-        values.entry === values.stop ? 'Entry and stop must be different prices.' : 'Enter positive numbers in every field. Risk must be 100% or less.';
+      showError(error, values.entry === values.stop ? 'Entry and stop must be different prices.' : 'Enter positive numbers in every field. Risk must be 100% or less.');
       return;
     }
-    error.hidden = true;
+    showError(error, null);
     out('units').textContent = result.units.toLocaleString('en-US');
     out('unitLabel').textContent = `${singular}${result.units === 1 ? '' : 's'}${isFutures ? ` of ${contract.symbol}` : ''}`;
     out('budget').textContent = money(round(result.riskBudget));

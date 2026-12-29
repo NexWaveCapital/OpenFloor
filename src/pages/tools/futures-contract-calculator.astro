@@ -60,7 +60,7 @@ const groups = [...new Set(futuresContracts.map((c) => c.group))];
 
     <section class="calc-panel" aria-labelledby="fc-results-title" data-pagefind-ignore>
       <h2 id="fc-results-title">Result</h2>
-      <dl class="calc-results" aria-live="polite">
+      <dl class="calc-results" data-announce>
         <div class="result result--main">
           <dt>Total profit or loss</dt>
           <dd data-out="total">+$62.50</dd>
@@ -136,6 +136,7 @@ const groups = [...new Set(futuresContracts.map((c) => c.group))];
 </style>
 
 <script>
+  import { markInvalid, showError } from '../../scripts/fields';
   import { futuresContracts, tickValue } from '../../data/futures-contracts';
   import { money } from '../../lib/options';
 
@@ -161,15 +162,14 @@ const groups = [...new Set(futuresContracts.map((c) => c.group))];
     const okQty = Number.isInteger(qty) && qty > 0;
     const okEntry = el('entry').value.trim() !== '' && Number.isFinite(entry) && entry > 0;
     const okExit = el('exit').value.trim() !== '' && Number.isFinite(exit) && exit > 0;
-    el('qty').setAttribute('aria-invalid', String(!okQty));
-    el('entry').setAttribute('aria-invalid', String(!okEntry));
-    el('exit').setAttribute('aria-invalid', String(!okExit));
+    markInvalid(el('qty'), !okQty, error);
+    markInvalid(el('entry'), !okEntry, error);
+    markInvalid(el('exit'), !okExit, error);
     if (!okQty || !okEntry || !okExit) {
-      error.hidden = false;
-      error.textContent = 'Enter a whole number of contracts and positive entry and exit prices.';
+      showError(error, 'Enter a whole number of contracts and positive entry and exit prices.');
       return;
     }
-    error.hidden = true;
+    showError(error, null);
 
     const dir = el('side').value === 'short' ? -1 : 1;
     const points = (exit - entry) * dir;

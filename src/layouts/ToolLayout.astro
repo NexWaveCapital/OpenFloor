@@ -38,6 +38,12 @@ const {
   <slot name="after" />
 </BaseLayout>
 
+<script>
+  import { announceResults, linkHints } from '../scripts/fields';
+  linkHints();
+  announceResults();
+</script>
+
 <style>
   .tool-page {
     padding-block: var(--s-6) var(--s-16);

@@ -91,11 +91,10 @@
   border-bottom: 0;
 }
 
-@media (max-width: 700px) {
-  .prose table {
-    display: block;
-    overflow-x: auto;
-  }
+/* Wide tables scroll here (see ScrollTable.astro). The table itself keeps display: table, because some
+   screen readers stop announcing rows and columns when it is changed. */
+.table-scroll {
+  overflow-x: auto;
 }
 
 .prose .callout,

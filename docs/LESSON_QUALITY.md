@@ -70,7 +70,8 @@ Drafts are never published.
 - [ ] Every payoff chart has a unique `id`, a `title` and a `caption` that states the result in
       words. **(ids automated)**
 - [ ] Links have descriptive text (never "click here").
-- [ ] Run the accessibility check (axe) on the page in light and dark themes: no violations.
+- [ ] No chart label sits on top of candles or lines, in either theme.
+- [ ] `npm run check:a11y -- /<section>/<slug>/` reports nothing. **(automated on GitHub)**
 
 ## Options strategies
 

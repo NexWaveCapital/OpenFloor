@@ -102,7 +102,7 @@ const d = (n: number) => `$${n.toFixed(2)}`;
           </tbody>
         </table>
       </div>
-      <p class="explain" data-out="explain">{series.explain}</p>
+      <p class="explain" data-out="explain" data-announce>{series.explain}</p>
     </section>
   </div>
 
@@ -143,6 +143,7 @@ const d = (n: number) => `$${n.toFixed(2)}`;
 </style>
 
 <script>
+  import { markInvalid, showError } from '../../scripts/fields';
   import { decayRows, decaySeries } from '../../lib/decay';
   import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
 
@@ -182,14 +183,12 @@ const d = (n: number) => `$${n.toFixed(2)}`;
       vol: !(v.vol > 0) || v.vol > 500,
       rate: !Number.isFinite(v.rate) || Math.abs(v.rate) > 50,
     };
-    for (const [k, bad] of Object.entries(invalid)) el(k).setAttribute('aria-invalid', String(bad));
+    for (const [k, bad] of Object.entries(invalid)) markInvalid(el(k), bad, error);
     if (Object.values(invalid).some(Boolean)) {
-      error.hidden = false;
-      error.textContent =
-        'Check the highlighted fields: prices must be positive, days a whole number from 1 to 730, volatility up to 500%.';
+      showError(error, 'Check the highlighted fields: prices must be positive, days a whole number from 1 to 730, volatility up to 500%.');
       return;
     }
-    error.hidden = true;
+    showError(error, null);
 
     const input = { ...v, vol: v.vol / 100, rate: v.rate / 100 };
     const s = decaySeries(input);

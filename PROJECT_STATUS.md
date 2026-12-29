@@ -1,6 +1,14 @@
 # Project status
 
-Last updated: 2026-12-29 · Phases 1 to 7 are complete. Production has everything except the backtesting practice data, which is on Development and waits for approval · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-29 · Phases 1 to 7 are in Production, Phase 8 is on Development · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 7 (2026-12-29)
+
+The practice data for the backtesting lessons, approved by the product owner on 2026-12-29, moved from `develop`
+(251ed8d) to `main` by pull request 7 (f2028f2): nine data files, a Python starter, one ZIP and ten exercises with
+an answer checker. After the deployment all 351 pages in the sitemap of `https://openfloor.nexwavecapital.net`
+loaded, every download matched the tested build, the answer checker worked, and five lessons linked to the page.
+One file returned 404 in the first minutes and then loaded.
 
 ## Production release 6 (2026-12-23)
 
@@ -53,7 +61,48 @@ request.
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
 
-## Milestone report: Phase 6c, practice data for the backtesting lessons (complete 2026-12-29, on Development)
+## Milestone report: Phase 8, public launch checks (on Development, 2026-12-29)
+
+### 1. What was completed
+
+- **Legal pages.** New terms of use. The privacy notice now names who is responsible, how to reach them, the host and
+  visitors' rights. The disclaimer has the standard U.S. warning for simulated results and links the official options
+  risk document. The About page has a contact address and says which other product the publisher makes. The license
+  texts of the fonts and software we ship are at `/third-party-licenses.txt`.
+- **Accessibility.** Every page was scanned and each kind of page was checked by hand. The scan found nothing; the hand
+  checks found nine problems, all fixed (`docs/ACCESSIBILITY.md`). There is a public accessibility statement.
+- **Speed.** Four live pages scored 88 to 100 of 100 for performance on a simulated phone (Lighthouse). The
+  lowest is the glossary, with 441 terms on one page. A size budget now stops pages from growing unnoticed.
+- **Page counts.** Cloudflare Web Analytics, chosen by the product owner: no cookies, totals only. Visitors who ask not to
+  be tracked, and devices on European time zones, are left out.
+
+### 2. Files created or modified
+
+- New: `src/pages/terms.astro`, `accessibility.astro`, `third-party-licenses.txt.ts`, `src/scripts/fields.ts`,
+  `page-counts.ts`, `src/components/learning/ScrollTable.astro`, `scripts/check-a11y.mjs`, `check-budget.mjs`,
+  `docs/ACCESSIBILITY.md`, `tests/page-counts.test.ts`, `tests/site-rules.test.ts`.
+- Changed: the privacy, disclaimer, licensing and About pages, header, footer, search, all calculators, the lesson page,
+  the strategy tables, CI and the documentation.
+
+### 3. What is functional
+
+- `npm run qa` passes, and `npm run check:a11y` reports nothing on all 355 pages.
+- Both checks run on GitHub for every push and pull request.
+
+### 4. What remains
+
+- Release to Production.
+- Phase 9: translations.
+
+### 5. Issues requiring your decision
+
+- Approval of the release, and an attorney's reading of the legal pages.
+
+### 6. Next task
+
+The Production release: set `ANALYTICS_TOKEN` in the `openfloor` project, then merge.
+
+## Milestone report: Phase 6c, practice data for the backtesting lessons (complete, in Production since 2026-12-29)
 
 ### 1. What was completed
 
@@ -93,7 +142,7 @@ A trademark search on the name before wider promotion is still advised (Phase 8)
 
 ### 5. Issues requiring your decision
 
-- Approval to release this to Production.
+- None. The release to Production was approved on 2026-12-29.
 
 ### 6. Next task
 

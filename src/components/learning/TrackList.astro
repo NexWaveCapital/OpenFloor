@@ -34,7 +34,7 @@ const total = track.topics.length;
               <span class="dot" aria-hidden="true">
                 <Icon name="check" size={14} />
               </span>
-              <span class="topic-title">{topic.title}</span>
+              <span class="topic-title">{topic.title}<span class="done-text"> <span class="visually-hidden">(completed)</span></span></span>
               <span class="topic-meta">
                 <Icon name="clock" size={14} /> {topic.lesson!.data.minutes} min
               </span>
@@ -141,6 +141,12 @@ const total = track.topics.length;
   .topic--live a[data-done] .dot {
     background: var(--tone, var(--brand));
     color: var(--on-brand);
+  }
+  .done-text {
+    display: none;
+  }
+  .topic--live a[data-done] .done-text {
+    display: inline;
   }
   .topic-title {
     flex: 1;

@@ -4,7 +4,7 @@ A free, independent trading university for stocks, options and futures. Structur
 principles to advanced market structure, interactive tools, and honest risk education.
 
 No sign-up, no paywalls, no subscriptions, no trade signals, no affiliate links, no advertising, no
-cookies, no tracking. Everything works without an account or an API key.
+cookies; visits are counted without identifying anyone. Everything works without an account or an API key.
 
 > The site is published by NexWave Capital LLC.
 
@@ -25,7 +25,9 @@ npm run dev        # http://localhost:4321
 | `npm run check` | Type and template check |
 | `npm test` | Unit tests for the calculator maths, plus content checks on every lesson and the glossary |
 | `npm run check:links` | Verifies every internal link and anchor in `dist/` |
+| `npm run check:budget` | Fails if a page makes browsers download more than its size budget |
 | `npm run qa` | All of the above, in order. Run before every pull request. |
+| `npm run check:a11y` | Accessibility check of every built page (needs Playwright, see `docs/ACCESSIBILITY.md`) |
 | `npm run new-lesson -- <section> "<topic>"` | Creates a draft lesson for a syllabus topic |
 | `npm run check:sources` | Checks that every source cited by a lesson and every item in the media library is still online (runs monthly in CI) |
 
@@ -40,7 +42,7 @@ npm run dev        # http://localhost:4321
 Features go to `develop` through pull requests. `main` changes only by a pull request from `develop` that the
 product owner approves. Only `DEPLOY_ENV=production` builds are indexable by search engines; every other
 build is marked `noindex`, blocks crawlers in `robots.txt` and shows a preview banner. Copy `.env.example`
-to `.env` to set `SITE_URL` and `DEPLOY_ENV` locally.
+to `.env` to set `SITE_URL` and `DEPLOY_ENV` locally. `ANALYTICS_TOKEN` turns on page counts; leave it empty locally.
 
 ## Adding a lesson
 
@@ -63,6 +65,7 @@ The topic then links from its hub, learning paths, search and the homepage's "Re
 
 - `PROJECT_STATUS.md`: milestone reports and open decisions
 - `DEVELOPMENT_ROADMAP.md`: phases and what comes next
+- `docs/ACCESSIBILITY.md`: target, automatic checks, checks by hand and the last audit
 - `docs/ASSESSMENT.md`: stack, free-tier limits, legal and licensing notes, name options
 - `docs/ARCHITECTURE.md`: sitemap, navigation, design system, folders, content model, deployment
 - `docs/LESSON_QUALITY.md`: the checklist every lesson passes before it is published
