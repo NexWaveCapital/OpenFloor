@@ -1,6 +1,13 @@
 # Project status
 
-Last updated: 2026-12-29 · Phases 1 to 7 are in Production, Phase 8 is on Development · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-29 · Phases 1 to 8 are in Production · Name: OpenFloor Academy (decided 2026-12-20)
+
+## Production release 8 (2026-12-29)
+
+Phase 8, approved by the product owner on 2026-12-29, moved from `develop` (22913be) to `main` by pull request 8
+(0c7e159): terms of use, an accessibility statement and fixes, cookieless page counts, a page size limit and a check
+of every page on each push. After the deployment all 354 pages in the sitemap of
+`https://openfloor.nexwavecapital.net` loaded, and search, a tool, a quiz and the new pages worked on the live site.
 
 ## Production release 7 (2026-12-29)
 
@@ -61,7 +68,7 @@ request.
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
 
-## Milestone report: Phase 8, public launch checks (on Development, 2026-12-29)
+## Milestone report: Phase 8, public launch checks (complete, in Production since 2026-12-29)
 
 ### 1. What was completed
 
@@ -91,16 +98,15 @@ A trademark search on the name before wider promotion is still advised (Phase 8)
 
 ### 4. What remains
 
-- Release to Production.
 - Phase 9: translations.
 
 ### 5. Issues requiring your decision
 
-- Approval of the release, and an attorney's reading of the legal pages.
+- An attorney's reading of the legal pages.
 
 ### 6. Next task
 
-The Production release: set `ANALYTICS_TOKEN` in the `openfloor` project, then merge.
+Phase 9, translations, once the product owner chooses the first language.
 
 ## Milestone report: Phase 6c, practice data for the backtesting lessons (complete, in Production since 2026-12-29)
 

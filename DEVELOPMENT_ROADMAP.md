@@ -78,7 +78,7 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done: six short explainer videos of our own, drawn from the site's examples and pricing code.
 - Later, if wanted: more explainers, and SEC and CFTC videos once their player addresses can be confirmed.
 
-## Phase 8: Public launch on Production (built 2026-12-29, waiting for release approval)
+## Phase 8: Public launch on Production (in Production since 2026-12-29)
 
 - Done: terms of use, fuller disclaimer and privacy notice, contact address, license texts of shipped software.
 - Done: accessibility audit of every page, fixes, public statement and an automatic check on every push
