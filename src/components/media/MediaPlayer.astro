@@ -59,7 +59,7 @@ const host = playsAt(item);
         browser. <a href="/privacy/#players">How players work here</a>
       </>
     ) : (
-      <>{publisher.name} offers no player for other sites, so this opens on its own page. It is free and needs no account.</>
+      <>This opens on {publisher.name}’s own page. It is free and needs no account.</>
     )
   }
 </p>
@@ -136,12 +136,6 @@ const host = playsAt(item);
   }
   .player--video :global(iframe) {
     aspect-ratio: 16 / 9;
-  }
-  .player--audio :global(iframe) {
-    height: 200px;
-  }
-  .player--libsyn :global(iframe) {
-    height: 90px;
   }
   .player-note {
     margin-top: var(--s-3);

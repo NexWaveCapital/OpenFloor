@@ -2,6 +2,19 @@
 
 Last updated: 2026-12-29 · Phases 1 to 8 are in Production · Name: OpenFloor Academy (decided 2026-12-20)
 
+## Wording, credits and notices (2026-12-29, Development)
+
+1. **Completed.** Lesson sentences that lean on a publisher's page are now fully in our own words. Trademark owners,
+   a patent note and the three kinds of source are on `/licensing/`. The terms say that the site is not a school,
+   and every tool links to them. Icon credits are in `third-party-licenses.txt`. YouTube is the only outside player;
+   five audio episodes now open on the publisher's page.
+2. **Files.** 48 lessons, `src/pages/{terms,licensing,disclaimer,privacy,accessibility}.astro`, `ToolLayout`, `Footer`,
+   `MediaPlayer`, `src/data/media/`, `src/data/licenses/`, `public/_headers`, `docs/LESSON_QUALITY.md`.
+3. **Functional.** All pages, tools and the media library. Type check, tests, build, link and size checks pass.
+4. **Remaining.** Phase 9, translations.
+5. **Decisions.** Moving this to Production needs the product owner's approval.
+6. **Next.** Repeat the name search after 2027-02-25.
+
 ## Production release 8 (2026-12-29)
 
 Phase 8, approved by the product owner on 2026-12-29, moved from `develop` (22913be) to `main` by pull request 8

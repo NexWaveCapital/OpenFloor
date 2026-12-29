@@ -34,8 +34,15 @@ Drafts are never published.
       BEA, IRS), exchanges and clearing houses (CME Group, Cboe, OCC, NYSE, Nasdaq), central banks,
       or official index providers.
 - [ ] Every fact, date, rule and contract term was checked against a source on the day of writing.
+- [ ] Look for a source in this order: (1) U.S. government publications, which are generally in the public
+      domain; (2) openly licensed material, such as MIT OpenCourseWare and Open Yale Courses; (3) everything
+      else, for facts only. Free to read is not the same as free to copy.
 - [ ] Facts only: no text, tables, diagrams or images copied from a source. Quotes are short,
-      exact and attributed.
+      exact, in quotation marks and attributed.
+- [ ] No near-copies: a source's sentence with a few words changed is still its sentence. Close the source, write
+      the point from memory, then compare the two.
+- [ ] Trademarked names (Footprint, CBOT Market Profile, Bollinger Bands, VIX and others) identify the thing
+      discussed and carry a short note in the main lesson about it. The list is on `/licensing/`.
 - [ ] Figures that go stale (policy rates, margin requirements, prices) are not quoted as current.
       Point to the official source instead.
 - [ ] Rules that recently changed are described as they stand now, with the effective date.

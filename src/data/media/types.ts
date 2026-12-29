@@ -20,13 +20,12 @@ export interface Publisher {
 
 /**
  * How an item plays. Embeds use the publisher's own player, taken from the embed on its official page.
- * `page` means the publisher has no player for other sites, so the item opens on the publisher's page.
+ * `page` means the item opens on the publisher's page. Use it for everything that is not on
+ * YouTube, whose terms let other sites use its player.
  * `file` is only for videos we made ourselves (explainers.ts).
  */
 export type MediaPlayer =
   | { type: 'youtube'; id: string }
-  | { type: 'libsyn'; id: string }
-  | { type: 'simplecast'; id: string }
   | { type: 'page' }
   | { type: 'file'; src: string; poster: string };
 

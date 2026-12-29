@@ -62,7 +62,7 @@ Trade at or near the mid with limit orders, and favor contracts whose spread is 
 These two columns are often confused.
 
 - **Volume** counts contracts traded today. It resets every session.
-- **Open interest** counts contracts that are still open: not yet closed, exercised or assigned. OIC describes it as the cumulative number of contracts still open, and notes that OCC is responsible for calculating it once the day's trades have been cleared.
+- **Open interest** counts contracts that are still open: not yet closed, exercised or assigned. OCC works out the figure once a day, after it has cleared the day's trades.
 
 ### How open interest changes
 
@@ -87,13 +87,13 @@ Every trade has a buyer and a seller, and each is either opening or closing a po
 
 ## What open interest can tell you
 
-- **Liquidity.** Contracts with substantial open interest usually have more participants and tighter markets, and it is easier to exit later. OIC calls open interest an indicator of market depth and participation.
+- **Liquidity.** Contracts with substantial open interest usually have more participants and tighter markets, and it is easier to exit later.
 - **Where positions are concentrated.** Large open interest at a strike shows that many contracts there are still live. It can matter around expiration, when many of those positions are closed, exercised or assigned.
 - **Whether new money is arriving.** Rising open interest alongside heavy volume suggests new positions are being opened; falling open interest suggests positions are being closed.
 
 ### What it cannot tell you
 
-Open interest does not say who is bullish or bearish. Every open contract has a long holder and a short writer. OIC states plainly that open interest indicates neither a bullish nor a bearish outlook. A large open interest in puts could be speculators betting on a fall, investors hedging shares they own, or sellers collecting premium; the number alone cannot distinguish them.
+Open interest does not say who is bullish or bearish. Every open contract has a long holder and a short writer. The number has no direction of its own. A large open interest in puts could be speculators betting on a fall, investors hedging shares they own, or sellers collecting premium; the number alone cannot distinguish them.
 
 <Callout title="A practical liquidity checklist">
   Before trading an option, check that the spread is a small fraction of the mid price, that the contract has traded today or has meaningful open interest, and that nearby strikes are similarly liquid in case you need to adjust. If not, consider a nearer expiration or a strike closer to the money.
