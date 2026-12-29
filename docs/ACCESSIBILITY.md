@@ -41,6 +41,7 @@ axe-core reported nothing; the checks by hand found the problems below, all fixe
 | New results were read out as bare numbers, or not at all | 4.1.3 | Read out with labels once typing pauses |
 | Completed lessons were marked by a tick only | 1.3.1 | "(completed)" for screen readers |
 | Two strategy lessons scrolled sideways at 400% zoom | 1.4.10 | Tables scroll in their own frame |
+| The Futures page could scroll sideways on devices with slightly wider letters | 1.4.10 | The table heading wraps; `check:a11y` now asks for room to spare |
 | Wide tables widened the page with 200% text | 1.4.4 | The same frame |
 | The logo ran under the search button with wide text spacing | 1.4.12 | The name wraps |
 | One chart label sat on top of candles | 1.4.3 | Label moved |

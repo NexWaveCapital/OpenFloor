@@ -31,6 +31,8 @@ const SETUPS = {
   'phone, dark': { viewport: { width: 390, height: 844 }, colorScheme: 'dark', isMobile: true, hasTouch: true },
 };
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+// Letters come out slightly wider on some devices, so a page must fit with a little room to spare.
+const ROOM_TO_SPARE = '* { letter-spacing: 0.02em !important; }';
 const WIDE_SPACING = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
 
@@ -88,6 +90,7 @@ async function worker() {
     for (const v of violations) report(`${v.help} [${v.id}] at ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`);
     if (!SETUPS[job.setup].isMobile) continue;
     await tab.setViewportSize({ width: 320, height: 800 });
+    await tab.addStyleTag({ content: ROOM_TO_SPARE });
     const narrow = await tab.evaluate(tooWide);
     if (narrow > 0) report(`scrolls sideways by ${narrow}px on a screen 320px wide`);
     await tab.setViewportSize({ width: 390, height: 844 });
