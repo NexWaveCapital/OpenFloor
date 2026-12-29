@@ -13,6 +13,8 @@ The educational content of OpenFloor Academy is licensed under the
 - Lesson text in `src/content/`.
 - Glossary definitions in `src/data/glossary.ts`, and the text of learning paths, hubs and other pages.
 - Diagrams, charts and illustrations as they appear on the site.
+- The simulated practice data files in `/downloads/practice-data/`. The Python script beside them is code and
+  falls under the MIT License.
 
 The source code that builds the site, including the code that draws the diagrams, is licensed under
 the MIT License (see `LICENSE`).

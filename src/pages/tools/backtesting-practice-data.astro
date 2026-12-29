@@ -1,0 +1,461 @@
+---
+import Callout from '../../components/ui/Callout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { site } from '../../config/site';
+import { DATASETS, datasetById, datasetHref } from '../../data/practice-data';
+import { fileSize, starterHref, STARTER_FILE, ZIP_FILE, zipHref } from '../../data/practice-bundle';
+import { EXERCISES } from '../../data/practice-exercises';
+import { tools } from '../../data/tools';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { getLessons } from '../../lib/content';
+import { lineSvg, SERIES_CLASSES } from '../../lib/linechart';
+
+const tool = tools.find((t) => t.href === '/tools/backtesting-practice-data/')!;
+const lessons = await getLessons();
+const lessonTitle = (id: string) => {
+  const found = lessons.find((l) => l.id === id);
+  if (!found) throw new Error(`Practice data: unknown lesson "${id}"`);
+  return found.data.title;
+};
+
+/** Exercises in the order of the lessons they belong to. */
+const groups = [...new Set(EXERCISES.map((e) => e.lesson))].map((id) => ({
+  id: id.split('/')[1]!,
+  href: `/${id}/`,
+  title: lessonTitle(id),
+  section: id.startsWith('stocks/') ? 'Stocks' : id.startsWith('options/') ? 'Options' : id.startsWith('futures/') ? 'Futures' : 'All markets',
+  exercises: EXERCISES.filter((e) => e.lesson === id),
+}));
+const number = new Map(EXERCISES.map((e, i) => [e.id, i + 1]));
+const checks = Object.fromEntries(EXERCISES.map((e) => [e.id, { right: e.right, mistakes: e.mistakes, hint: e.hint }]));
+
+const path = (id: string): [number, number][] => {
+  const d = datasetById.get(id)!;
+  const at = d.header.indexOf('Close');
+  return d.rows.flatMap((r, i) => (i % 5 === 0 || i === d.rows.length - 1 ? [[i / 252, Number(r[at])] as [number, number]] : []));
+};
+const series = [
+  { label: 'Market with trends', points: path('trend') },
+  { label: 'Market with no pattern', points: path('random') },
+];
+const chart = {
+  title: 'Two of the simulated markets over ten years',
+  desc: 'Closing prices of two markets that both start at 100. The market with trends falls to about 53 in the first seven years, climbs to about 171 in the tenth and ends near 126. The market with no pattern wanders between about 52 and 124 and ends near 64. Both show stretches that look like trends.',
+  xLabel: 'Years',
+  yFormat: (n: number) => String(Math.round(n)),
+  includeZero: false,
+};
+
+/** Formulas for the first exercise. Row 1 holds the headers, so the 51st day is row 52. */
+const formulas = [
+  { cell: 'G52', formula: '=AVERAGE(E43:E52)', text: 'The 10-day average of the close.' },
+  { cell: 'H52', formula: '=AVERAGE(E3:E52)', text: 'The 50-day average.' },
+  { cell: 'I52', formula: '=IF(G52>H52,1,0)', text: 'The position held until the next close: 1 for the index, 0 for cash. Leave I51 empty.' },
+  { cell: 'J52', formula: '10000', text: 'The account at the start.' },
+  { cell: 'J53', formula: '=J52*(1+I52*(E53/E52-1)-ABS(I52-I51)*0.001)', text: 'The account one day later: yesterday’s position earns today’s move, less the cost of any change.' },
+];
+const lastRow = datasetById.get('trend')!.rows.length + 1;
+---
+
+<ToolLayout
+  tool={tool}
+  intro="Test trading rules yourself on the simulated markets behind our backtesting lessons. Download the files, work through the exercises in a spreadsheet or a program, and check your results here."
+  note="Every price, company and trade in these files is invented, and the dates start in 2101 so that nobody mistakes them for history. A result on this data says nothing about a real market. Educational use only, not trading advice."
+>
+  <div class="pd-actions">
+    <a class="btn btn--primary" href={zipHref} download>Download all files (ZIP, {fileSize(ZIP_FILE)})</a>
+    <a class="btn" href="#exercises">Go to the exercises</a>
+  </div>
+
+  <figure class="pd-figure">
+    <div class="chart-lg"><Fragment set:html={lineSvg(series, { ...chart, id: 'pd' })} /></div>
+    <div class="chart-sm"><Fragment set:html={lineSvg(series, { ...chart, id: 'pd-sm', width: 400, height: 300 })} /></div>
+    <ul class="lc-legend" aria-hidden="true">
+      {
+        series.map((s, i) => (
+          <li>
+            <svg viewBox="0 0 28 8" width="28" height="8" class="payoff-svg">
+              <line x1="1" x2="27" y1="4" y2="4" class={`lc-line ${SERIES_CLASSES[i]}`} />
+            </svg>
+            {s.label}
+          </li>
+        ))
+      }
+    </ul>
+    <figcaption>
+      One of these markets has trends built into it, and the other is pure chance. By eye they are hard to tell apart, which is why
+      rules need testing. Simulated prices.
+    </figcaption>
+  </figure>
+
+  <section aria-labelledby="files-title">
+    <h2 id="files-title" class="pd-h2">The files</h2>
+    <div class="grid grid--3">
+      {
+        DATASETS.map((d) => (
+          <article class={`card pd-file tone-${d.tone}`}>
+            <h3>{d.title}</h3>
+            <p>{d.summary}</p>
+            <p class="pd-meta">
+              {d.rows.length.toLocaleString('en-US')} {d.unit} · {fileSize(d.file)}
+            </p>
+            <details>
+              <summary>Columns<span class="visually-hidden"> of {d.title}</span></summary>
+              <dl>
+                {d.columns.map(([name, text]) => (
+                  <div>
+                    <dt>{name}</dt>
+                    <dd>{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+            <a class="btn btn--sm" href={datasetHref(d)} download>
+              Download CSV<span class="visually-hidden">: {d.title}</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="prose pd-start" aria-labelledby="start-title">
+    <h2 id="start-title">Start in a spreadsheet</h2>
+    <p>
+      Open <a href={datasetHref(datasetById.get('trend')!)} download>the market with trends</a> in Excel, Google Sheets, LibreOffice or Numbers. The closing price is in
+      column E. These five cells solve the first exercise:
+    </p>
+    <ol class="pd-cells" role="list">
+      {
+        formulas.map((f) => (
+          <li>
+            <strong>{f.cell}</strong>
+            <code>{f.formula}</code>
+            <span>{f.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <p>
+      Copy G52, H52 and I52 down to row {lastRow}, and J53 down to the same row. Cell J{lastRow} is your answer. If your program shows an
+      error, it may expect semicolons in place of the commas in I52.
+    </p>
+    <p>
+      If you prefer code, <a href={starterHref} download>{STARTER_FILE}</a> does the same in Python without any extra packages. Put it in the folder with the
+      CSV file and run it. Functions for loading the prices, averaging them and running a rule are ready for the other exercises.
+    </p>
+    <Callout type="tip" title="Keep a record">
+      <p>
+        Write down every version you try, including the ones that fail. After an evening with these files you will have tried more
+        settings than you expect, and that number matters when you judge the best one.
+      </p>
+    </Callout>
+  </section>
+
+  <section slot="after" class="section section--subtle" aria-labelledby="exercises">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="exercises">Ten exercises</h2>
+          <p>
+            Work out a result and enter it. The checker knows the right answer and the numbers that common mistakes produce, so it can
+            often tell you what went wrong. <span data-solved-count></span>
+          </p>
+        </div>
+      </div>
+
+      {
+        groups.map((g) => (
+          <section class="pd-group" aria-labelledby={g.id}>
+            <h3 id={g.id}>{g.title}</h3>
+            <p class="small muted">
+              {g.section} · <a href={g.href}>Read the lesson<span class="visually-hidden">: {g.title}</span></a>
+            </p>
+            {g.exercises.map((e) => (
+              <article class="pd-ex" id={e.id} data-exercise={e.id}>
+                <h4>
+                  <span class="pd-n">{number.get(e.id)}.</span> {e.title} <span class="pd-solved" data-solved hidden><Icon name="checkCircle" size={18} /> Solved</span>
+                </h4>
+                <p>{e.goal}</p>
+                <p class="pd-needs">
+                  {e.needs === 'Spreadsheet' ? 'A spreadsheet is enough' : 'Easiest with a program'} · Data:{' '}
+                  {e.files.map((id, i) => (
+                    <>{i > 0 && ', '}<a href={datasetHref(datasetById.get(id)!)} download>{datasetById.get(id)!.title.toLowerCase().replace('of the 400', 'of 400')}</a></>
+                  ))}
+                </p>
+                <ol>
+                  {e.steps.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ol>
+                <form class="pd-check" novalidate hidden data-pagefind-ignore>
+                  <div class="field">
+                    <label for={`${e.id}-answer`}>{e.answerLabel}</label>
+                    <input id={`${e.id}-answer`} class="input" type="text" inputmode="text" autocomplete="off" placeholder={`For example ${e.example}`} aria-describedby={`${e.id}-result`} />
+                  </div>
+                  <button type="submit" class="btn btn--primary">
+                    Check<span class="visually-hidden"> exercise {number.get(e.id)}</span>
+                  </button>
+                  <p class="pd-result" id={`${e.id}-result`} role="status" />
+                </form>
+                <details data-pagefind-ignore>
+                  <summary>Show the answer<span class="visually-hidden"> to exercise {number.get(e.id)}</span></summary>
+                  <p set:html={e.answer} />
+                </details>
+              </article>
+            ))}
+          </section>
+        ))
+      }
+
+      <div class="prose pd-own">
+        <h3>Then test an idea of your own</h3>
+        <p>
+          Write your rule down first. Choose its settings on the market with trends, and then run it once on the market with no pattern. If it
+          does well there too, the reason is luck or an error in the test. Once your method gives sensible answers on data whose truth you
+          know, the next step is a test on real past prices, with the cautions in the lessons above.
+        </p>
+        <p>
+          You may copy, share and adapt the data files for non-commercial use under <a href={site.contentLicense.url} rel="license noopener">{site.contentLicense.label}</a>, with credit.
+          Teachers are welcome to use them in class. The Python script is under the MIT License.
+        </p>
+      </div>
+    </div>
+  </section>
+  <script slot="after" type="application/json" data-practice-checks set:html={JSON.stringify(checks).replace(/</g, '\\u003c')} />
+</ToolLayout>
+
+<style>
+  .pd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-bottom: var(--s-8);
+  }
+  .pd-figure {
+    max-width: var(--prose);
+    margin: 0 0 var(--s-10);
+  }
+  .pd-figure figcaption {
+    margin-top: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  .pd-h2 {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-bottom: var(--s-5);
+  }
+  .pd-file {
+    gap: var(--s-3);
+  }
+  .pd-meta {
+    font-size: var(--text-xs) !important;
+    color: var(--ink-subtle) !important;
+  }
+  .pd-file details {
+    margin-top: auto;
+    font-size: var(--text-sm);
+  }
+  .pd-file .btn {
+    justify-self: start;
+    align-self: flex-start;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--brand);
+    padding-block: var(--s-1);
+    width: fit-content;
+  }
+  .pd-file dl {
+    margin: var(--s-2) 0 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .pd-file dt {
+    font-weight: 600;
+  }
+  .pd-file dd {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+  .pd-start {
+    margin-top: var(--s-12);
+  }
+  .pd-cells {
+    list-style: none;
+    padding: 0;
+    border-block: 1px solid var(--border);
+    font-size: var(--text-sm);
+  }
+  .pd-cells li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--s-1) var(--s-3);
+    margin: 0;
+    padding-block: var(--s-3);
+  }
+  .pd-cells li + li {
+    border-top: 1px solid var(--border);
+  }
+  .pd-cells code {
+    justify-self: start;
+    overflow-wrap: anywhere;
+  }
+  .pd-cells span {
+    grid-column: 2;
+    color: var(--ink-muted);
+  }
+  .pd-group {
+    max-width: 860px;
+  }
+  .pd-group + .pd-group,
+  .pd-own {
+    margin-top: var(--s-10);
+  }
+  .pd-group h3 {
+    font-size: var(--text-xl);
+    scroll-margin-top: calc(var(--header-h) + var(--s-4));
+  }
+  .pd-ex {
+    margin-top: var(--s-5);
+    padding: var(--s-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    scroll-margin-top: calc(var(--header-h) + var(--s-4));
+  }
+  .pd-ex > * + * {
+    margin-top: var(--s-3);
+  }
+  .pd-ex h4 {
+    font-size: var(--text-lg);
+  }
+  .pd-n {
+    color: var(--ink-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .pd-solved {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: var(--s-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--gain);
+    vertical-align: 1px;
+  }
+  .pd-solved[hidden] {
+    display: none;
+  }
+  .pd-needs {
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+  .pd-ex ol {
+    padding-left: 1.4rem;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .pd-check {
+    display: grid;
+    gap: var(--s-3);
+    align-items: end;
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--border);
+  }
+  .pd-check[hidden] {
+    display: none;
+  }
+  .pd-check .btn {
+    justify-self: start;
+  }
+  .pd-result:empty {
+    display: none;
+  }
+  .pd-result {
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--border-strong);
+  }
+  .pd-result[data-state='right'] {
+    border-left-color: var(--gain);
+  }
+  .pd-result[data-state='known'] {
+    border-left-color: var(--loss);
+  }
+  @media (min-width: 640px) {
+    .pd-check {
+      grid-template-columns: minmax(0, 340px) auto 1fr;
+    }
+    .pd-result {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  import { judge, parseAnswer, type KnownResult } from '../../lib/answer-check';
+
+  const checks = JSON.parse(document.querySelector('[data-practice-checks]')!.textContent!) as Record<string, { right: KnownResult; mistakes: KnownResult[]; hint: string }>;
+  const KEY = 'ofa:tool:practice';
+  const count = document.querySelector<HTMLElement>('[data-solved-count]')!;
+  const exercises = [...document.querySelectorAll<HTMLElement>('[data-exercise]')];
+
+  const solved = new Set<string>();
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    if (Array.isArray(saved)) for (const id of saved) if (typeof id === 'string' && id in checks) solved.add(id);
+  } catch {
+    // Storage is off or holds something else: start with nothing solved.
+  }
+
+  function showSolved() {
+    for (const ex of exercises) ex.querySelector<HTMLElement>('[data-solved]')!.hidden = !solved.has(ex.dataset.exercise!);
+    count.textContent = solved.size ? `You have solved ${solved.size} of ${exercises.length} in this browser.` : '';
+  }
+
+  for (const ex of exercises) {
+    const id = ex.dataset.exercise!;
+    const { right, mistakes, hint } = checks[id]!;
+    const form = ex.querySelector('form')!;
+    const input = form.querySelector('input')!;
+    const result = form.querySelector<HTMLElement>('.pd-result')!;
+    const say = (state: string, lead: string, text: string) => {
+      result.dataset.state = state;
+      const strong = document.createElement('strong');
+      strong.textContent = lead;
+      result.replaceChildren(strong, ` ${text}`);
+    };
+    form.hidden = false;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = parseAnswer(input.value);
+      input.setAttribute('aria-invalid', String(value === null));
+      if (value === null) {
+        say('unknown', 'Enter one number.', 'Currency signs, commas and percent signs are fine.');
+        input.focus();
+        return;
+      }
+      const found = judge(value, right, mistakes);
+      if (!found) say('unknown', 'No match yet.', hint);
+      else if (!found.right) say('known', 'Not the answer yet.', found.note);
+      else {
+        say('right', 'Correct.', found.note);
+        solved.add(id);
+        try {
+          localStorage.setItem(KEY, JSON.stringify([...solved]));
+        } catch {
+          // Without storage the mark lasts until the page is closed.
+        }
+        showSolved();
+      }
+    });
+  }
+  showSolved();
+</script>

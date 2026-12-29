@@ -5,6 +5,7 @@ section: futures
 level: advanced
 minutes: 14
 published: 2026-12-22
+updated: 2026-12-29
 objectives:
   - Build a continuous price series that reflects what a futures holder earned.
   - Use realistic assumptions for sessions, fills and costs.
@@ -12,6 +13,7 @@ objectives:
   - Use resampling to judge how much of a result and its drawdown could be luck.
 keyTerms: [back-adjusted-contract, continuous-contract, walk-forward, bootstrap, expectancy, drawdown, slippage]
 related: [strategies/backtesting-basics, strategies/overfitting-and-curve-fitting, futures/quantitative-analysis, futures/contract-rollover]
+tools: [/tools/backtesting-practice-data/]
 sources:
   - title: The probability of backtest overfitting
     publisher: Bailey, Borwein, López de Prado and Zhu (Western Michigan University)
@@ -154,6 +156,15 @@ A strategy that passes is a candidate. The next stage is simulated trading with 
 ## Reading other people's tests
 
 U.S. rules require commodity trading professionals who show hypothetical results to state that such results have inherent limitations, are prepared with the benefit of hindsight, and do not represent actual trading. Read every backtest, including your own, with that sentence in mind. Ask how many versions were tried, how rolls and costs were handled, and what the results were after publication.
+
+## Practice: four exercises with data
+
+You can download [simulated futures data](/tools/backtesting-practice-data/) and work through each step of this lesson:
+
+- [Join twelve contracts](/tools/backtesting-practice-data/#roll) and find the $5.84 that the unadjusted chart hides.
+- [Run the walk-forward test](/tools/backtesting-practice-data/#walk-forward) with the same 25 pairs.
+- [Resample the 60 trades](/tools/backtesting-practice-data/#resample) and look at the drawdowns.
+- [Test an opening range breakout](/tools/backtesting-practice-data/#opening-range) on 120 sessions of five-minute bars, with realistic fills and costs.
 
 ## Key points
 

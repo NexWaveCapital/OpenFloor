@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-23 · Phases 1 to 7 released to Production: all 259 syllabus topics have a lesson, and the video and podcast library is live · Name: OpenFloor Academy (decided 2026-12-20)
+Last updated: 2026-12-29 · Phases 1 to 7 are complete. Production has everything except the backtesting practice data, which is on Development and waits for approval · Name: OpenFloor Academy (decided 2026-12-20)
 
 ## Production release 6 (2026-12-23)
 
@@ -52,6 +52,52 @@ request.
 
 From here on, every push to `develop` updates Development, and every merge into `main` updates Production.
 A trademark search on the name before wider promotion is still advised (Phase 8).
+
+## Milestone report: Phase 6c, practice data for the backtesting lessons (complete 2026-12-29, on Development)
+
+### 1. What was completed
+
+- **Nine free data files** at `/tools/backtesting-practice-data/`, one by one or in one ZIP of about 0.5 MB:
+  - three daily markets (with trends, with no pattern, and a longer one for walk-forward tests),
+  - 120 sessions of five-minute bars of an index future, and twelve monthly crude oil contracts that overlap,
+  - 400 companies with the 33 that failed, and their list,
+  - an index with the price of three puts on every day, and a list of 300 trades.
+- **They are the lessons' own markets**, so a reader who follows a lesson on the file gets the lesson's result.
+  Only the five-minute bars are new. Everything is simulated, and the dates start in 2101 to make that plain.
+- **Ten exercises with an answer checker.** It knows the right result and the numbers that common mistakes produce
+  (look-ahead, missing costs, survivors only, wrong fills), so it can often say what went wrong.
+- **Two ways to start:** five spreadsheet formulas that solve the first exercise, and a short Python script that
+  needs no extra packages.
+- **Five backtesting lessons** have a new practice section, and five related lessons link to the page.
+
+### 2. Files created or modified
+
+- New: `src/lib/practice-data.ts`, `src/lib/answer-check.ts`, `src/data/practice-data.ts`, `practice-exercises.ts`,
+  `practice-bundle.ts`, `practice-starter.py`, `src/pages/tools/backtesting-practice-data.astro`,
+  `src/pages/downloads/practice-data/[file].ts`, `tests/practice-data.test.ts`.
+- Changed: ten lessons, `src/data/tools.ts`, the tools, privacy and licensing pages, `LICENSE-CONTENT.md` and
+  `docs/ARCHITECTURE.md`.
+
+### 3. What is functional
+
+- `npm run qa` passes: 0 type errors, 1,483 tests, 353 pages, all internal links resolve.
+- A separate Python program (pandas) read the CSV files and arrived at the same answer in all ten exercises.
+- The spreadsheet formulas were calculated in LibreOffice and give the lesson's $15,625.
+- Accessibility checks (axe, WCAG 2.2 AA) report no problems on the new page and the changed ones, on desktop in
+  light mode and on a phone in dark mode. No page scrolls sideways.
+
+### 4. What remains
+
+- Phase 8: public launch checks (legal review, full accessibility audit, analytics decision).
+- Phase 9: translations.
+
+### 5. Issues requiring your decision
+
+- Approval to release this to Production.
+
+### 6. Next task
+
+The Phase 8 launch checks.
 
 ## Milestone report: Phase 7, video and podcast library (complete, in Production since 2026-12-23)
 

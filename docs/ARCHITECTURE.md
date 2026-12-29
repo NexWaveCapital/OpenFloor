@@ -25,7 +25,8 @@ where the two differ, the code wins and this file should be fixed.
 │   ├── /tools/futures-contract-calculator/
 │   ├── /tools/drawdown-simulator/
 │   ├── /tools/trading-journal-template/   Also /downloads/openfloor-trading-journal.csv
-│   └── /tools/pre-trade-checklist/
+│   ├── /tools/pre-trade-checklist/
+│   └── /tools/backtesting-practice-data/  Also /downloads/practice-data/ (CSV files, a Python script and a ZIP)
 ├── /learn/                        Learning Center (paths by level, progress on this device)
 ├── /media/                        Videos & Podcasts (filter by subject, level and type; ?subject=&level=&type=)
 │   └── /media/<item>/             One video or episode: player, our notes, chapters, credit, matching lessons
@@ -149,6 +150,7 @@ Tokens live in `src/styles/tokens.css`; components use tokens, never raw values.
     │   ├── strategy-rules.ts     Example trading rules, run on the simulated charts
     │   ├── testing-examples.ts   Backtest, overfitting and account examples quoted in lessons
     │   ├── data-charts.ts  Named line charts built from those examples
+    │   ├── practice-data.ts, practice-exercises.ts, practice-bundle.ts, practice-starter.py  Downloadable practice data
     │   ├── quizzes/        Self-check questions, one file per section
     │   ├── checklist.ts    The pre-trade checklist
     │   └── navigation.ts   Header menus and footer columns
@@ -239,6 +241,23 @@ computed from the same data, so text and chart cannot disagree.
 
 To add a chart, add a scenario (or reuse one), compute the figures you plan to quote with the library
 functions, and only then write the text.
+
+### Practice data for the backtesting lessons
+
+`/tools/backtesting-practice-data/` offers the lessons' simulated markets as CSV files, with ten exercises.
+
+- `src/data/practice-data.ts` defines the files. They come from the functions behind the lesson figures, with an
+  open, high, low and volume added around the closes (`src/lib/practice-data.ts`). Prices have four decimals,
+  because two would change some of the published results. Dates start in 2101 so that they cannot be mistaken for real ones.
+- `src/data/practice-exercises.ts` solves every exercise **from the CSV text**, as a reader would, and also works out
+  the results of common mistakes (no costs, look-ahead, survivors only). The page recognises them by value, so two
+  results of one exercise may never lie within each other's tolerance. The tests check that.
+- `src/data/practice-bundle.ts` adds the README, the Python starter and the ZIP. Everything is built with the site;
+  no generated file is kept in Git.
+- `tests/practice-data.test.ts` compares the answers with the figures printed in the lessons. If a lesson's market
+  changes, the files, the answers and the test change together.
+
+To add an exercise, add it to `EXERCISES` and link to `#<id>` from its lesson, which the tests require.
 
 ### When a database might be needed
 

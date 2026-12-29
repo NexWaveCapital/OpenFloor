@@ -9,7 +9,7 @@ const { tool } = Astro.props;
 <article class={`card card--link tone-${tool.tone}`}>
   <h3><a class="card-link" href={tool.href}>{tool.title}</a></h3>
   <p>{tool.summary}</p>
-  <p class="for">For {tool.markets.join(' and ').toLowerCase()} · Runs in your browser</p>
+  <p class="for">For {tool.markets.join(' and ').toLowerCase()} · {tool.use ?? 'Runs in your browser'}</p>
 </article>
 
 <style>

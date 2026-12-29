@@ -8,6 +8,8 @@ export interface Tool {
   tone: 'stocks' | 'options' | 'futures' | 'brand';
   /** Which markets the tool serves. */
   markets: string[];
+  /** How it is used, when it is not a calculator that runs in the browser. */
+  use?: string;
 }
 
 export const tools: Tool[] = [
@@ -82,5 +84,14 @@ export const tools: Tool[] = [
     icon: 'checkCircle',
     tone: 'brand',
     markets: ['All markets'],
+  },
+  {
+    title: 'Backtesting practice data',
+    href: '/tools/backtesting-practice-data/',
+    summary: 'Simulated markets as free CSV files, with ten exercises and a checker that recognizes common backtesting mistakes.',
+    icon: 'layers',
+    tone: 'brand',
+    markets: ['All markets'],
+    use: 'Files to download',
   },
 ];

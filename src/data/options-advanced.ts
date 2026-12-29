@@ -331,7 +331,7 @@ export function putMarket(seed = 2) {
 }
 
 /** Extra implied volatility of a put 4% below the price. */
-const SKEW = 0.025;
+export const PUT_SKEW = 0.025;
 
 /**
  * Sells one cash-secured put a month and holds it to expiration. `fill` is the share of the option's
@@ -344,7 +344,7 @@ export function sellPuts({ closes, vols }: ReturnType<typeof putMarket>, { fill 
   const interest = RATE * years;
   for (let t = offset; t + PUT_TEST.month <= days; t += PUT_TEST.month) {
     const k = closes[t]! * strike;
-    const premium = blackScholes({ type: 'put', spot: closes[t]!, strike: k, years, vol: vols[t]! + SKEW, rate: RATE }).price * (1 - fill);
+    const premium = blackScholes({ type: 'put', spot: closes[t]!, strike: k, years, vol: vols[t]! + PUT_SKEW, rate: RATE }).price * (1 - fill);
     const r = (premium - Math.max(k - closes[t + PUT_TEST.month]!, 0)) / k;
     results.push(r);
     equity.push(last(equity) * (1 + r + interest));

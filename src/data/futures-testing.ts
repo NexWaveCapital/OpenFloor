@@ -104,9 +104,8 @@ export const ROLL = { days: 252, daysPerContract: 21, step: 0.55, start: 70 } as
  * its changes are what a holder earned.
  */
 export function rollDemo(seed = 38): { raw: number[]; adjusted: number[]; rolls: number[] } {
-  const spot = syntheticCloses({ seed, days: ROLL.days + 1, vol: 0.3, drifts: [0], start: ROLL.start });
-  const front = (t: number) => Math.min(Math.floor(t / ROLL.daysPerContract), ROLL.days / ROLL.daysPerContract - 1);
-  const price = (contract: number, t: number) => spot[t]! + (ROLL.step * ((contract + 1) * ROLL.daysPerContract - t)) / ROLL.daysPerContract;
+  const { spot, price } = crudeYear(seed);
+  const front = (t: number) => Math.min(Math.floor(t / ROLL.daysPerContract), CONTRACTS - 1);
   const raw = spot.map((_, t) => price(front(t), t));
   const rolls = spot.flatMap((_, t) => (t > 0 && front(t) !== front(t - 1) ? [t] : []));
   const adjusted = [...raw];
@@ -115,6 +114,24 @@ export function rollDemo(seed = 38): { raw: number[]; adjusted: number[]; rolls:
     for (let i = 0; i < t; i++) adjusted[i] = adjusted[i]! + gap;
   }
   return { raw, adjusted, rolls };
+}
+
+const CONTRACTS = ROLL.days / ROLL.daysPerContract;
+
+function crudeYear(seed = 38) {
+  const spot = syntheticCloses({ seed, days: ROLL.days + 1, vol: 0.3, drifts: [0], start: ROLL.start });
+  const price = (contract: number, t: number) => spot[t]! + (ROLL.step * ((contract + 1) * ROLL.daysPerContract - t)) / ROLL.daysPerContract;
+  return { spot, price };
+}
+
+/** The same year contract by contract: each one's prices over its last `days` days, up to expiration. */
+export function rollContracts({ seed = 38, days = 42 } = {}) {
+  const { price } = crudeYear(seed);
+  return Array.from({ length: CONTRACTS }, (_, contract) => {
+    const last = (contract + 1) * ROLL.daysPerContract;
+    const first = Math.max(0, last - days);
+    return { contract, last, prices: Array.from({ length: last - first + 1 }, (_, k) => ({ day: first + k, price: price(contract, first + k) })) };
+  });
 }
 
 /* ---- Walk-forward test of a moving-average rule ---- */
