@@ -185,8 +185,11 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     title: 'The academy',
     links: [
       { label: 'About', href: '/about/' },
+      { label: 'Contact', href: '/about/#contact' },
       { label: 'Educational disclaimer', href: '/disclaimer/' },
+      { label: 'Terms of use', href: '/terms/' },
       { label: 'Privacy', href: '/privacy/' },
+      { label: 'Accessibility', href: '/accessibility/' },
       { label: 'Sources and licensing', href: '/licensing/' },
     ],
   },

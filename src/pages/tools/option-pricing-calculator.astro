@@ -58,7 +58,7 @@ const tool = tools.find((t) => t.href === '/tools/option-pricing-calculator/')!;
 
     <section class="calc-panel" aria-labelledby="op-results-title" data-pagefind-ignore>
       <h2 id="op-results-title">Model value</h2>
-      <dl class="calc-results" aria-live="polite">
+      <dl class="calc-results" data-announce>
         <div class="result result--main">
           <dt>Price per share</dt>
           <dd><span data-out="price">$1.17</span> <span class="sub" data-out="contract">$116.77 per contract of 100 shares</span></dd>
@@ -139,6 +139,7 @@ const tool = tools.find((t) => t.href === '/tools/option-pricing-calculator/')!;
 </ToolLayout>
 
 <script>
+  import { markInvalid, showError } from '../../scripts/fields';
   import { money } from '../../lib/options';
   import { blackScholes, daysToYears, impliedVolatility, type OptionType } from '../../lib/pricing';
 
@@ -181,14 +182,12 @@ const tool = tools.find((t) => t.href === '/tools/option-pricing-calculator/')!;
       div: !(v.div >= 0) || v.div > 50,
       market: el('market').value.trim() !== '' && !(market >= 0),
     };
-    for (const [k, bad] of Object.entries(invalid)) el(k).setAttribute('aria-invalid', String(bad));
+    for (const [k, bad] of Object.entries(invalid)) markInvalid(el(k), bad, error);
     if (Object.values(invalid).some(Boolean)) {
-      error.hidden = false;
-      error.textContent =
-        'Check the highlighted fields: prices must be positive, days up to 3,650, volatility up to 500% and rates within ±50%.';
+      showError(error, 'Check the highlighted fields: prices must be positive, days up to 3,650, volatility up to 500% and rates within ±50%.');
       return;
     }
-    error.hidden = true;
+    showError(error, null);
 
     const input = {
       type,

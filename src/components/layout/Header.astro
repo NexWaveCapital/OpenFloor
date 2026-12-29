@@ -80,10 +80,9 @@ const path = Astro.url.pathname;
     </nav>
 
     <div class="actions">
-      <button type="button" class="search-btn" data-search-open aria-label="Search the academy">
+      <button type="button" class="search-btn" data-search-open aria-label="Search the academy" aria-keyshortcuts="Control+K Meta+K">
         <Icon name="search" size={18} />
         <span class="search-label">Search</span>
-        <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </button>
       <ThemeToggle />
       <button
@@ -344,8 +343,7 @@ const path = Astro.url.pathname;
     color: var(--ink);
   }
 
-  .search-label,
-  .search-kbd {
+  .search-label {
     display: none;
   }
 
@@ -468,9 +466,6 @@ const path = Astro.url.pathname;
       display: inline;
       margin-right: auto;
     }
-    .search-kbd {
-      display: inline-block;
-    }
   }
 </style>
 
@@ -522,6 +517,12 @@ const path = Astro.url.pathname;
   }
 
   menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+
+  // The open menu covers the page, so tabbing out of it closes it. Otherwise focus would move behind it.
+  header?.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && !header.contains(next) && menuButton?.getAttribute('aria-expanded') === 'true') setMenu(false);
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;

@@ -15,9 +15,11 @@
     "check": "astro check",
     "test": "vitest run",
     "check:links": "node scripts/check-links.mjs dist",
+    "check:budget": "node scripts/check-budget.mjs dist",
+    "check:a11y": "node scripts/check-a11y.mjs",
     "check:sources": "node scripts/check-sources.mjs",
     "new-lesson": "node --disable-warning=ExperimentalWarning scripts/new-lesson.mjs",
-    "qa": "npm run check && npm test && npm run build && npm run check:links"
+    "qa": "npm run check && npm test && npm run build && npm run check:links && npm run check:budget"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
@@ -28,6 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "axe-core": "^4.14.1",
     "pagefind": "^1.6.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

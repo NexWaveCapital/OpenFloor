@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import LessonCard from '../../components/learning/LessonCard.astro';
 import LessonQuiz from '../../components/learning/LessonQuiz.astro';
+import ScrollTable from '../../components/learning/ScrollTable.astro';
 import PayoffChart from '../../components/diagrams/PayoffChart.astro';
 import StrategySummary from '../../components/diagrams/StrategySummary.astro';
 import DecayChart from '../../components/diagrams/DecayChart.astro';
@@ -122,7 +123,7 @@ const jsonLd = {
         </section>
 
         <div class="prose">
-          <Content components={{ Callout, Example, PayoffChart, StrategySummary, DecayChart, HorizonChart, CandleChart, TpoChart, CandleAnatomy, FinancialStatement, DomLadder, TimeAndSales, FootprintChart, ForwardCurve, DataChart, RuleTrades, ContractTable }} />
+          <Content components={{ Callout, Example, PayoffChart, StrategySummary, DecayChart, HorizonChart, CandleChart, TpoChart, CandleAnatomy, FinancialStatement, DomLadder, TimeAndSales, FootprintChart, ForwardCurve, DataChart, RuleTrades, ContractTable, table: ScrollTable }} />
         </div>
 
         <LessonQuiz lessonId={lesson.id} />
@@ -524,11 +525,14 @@ const jsonLd = {
 <script>
   import { applyProgress, getCompleted, setCompleted } from '../../scripts/progress';
 
-  // Wide tables scroll sideways on phones; make those reachable with the keyboard.
+  // A table that is too wide for the screen scrolls inside its frame; make those frames reachable with the keyboard.
   const focusableTables = () =>
-    document.querySelectorAll<HTMLTableElement>('.prose table').forEach((t) => {
-      if (t.scrollWidth > t.clientWidth && getComputedStyle(t).overflowX === 'auto') t.tabIndex = 0;
-      else t.removeAttribute('tabindex');
+    document.querySelectorAll<HTMLElement>('.table-scroll').forEach((frame) => {
+      if (frame.scrollWidth > frame.clientWidth) {
+        frame.tabIndex = 0;
+        frame.setAttribute('role', 'group');
+        frame.setAttribute('aria-label', 'Table, scrolls sideways');
+      } else for (const name of ['tabindex', 'role', 'aria-label']) frame.removeAttribute(name);
     });
   focusableTables();
   window.addEventListener('resize', focusableTables);

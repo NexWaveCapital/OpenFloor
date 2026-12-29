@@ -5,8 +5,12 @@ import DocLayout from '../layouts/DocLayout.astro';
 
 <DocLayout title="Privacy" description={`What ${site.name} stores and what it does not.`} updated="December 29, 2026">
   <p>
-    {site.name} is designed to collect as little as possible. There are no accounts, no sign-up forms, no advertising and
-    no analytics or tracking scripts.
+    {site.name} is designed to collect as little as possible. There are no accounts, no sign-up forms and no
+    advertising, and nothing follows you to other websites. We count visits to each page without identifying anyone. We do not sell personal information or share it for advertising.
+  </p>
+  <p>
+    {site.operator}, a Pennsylvania limited liability company in the United States, publishes the site and is responsible for
+    this notice. You can reach us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
   </p>
   <h2>What the site stores in your browser</h2>
   <p>
@@ -22,6 +26,20 @@ import DocLayout from '../layouts/DocLayout.astro';
     Center removes lesson progress and quiz scores. “Save to a file” there puts a copy of your progress in a file on your own
     device, and “Load a file” reads it back; the file is never sent to us. The site itself sets no cookies.
   </p>
+  <h2 id="page-counts">Page counts</h2>
+  <p>
+    We use Cloudflare Web Analytics to see which lessons are read and whether pages open quickly. When a page opens, your
+    browser sends Cloudflare the address of the page, the website that brought you here, your type of browser, device and
+    operating system, and how long the page took to load. Cloudflare works out your country from your IP address and says
+    that it then discards the address. The counts use no cookies and store nothing on your device. We see totals, such as
+    how many times a lesson was opened in a day, for up to six months. The words you search for here are not recorded.
+  </p>
+  <p>Your visit is not counted at all if:</p>
+  <ul>
+    <li>your browser sends a Global Privacy Control or “Do Not Track” signal;</li>
+    <li>your device is set to a European time zone; or</li>
+    <li>you block the address <code>static.cloudflareinsights.com</code>, as many ad blockers do.</li>
+  </ul>
   <h2>Calculators and search</h2>
   <p>
     The trading tools and the search index run entirely in your browser. Numbers you type into a calculator are not sent
@@ -29,9 +47,11 @@ import DocLayout from '../layouts/DocLayout.astro';
   </p>
   <h2>Hosting</h2>
   <p>
-    Like any website, the servers that deliver these pages receive standard technical information such as your IP address
-    and browser type in order to send you the page. Our hosting provider may keep this in short-term logs for security and
-    reliability. We do not combine it with any other data or use it to identify you.
+    Cloudflare, Inc. delivers these pages for us. Like any web host, it receives technical information such as your IP
+    address, the page you asked for and your browser type in order to send you the page, and may keep it in short-term logs
+    for security and reliability. If a page fails to load, some browsers send Cloudflare a short report of the network error.
+    We do not combine any of this with other data or use it to identify you. Cloudflare’s handling of it is described in
+    its <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>.
   </p>
   <h2 id="players">Videos and audio</h2>
   <p>
@@ -45,12 +65,31 @@ import DocLayout from '../layouts/DocLayout.astro';
     privacy-enhanced player at youtube-nocookie.com. YouTube says that what you watch there does not affect what it shows you
     elsewhere on YouTube. If you would rather avoid this, do not press play; the matching lesson covers the same ground.
   </p>
+  <h2>If you write to us</h2>
+  <p>
+    If you send an email, we and our email provider receive your address and whatever you write. We use it to answer you and
+    to fix what you reported, and keep it only as long as that takes or the law requires. Reports made on GitHub are public
+    and fall under GitHub’s privacy policy.
+  </p>
   <h2>Fonts and third parties</h2>
   <p>
-    Fonts and all other files are served from this site. Apart from a player you start yourself, pages do not load anything
-    from other companies, and never from advertising or analytics companies. External links, such as to regulators, take you
+    Fonts, pictures and lessons are served from this site. Apart from the Cloudflare page count above and a player you start
+    yourself, pages do not load anything from other companies, and never from advertising companies. External links, such as to regulators, take you
     to sites with their own privacy policies.
   </p>
+  <h2>Your rights</h2>
+  <p>
+    Depending on where you live, you may have the right to see, correct or delete personal information that we hold about you,
+    to object to its use, and to complain to a data protection authority. For most visitors we hold nothing. If you have
+    written to us, ask at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. Where the law requires a legal basis, ours is a
+    legitimate interest in delivering a secure website and answering messages. Cloudflare and our email provider may
+    process data in the United States and other countries.
+  </p>
+  <h2>Children</h2>
+  <p>
+    The site is written for adults and older students who want to learn about markets. It is not directed to children under
+    13, and we do not knowingly collect information from them.
+  </p>
   <h2>Changes</h2>
-  <p>If this ever changes, for example if privacy-respecting statistics are added, this page will be updated first.</p>
+  <p>If what we collect ever changes, this page is updated first. The date at the top shows the current version.</p>
 </DocLayout>

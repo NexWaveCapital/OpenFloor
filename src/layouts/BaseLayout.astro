@@ -10,7 +10,7 @@ import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import SearchDialog from '../components/layout/SearchDialog.astro';
 import { site } from '../config/site';
-import { DEPLOY_ENV } from 'astro:env/server';
+import { ANALYTICS_TOKEN, DEPLOY_ENV } from 'astro:env/server';
 
 interface Props {
   title: string;
@@ -75,6 +75,7 @@ const isProduction = DEPLOY_ENV === 'production';
     <meta property="og:image:height" content={String(site.shareImage.height)} />
     <meta property="og:image:alt" content={site.shareImage.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    {ANALYTICS_TOKEN && <meta name="page-counts" content={ANALYTICS_TOKEN} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="license" href={site.contentLicense.url} />
     <script is:inline>
@@ -113,8 +114,10 @@ const isProduction = DEPLOY_ENV === 'production';
     <Footer />
     <SearchDialog />
     <script>
+      import { startPageCounts } from '../scripts/page-counts';
       import { applyProgress } from '../scripts/progress';
       applyProgress();
+      startPageCounts();
     </script>
   </body>
 </html>

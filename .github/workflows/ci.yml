@@ -40,3 +40,25 @@ jobs:
           DEPLOY_ENV: production
       - name: Internal links
         run: npm run check:links
+      - name: Page size budget
+        run: npm run check:budget
+
+  accessibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install a browser
+        run: npm install --no-save playwright@1.66.1 && npx playwright install --with-deps chromium
+      - name: Build (Production settings)
+        run: npm run build
+        env:
+          SITE_URL: https://openfloor.nexwavecapital.net
+          DEPLOY_ENV: production
+      - name: Accessibility of every page
+        run: npm run check:a11y

@@ -6,9 +6,12 @@ export const site = {
   shortName: 'OpenFloor',
   tagline: 'Learn trading. Completely free.',
   description:
-    'A free, independent trading university for stocks, options and futures. Structured lessons from first principles to advanced market structure, with interactive tools. No sign-up, no paywalls, no signals.',
+    'A free, independent trading academy for stocks, options and futures. Structured lessons from first principles to advanced market structure, with interactive tools. No sign-up, no paywalls, no signals.',
   /** Legal entity that publishes the site. */
   operator: 'NexWave Capital LLC',
+  operatorUrl: 'https://www.nexwavecapital.net/',
+  /** Shown on the About, legal and accessibility pages. */
+  contactEmail: 'support@nexwavecapital.net',
   repoUrl: 'https://github.com/NexWaveCapital/OpenFloor',
   startYear: 2026,
   /**

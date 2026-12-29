@@ -56,7 +56,7 @@ const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 
     <section class="calc-panel" aria-labelledby="mv-results-title" data-pagefind-ignore>
       <h2 id="mv-results-title">Implied range</h2>
-      <dl class="calc-results" aria-live="polite">
+      <dl class="calc-results" data-announce>
         <div class="result result--main">
           <dt>Expected move (one standard deviation)</dt>
           <dd><span data-out="move">±{p(s.move)}</span> <span class="sub" data-out="movePct">±{pct(s.movePct)} of the price</span></dd>
@@ -133,6 +133,7 @@ const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 </style>
 
 <script>
+  import { markInvalid, showError } from '../../scripts/fields';
   import { moveStats, volFromStraddle } from '../../lib/pricing';
   import { moveSvg } from '../../lib/movechart';
 
@@ -161,13 +162,12 @@ const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
       days: !(days > 0) || days > 3650,
       straddle: straddleText !== '' && !(straddle > 0),
     };
-    for (const [k, bad] of Object.entries(invalid)) el(k).setAttribute('aria-invalid', String(bad));
+    for (const [k, bad] of Object.entries(invalid)) markInvalid(el(k), bad, error);
     if (Object.values(invalid).some(Boolean)) {
-      error.hidden = false;
-      error.textContent = 'Check the highlighted fields: price and volatility must be positive, days between 0 and 3,650.';
+      showError(error, 'Check the highlighted fields: price and volatility must be positive, days between 0 and 3,650.');
       return;
     }
-    error.hidden = true;
+    showError(error, null);
 
     const s = moveStats({ spot, vol: vol / 100, days, basis });
     out('move').textContent = `±${price(s.move)}`;

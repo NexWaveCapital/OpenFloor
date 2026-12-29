@@ -61,7 +61,7 @@ const chart =
 
     <section class="calc-panel" aria-labelledby="dd-results-title" data-pagefind-ignore>
       <h2 id="dd-results-title">What to expect</h2>
-      <dl class="calc-results" aria-live="polite">
+      <dl class="calc-results" data-announce>
         <div class="result result--main">
           <dt>Typical largest drawdown</dt>
           <dd data-out="typicalDrawdown">{first.out.typicalDrawdown}</dd>
@@ -144,6 +144,7 @@ const chart =
 </style>
 
 <script>
+  import { markInvalid, showError } from '../../scripts/fields';
   import { lineSvg } from '../../lib/linechart';
   import { axisDollars, runSimulator } from '../../lib/simulator';
 
@@ -168,14 +169,12 @@ const chart =
       ruinAt: within('ruinAt', 5, 95),
       account: v.account! > 0 && v.account! <= 1e9,
     };
-    for (const [k, ok] of Object.entries(valid)) el(k).setAttribute('aria-invalid', String(!ok));
+    for (const [k, ok] of Object.entries(valid)) markInvalid(el(k), !ok, error);
     if (Object.values(valid).includes(false)) {
-      error.hidden = false;
-      error.textContent =
-        'Check the highlighted fields: win rate 1 to 99%, average win 0.1 to 20R, risk 0.05 to 50%, trades 10 to 1,000, ruin level 5 to 95%.';
+      showError(error, 'Check the highlighted fields: win rate 1 to 99%, average win 0.1 to 20R, risk 0.05 to 50%, trades 10 to 1,000, ruin level 5 to 95%.');
       return;
     }
-    error.hidden = true;
+    showError(error, null);
 
     const r = runSimulator({
       winRate: v.winRate! / 100,

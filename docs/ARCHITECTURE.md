@@ -76,7 +76,7 @@ In order, mapping to section 3.1 of the instructions:
 2. **Where are you starting?** Beginner, Intermediate and Advanced entry points.
 3. **Three markets, one method:** Stocks, Options, Futures cards with live topic and lesson counts.
 4. **Featured learning paths.**
-5. **Start-here lessons** (the popular-lessons slot until there is real traffic data; there is no analytics).
+5. **Start-here lessons** (the popular-lessons slot until there is real traffic data; see the page counts in section 7).
 6. **Interactive tools.**
 7. **Videos and podcasts:** three featured items, a link to the library and a link to audio only.
 8. **Recently added:** newest lessons by publish or update date.
@@ -311,6 +311,7 @@ at Hostinger.
 | Pages address | `https://openfloor-dev.pages.dev` | `https://openfloor-54v.pages.dev` |
 | `SITE_URL` | `https://dev.openfloor.nexwavecapital.net` | `https://openfloor.nexwavecapital.net` |
 | `DEPLOY_ENV` | `development` (noindex, robots blocks all, preview banner) | `production` |
+| `ANALYTICS_TOKEN` | token of the Development site in Cloudflare Web Analytics | token of the Production site |
 | Gets changes | Every push to `develop` | Only after the product owner approves the launch |
 | Hostinger record | CNAME `dev.openfloor` → `openfloor-dev.pages.dev` | CNAME `openfloor` → `openfloor-54v.pages.dev` (at launch) |
 
@@ -323,6 +324,13 @@ is `develop`. Workers custom domains need the zone on Cloudflare, so Workers are
 - Both: build command `npm run build`, output `dist`, Node from `.nvmrc`, preview deployments off.
 - `openfloor-dev`: automatic deployments on for `develop`; variables `SITE_URL` and `DEPLOY_ENV` as above.
 - `openfloor`: automatic production deployments **off** until launch; Production variables as above.
+
+**Page counts (decided by the product owner 2026-12-29):** Cloudflare Web Analytics, without cookies. The build puts
+`ANALYTICS_TOKEN` in a meta tag and `src/scripts/page-counts.ts` loads Cloudflare's script, except for visitors who
+send Global Privacy Control or Do Not Track or whose device is on a European time zone. The privacy page promises
+exactly this, so change both together. Each environment has its own token, so test visits never mix with real ones.
+Results: Cloudflare dashboard, Analytics & Logs, Web Analytics. Do not also press "Enable" under Metrics in the
+Pages project: that would add a second script without these exceptions.
 
 **Custom domains:** add the domain in the Pages project first, then the CNAME at Hostinger (the other order
 gives a 522 error). If the domain has CAA records, they must allow `letsencrypt.org`, `pki.goog` and
@@ -337,5 +345,6 @@ subdomain's folder. `_headers` is ignored there; the equivalent headers would go
 ## 8. Quality gates
 
 `npm run qa` runs, in order: `astro check` (types and templates), Vitest, the production build with
-Pagefind indexing, and the internal link checker. CI (`.github/workflows/ci.yml`) runs the same on every
+Pagefind indexing, the internal link checker and the page size budget (`scripts/check-budget.mjs`). CI (`.github/workflows/ci.yml`) runs the same on every
 push to `develop` or `main` and on every pull request.
+A second CI job checks the accessibility of every page (`npm run check:a11y`, see `docs/ACCESSIBILITY.md`).

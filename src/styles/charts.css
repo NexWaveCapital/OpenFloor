@@ -207,6 +207,11 @@
   font-size: 11px;
   font-weight: 650;
   fill: var(--ink-muted);
+  /* Keeps the title readable where a tall volume bar reaches it. */
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .payoff-svg .cc-panel-bg {

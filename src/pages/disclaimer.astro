@@ -3,10 +3,11 @@ import { site } from '../config/site';
 import DocLayout from '../layouts/DocLayout.astro';
 ---
 
-<DocLayout title="Educational disclaimer" description={`The terms on which ${site.name} provides educational content.`} updated="December 20, 2026">
+<DocLayout title="Educational disclaimer" description={`The terms on which ${site.name} provides educational content.`} updated="December 29, 2026">
   <p>
-    {site.name} provides general educational information about financial markets. By using the site you agree to read
-    its content on the terms below.
+    {site.name} provides general educational information about financial markets. This page is part of the{' '}
+    <a href="/terms/">terms of use</a> and applies to everything on the site: lessons, quizzes, charts, tools, downloads and
+    media notes.
   </p>
   <h2>Education only, not advice</h2>
   <p>
@@ -14,6 +15,10 @@ import DocLayout from '../layouts/DocLayout.astro';
     solicitation to buy, sell or hold any security, option, futures contract or other instrument. The content is general
     and impersonal. It does not take into account your objectives, financial situation or needs. Consider speaking to a
     qualified, licensed professional before making financial decisions.
+  </p>
+  <p>
+    Lessons mainly describe markets, rules and taxes in the United States and say so where it matters. Rules differ
+    elsewhere, and some products are restricted or unavailable in some countries. Check what applies where you live.
   </p>
   <h2>No adviser relationship</h2>
   <p>
@@ -28,12 +33,35 @@ import DocLayout from '../layouts/DocLayout.astro';
     Futures and other leveraged products can lose more than the initial margin deposit. Past performance, whether actual or
     simulated, does not guarantee future results.
   </p>
+  <p>
+    Before trading listed options, read{' '}
+    <a href="https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document" rel="noopener">Characteristics and Risks of Standardized Options</a>,
+    the official risk document published by the Options Clearing Corporation. Before trading futures, read the risk
+    disclosure your broker must give you.
+  </p>
   <h2>Hypothetical examples</h2>
   <p>
     Examples, charts and calculator outputs use hypothetical or simulated numbers to illustrate how a concept works. They
     do not describe real trades, are not predictions, and ignore costs such as commissions, fees, taxes, spreads and
-    slippage unless they say otherwise. Simulated results have inherent limitations, including the benefit of hindsight.
+    slippage unless they say otherwise.
   </p>
+  <h2 id="simulated-results">Simulated trading results</h2>
+  <p>
+    Some lessons and tools show what a set of trading rules would have done on made-up prices: the rule tests, the
+    drawdown simulator and the backtesting practice files. Nobody traded any of it. U.S. futures regulation has a standard
+    warning for results of this kind (<a href="https://www.ecfr.gov/current/title-17/chapter-I/part-4/subpart-D/section-4.41" rel="noopener">17 CFR 4.41</a>),
+    and we give it here for all of them, whatever the market:
+  </p>
+  <blockquote>
+    <p>
+      These results are based on simulated or hypothetical performance results that have certain inherent limitations. Unlike
+      the results shown in an actual performance record, these results do not represent actual trading. Also, because these
+      trades have not actually been executed, these results may have under- or over-compensated for the impact, if any, of
+      certain market factors, such as lack of liquidity. Simulated or hypothetical trading programs in general are also subject
+      to the fact that they are designed with the benefit of hindsight. No representation is being made that any account will
+      or is likely to achieve profits or losses similar to these being shown.
+    </p>
+  </blockquote>
   <h2>Accuracy and changes</h2>
   <p>
     We work hard to keep lessons accurate and cite public sources for facts. Markets, rules and contract specifications

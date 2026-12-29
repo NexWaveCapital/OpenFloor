@@ -54,33 +54,35 @@ const frontDays = Math.min(...legs.filter((l) => l.kind !== 'stock').map((l) => 
 ---
 
 <div class="strategy-summary">
-  <table>
-    <caption>How the position is built</caption>
-    <thead>
-      <tr>
-        <th scope="col">Leg</th>
-        <th scope="col">Action</th>
-        <th scope="col">Strike or price</th>
-        {showDays && <th scope="col">Expiration</th>}
-        <th scope="col">Premium per share</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        legs.map((l, i) => (
-          <tr>
-            <td>{i + 1}</td>
-            <td>
-              {action(l)} {what(l)}
-            </td>
-            <td>{price(l.strike)}</td>
-            {showDays && <td>{l.kind === 'stock' ? 'None' : `${l.days ?? greeks?.days} days`}</td>}
-            <td>{l.kind === 'stock' ? 'None' : `${price(l.premium)} ${l.side === 'long' ? 'paid' : 'received'}`}</td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table>
+      <caption>How the position is built</caption>
+      <thead>
+        <tr>
+          <th scope="col">Leg</th>
+          <th scope="col">Action</th>
+          <th scope="col">Strike or price</th>
+          {showDays && <th scope="col">Expiration</th>}
+          <th scope="col">Premium per share</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          legs.map((l, i) => (
+            <tr>
+              <td>{i + 1}</td>
+              <td>
+                {action(l)} {what(l)}
+              </td>
+              <td>{price(l.strike)}</td>
+              {showDays && <td>{l.kind === 'stock' ? 'None' : `${l.days ?? greeks?.days} days`}</td>}
+              <td>{l.kind === 'stock' ? 'None' : `${price(l.premium)} ${l.side === 'long' ? 'paid' : 'received'}`}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
 
   {
     mixed && greeks ? (
@@ -103,41 +105,43 @@ const frontDays = Math.min(...legs.filter((l) => l.kind !== 'stock').map((l) => 
 
   {
     g && greeks && (
-      <table>
-        <caption>
-          Position Greeks at entry (model estimate: underlying at {price(greeks.spot)}, {frontDays} days to{' '}
-          {mixed ? 'the near-term expiration' : 'expiration'}, {Math.round(greeks.vol * 100)}% volatility)
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Greek</th>
-            <th scope="col">Value</th>
-            <th scope="col">What it means for this position</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Delta</td>
-            <td>{signed(g.delta, 1)}</td>
-            <td>{deltaText}</td>
-          </tr>
-          <tr>
-            <td>Gamma</td>
-            <td>{signed(g.gamma, 2)}</td>
-            <td>{g.gamma >= 0 ? 'Delta grows as the underlying rises and shrinks as it falls: moves help.' : 'Delta moves against you as the underlying moves: large moves hurt.'}</td>
-          </tr>
-          <tr>
-            <td>Theta</td>
-            <td>{signedMoney(g.theta)} a day</td>
-            <td>{g.theta >= 0 ? 'Time passing adds value, all else equal.' : 'Time passing costs money, all else equal.'}</td>
-          </tr>
-          <tr>
-            <td>Vega</td>
-            <td>{signedMoney(g.vega)} per vol point</td>
-            <td>{g.vega >= 0 ? 'Rising implied volatility helps; falling volatility hurts.' : 'Falling implied volatility helps; rising volatility hurts.'}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Position Greeks at entry (model estimate: underlying at {price(greeks.spot)}, {frontDays} days to{' '}
+            {mixed ? 'the near-term expiration' : 'expiration'}, {Math.round(greeks.vol * 100)}% volatility)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Greek</th>
+              <th scope="col">Value</th>
+              <th scope="col">What it means for this position</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Delta</td>
+              <td>{signed(g.delta, 1)}</td>
+              <td>{deltaText}</td>
+            </tr>
+            <tr>
+              <td>Gamma</td>
+              <td>{signed(g.gamma, 2)}</td>
+              <td>{g.gamma >= 0 ? 'Delta grows as the underlying rises and shrinks as it falls: moves help.' : 'Delta moves against you as the underlying moves: large moves hurt.'}</td>
+            </tr>
+            <tr>
+              <td>Theta</td>
+              <td>{signedMoney(g.theta)} a day</td>
+              <td>{g.theta >= 0 ? 'Time passing adds value, all else equal.' : 'Time passing costs money, all else equal.'}</td>
+            </tr>
+            <tr>
+              <td>Vega</td>
+              <td>{signedMoney(g.vega)} per vol point</td>
+              <td>{g.vega >= 0 ? 'Rising implied volatility helps; falling volatility hurts.' : 'Falling implied volatility helps; rising volatility hurts.'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     )
   }
 
@@ -154,16 +158,12 @@ const frontDays = Math.min(...legs.filter((l) => l.kind !== 'stock').map((l) => 
   .strategy-summary {
     margin-block: 1.75em;
   }
-  .strategy-summary table {
+  .strategy-summary .table-scroll {
     margin-block: 0 1.25em;
   }
-  /* These tables are short enough to fit a phone screen if their text wraps, which keeps
+  /* These tables are short enough to fit most phone screens if their text wraps, which keeps
      the captions readable instead of scrolling them out of view. */
   @media (max-width: 700px) {
-    .strategy-summary table {
-      display: table;
-      overflow: visible;
-    }
     .strategy-summary thead th {
       white-space: normal;
     }
