@@ -8,7 +8,7 @@ Last updated: 2026-12-29 · Phases 1 to 8 are in Production · Name: OpenFloor A
    a patent note and the three kinds of source are on `/licensing/`. The terms say that the site is not a school,
    and every tool links to them. Icon credits are in `third-party-licenses.txt`. YouTube is the only outside player;
    five audio episodes now open on the publisher's page.
-2. **Files.** 48 lessons, `src/pages/{terms,licensing,disclaimer,privacy,accessibility}.astro`, `ToolLayout`, `Footer`,
+2. **Files.** 68 lessons, `src/pages/{terms,licensing,disclaimer,privacy,accessibility}.astro`, `ToolLayout`, `Footer`,
    `MediaPlayer`, `src/data/media/`, `src/data/licenses/`, `public/_headers`, `docs/LESSON_QUALITY.md`.
 3. **Functional.** All pages, tools and the media library. Type check, tests, build, link and size checks pass.
 4. **Remaining.** Phase 9, translations.
