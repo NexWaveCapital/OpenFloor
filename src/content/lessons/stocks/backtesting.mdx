@@ -5,6 +5,7 @@ section: stocks
 level: advanced
 minutes: 12
 published: 2026-12-22
+updated: 2026-12-29
 objectives:
   - Explain survivorship bias and show how it changes the result of a rule.
   - Recognize a test built on today's list of stocks.
@@ -12,6 +13,7 @@ objectives:
   - Set up a checklist for testing a rule on many stocks.
 keyTerms: [backtesting, survivorship-bias, look-ahead-bias, delisting, adjusted-price, point-in-time-data]
 related: [strategies/backtesting-basics, strategies/overfitting-and-curve-fitting, futures/backtesting-and-statistical-validation, stocks/trading-systems]
+tools: [/tools/backtesting-practice-data/]
 sources:
   - title: "The Delisting Bias in CRSP Data (Shumway, Journal of Finance, 1997)"
     publisher: IDEAS/RePEc
@@ -112,6 +114,10 @@ Run your program with a rule that has no skill, such as buying ten random stocks
 ## Free data and what it misses
 
 Free sources usually cover today's stocks, with split-adjusted prices and sometimes dividends. They rarely include delisted companies. You can still learn from them if you restrict yourself to rules where survivorship matters less, such as timing a broad index fund, and if you treat results on single stocks as an upper limit.
+
+## Practice: measure the bias yourself
+
+The 400 companies of this lesson are a [free CSV file](/tools/backtesting-practice-data/#losers), failures included. Run the "biggest losers" rule on all of them and then on the survivors. The page checks your result and recognizes what happens when the final loss of a delisted company is left out.
 
 ## Key points
 

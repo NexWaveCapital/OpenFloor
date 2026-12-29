@@ -5,6 +5,7 @@ section: options
 level: advanced
 minutes: 13
 published: 2026-12-22
+updated: 2026-12-29
 objectives:
   - List the data an options backtest needs and where free data falls short.
   - Show how the test period changes the result of an option-selling rule.
@@ -12,7 +13,7 @@ objectives:
   - Compare an options strategy with a fair benchmark.
 keyTerms: [backtesting, look-ahead-bias, cash-secured-put, drawdown, benchmark, bid]
 related: [strategies/backtesting-basics, stocks/backtesting, options/cash-secured-puts, options/risk-and-reward-modeling]
-tools: [/tools/option-pricing-calculator/]
+tools: [/tools/backtesting-practice-data/, /tools/option-pricing-calculator/]
 sources:
   - title: Cboe S&P 500 PutWrite Indices Methodology
     publisher: Cboe
@@ -138,6 +139,10 @@ Do not take the first row as advice to sell at-the-money puts. In a different si
 7. **Try all start days** and report the spread of results.
 8. **Compare with stock and cash at the same risk.**
 9. **Keep a period untouched** for a final check, then trade the smallest size for some months and compare fills.
+
+## Practice: run the put rule yourself
+
+The index of this lesson is a [free CSV file](/tools/backtesting-practice-data/#sell-puts), with the price of three puts on every one of its 2,521 days. A spreadsheet is enough to repeat the tests above. Start with the rule at a realistic fill, then try all 21 starting days.
 
 ## Key points
 

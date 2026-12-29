@@ -5,6 +5,7 @@ section: strategies
 level: advanced
 minutes: 10
 published: 2026-12-22
+updated: 2026-12-29
 objectives:
   - Explain why the best of many tests overstates future performance.
   - Compare in-sample and out-of-sample results.
@@ -12,6 +13,7 @@ objectives:
   - Apply practical safeguards such as holdout data and parameter plateaus.
 keyTerms: [overfitting, out-of-sample, walk-forward, backtesting, sharpe-ratio, random-walk]
 related: [strategies/backtesting-basics, strategies/forward-testing-and-paper-trading, strategies/strategy-performance-metrics, technical-analysis/moving-averages-explained]
+tools: [/tools/backtesting-practice-data/]
 sources:
   - title: "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance"
     publisher: Notices of the American Mathematical Society (Bailey, Borwein, López de Prado and Zhu)
@@ -93,6 +95,10 @@ After all of that comes the forward test, on prices that nobody has seen. See [F
 ## Buying a strategy
 
 The same logic protects you from sellers. A vendor can run thousands of variations and show you one. A signal service can start ten accounts and advertise the survivor. Without the number of trials and a long live record after publication, a beautiful chart is no evidence at all.
+
+## Practice: find your own false winner
+
+The random market of this lesson is a [free CSV file](/tools/backtesting-practice-data/#best-of-80). Run the search through the 80 pairs yourself, or bring any rule you like. Whatever wins there won by luck, so it shows you how good luck can look.
 
 ## Key points
 

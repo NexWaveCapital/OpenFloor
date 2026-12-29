@@ -5,6 +5,7 @@ section: strategies
 level: intermediate
 minutes: 12
 published: 2026-12-22
+updated: 2026-12-29
 objectives:
   - List the steps of a backtest from question to conclusion.
   - Compare a strategy with a simple benchmark after costs.
@@ -12,7 +13,7 @@ objectives:
   - State what a backtest can and cannot tell you.
 keyTerms: [backtesting, look-ahead-bias, survivorship-bias, benchmark, slippage, out-of-sample]
 related: [strategies/overfitting-and-curve-fitting, strategies/strategy-performance-metrics, strategies/forward-testing-and-paper-trading, strategies/entry-exit-and-invalidation-rules]
-tools: [/tools/drawdown-simulator/]
+tools: [/tools/backtesting-practice-data/, /tools/drawdown-simulator/]
 sources:
   - title: "17 CFR 4.41: Advertising by commodity pool operators and commodity trading advisors"
     publisher: Electronic Code of Federal Regulations
@@ -114,6 +115,16 @@ The danger of manual testing is a quiet kind of cheating: skipping "obviously ba
 U.S. rules recognize that backtests flatter. When a commodity trading advisor advertises hypothetical results, regulation 4.41 requires a warning that such results have inherent limitations, were prepared with the benefit of hindsight, and do not involve financial risk. The SEC restricts how investment advisers may advertise hypothetical performance too.
 
 Apply the same caution to your own tests and to anything a seller shows you. If a chart of past performance comes without the number of trades, the costs, the dates and the drawdown, it is an advertisement.
+
+## Practice: run this test yourself
+
+The market in this lesson is available as a [free CSV file](/tools/backtesting-practice-data/), with ten years of open, high, low, close and volume. Three exercises go with it:
+
+1. [Repeat the worked test](/tools/backtesting-practice-data/#slow-rule) in a spreadsheet and arrive at $15,625.
+2. [Trade faster](/tools/backtesting-practice-data/#fast-rule) and see where the profit goes.
+3. [Fill at the next open](/tools/backtesting-practice-data/#next-open), as you would have to in practice.
+
+Enter your result on that page. If you made the look-ahead error or forgot the costs, it can usually tell.
 
 ## Key points
 
