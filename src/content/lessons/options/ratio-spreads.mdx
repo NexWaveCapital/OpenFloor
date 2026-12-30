@@ -25,7 +25,7 @@ sources:
     url: https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document
 ---
 
-A ratio spread buys one option and sells a larger number of options at a strike further out of the money, all with the same expiration. The most common form is the 1×2 call ratio spread: buy one call, sell two calls at a higher strike. The OIC calls it a short ratio call spread and describes it as a bull call spread combined with a naked call. It pays best if the stock rises slowly to the short strike, but the extra short call has unlimited risk.
+A ratio spread buys one option and sells a larger number of options at a strike further out of the money, all with the same expiration. The most common form is the 1×2 call ratio spread: buy one call, sell two calls at a higher strike. It is also called a short ratio call spread, and you can see it as a bull call spread plus one uncovered call. It pays best if the stock rises slowly to the short strike, but the extra short call has unlimited risk.
 
 Assumptions as in every strategy lesson: stock at **$100**, **30 days**, **25%** implied volatility, **4%** rate, no dividends, Black-Scholes premiums rounded to the cent, per position before commissions.
 
@@ -58,7 +58,7 @@ One of the two short calls is covered by the long call; the other is **uncovered
 
 ## Maximum loss
 
-**Unlimited** above the upper breakeven. Below $100, the loss is the **$68** debit. FINRA warns that the potential loss on an uncovered call is theoretically unlimited.
+**Unlimited** above the upper breakeven. Below $100, the loss is the **$68** debit. The loss has no ceiling, because the stock's price has none.
 
 ## Breakeven
 
@@ -113,7 +113,7 @@ The large profit at the short strike only appears close to expiration. Earlier, 
 
 ## Early assignment
 
-The two short calls can be assigned early if they are deep in the money or before an ex-dividend date. If both are assigned, you are short 200 shares; exercising the long call covers only 100 of them. The remaining short stock carries the same unlimited risk as the uncovered call. The OIC notes there is no definitive way to know when a holder will exercise.
+The two short calls can be assigned early if they are deep in the money or before an ex-dividend date. If both are assigned, you are short 200 shares; exercising the long call covers only 100 of them. The remaining short stock carries the same unlimited risk as the uncovered call. You get no advance notice, because the decision is the holder's.
 
 ## Worked example
 

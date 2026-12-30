@@ -60,10 +60,6 @@ export function playsAt(item: MediaItem): string {
   switch (item.player.type) {
     case 'youtube':
       return 'YouTube';
-    case 'libsyn':
-      return 'Libsyn';
-    case 'simplecast':
-      return 'Simplecast';
     case 'page':
     case 'file':
       return publishers[item.publisher].name;
@@ -75,10 +71,6 @@ export function embedUrl(player: MediaPlayer): string | undefined {
   switch (player.type) {
     case 'youtube':
       return `https://www.youtube-nocookie.com/embed/${player.id}?rel=0`;
-    case 'libsyn':
-      return `https://html5-player.libsyn.com/embed/episode/id/${player.id}/height/90/theme/custom/thumbnail/no/direction/backward/render-playlist/no/custom-color/16407a/`;
-    case 'simplecast':
-      return `https://player.simplecast.com/${player.id}?dark=false`;
     case 'page':
     case 'file':
       return undefined;

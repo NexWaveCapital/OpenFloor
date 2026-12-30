@@ -78,14 +78,15 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
 - Done: six short explainer videos of our own, drawn from the site's examples and pricing code.
 - Later, if wanted: more explainers, and SEC and CFTC videos once their player addresses can be confirmed.
 
-## Phase 8: Public launch on Production (built 2026-12-29, waiting for release approval)
+## Phase 8: Public launch on Production (in Production since 2026-12-29)
 
 - Done: terms of use, fuller disclaimer and privacy notice, contact address, license texts of shipped software.
 - Done: accessibility audit of every page, fixes, public statement and an automatic check on every push
   (`docs/ACCESSIBILITY.md`).
 - Done: page size budget (`npm run check:budget`).
 - Done: cookieless page counts with Cloudflare Web Analytics, chosen by the product owner on 2026-12-29.
-- Open: an attorney's reading of the legal pages, and a repeat of the name search after 2027-02-25.
+- Open: a repeat of the name search after 2027-02-25. The product owner decided on 2026-12-29 to settle the legal
+  pages without an attorney.
 - Production has run at `openfloor.nexwavecapital.net` since 2026-12-21 (first release, owner-approved); this phase
   finishes the checks above before the academy is promoted.
 

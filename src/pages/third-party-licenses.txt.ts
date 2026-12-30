@@ -9,10 +9,13 @@ const shipped = [
   { name: 'Astro (page scripts)', file: 'astro/LICENSE' },
   { name: 'Pagefind (search)', file: 'pagefind/LICENSE/LICENSE' },
 ];
+/** Several icons in src/components/ui/icons.ts follow shapes from these sets, which are not installed as packages. */
+const lucide = { name: 'Lucide and Feather (icon shapes)', file: 'src/data/licenses/lucide.txt' };
 
 export const GET: APIRoute = () => {
-  const parts = shipped.map(({ name, file }) => {
-    const text = readFileSync(path.join(process.cwd(), 'node_modules', file), 'utf8').trim();
+  const files = [...shipped.map(({ name, file }) => ({ name, file: path.join('node_modules', file) })), lucide];
+  const parts = files.map(({ name, file }) => {
+    const text = readFileSync(path.join(process.cwd(), file), 'utf8').trim();
     return `${'='.repeat(78)}\n${name}\n${'='.repeat(78)}\n\n${text}\n`;
   });
   const body = `Third-party software and fonts delivered with this website, and their licenses.\n\n${parts.join('\n')}`;

@@ -25,7 +25,7 @@ sources:
     url: https://www.cboe.com/tradable_products/vix/
 ---
 
-Every input to an option pricing model can be looked up except one. The stock price, strike, time to expiration, interest rate and dividends are all known. The future volatility of the stock is not. **Implied volatility (IV)** is the volatility that makes the model's price match the option's actual market price. The OIC describes it as the market's prediction of expected volatility, calculated indirectly from current option prices.
+Every input to an option pricing model can be looked up except one. The stock price, strike, time to expiration, interest rate and dividends are all known. The future volatility of the stock is not. **Implied volatility (IV)** is the volatility that makes the model's price match the option's actual market price. You start from the price people are paying and work back to the amount of movement that would justify it.
 
 ## Working backwards from the price
 
@@ -72,7 +72,7 @@ If the market agreed with every assumption of the Black-Scholes model, every opt
 - **Skew (or smile):** options at different strikes have different IVs. For stock indexes, out-of-the-money puts usually carry higher IV than out-of-the-money calls, reflecting demand for crash protection.
 - **Term structure:** options with different expirations have different IVs. An expiration that includes an earnings date usually shows a higher IV than one that does not.
 
-The OIC notes that most option pricing models assume stock prices are log-normally distributed. Skew is one way the market corrects for real-world prices that jump and fall faster than that assumption allows. [Skew and term structure](/options/skew-and-term-structure/) covers both curves in depth.
+Standard pricing models assume that stock prices follow a log-normal distribution. Skew is one way the market corrects for real-world prices that jump and fall faster than that assumption allows. [Skew and term structure](/options/skew-and-term-structure/) covers both curves in depth.
 
 ## Implied versus historical volatility
 
@@ -85,7 +85,7 @@ Neither comparison tells you what will happen. It tells you what the market is c
 
 ## The VIX index
 
-Cboe describes the VIX Index as a leading measure of market expectations of near-term volatility conveyed by S&P 500 Index option prices. It is calculated from a wide range of S&P 500 options and expressed as an annualized percentage over roughly the next 30 days.
+The VIX® Index is Cboe's gauge of how much movement S&P 500 option prices imply for the coming month. It is calculated from a wide range of S&P 500 options and expressed as an annualized percentage over roughly the next 30 days.
 
 - A VIX of 16 implies about 16% annualized volatility for the S&P 500, or about 16 × √(30 ÷ 365) ≈ 4.6% over 30 days for one standard deviation.
 - The VIX is about the **index**, not individual stocks. A single stock can have much higher or lower implied volatility than the VIX.

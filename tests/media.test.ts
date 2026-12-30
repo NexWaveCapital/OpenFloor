@@ -60,9 +60,13 @@ describe('media library', () => {
   it('has player ids in the publisher’s format', () => {
     for (const m of media) {
       if (m.player.type === 'youtube') expect(m.player.id, m.id).toMatch(/^[\w-]{11}$/);
-      if (m.player.type === 'libsyn') expect(m.player.id, m.id).toMatch(/^\d+$/);
-      if (m.player.type === 'simplecast') expect(m.player.id, m.id).toMatch(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
     }
+  });
+
+  it('plays only YouTube and our own videos here, and opens the rest at the publisher', () => {
+    const embedded = new Set(media.filter((m) => embedUrl(m.player)).map((m) => m.player.type));
+    expect([...embedded]).toEqual(['youtube']);
+    for (const m of media.filter((m) => m.publisher === 'finra' || m.publisher === 'cme')) expect(m.player.type, m.id).toBe('page');
   });
 
   it('gives the running time of everything that plays on this site', () => {
@@ -107,7 +111,7 @@ describe('player helpers', () => {
     expect(yt.searchParams.get('autoplay')).toBe('1');
     expect(yt.searchParams.get('start')).toBe('350');
     expect(new URL(playerUrl('https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0')).searchParams.has('start')).toBe(false);
-    const other = 'https://player.simplecast.com/261a88ce-d5cc-4ec2-85f8-0b165177b68c?dark=false';
+    const other = 'https://player.example.com/episode?dark=false';
     expect(playerUrl(other, 90)).toBe(other);
   });
 });

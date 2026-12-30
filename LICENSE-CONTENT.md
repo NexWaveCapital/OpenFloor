@@ -23,7 +23,9 @@ the MIT License (see `LICENSE`).
 
 - The OpenFloor Academy name and logo, and the NexWave Capital name. Neither license grants trademark
   rights; please do not use them in a way that suggests endorsement.
-- Names of exchanges, indexes and futures products, which are trademarks of their owners.
+- Names of exchanges, indexes, products and charting methods, which are trademarks of their owners.
+- Patents. Neither license gives rights in anyone else's patents.
+- Recordings by other publishers that the site links to or plays through YouTube.
 - The Inter and Source Serif 4 typefaces, which keep their own SIL Open Font License 1.1.
 - Third-party pages that lessons link to as sources. They belong to their publishers.
 
