@@ -539,10 +539,10 @@ export const futuresMarkets: Record<string, QuizItem[]> = {
       why: 'The remaining ten trades lose 1.62R. A few large days carry this kind of method.',
     },
     {
-      q: 'What did the study of Brazilian futures day traders who persisted for at least 300 days find?',
+      q: 'What did the study of Brazilian futures day traders who were still trading after 300 days find?',
       a: '97% of them lost money',
       x: ['Most became profitable with practice', 'About half earned a living', 'Results improved steadily over time'],
-      why: 'Only 0.4% earned more than a bank teller, and the authors found no evidence of learning.',
+      why: 'Only 0.4% earned more than a bank teller, and results did not get better with time.',
     },
   ],
   'swing-trading-futures': [

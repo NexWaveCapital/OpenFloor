@@ -8,7 +8,21 @@ const software = [
   { name: 'Pagefind', use: 'In-browser search index', license: 'MIT', href: 'https://github.com/CloudCannon/pagefind' },
   { name: 'Inter', use: 'Interface and body typeface', license: 'SIL Open Font License 1.1', href: 'https://github.com/rsms/inter' },
   { name: 'Source Serif 4', use: 'Display typeface', license: 'SIL Open Font License 1.1', href: 'https://github.com/adobe-fonts/source-serif' },
+  { name: 'Lucide and Feather', use: 'Shapes that several icons follow', license: 'ISC and MIT', href: 'https://github.com/lucide-icons/lucide' },
   { name: 'Fontsource', use: 'Self-hosted font packaging', license: 'MIT (fonts keep their own licenses)', href: 'https://github.com/fontsource/fontsource' },
+];
+
+/** The marks this site uses most. Add one here when a lesson introduces another. */
+const trademarks = [
+  { owner: 'Standard & Poor’s Financial Services LLC', marks: 'S&P, S&P 500, SPX' },
+  { owner: 'Dow Jones Trademark Holdings LLC', marks: 'Dow Jones, Dow Jones Industrial Average' },
+  { owner: 'Nasdaq, Inc.', marks: 'Nasdaq, Nasdaq-100' },
+  { owner: 'London Stock Exchange Group companies', marks: 'Russell 2000' },
+  { owner: 'CME Group and its exchanges', marks: 'CME, CBOT, NYMEX, COMEX, Globex, E-mini, Micro E-mini, CBOT Market Profile' },
+  { owner: 'Cboe Exchange, Inc.', marks: 'Cboe, VIX, Cboe Volatility Index' },
+  { owner: 'MSCI Inc. and S&P Global', marks: 'GICS, Global Industry Classification Standard' },
+  { owner: 'John Bollinger', marks: 'Bollinger Bands' },
+  { owner: 'Linn Software, Inc.', marks: 'Footprint, for charting software' },
 ];
 ---
 
@@ -58,14 +72,28 @@ const software = [
   </p>
   <h2>Facts and sources</h2>
   <p>
-    Facts such as contract specifications are checked against public primary sources, mainly U.S. regulators (the SEC via
-    Investor.gov, the CFTC and FINRA) and exchanges (CME Group). Each lesson lists the sources it relied on. Facts are
-    not copyrightable, but the wording on this site is our own; we link to sources rather than reproduce them.
+    Facts such as contract specifications are checked against public primary sources. Each lesson lists the sources it
+    relied on. They fall into three groups:
+  </p>
+  <ul>
+    <li>
+      <strong>U.S. government publications,</strong> such as those of the SEC, Investor.gov, the CFTC, the Bureau of Labor
+      Statistics and the Bureau of Economic Analysis. Work written by the U.S. government is generally in the public domain.
+    </li>
+    <li><strong>Openly licensed material,</strong> such as Open Yale Courses and MIT OpenCourseWare.</li>
+    <li>
+      <strong>Material that is free to read but not free to copy,</strong> such as the websites of exchanges, clearing houses,
+      FINRA, index companies and academic journals.
+    </li>
+  </ul>
+  <p>
+    We use the third group for facts only. Copyright does not cover facts, but it does cover the words, charts and pictures
+    that explain them, so those are our own. Short quotations are marked and credited.
   </p>
   <h2>Videos and audio</h2>
   <p>
     Apart from our own explainers, the recordings in <a href="/media/">Videos & Podcasts</a> belong to their publishers. We do not host, copy, cut or
-    translate them. They play through the publisher’s own player or open on the publisher’s page, and each one is credited and
+    translate them. They play through YouTube’s own player or open on the publisher’s page, and each one is credited and
     linked. Our license does not cover them. If you want to reuse a recording, ask the publisher or check its terms.
   </p>
   <p>
@@ -100,13 +128,24 @@ const software = [
     </table>
   </div>
   <p>
-    The full license texts are in <a href="/third-party-licenses.txt">third-party-licenses.txt</a>. Icons and the logo are
-    original drawings made for this site.
+    The full license texts are in <a href="/third-party-licenses.txt">third-party-licenses.txt</a>. The logo is an
+    original drawing made for this site. The icons were drawn for it too, and several follow shapes from the open-source
+    Lucide and Feather sets.
   </p>
-  <h2>Trademarks</h2>
+  <h2 id="trademarks">Trademarks</h2>
   <p>
-    Names of indexes, exchanges and futures products are trademarks of their owners and are used here only to identify the
-    products being taught. {site.name} is not affiliated with or endorsed by any of them.
+    Names of indexes, exchanges, products and charting methods can be trademarks. We use them only to say what a lesson is
+    about. {site.name} is not affiliated with, endorsed by or sponsored by any of their owners. Among those used here:
+  </p>
+  <ul>
+    {trademarks.map((t) => <li><strong>{t.owner}:</strong> {t.marks}</li>)}
+  </ul>
+  <p>Other names belong to their owners too. A name missing from this list may still be a trademark.</p>
+  <h2 id="patents">Patents</h2>
+  <p>
+    Lessons describe how methods, charts and calculations work. The licenses above cover our text, drawings and code. They
+    give no rights in anyone else’s patents. If you build trading software from what you learn here, check first whether a
+    feature is patented, especially in order-entry screens.
   </p>
   <h2>Source code</h2>
   <p>

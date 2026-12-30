@@ -269,8 +269,8 @@ Cloudflare D1 (SQLite), which keeps everything on one provider.
 
 1. Find it on the publisher's own site. The publisher must be in `src/data/media/publishers.ts`; add one only
    after reading its terms of use, and state any interest it has in people trading.
-2. Copy the player ID from the embed on that official page. If the publisher has no player for other sites,
-   use `{ type: 'page' }` and the item opens on its page. Never download, re-upload or cut a recording.
+2. If the official page embeds a YouTube video, copy its ID. YouTube's terms allow its player on other sites. For
+   any other player use `{ type: 'page' }`, and the item opens on the publisher's page. Never download, re-upload or cut a recording.
 3. Read the transcript, or the written lesson printed beside it, and write our own summary and listening
    points. Set `checked` to what you read. Put anything old, simplified or one-sided in `note`.
 4. List the lessons it supports; the first decides its subject, and each of them then shows it under "Watch or

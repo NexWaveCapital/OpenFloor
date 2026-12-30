@@ -1,5 +1,6 @@
 /**
- * Original line icons drawn on a 24x24 grid with a 1.75 stroke. Each value is the inner
+ * Line icons drawn for this site on a 24x24 grid with a 1.75 stroke. Several follow shapes from Lucide (ISC) and
+ * Feather (MIT), whose notices are in src/data/licenses/lucide.txt and on /third-party-licenses.txt. Each value is the inner
  * markup of the <svg>. Kept as data so components and client scripts can share them.
  */
 export const icons = {

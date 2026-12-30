@@ -85,7 +85,8 @@ Goal: a beginner can finish a complete first pass through markets, stocks, optio
   (`docs/ACCESSIBILITY.md`).
 - Done: page size budget (`npm run check:budget`).
 - Done: cookieless page counts with Cloudflare Web Analytics, chosen by the product owner on 2026-12-29.
-- Open: an attorney's reading of the legal pages, and a repeat of the name search after 2027-02-25.
+- Open: a repeat of the name search after 2027-02-25. The product owner decided on 2026-12-29 to settle the legal
+  pages without an attorney.
 - Production has run at `openfloor.nexwavecapital.net` since 2026-12-21 (first release, owner-approved); this phase
   finishes the checks above before the academy is promoted.
 

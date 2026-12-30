@@ -32,7 +32,8 @@ const {
     </header>
     <slot />
     <p class="tool-note small no-print" data-pagefind-ignore>
-      <Icon name="info" size={16} /> {note}
+      <Icon name="info" size={16} />
+      <span>{note} By using this tool you accept the <a href="/terms/">terms of use</a>.</span>
     </p>
   </div>
   <slot name="after" />

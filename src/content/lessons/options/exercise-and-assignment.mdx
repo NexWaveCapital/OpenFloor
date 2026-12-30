@@ -34,7 +34,7 @@ sources:
 
 1. **The holder instructs their broker to exercise.** For American-style equity options, this can happen on any business day before expiration, up to the broker's cut-off. The Options Industry Council (OIC) notes that the exchanges' cut-off for exercise notices on expiration day is 5:30 p.m. ET, and most brokers set an earlier one.
 2. **The broker passes the exercise to OCC**, the clearing house for U.S. listed options.
-3. **OCC assigns it at random.** OIC explains that OCC randomly assigns exercise notices to its clearing members (brokerage firms), which in turn assign their customers.
+3. **OCC assigns it at random.** It picks among the member firms whose customers are short that option.
 4. **The broker picks a customer.** Under FINRA Rule 2360, firms allocate assignments on a first-in, first-out basis, by random selection, or by another equally random method approved by FINRA. Ask your broker which it uses.
 5. **Settlement.** For equity options, OCC's specifications state that shares are delivered on the next business day (T+1).
 
@@ -59,11 +59,11 @@ Assignment notices are typically delivered before the next trading day opens, so
 
 ## When is early assignment likely?
 
-American-style options can be assigned at any time, but holders rarely exercise early, because exercising forfeits any remaining time value. OIC puts it plainly: an early exercise gives up the time value priced into the option. Early assignment becomes more likely when:
+American-style options can be assigned at any time, but holders rarely exercise early, because exercising forfeits any remaining time value. Early assignment becomes more likely when:
 
 - **The option is deep in the money** and has almost no extrinsic value left.
 - **Expiration is near**, so little time value remains.
-- **A dividend is coming.** A call holder who exercises before the ex-dividend date receives the dividend. If the dividend is larger than the call's remaining extrinsic value, exercising the day before the ex-date can pay. OIC notes that an assigned call writer must deliver the stock and also owes the dividend, and that the writer may not learn of the assignment until after the ex-dividend date.
+- **A dividend is coming.** A call holder who exercises before the ex-dividend date receives the dividend. If the dividend is larger than the call's remaining extrinsic value, exercising the day before the ex-date can pay. The writer who is assigned hands over the shares and owes the dividend too, and may find out only once the ex-dividend date has passed.
 - **Deep in-the-money puts**, especially when interest rates are higher, because the holder may prefer to receive the cash from selling the shares now rather than later.
 
 <Example title="Dividend risk on a short call">
